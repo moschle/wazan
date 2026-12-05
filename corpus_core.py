@@ -41,7 +41,7 @@ import unicodedata
 from dataclasses import dataclass, field, asdict
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 logger = logging.getLogger(__name__)
 
@@ -424,45 +424,64 @@ VALIDIERUNG = Path(__file__).parent / "data" / "validierung"
 UNKLAR = {"?", "ocr"}
 
 
-def reading_labels(ordner: Path = VALIDIERUNG) -> Dict[str, str]:
-    """Labels from the reading check, keyed by text hash: metre family or 'frei'.
-    Sources: review.jsonl (review rounds), farzona_metrum_gold.json (hand-scanned samples),
-    dilorom_handzaehlung.json (hand count, 'Stille Stürme' appendix B). 'geb' = bound, metre
-    family not determined by reading."""
-    labels: Dict[str, str] = {}
+def reading_records(ordner: Path = VALIDIERUNG) -> Dict[str, Tuple[str, str]]:
+    """Readings keyed by text hash: (label, source).
+
+    source 'human': hand-scanned samples (farzona_metrum_gold.json) and the hand count in
+    'Stille Stürme', appendix B (dilorom_handzaehlung.json), and review rows marked
+    geprueft_von_mensch. source 'llm': review rows read by a language model and not checked
+    by a person. A human reading always outranks an LLM reading; between readings of the same
+    source a definite label outranks an unclear one ('?', 'ocr'), otherwise the later one wins.
+    Label: metre family, 'geb' (bound, family not read) or 'frei'."""
+    out: Dict[str, Tuple[str, str]] = {}
+
+    def setze(sha, label, quelle):
+        alt = out.get(sha)
+        if alt:
+            if alt[1] == "human" and quelle != "human":
+                return
+            if alt[1] == quelle and label in UNKLAR and alt[0] not in UNKLAR:
+                return
+        out[sha] = (label, quelle)
+
     r = ordner / "review.jsonl"
     if r.exists():
         for zeile in r.read_text(encoding="utf-8").splitlines():
             if zeile.strip():
                 d = json.loads(zeile)
-                labels[d["sha256"]] = d["label"]
+                setze(d["sha256"], d["label"], "human" if d.get("geprueft_von_mensch") else "llm")
     g = ordner / "farzona_metrum_gold.json"
     if g.exists():
         for stichprobe in json.loads(g.read_text(encoding="utf-8")).get("stichproben", {}).values():
             for d in stichprobe:
-                labels[d["sha256"]] = d["label"]
+                setze(d["sha256"], d["label"], "human")
     h = ordner / "dilorom_handzaehlung.json"
     if h.exists():
         for d in json.loads(h.read_text(encoding="utf-8")).get("labels", []):
-            labels[d["sha256"]] = d["label"]
-    return labels
+            setze(d["sha256"], d["label"], "human")
+    return out
 
 
-def apply_reading_check(data: Dict, labels: Optional[Dict[str, str]] = None) -> int:
-    """A reading check outranks the automatic classification.
+def reading_labels(ordner: Path = VALIDIERUNG) -> Dict[str, str]:
+    """Labels only (any source), keyed by text hash."""
+    return {k: v[0] for k, v in reading_records(ordner).items()}
 
-    features.meter_status_auto keeps what the analyzer said; features.meter_status is the
-    result; features.meter_status_source is 'reading' or 'automatic'. Unclear labels
-    ('?', 'ocr') leave the automatic result in place. 'geb' (bound, family not read) gives
+
+def apply_reading_check(data: Dict, records: Optional[Dict[str, Tuple[str, str]]] = None) -> int:
+    """A reading outranks the computation.
+
+    features.meter_status_auto keeps the analyzer's result; features.meter_status is the
+    result; features.meter_status_source is 'human', 'llm' or 'automatic'. Unclear labels
+    ('?', 'ocr') leave the computed result in place. 'geb' (bound, family not read) gives
     'identified' if the analyzer found a metre, else 'detection_failed' -- never free verse.
-    Returns the number of poems decided by reading."""
-    labels = reading_labels() if labels is None else labels
+    Returns the number of poems decided by a reading."""
+    records = reading_records() if records is None else records
     n = 0
     for p in data.get("poems", []):
         f = p.setdefault("features", {})
         auto = f.get("meter_status_auto") or f.get("meter_status")
         f["meter_status_auto"] = auto
-        lab = labels.get(p.get("text_sha256"))
+        lab, quelle = records.get(p.get("text_sha256"), (None, None))
         if lab and lab not in UNKLAR:
             if lab == "frei":
                 f["meter_status"] = "free_verse"
@@ -471,7 +490,7 @@ def apply_reading_check(data: Dict, labels: Optional[Dict[str, str]] = None) -> 
             else:
                 f["meter_status"] = "identified"
             f["meter_family_read"] = None if lab in ("frei", "geb") else lab
-            f["meter_status_source"] = "reading"
+            f["meter_status_source"] = quelle
             n += 1
         else:
             f["meter_status"] = auto

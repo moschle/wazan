@@ -17,24 +17,21 @@ T = {
     "poems": {"en": "poems", "de": "gedichte", "tg": "шеър"},
     "authors": {"en": "authors", "de": "autor:innen", "tg": "муаллифон"},
     "works": {"en": "works", "de": "werke", "tg": "асарҳо"},
-    "read": {"en": "read by hand", "de": "von hand gelesen", "tg": "дастӣ хонда шуд"},
+    "read": {"en": 'counted by hand',
+        "de": 'von Hand gezählt',
+        "tg": 'дастӣ шумурда шуд'},
     "free_share": {"en": "free verse", "de": "freier vers", "tg": "шеъри озод"},
-    "intro": {
-        "en": "wazan reads tajik poems for metre. for each poem it records whether it follows an ʿarūż metre "
-              "or is free verse, which metre and form it has, its rhyme and radīf, and its vocabulary. "
-              "poem texts stay on this computer. only derived data is shared.",
-        "de": "wazan liest tadschikische gedichte auf ihr versmaß. für jedes gedicht hält es fest, ob es einem "
-              "ʿarūż-metrum folgt oder freier vers ist, welches maß und welche form es hat, reim und radīf "
-              "und den wortschatz. die gedichttexte bleiben auf diesem rechner. geteilt werden nur abgeleitete daten.",
-        "tg": "wazan шеърҳои тоҷикиро аз рӯи вазн мехонад. барои ҳар шеър қайд мекунад, ки он ба вазни аруз "
-              "пайравӣ мекунад ё шеъри озод аст, кадом вазн ва шакл, қофия ва радиф дорад ва луғати он чист. "
-              "матни шеърҳо дар ҳамин компютер мемонад. танҳо маълумоти ҳосилшуда мубодила мешавад."},
+    "intro": {"en": 'wazan (Persian/Tajik vazn, ‘measure’) serves to build a digital corpus of Tajik poetry. The tool divides input texts into single poems, including the recognition of titles, dedications and epigraphs, converts the Cyrillic input into a phonetic representation and computes syllable weights from it. At its core is an ʿarūż metrics that matches the syllable weights of each line against the basic measures and the derived forms current in Persian poetry. In addition it recognises qāfiya and radīf and derives the poetic form from them.\n\nEach poem is stored with author, work and year of publication; texts transmitted more than once are stored with all their versions. Works, authors and periods can thus be compared by form and metre as well as by word fields, word frequencies and lexical diversity.\n\nFree verse here denotes poems that (a) show no identifiable ʿarūż metre and (b) have no continuous end rhyme (qāfiya) or refrain (radīf). Poems whose lines follow a measure but vary strongly in length (in the manner of šeʿr-i nimāʾī) are recorded as free verse on a metrical basis. The absence of regular patterns is not to be equated with metrical freedom; the boundary between freely set poems on a metrical basis and bound verse set in broken lines remains difficult.\n\nThe hand counts remain authoritative; the tool serves to check them and allows statements about quantities of text that can no longer be surveyed by hand. Poem texts remain local; only derived data is published.',
+        "de": 'wazan (pers./tadsch. vazn, ‚Maß‘) dient dem Aufbau eines digitalen Korpus tadschikischer Lyrik. Das Werkzeug trennt eingegebene Texte in Einzelgedichte, einschließlich der Erkennung von Titeln, Widmungen und Epigraphen, überführt die kyrillische Eingabe in eine phonetische Repräsentation und berechnet auf dieser Grundlage Silbengewichte. Im Kern steht eine ʿarūż-Metrik, die das Silbengewicht jeder Zeile gegen die Grundmaße und die in der persischen Lyrik gebräuchlichen abgeleiteten Formen abgleicht. Ergänzend erkennt es qāfiya und radīf und bestimmt daraus die Gedichtform.\n\nJedes Gedicht wird mit Autor:in, Werk und Erscheinungsjahr abgelegt, mehrfach überlieferte Texte mit ihren Fassungen. Werke, Autor:innen und Zeiträume lassen sich so nach Form und Metrum ebenso wie nach Wortfeldern, Worthäufigkeiten und lexikalischer Diversität vergleichen.\n\nAls freier Vers gelten Gedichte, die (a) kein identifizierbares ʿarūż-Metrum aufweisen und (b) keinen durchgehenden Endreim (qāfiya) oder Refrain (radīf) besitzen. Gedichte, deren Zeilen einem Maß folgen, in der Länge aber stark wechseln (nach Art des šeʿr-i nimāʾī), werden als freie Verse mit metrischer Grundlage geführt. Die Abwesenheit regelmäßiger Muster ist dabei nicht mit metrischer Ungebundenheit gleichzusetzen; schwierig bleibt vor allem die Grenze zwischen frei gesetzten Gedichten auf metrischer Grundlage und gebundenen Versen in gebrochenem Satz.\n\nMaßgeblich bleiben die Zählungen von Hand; das Werkzeug dient ihrer Kontrolle und macht Aussagen über Textmengen möglich, die sich von Hand nicht mehr überblicken lassen. Die Gedichttexte verbleiben lokal; veröffentlicht werden nur die abgeleiteten Daten.',
+        "tg": 'wazan (форсӣ/тоҷикӣ вазн) барои сохтани корпуси рақамии шеъри тоҷикӣ хизмат мекунад. Абзор матнҳои воридшударо ба шеърҳои алоҳида ҷудо мекунад, аз ҷумла унвон, бахшиш ва эпиграфро муайян менамояд, матни кириллиро ба шакли фонетикӣ мегардонад ва дар асоси он вазни ҳиҷоҳоро ҳисоб мекунад. Асоси онро арӯз ташкил медиҳад, ки вазни ҳиҷоҳои ҳар мисраъро бо баҳрҳои асосӣ ва шаклҳои мушаххаси маъмул дар шеъри форсӣ муқоиса мекунад. Илова бар ин қофия ва радифро муайян карда, шакли шеърро аз онҳо мебарорад.\n\nҲар шеър бо муаллиф, асар ва соли нашр нигоҳ дошта мешавад; матнҳое, ки якчанд бор омадаанд, бо ҳамаи таҳрирҳояшон. Бо ҳамин асарҳо, муаллифон ва давраҳоро аз рӯи шакл ва вазн, инчунин аз рӯи майдонҳои луғавӣ, басомади калимаҳо ва гуногунии луғавӣ муқоиса кардан мумкин аст.\n\nШеъри озод шеърҳоеро меноманд, ки (а) вазни муайяни арӯзӣ надоранд ва (б) қофия ё радифи пайваста надоранд. Шеърҳое, ки мисраъҳояшон ба вазн пайравӣ мекунанд, вале дарозиашон хеле фарқ мекунад (ба тарзи шеъри нимоӣ), ҳамчун шеъри озод бо асоси вазнӣ сабт мешаванд. Набудани намунаҳои мунтазам ба озодии вазнӣ баробар нест; марзи байни шеърҳои озодчопи дорои асоси вазнӣ ва байтҳои мавзуни шикастачоп душвор боқӣ мемонад.\n\nШумориши дастӣ меъёр боқӣ мемонад; абзор барои санҷиши он хизмат мекунад ва дар бораи ҳаҷми матнҳое, ки дастӣ фаро гирифтан ғайриимкон аст, хулоса баровардан имкон медиҳад. Матни шеърҳо дар ҳамин ҷо мемонад; танҳо маълумоти ҳосилшуда нашр мешавад.'},
     "status_identified": {"en": "metrical", "de": "metrisch", "tg": "вазндор"},
     "status_free_verse": {"en": "free verse", "de": "freier vers", "tg": "шеъри озод"},
     "status_detection_failed": {"en": "bound, metre not found", "de": "gebunden, maß nicht gefunden",
                                 "tg": "мавзун, вазн ёфт нашуд"},
     "src_reading": {"en": "read by hand", "de": "von hand gelesen", "tg": "дастӣ хонда шуд"},
-    "src_automatic": {"en": "computed", "de": "errechnet", "tg": "ҳисобшуда"},
+    "src_automatic": {"en": 'computed',
+        "de": 'errechnet',
+        "tg": 'ҳисобшуда'},
     "rel_ueberarbeitung": {"en": "revision", "de": "überarbeitung", "tg": "таҳрир"},
     "rel_starke_ueberarbeitung": {"en": "heavy revision", "de": "starke überarbeitung", "tg": "таҳрири ҷиддӣ"},
     "rel_neufassung": {"en": "new version", "de": "neufassung", "tg": "таҳрири нав"},
@@ -68,16 +65,13 @@ T = {
                    "tg": "матнҳо танҳо дар ин ҷо нишон дода мешаванд ва содир намешаванд."},
     # data
     "exp_public": {"en": "public data", "de": "öffentliche daten", "tg": "маълумоти оммавӣ"},
-    "exp_public_txt": {"en": "one row per poem: text hash, first line, work, metre, form, rhyme, counts. no poem texts. "
-                                "this file can go to github and zenodo.",
-                       "de": "eine zeile je gedicht: prüfsumme, erste zeile, werk, versmaß, form, reim, zählungen. "
-                             "keine gedichttexte. diese datei darf auf github und zenodo.",
-                       "tg": "барои ҳар шеър як сатр: ҳаш, мисраи аввал, асар, вазн, шакл, қофия, шумор. "
-                             "бе матни шеър. ин файлро ба github ва zenodo гузоштан мумкин аст."},
+    "exp_public_txt": {"en": 'Derived data per poem: hash (SHA-256), incipit, work, year, metre, form, rhyme, counts. The file contains no poem texts and is intended for publication (CC BY 4.0).',
+        "de": 'Abgeleitete Daten je Gedicht: Prüfsumme (SHA-256), Incipit, Werk, Jahr, Metrum, Form, Reim, Zählungen. Die Datei enthält keine Gedichttexte und ist zur Veröffentlichung bestimmt (CC BY 4.0).',
+        "tg": 'Маълумоти ҳосилшуда барои ҳар шеър: ҳаш (SHA-256), мисраи аввал, асар, сол, вазн, шакл, қофия, шумор. Файл матни шеър надорад ва барои нашр пешбинӣ шудааст (CC BY 4.0).'},
     "exp_private": {"en": "full backup", "de": "vollständige sicherung", "tg": "нусхаи пурра"},
-    "exp_private_txt": {"en": "everything, including the poem texts. keep it on this computer or within the research group.",
-                        "de": "alles, auch die gedichttexte. auf diesem rechner oder in der forschungsgruppe behalten.",
-                        "tg": "ҳамааш, бо матни шеърҳо. дар ҳамин компютер ё дар гурӯҳи тадқиқотӣ нигоҳ доред."},
+    "exp_private_txt": {"en": 'Complete research state including the poem texts. To be shared only within the research group (cf. § 60d UrhG).',
+        "de": 'Vollständiger Forschungsstand einschließlich der Gedichttexte. Weitergabe nur innerhalb der Forschungsgruppe (vgl. § 60d UrhG).',
+        "tg": 'Ҳолати пурраи тадқиқот бо матни шеърҳо. Танҳо дар доираи гурӯҳи тадқиқотӣ супорида мешавад (ниг. § 60d UrhG).'},
     "make": {"en": "create", "de": "erzeugen", "tg": "сохтан"},
     "download": {"en": "download", "de": "herunterladen", "tg": "боргирӣ"},
     "restore": {"en": "restore a backup", "de": "sicherung einspielen", "tg": "барқарор кардан"},
@@ -128,6 +122,12 @@ T = {
     "draft": {"en": "draft", "de": "entwurf", "tg": "сиёҳнавис"},
     "analyse_save": {"en": "analyse and add", "de": "analysieren und aufnehmen", "tg": "таҳлил ва илова"},
     "added": {"en": "added", "de": "aufgenommen", "tg": "илова шуд"},
+    "src_human": {"en": 'counted by hand',
+        "de": 'von Hand gezählt',
+        "tg": 'дастӣ шумурда шуд'},
+    "src_llm": {"en": 'machine reading (Claude, unchecked)',
+        "de": 'maschinell gelesen (Claude, ungeprüft)',
+        "tg": 'хониши мошинӣ (Claude, санҷиданашуда)'},
 }
 
 

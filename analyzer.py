@@ -520,7 +520,7 @@ class ContentAnalysis:
     word_frequencies: List[Tuple[str, int]]
     neologisms: List[str]
     archaisms: List[str]
-    lexical_diversity: float                    # Type-token ratio
+    lexical_diversity: float                    # MTLD (McCarthy & Jarvis 2010), not a type-token ratio
     total_words: int
     unique_words: int
     persian_arabic_ratio: float                 # Ratio of Persian/Arabic loanwords

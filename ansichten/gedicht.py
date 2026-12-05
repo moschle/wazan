@@ -62,8 +62,8 @@ f = extract_features(json.loads(json.dumps(asdict(ana), default=str)))
 quelle = "automatic"
 if pid:
     gespeichert = P[pid].get("features", {})
-    if gespeichert.get("meter_status_source") == "reading":
-        f["meter_status"], quelle = gespeichert["meter_status"], "reading"
+    if gespeichert.get("meter_status_source") in ("human", "llm"):
+        f["meter_status"], quelle = gespeichert["meter_status"], gespeichert["meter_status_source"]
 
 st.subheader(t("result"))
 k = st.columns(5)

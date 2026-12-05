@@ -48,14 +48,14 @@ en:"wazan reads tajik poems for metre. this page shows the derived data of the c
 tg:"wazan шеърҳои тоҷикиро аз рӯи вазн мехонад. дар ин саҳифа маълумоти ҳосилшудаи корпус аст: барои ҳар шеър мисраи аввал, асар, сол, ҳолат ва вазн. матни худи шеърҳо нашр намешавад."},
 stand:{de:"stand",en:"as of",tg:"ҳолат то"},
 poems:{de:"gedichte",en:"poems",tg:"шеър"},works:{de:"werke",en:"works",tg:"асар"},
-frei:{de:"freier vers",en:"free verse",tg:"шеъри озод"},read:{de:"von hand gelesen",en:"read by hand",tg:"дастӣ хонда шуд"},
+frei:{de:"freier vers",en:"free verse",tg:"шеъри озод"},read:{de:"von Hand gezählt",en:"counted by hand",tg:"дастӣ шумурда шуд"},
 h_zeit:{de:"freier vers nach werk",en:"free verse by work",tg:"шеъри озод аз рӯи асар"},
 h_mass:{de:"versmaße",en:"metres",tg:"вазнҳо"},h_liste:{de:"gedichte",en:"poems",tg:"шеърҳо"},
 c_i:{de:"erste zeile",en:"first line",tg:"мисраи аввал"},c_w:{de:"werk",en:"work",tg:"асар"},c_j:{de:"jahr",en:"year",tg:"сол"},
 c_s:{de:"einstufung",en:"status",tg:"ҳолат"},c_m:{de:"versmaß",en:"metre",tg:"вазн"},c_q:{de:"quelle",en:"source",tg:"манбаъ"},
 identified:{de:"metrisch",en:"metrical",tg:"вазндор"},free_verse:{de:"freier vers",en:"free verse",tg:"шеъри озод"},
 detection_failed:{de:"gebunden, maß nicht gefunden",en:"bound, metre not found",tg:"мавзун, вазн ёфт нашуд"},
-reading:{de:"gelesen",en:"read",tg:"хонда"},automatic:{de:"errechnet",en:"computed",tg:"ҳисобшуда"},
+human:{de:"von Hand gezählt",en:"counted by hand",tg:"дастӣ шумурда"},llm:{de:"maschinell gelesen",en:"machine reading",tg:"хониши мошинӣ"},automatic:{de:"errechnet",en:"computed",tg:"ҳисобшуда"},
 alle:{de:"alle",en:"all",tg:"ҳама"},suche:{de:"suche",en:"search",tg:"ҷустуҷӯ"},mehr:{de:"weitere",en:"more",tg:"боз"}};
 let L=(navigator.language||"de").slice(0,2);if(!T.sub[L])L="de";let D=[];
 const t=k=>(T[k]||{})[L]||k;
@@ -63,8 +63,8 @@ function zeichne(){
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll(".sprachen button").forEach(b=>b.className=b.dataset.l==L?"an":"");
  document.documentElement.lang=L;
- const n=D.length,fr=D.filter(g=>g.s=="free_verse").length,ge=D.filter(g=>g.q=="reading").length,wk=new Set(D.map(g=>g.w)).size;
- zahlen.innerHTML=`<div><b>${n}</b>${t("poems")}</div><div><b>${wk}</b>${t("works")}</div><div><b>${Math.round(100*fr/n)} %</b>${t("frei")}</div><div><b>${Math.round(100*ge/n)} %</b>${t("read")}</div>`;
+ const n=D.length,fr=D.filter(g=>g.s=="free_verse").length,ge=D.filter(g=>g.q=="human").length,wk=new Set(D.map(g=>g.w)).size;
+ zahlen.innerHTML=`<div><b>${n}</b>${t("poems")}</div><div><b>${wk}</b>${t("works")}</div><div><b>${Math.round(100*fr/n)} %</b>${t("frei")}</div><div><b>${ge}</b>${t("read")}</div>`;
  const w={};D.forEach(g=>{const k=g.a+" \\ "+g.w+(g.j?" ("+g.j+")":"");(w[k]=w[k]||{n:0,f:0,j:g.j||0}).n++;if(g.s=="free_verse")w[k].f++});
  zeit.innerHTML=Object.entries(w).sort((a,b)=>a[1].j-b[1].j).map(([k,v])=>{const p=Math.round(100*v.f/v.n);return `<span class="klein">${k}</span><i style="width:${p}%"></i><span>${p} %</span>`}).join("");
  const m={};D.forEach(g=>{if(g.m){const k=g.m.split(" ").slice(0,2).join(" ");m[k]=(m[k]||0)+1}});

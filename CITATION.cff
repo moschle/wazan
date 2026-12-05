@@ -11,16 +11,12 @@ authors:
 repository-code: "https://github.com/moschle/wazan"
 abstract: >-
   wazan (formerly tajikpoemanalyzer; Persian/Tajik vazn, 'metre').
-  Corpus and analysis tool for Tajik poetry, with a focus on free verse
-  (shiʿri nou) alongside classical structure. Provides syllable and stanza
-  analysis, experimental ʿarūḍ scansion against the derived Persian metres (incl. vaṣl, overlength,
-  rubāʿī variants) with a Nimaʾi rule for metrical free verse,
-  phonetic recognition of qāfiya and radīf, free-verse metrics such as
-  enjambment and line-length variation, neologism detection against a
-  lexicon of more than 68,000 word forms, lexical diversity (MTLD after
-  McCarthy & Jarvis 2010), thematic analysis and export of a
-  derived feature layer. Poem texts themselves are never distributed; only
-  derived features identified by hash are shareable.
+  Decides for each poem of a Tajik corpus whether it follows an ʿarūż
+  metre or is free verse, and records metre, form, rhyme, radīf and
+  vocabulary (MTLD after McCarthy & Jarvis 2010; editable word fields).
+  Free verse is decided by explicit rules; readings by hand outrank the
+  computation. Poem texts are never distributed; only derived features
+  identified by hash are shareable.
 keywords:
   - Tajik literature
   - Persian poetry

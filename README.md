@@ -21,7 +21,7 @@ python3 wazan_app.py        # own window; sets up .venv on first start
 ```
 
 macos: `bash scripts/mac_app_bauen.sh` puts `wazan.app` into ~/Applications.
-without a window: `pip install -r requirements.txt && streamlit run app.py`. docker: `./deploy.sh`.
+without a window: `pip install -r requirements.txt && streamlit run app.py`. tests: `pytest tests/`. docker: `./deploy.sh`.
 
 ## what it does
 
@@ -37,6 +37,21 @@ interface in english, german and tajik.
 
 lines are scanned into long and short syllables and matched against persian hemistich patterns (elwell-sutton 1976, thiesen 1982); a line counts at 85 % agreement, a poem has a metre when 40 % of its lines share one basic measure. a printed line may hold a whole bayt; short-line stanzas are read in pairs. free verse is decided by explicit rules (nimāʾī: varying line length or interspersed short lines while the metre covers only part of the poem). a reading by hand outranks the computation: `data/validierung/` holds the readings (ids and hashes only), and every poem records whether its status is *read* or *computed*. each reading belongs by its hash to a development or a test share; rules are tuned on the development share and checked on the test share (`scripts/methode_pruefen.py`). word fields count base and inflected forms (`wortfelder.py`, checked against the counts printed in the monograph, `tests/`).
 
+## validation
+
+status sources: *counted by hand* (182 poems: hand count of dilorom soliboeva in *stille stürme*, appendix b; hand-scanned samples of farzona), *machine reading* (896 poems read by claude, not checked by a person), *computed* (1,473). a reading outranks the computation; the computed result is always kept (`meter_status_auto`).
+
+agreement of the computed status (free vs. bound) with the hand counts, `python scripts/validierung.py` (public files only):
+
+| set | n | agreement | precision free | recall free |
+|---|---|---|---|---|
+| farzona, development sample (seed 2026) | 39 | 97.4 % | 100 % | 80.0 % |
+| farzona, held-out sample (seed 7) | 36 | 100 % | 100 % | 100 % |
+| dilorom, hand count | 107 | 98.1 % | 100 % | 96.9 % |
+| all hand counts | 182 | 98.4 % | 100 % | 96.2 % |
+
+machine readings and hand counts overlap in two poems only; the reliability of the machine readings is not established. switches that restore earlier behaviour for comparison (`TPA_*`) are listed on the method page.
+
 ## changes since 1.2.0
 
 1.2.0 is the version cited in *stille stürme* (anor 28) and stays available under its doi. 2.0 removes measures without a stated basis (literary scores, haiku detection, prose-poetry score, theme and register detection, several free-verse indices, quality score), replaces the weighted free-verse score by rules, lets readings by hand outrank the computation, adds word fields, links versions of a poem following the concordance in the monograph's appendix b, and rebuilds the interface.
@@ -48,6 +63,10 @@ lines are scanned into long and short syllables and matched against persian hemi
 - `corpus_analysis.py`, `wortfelder.py` comparisons, word fields
 - `app.py`, `ansichten/`, `i18n.py` interface; `wazan_app.py` window
 - `scripts/` maintenance, reading check, ocr pipeline (`ocr_tesseract.py`)
+
+## contributing
+
+see `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`.
 
 ## cite
 

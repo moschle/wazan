@@ -1,6 +1,6 @@
 # Tajik Poetry Analyzer - Dependencies
 # Core
-streamlit>=1.28.0
+streamlit>=1.44.0
 pandas>=2.0.0
 numpy>=1.24.0
 openpyxl>=3.1.0
@@ -12,7 +12,7 @@ pywebview>=5.0
 PyPDF2>=3.0.0
 pytesseract>=0.3.10
 pdf2image>=1.16.0
-Pillow>=10.0.0
+Pillow>=10.2.0
 
 # Arabic/Persian text support
 arabic-reshaper>=3.0.0
@@ -32,7 +32,7 @@ seaborn>=0.12.0
 plotly>=5.18.0
 
 # XML processing
-lxml>=4.9.0
+lxml>=4.9.1
 
 # Testing
 pytest>=7.0.0

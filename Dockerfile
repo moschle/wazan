@@ -6,6 +6,7 @@ FROM python:3.11-slim
 RUN apt-get update && apt-get install -y \
     tesseract-ocr \
     tesseract-ocr-fas \
+    tesseract-ocr-tgk \
     tesseract-ocr-rus \
     tesseract-ocr-ara \
     poppler-utils \
@@ -27,8 +28,10 @@ COPY *.py ./
 COPY data/ ./data/
 
 # Multi-page app structure
-COPY pages/ ./pages/
-COPY components/ ./components/
+COPY ansichten/ ./ansichten/
+COPY assets/ ./assets/
+COPY .streamlit/ ./.streamlit/
+COPY tests/ ./tests/
 
 # Create directories for volumes
 RUN mkdir -p /app/exports /app/uploads /app/tajik_corpus /app/tajik_poetry_library
@@ -42,7 +45,7 @@ ENV PYTHONUNBUFFERED=1
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
-    CMD curl --fail http://localhost:8501/_stcore/health || exit 1
+    CMD curl --fail http://localhost:8501/_stcore/health && python -m pytest -q tests/test_app.py || exit 1
 
 # Start Streamlit
-CMD ["streamlit", "run", "ui.py", "--server.port=8501", "--server.address=0.0.0.0"]
+CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]

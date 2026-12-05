@@ -10,7 +10,8 @@ from ansichten.daten import korpus, tabelle
 from i18n import t
 
 st.title(f"wazan \\ {t('untertitel')}")
-st.markdown(f"<div style='max-width:40rem'>{t('intro')}</div>", unsafe_allow_html=True)
+for absatz in t("intro").split("\n\n"):
+    st.markdown(f"<p style='max-width:42rem'>{absatz}</p>", unsafe_allow_html=True)
 
 d = korpus()
 df = tabelle()
@@ -22,7 +23,7 @@ c = st.columns(4)
 c[0].metric(t("poems"), f"{len(df):,}".replace(",", " "))
 c[1].metric(t("authors"), df["author"].nunique())
 c[2].metric(t("works"), df["work"].nunique())
-c[3].metric(t("read"), f"{(df['source'] == 'reading').mean():.0%}")
+c[3].metric(t("read"), f"{(df['source'] == 'human').sum()}")
 
 st.divider()
 for name, g in df.groupby("author"):

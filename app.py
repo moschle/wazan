@@ -31,8 +31,7 @@ hr { border-color: #000; }
 """, unsafe_allow_html=True)
 
 with st.sidebar:
-    st.image("assets/wazan_1024.png", width=72)
-    st.markdown(t("untertitel"))
+    st.markdown(f"wazan \\\\ {t('untertitel')}")
     st.radio(t("lang"), list(SPRACHEN), format_func=SPRACHEN.get, key="lang", horizontal=True,
              index=1, label_visibility="collapsed")
 
