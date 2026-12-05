@@ -55,6 +55,9 @@ machine readings and hand counts overlap in two poems only; the reliability of t
 
 ## changes since 1.2.0
 
+2.1.0 (5 Dec 2026): sources of every status (hand, machine reading, computed), validation against the hand counts, review page ordered by certainty, scansion by hand for specialists, metre inventory checked against P3R, external checks (Tajik Shahnameh, P3R via ParsTranslit), new interface.
+
+
 1.2.0 is the version cited in *stille stürme* (anor 28) and stays available under its doi. 2.0 removes measures without a stated basis (literary scores, haiku detection, prose-poetry score, theme and register detection, several free-verse indices, quality score), replaces the weighted free-verse score by rules, lets readings by hand outrank the computation, adds word fields, links versions of a poem following the concordance in the monograph's appendix b, and rebuilds the interface.
 
 ## layout
