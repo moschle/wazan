@@ -1,5 +1,17 @@
-"""Old entry point, kept so that `streamlit run ui.py` (README 1.x, Dockerfile) still works."""
-from pathlib import Path
-from runpy import run_path
+#!/usr/bin/env python3
+"""
+Tajik Poetry Analyzer - Auto-redirect to Analyze page
+"""
 
-run_path(str(Path(__file__).with_name("app.py")), run_name="__main__")
+import streamlit as st
+
+# Page configuration - must be first Streamlit command
+st.set_page_config(
+    page_title="Tajik Poetry Analyzer",
+    page_icon="T",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+# Auto-redirect to Analyze page
+st.switch_page("pages/1_Analyze.py")

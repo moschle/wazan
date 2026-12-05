@@ -16,7 +16,7 @@ Two-layer data policy:
     Derived features only (`export_public_features`): stable SHA-256 text
     hashes, incipit (first line, max. 60 chars, for scholarly
     identification), bibliographic metadata and the full analysis layer
-    (meter, rhyme, radif words, syllable counts, MTLD, ...), plus
+    (meter, rhyme, radif words, syllable counts, MTLD, themes, ...), plus
     word counts pooled per work (`vocabulary_by_work`, `neologisms_by_work`)
     for analyses of vocabulary over time. Texts cannot be reconstructed
     from this export.
@@ -55,7 +55,7 @@ SNAPSHOT_PATHS = [
     "data/dilorom_*.txt",   # all textual witnesses (T, B, E, K)
     "data/poems.txt",
     "data/shahnama.txt",
-    "data/wortfelder.json",
+    "data/themes.json",
     "exports",
 ]
 
@@ -73,10 +73,11 @@ PRIVATE_POEM_FIELDS = {"text", "raw_text", "normalized_text", "lines", "body"}
 PUBLIC_ANALYSIS_KEYS = {
     "structural": {"syllables_per_line", "avg_syllables", "syllable_std_dev",
                    "prosodic_consistency", "stanza_structure", "rhyme_pattern",
-                   "is_free_verse", "meter_share"},
-    "quality_metrics": {"free_verse_analysis"},
+                   "is_free_verse", "free_verse_confidence", "meter_confidence"},
+    "quality_metrics": {"quality_score", "reliability", "free_verse_analysis"},
     # numbers only: no word lists from the content block
-    "content": {"total_words", "unique_words", "lexical_diversity",
+    "content": {"theme_distribution", "primary_theme", "stylistic_register",
+                "total_words", "unique_words", "lexical_diversity",
                 "persian_arabic_ratio"},
 }
 # Words rarer than this are dropped from the shared frequency list: hapax
@@ -97,7 +98,7 @@ def _vocabulary_by_work(poems: list) -> dict:
 
     Pooled over a whole work the order of words is gone and no poem can be
     rebuilt, but vocabulary can still be compared across works, authors and
-    years (loanwords, archaisms, neologisms). Words that occur fewer
+    years (loanwords, archaisms, neologisms, register). Words that occur fewer
     than VOCAB_MIN_COUNT times in the whole corpus are dropped.
     """
     total = _Counter()

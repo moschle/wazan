@@ -82,8 +82,6 @@ def _rubai():
 METREN = [m for m in METREN if not m[0].startswith("rubāʿī")] + \
     [("rubāʿī", r) for r in _rubai()]
 MUSTER = [(n, m.replace(" ", "")) for n, m in METREN]
-import os as _os
-BAYT = _os.environ.get("TPA_OHNE_BAYT") != "1"
 
 
 def _passung(silben, m):
@@ -130,28 +128,8 @@ def bestes_metrum(silben):
         a = r / len(m)
         if a > acc:
             best, acc = name, a
-    if BAYT and acc < 0.85 and len(silben) >= 16:
-        # ganzer Bayt in einer Zeile (zwei Halbverse im selben Mass)
-        for name, m in MUSTER:
-            a = _bayt(silben, m)
-            if a is not None and a > acc:
-                best, acc = name, a
     return best, acc
 
-
-
-def _bayt(silben, m):
-    """Zeile als ganzer Bayt: zwei Halbverse im selben Muster m. Beste Teilung oder None."""
-    n = len(silben)
-    if n < 2 * len(m) - 2:
-        return None
-    best = None
-    for i in range(len(m) - 1, min(n - len(m) + 2, len(m) + 4)):
-        r1, r2 = _passung(silben[:i], m), _passung(silben[i:], m)
-        if r1 is not None and r2 is not None:
-            a = (r1 + r2) / (2 * len(m))
-            best = a if best is None else max(best, a)
-    return best
 
 
 def alle_metren(silben, schwelle=0.85):
@@ -166,11 +144,6 @@ def alle_metren(silben, schwelle=0.85):
         r = _passung(silben, m)
         if r is not None and r / len(m) >= schwelle:
             out[name] = max(out.get(name, 0.0), r / len(m))
-    if BAYT and not out and len(silben) >= 16:
-        for name, m in MUSTER:
-            a = _bayt(silben, m)
-            if a is not None and a >= schwelle:
-                out[name] = max(out.get(name, 0.0), a)
     return sorted(out.items(), key=lambda x: -x[1])
 
 

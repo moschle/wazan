@@ -1,14 +1,12 @@
 """review_eval.py [-v] -- aktuellen analyzer gegen alle Review- und Gold-Labels pruefen (Familienebene)."""
-import os as _os
-WURZEL = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 import json, sys, logging, unicodedata
 from collections import Counter
 from dataclasses import asdict
-sys.path.insert(0, WURZEL)
+sys.path.insert(0, "/Users/moritzschlenstedt/Projects/tajikpoemanalyzer")
 logging.disable(logging.WARNING)
 from analyzer import EnhancedTajikPoemAnalyzer
 from corpus_core import extract_features
-B = WURZEL + "/"
+B = "/Users/moritzschlenstedt/Projects/tajikpoemanalyzer/"
 lab = {}
 g = json.load(open(B + "data/validierung/farzona_metrum_gold.json", encoding="utf-8"))
 for st in g["stichproben"].values():

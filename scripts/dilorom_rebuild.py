@@ -1,13 +1,11 @@
 """dilorom_rebuild.py -- Dilorom-Gedichte im Korpus aus den Quelldateien neu aufbauen
 (Segmentierung: dilorom_segment.py; Ergebnis T 40, E 34, B 33 wie in der Handzaehlung).
 Gleiche Texte in mehreren Fassungen bleiben ein Datensatz mit mehreren Belegen (attestations)."""
-import os as _os
-WURZEL = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 import json, sys, logging
 from dataclasses import asdict
 from pathlib import Path
-sys.path.insert(0, WURZEL)
-sys.path.insert(0, WURZEL + "/scripts")
+sys.path.insert(0, "/Users/moritzschlenstedt/Projects/tajikpoemanalyzer")
+sys.path.insert(0, "/Users/moritzschlenstedt/Projects/tajikpoemanalyzer/scripts")
 logging.disable(logging.WARNING)
 from analyzer import EnhancedTajikPoemAnalyzer
 from corpus_core import Corpus
@@ -16,7 +14,7 @@ from dilorom_segment import DATEIEN, D, zerlege, ist_titel
 ZUSAMMEN = {"E": [(12, 13)]}      # E: Widmungsgedicht fuer Dilafruz durch *** geteilt (vgl. B: ЧАХОН ХОЛИСТ БЕ ТУ)
 WERK = {"T": "Tūfonhoi sokit", "E": "Bā anore ḥamḫūn (Entwurf)", "B": "Бо аноре ҳамхун"}
 
-c = Corpus(Path(WURZEL + "/tajik_corpus"))
+c = Corpus(Path("/Users/moritzschlenstedt/Projects/tajikpoemanalyzer/tajik_corpus"))
 aid = next(k for k, v in c.data["authors"].items() if v["name"].startswith("Dil"))
 name = c.data["authors"][aid]["name"]
 wid = {k: next(w for w, x in c.data["works"].items() if x["author_id"] == aid and x["title"] == t)

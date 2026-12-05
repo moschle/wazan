@@ -328,6 +328,7 @@ class StanzaForm(Enum):
     TARKIB_BAND = "tarkib_band"
     MUSTAZAD = "mustazad"
     FREE_VERSE = "free_verse"
+    HAIKU = "haiku"
     UNKNOWN = "unknown"
 
 # =============================================================================
@@ -346,6 +347,17 @@ class AnalysisConfig:
     medium_confidence_threshold: float = 0.70
     low_confidence_threshold: float = 0.50
 
+    # Extended theme taxonomy
+    themes: Dict[str, List[str]] = field(default_factory=lambda: {
+        "Love": ["муҳаббат", "ишқ", "дил", "маҳбуб", "ёр", "дилбар", "ошиқ", "маъшуқ", "ҷонон", "нигор"],
+        "Nature": ["дарё", "кӯҳ", "гул", "баҳор", "навбаҳор", "осмон", "офтоб", "моҳ", "ситора", "боғ", "чаман", "сарв"],
+        "Homeland": ["ватан", "тоҷикистон", "чашма", "диёр", "марзу бум", "кишвар", "миллат", "халқ"],
+        "Religion": ["худо", "ҷаннат", "ибодат", "намоз", "масҷид", "аллоҳ", "паёмбар", "қуръон"],
+        "Mysticism": ["тариқат", "мақом", "ҳақиқат", "маърифат", "ваҳдат", "фано", "суфӣ", "дарвеш"],
+        "Philosophy": ["ҳикмат", "дониш", "хирад", "ақл", "маънӣ", "ҷаҳон", "ҳастӣ", "фано", "бақо"],
+        "Time": ["замон", "рӯзгор", "умр", "ҳаёт", "марг", "фардо", "дирӯз", "имрӯз"],
+        "Unity": ["ваҳдат", "ҳамбастагӣ", "иттиҳод", "якдилӣ", "ҳамдилӣ"]
+    })
 
 
 @dataclass
@@ -520,34 +532,53 @@ class ContentAnalysis:
     word_frequencies: List[Tuple[str, int]]
     neologisms: List[str]
     archaisms: List[str]
+    theme_distribution: Dict[str, int]
+    primary_theme: str
     lexical_diversity: float                    # Type-token ratio
+    stylistic_register: str                     # formal, informal, archaic, etc.
     total_words: int
     unique_words: int
     persian_arabic_ratio: float                 # Ratio of Persian/Arabic loanwords
 
 @dataclass
+class LiteraryAssessment:
+    """Multi-perspective literary assessment"""
+    classical_conformity: float         # How well it follows classical rules
+    german_perspective: int             # 1-10 scale
+    persian_tradition: int              # 1-10 scale
+    tajik_elements: int                 # 1-10 scale
+    modernist_features: int             # 1-10 scale
+    overall_quality: float              # Weighted average
 
+@dataclass
 class ModernVerseMetrics:
     """Metrics for modern/free verse poetry"""
     enjambement_count: int = 0
     enjambement_ratio: float = 0.0
+    semantic_density: float = 0.0  # Words per line
     line_length_variation: float = 0.0  # CV of syllables per line
+    prose_poetry_score: float = 0.0
+    visual_structure_score: float = 0.0
     caesura_distribution: List[int] = field(default_factory=list)
+    syntactic_parallelism: float = 0.0
     lexical_repetition_score: float = 0.0
+    breath_group_length: float = 0.0  # Average sentence length in words
+    pause_frequency: float = 0.0  # Punctuation per line
 
 @dataclass
 class EnhancedStructuralAnalysis(StructuralAnalysis):
     """Enhanced structural analysis with modern metrics"""
     modern_metrics: Optional[ModernVerseMetrics] = None
     is_free_verse: bool = False
+    free_verse_confidence: float = 0.0
     modern_features: Dict[str, float] = field(default_factory=dict)
-    meter_share: float = 0.0  # share of lines in the identified basic measure (0 without metre)
 
 @dataclass
 class ComprehensiveAnalysis:
     """Complete analysis results"""
     structural: EnhancedStructuralAnalysis
     content: ContentAnalysis
+    literary: LiteraryAssessment
     quality_metrics: Dict[str, Any]
     corpus_ready: bool = False
     contribution_id: Optional[str] = None
@@ -591,6 +622,7 @@ class SyllableConsistencyValidator:
         
         # Special
         'free_verse': {'min': 3, 'max': 30, 'typical': 10, 'feet': 0},
+        'haiku': {'min': 10, 'max': 20, 'typical': 17, 'feet': 0},
     }
     
     # Thresholds
@@ -746,7 +778,7 @@ class SyllableConsistencyValidator:
         
         matches = []
         for meter_name, spec in self.METER_SYLLABLE_SPECS.items():
-            if meter_name in ('free_verse',):
+            if meter_name in ('free_verse', 'haiku'):
                 continue
             
             # Calculate how well the mean matches
@@ -3334,6 +3366,7 @@ class ModernVerseAnalyzer:
     def __init__(self):
         self.punctuation = set('.,!?;:—–-()[]{}"\'«»')
         self.sentence_enders = set('.!?;')
+        self.prose_words = {'ва', 'ки', 'дар', 'бо', 'аз', 'то', 'барои', 'аммо', 'лекин'}
 
     def analyze(self, poem_content: str, syllable_counts: List[int] = None) -> ModernVerseMetrics:
         """Comprehensive analysis of free verse"""
@@ -3349,6 +3382,9 @@ class ModernVerseAnalyzer:
         metrics.enjambement_count = self._count_enjambements(lines)
         metrics.enjambement_ratio = metrics.enjambement_count / max(len(lines) - 1, 1)
 
+        # Semantic density (words per line)
+        metrics.semantic_density = self._calculate_semantic_density(lines)
+
         # Line length variation
         if syllable_counts:
             metrics.line_length_variation = self._calculate_line_variation(syllable_counts)
@@ -3361,11 +3397,26 @@ class ModernVerseAnalyzer:
                     stdev = statistics.stdev(char_counts) if len(char_counts) > 1 else 0
                     metrics.line_length_variation = stdev / mean_val
 
+        # Prose-poetry score
+        metrics.prose_poetry_score = self._calculate_prose_poetry_score(lines)
+
+        # Visual structure
+        metrics.visual_structure_score = self._analyze_visual_structure(poem_content)
+
         # Caesura distribution
         metrics.caesura_distribution = self._analyze_caesura_distribution(lines)
 
+        # Syntactic parallelism
+        metrics.syntactic_parallelism = self._calculate_syntactic_parallelism(lines)
+
         # Lexical repetition
         metrics.lexical_repetition_score = self._calculate_lexical_repetition(lines)
+
+        # Breath group length
+        metrics.breath_group_length = self._analyze_breath_groups(poem_content)
+
+        # Pause frequency
+        metrics.pause_frequency = self._calculate_pause_frequency(lines)
 
         return metrics
 
@@ -3386,6 +3437,11 @@ class ModernVerseAnalyzer:
                 count += 1
 
         return count
+
+    def _calculate_semantic_density(self, lines: List[str]) -> float:
+        """Calculate semantic density (words per line)"""
+        word_counts = [len(re.findall(r'[\wӣӯ]+', line)) for line in lines]
+        return statistics.mean(word_counts) if word_counts else 0
 
     def _calculate_line_variation(self, syllable_counts: List[int]) -> float:
         """Calculate coefficient of variation of line lengths"""
@@ -3408,6 +3464,61 @@ class ModernVerseAnalyzer:
 
         return stdev / mean_val if mean_val != 0 else 0.0
 
+    def _calculate_prose_poetry_score(self, lines: List[str]) -> float:
+        """Calculate prose-poetry score (0 = purely poetic, 1 = prosaic)"""
+        if not lines:
+            return 0
+
+        scores = []
+
+        for line in lines:
+            # Shorter lines are more poetic
+            length_score = min(1.0, len(line) / 100)
+
+            # Punctuation at end = more prosaic
+            punctuation_score = 1.0 if line[-1] in self.sentence_enders else 0
+
+            # Contains everyday language?
+            words = set(re.findall(r'[\wӣӯ]+', line.lower()))
+            prose_word_score = len(words & self.prose_words) / max(len(words), 1)
+
+            line_score = (length_score * 0.3 +
+                         punctuation_score * 0.4 +
+                         prose_word_score * 0.3)
+            scores.append(line_score)
+
+        return statistics.mean(scores) if scores else 0
+
+    def _analyze_visual_structure(self, poem_content: str) -> float:
+        """Analyze visual structure (indentations, blank lines)"""
+        lines = poem_content.split('\n')
+
+        if len(lines) < 2:
+            return 0
+
+        # Count indentations
+        indent_count = 0
+        for line in lines:
+            if line.startswith((' ', '\t')) and line.strip():
+                indent_count += 1
+
+        # Count blank line blocks
+        empty_line_blocks = 0
+        in_empty_block = False
+
+        for line in lines:
+            if not line.strip():
+                if not in_empty_block:
+                    empty_line_blocks += 1
+                    in_empty_block = True
+            else:
+                in_empty_block = False
+
+        visual_score = (indent_count / len(lines) * 0.5 +
+                       empty_line_blocks / len(lines) * 0.5)
+
+        return min(1.0, visual_score)
+
     def _analyze_caesura_distribution(self, lines: List[str]) -> List[int]:
         """Analyze caesura distribution"""
         caesura_positions = []
@@ -3417,6 +3528,34 @@ class ModernVerseAnalyzer:
                 caesura_positions.append(i)
 
         return caesura_positions
+
+    def _calculate_syntactic_parallelism(self, lines: List[str]) -> float:
+        """Calculate syntactic parallelism"""
+        if len(lines) < 2:
+            return 0
+
+        parallel_pairs = 0
+        total_pairs = 0
+
+        for i in range(len(lines) - 1):
+            line1 = lines[i].lower()
+            line2 = lines[i + 1].lower()
+
+            # Remove punctuation
+            line1 = re.sub(r'[^\wӣӯ\s]', '', line1)
+            line2 = re.sub(r'[^\wӣӯ\s]', '', line2)
+
+            # Count words
+            words1 = line1.split()
+            words2 = line2.split()
+
+            if len(words1) > 1 and len(words2) > 1:
+                # Check for similar word order (beginnings)
+                if words1[0] == words2[0]:
+                    parallel_pairs += 1
+                total_pairs += 1
+
+        return parallel_pairs / total_pairs if total_pairs > 0 else 0
 
     def _calculate_lexical_repetition(self, lines: List[str]) -> float:
         """Calculate lexical repetition"""
@@ -3437,6 +3576,254 @@ class ModernVerseAnalyzer:
         total_unique_words = len(word_counts)
 
         return repeated_words / total_unique_words if total_unique_words > 0 else 0
+
+    def _analyze_breath_groups(self, poem_content: str) -> float:
+        """Analyze breath groups (sentence lengths)"""
+        # Find sentence endings
+        sentences = re.split(r'[.!?;]+', poem_content)
+        sentences = [s.strip() for s in sentences if s.strip()]
+
+        if not sentences:
+            return 0
+
+        # Words per sentence
+        words_per_sentence = []
+        for sentence in sentences:
+            words = re.findall(r'[\wӣӯ]+', sentence)
+            if words:
+                words_per_sentence.append(len(words))
+
+        return statistics.mean(words_per_sentence) if words_per_sentence else 0
+
+    def _calculate_pause_frequency(self, lines: List[str]) -> float:
+        """Calculate pause frequency (punctuation per line)"""
+        if not lines:
+            return 0
+
+        punctuation_count = 0
+        for line in lines:
+            punctuation_count += sum(1 for char in line if char in self.punctuation)
+
+        return punctuation_count / len(lines)
+
+
+class HaikuDetector:
+    """
+    Detector for Haiku poetry (Japanese form adapted to Persian/Tajik)
+    """
+    
+    # Persian haiku is more flexible - total syllables typically 10-20
+    MIN_TOTAL_SYLLABLES = 8
+    MAX_TOTAL_SYLLABLES = 25
+    IDEAL_SYLLABLE_PATTERN = [5, 7, 5]
+    MAX_SYLLABLE_DEVIATION = 2 # For near 5-7-5 patterns
+    
+    # Nature/seasonal keywords (kigo equivalents in Tajik Cyrillic)
+    SEASONAL_KEYWORDS = {
+        'baħor': ['баҳор', 'гул', 'навбаҳор', 'шукуфтан', 'сабза', 'булбул', 'лола', 'сабз'],
+        'tobiston': ['офтоб', 'гармо', 'дарё', 'мева', 'ангур', 'тобистон'],
+        'tirmoh': ['барг', 'хазон', 'зард', 'тирмоҳ'],
+        'zimiston': ['барф', 'сармо', 'ях', 'замистон', 'шабнам']
+    }
+    
+    # Nature elements (kigo-like)
+    NATURE_KEYWORDS = [
+        'моҳ', 'офтоб', 'осмон', 'ситора', 'абр', 'борон', 'шабнам',  # sky
+        'дарё', 'об', 'чашма', 'дарьо', 'кӯл',  # water
+        'кӯҳ', 'санг', 'замин', 'хок',  # earth
+        'дарахт', 'гул', 'барг', 'мева', 'сабза',  # plants
+        'парранда', 'булбул', 'кабутар', 'мурғ',  # birds/animals
+        'бод', 'шаб', 'рӯз', 'субҳ', 'шом'  # time/elements
+    ]
+    
+    # Mystical/Sufi keywords (Persian haiku links Buddhism & Sufism)
+    MYSTICAL_KEYWORDS = [
+        'дил', 'рӯҳ', 'ишқ', 'жон', 'маъно', 'ҳақиқат',  # soul/love/truth
+        'сукут', 'хомӯшӣ', 'оромӣ',  # silence/peace
+        'фано', 'бақо', 'ягонагӣ',  # Sufi concepts
+        'лаҳза', 'дам', 'нафас', 'вақт',  # moment/breath/time
+        'нур', 'равшанӣ', 'зулмат'  # light/darkness
+    ]
+    
+    def __init__(self):
+        self.phonetics = PersianTajikPhonetics()
+        self.logger = logging.getLogger(f"{__name__}.HaikuDetector")
+    
+    def detect(self, poem_content: str, syllable_counts: List[int] = None) -> Dict[str, Any]:
+        """
+        Detect if a poem is a Persian/Tajik Haiku.
+        """
+        lines = [line.strip() for line in poem_content.split('\n') if line.strip()]
+        
+        # REQUIRED: exactly 3 lines
+        if len(lines) != 3:
+            return self._not_haiku()
+        
+        # Calculate syllables if not provided
+        if syllable_counts is None or len(syllable_counts) != 3:
+            syllable_counts = [self._count_syllables(line) for line in lines]
+        
+        total_syllables = sum(syllable_counts)
+        
+        # Check reasonable syllable range for Persian haiku
+        if not (self.MIN_TOTAL_SYLLABLES <= total_syllables <= self.MAX_TOTAL_SYLLABLES):
+            return self._not_haiku()
+        
+        # Check for nature OR mystical elements
+        nature_elements = self._find_nature_elements(poem_content)
+        mystical_elements = self._find_mystical_elements(poem_content)
+        seasonal_elements = self._find_seasonal_elements(poem_content)
+        
+        all_elements = nature_elements + mystical_elements + seasonal_elements
+        
+        # Calculate confidence
+        confidence = self._calculate_haiku_confidence(
+            syllable_counts, all_elements, lines, nature_elements, mystical_elements
+        )
+        
+        # Determine form variant
+        form_variant = self._determine_variant(
+            syllable_counts, nature_elements, mystical_elements
+        )
+        
+        # Threshold: at least some haiku characteristics
+        if confidence < 0.4:
+            return self._not_haiku()
+        
+        self.logger.info(f"Haiku detected: {form_variant} with confidence {confidence:.0%}")
+        
+        return {
+            'is_haiku': True,
+            'confidence': confidence,
+            'syllable_pattern': syllable_counts,
+            'total_syllables': total_syllables,
+            'is_575_pattern': syllable_counts == [5, 7, 5],
+            'nature_elements': nature_elements,
+            'mystical_elements': mystical_elements,
+            'seasonal_elements': seasonal_elements,
+            'form_variant': form_variant
+        }
+    
+    def _count_syllables(self, line: str) -> int:
+        """Count syllables in a line using phonetic analysis."""
+        syllables = self.phonetics._syllabify(line)
+        return len(syllables)
+    
+    def _find_seasonal_elements(self, text: str) -> List[str]:
+        """Find seasonal keywords (kigo)."""
+        text_lower = text.lower()
+        found = []
+        
+        for season, keywords in self.SEASONAL_KEYWORDS.items():
+            for kw in keywords:
+                if kw in text_lower:
+                    found.append(f"{kw} ({season})")
+        
+        return found
+    
+    def _find_nature_elements(self, text: str) -> List[str]:
+        """Find nature keywords."""
+        text_lower = text.lower()
+        return [kw for kw in self.NATURE_KEYWORDS if kw in text_lower]
+    
+    def _find_mystical_elements(self, text: str) -> List[str]:
+        """Find mystical/Sufi keywords (Persian haiku's Buddhist-Sufi nexus)."""
+        text_lower = text.lower()
+        return [kw for kw in self.MYSTICAL_KEYWORDS if kw in text_lower]
+    
+    def _calculate_haiku_confidence(self, syllables: List[int], 
+                                    all_elements: List[str], 
+                                    lines: List[str],
+                                    nature_elements: List[str],
+                                    mystical_elements: List[str]) -> float:
+        """Calculate confidence score for Haiku classification."""
+        confidence = 0.3  # Base confidence for 3-line structure
+        
+        # Traditional 5-7-5 pattern: +0.25 (but not required per Iranica)
+        if syllables == [5, 7, 5]:
+            confidence += 0.25
+        # Close to 5-7-5: +0.1
+        elif all(abs(syllables[i] - [5, 7, 5][i]) <= 2 for i in range(3)):
+            confidence += 0.1
+        
+        # Nature elements: +0.15 per element, max +0.3
+        confidence += min(0.3, len(nature_elements) * 0.15)
+        
+        # Mystical/Sufi elements: +0.1 per element, max +0.2
+        # (Persian haiku often connects Buddhism & Sufism)
+        confidence += min(0.2, len(mystical_elements) * 0.1)
+        
+        # Seasonal elements: +0.1
+        if any('(' in e for e in all_elements):  # seasonal elements have season in parentheses
+            confidence += 0.1
+        
+        # Short lines (typical for haiku): +0.1
+        avg_words = sum(len(line.split()) for line in lines) / 3
+        if avg_words <= 5:
+            confidence += 0.1
+        
+        # Balanced line lengths: +0.05
+        if max(syllables) - min(syllables) <= 4:
+            confidence += 0.05
+        
+        return min(1.0, confidence)
+    
+    def _determine_variant(self, syllables: List[int], 
+                          nature_elements: List[str],
+                          mystical_elements: List[str]) -> str:
+        """Determine the Haiku variant."""
+        has_575 = syllables == [5, 7, 5]
+        has_nature = len(nature_elements) > 0
+        has_mystical = len(mystical_elements) > 0
+        
+        if has_575 and has_nature:
+            return 'traditional_haiku'
+        elif has_mystical and not has_nature:
+            return 'sufi_haiku'  # Persian-specific: Buddhist-Sufi connection
+        elif has_575:
+            return 'senryū'  # Japanese-style without nature
+        elif has_nature or has_mystical:
+            return 'persian_haiku'  # Free-form Persian adaptation
+        else:
+            return 'free_haiku'
+    
+    def _not_haiku(self) -> Dict[str, Any]:
+        """Return negative Haiku result."""
+        return {
+            'is_haiku': False,
+            'confidence': 0.0,
+            'syllable_pattern': [],
+            'nature_elements': [],
+            'mystical_elements': [],
+            'form_variant': None
+        }
+
+
+class FreeVerseClassifier:
+    """Classifier for free verse poetry"""
+
+    @staticmethod
+    def is_free_verse(structural_analysis, modern_metrics: ModernVerseMetrics) -> bool:
+        """Determine if a poem is free verse"""
+        criteria = {
+            'meter_confidence_low': structural_analysis.meter_confidence.value in ['low', 'none'],
+            'prosodic_inconsistency': structural_analysis.prosodic_consistency < 0.5,
+            'enjambement_high': modern_metrics.enjambement_ratio > 0.3,
+            'line_variation_high': modern_metrics.line_length_variation > 0.4,
+            'prose_score_high': modern_metrics.prose_poetry_score > 0.6
+        }
+
+        weights = {
+            'meter_confidence_low': 2.0,
+            'prosodic_inconsistency': 1.5,
+            'enjambement_high': 1.0,
+            'line_variation_high': 1.0,
+            'prose_score_high': 0.5
+        }
+
+        score = sum(weights[k] for k, v in criteria.items() if v)
+
+        return score >= 2.5  # Threshold
 
 
 # =============================================================================
@@ -3603,7 +3990,7 @@ class EnhancedRadifDetector:
 # =============================================================================
 
 class StructuralAnalyzer:
-    """Enhanced structural analyzer with Radīf detection"""
+    """Enhanced structural analyzer with Radīf detection and Haiku support"""
 
     def __init__(self, config: Optional[AnalysisConfig] = None):
         self.config = config or AnalysisConfig()
@@ -3611,6 +3998,7 @@ class StructuralAnalyzer:
         self.rhyme_analyzer = RhymeRadifAnalyzer()
         self.phonetics = PersianTajikPhonetics()
         self.radif_detector = EnhancedRadifDetector()  # Radīf detection
+        self.haiku_detector = HaikuDetector()  # Haiku detection
         self.stanza_detector = StanzaFormDetector()
 
     def analyze(self, poem_content: str) -> StructuralAnalysis:
@@ -3714,17 +4102,6 @@ class StructuralAnalyzer:
             if len(joined) < len(clean_lines):
                 meters = [self.aruz_analyzer.analyze_meter(l) for l in joined]
         overall_aruz = self._determine_overall_meter(meters)
-        if overall_aruz.identified_meter == "unknown" and os.environ.get("TPA_OHNE_PAARE") != "1" \
-                and len(clean_lines) >= 6 and syllable_counts \
-                and statistics.median(syllable_counts) <= 8:
-            # Short-line strophes: two printed lines often form one hemistich. Scan pairs.
-            paare = [clean_lines[i].strip() + " " + clean_lines[i + 1].strip()
-                     for i in range(0, len(clean_lines) - 1, 2)]
-            versuch = self._determine_overall_meter([self.aruz_analyzer.analyze_meter(l) for l in paare])
-            if versuch.identified_meter != "unknown":
-                overall_aruz = versuch
-            else:
-                self._meter_anteil = 1.0
 
         return StructuralAnalysis(
             lines=actual_line_count,  # CORRECTED LINE COUNT
@@ -3997,19 +4374,37 @@ class ContentAnalyzer:
         neologisms = self._find_neologisms(words)
         archaisms = self._find_archaisms(words)
         
+        # Analyze themes
+        theme_distribution = self._analyze_themes(words)
+        
         # Calculate lexical diversity using MTLD (McCarthy & Jarvis 2010)
         total_words = len(words)
         unique_words = len(set(words))
         lexical_diversity = self._calculate_mtld(words)
         
+        # Determine stylistic register
+        stylistic_register = self._determine_register(words, archaisms, neologisms)
+        
         # Persian/Arabic ratio
         persian_arabic_ratio = self._calculate_persian_arabic_ratio(words)
+        
+        # Primary theme
+        # Only report a primary theme when at least one theme keyword was
+        # actually found; otherwise "Love" (the first dict key) was returned
+        # for every poem with zero theme hits.
+        if theme_distribution and max(theme_distribution.values()) > 0:
+            primary_theme = max(theme_distribution.items(), key=lambda x: x[1])[0]
+        else:
+            primary_theme = "Undetermined"
         
         return ContentAnalysis(
             word_frequencies=word_freq.most_common(20),
             neologisms=neologisms[:self.config.max_neologisms],
             archaisms=list(archaisms),
+            theme_distribution=theme_distribution,
+            primary_theme=primary_theme,
             lexical_diversity=round(lexical_diversity, 3),
+            stylistic_register=stylistic_register,
             total_words=total_words,
             unique_words=unique_words,
             persian_arabic_ratio=persian_arabic_ratio
@@ -4069,6 +4464,36 @@ class ContentAnalyzer:
         """Find archaic words"""
         return set(word for word in words if word in self.archaisms)
 
+    def _analyze_themes(self, words: List[str]) -> Dict[str, int]:
+        """Analyze thematic distribution"""
+        theme_counts = {}
+        
+        for theme, keywords in self.config.themes.items():
+            count = sum(1 for word in words if word in keywords)
+            theme_counts[theme] = count
+        
+        return theme_counts
+
+    def _determine_register(self, words: List[str], archaisms: Set[str],
+                           neologisms: List[str]) -> str:
+        """Determine stylistic register"""
+        total_words = len(words)
+        
+        if not total_words:
+            return "unknown"
+        
+        archaic_ratio = len(archaisms) / total_words
+        neologism_ratio = len(neologisms) / total_words
+        
+        if archaic_ratio > 0.05:
+            return "classical"
+        elif neologism_ratio > 0.05:
+            return "modern"
+        elif archaic_ratio > 0.02 and neologism_ratio < 0.02:
+            return "neo-classical"
+        else:
+            return "contemporary"
+
     def _calculate_persian_arabic_ratio(self, words: List[str]) -> float:
         """Calculate ratio of Persian/Arabic loanwords"""
         arabic_count = 0
@@ -4119,6 +4544,221 @@ class ContentAnalyzer:
 # LITERARY ASSESSOR
 # =============================================================================
 
+class LiteraryAssessor:
+    """
+    EXPERIMENTAL HEURISTIC — not a validated instrument.
+
+    The scores produced here (german_perspective, persian_tradition,
+    tajik_elements, modernist_features, overall_quality) are rule-of-thumb
+    composites without any empirical grounding or inter-rater validation.
+    They MUST NOT be cited as measurements in academic work. Kept only for
+    exploratory sorting in the UI; treat as ordinal hints at best.
+    """
+    
+    @staticmethod
+    def assess(
+        structural: StructuralAnalysis,
+        content: ContentAnalysis
+    ) -> LiteraryAssessment:
+        """
+        Provide multi-perspective literary assessment.
+        """
+        # Classical conformity based on meter accuracy and form
+        classical_conformity = LiteraryAssessor._assess_classical_conformity(structural)
+        
+        # German literary perspective (focus on form, structure)
+        german_perspective = LiteraryAssessor._assess_german_perspective(structural)
+        
+        # Persian tradition perspective (focus on classical elements)
+        persian_tradition = LiteraryAssessor._assess_persian_tradition(structural, content)
+        
+        # Tajik elements (regional/linguistic features)
+        tajik_elements = LiteraryAssessor._assess_tajik_elements(content)
+        
+        # Modernist features
+        modernist_features = LiteraryAssessor._assess_modernist_features(structural, content)
+        
+        # Overall quality (weighted average)
+        overall_quality = (
+            classical_conformity * 0.25 +
+            (german_perspective / 10) * 0.15 +
+            (persian_tradition / 10) * 0.25 +
+            (tajik_elements / 10) * 0.20 +
+            (modernist_features / 10) * 0.15
+        )
+        
+        return LiteraryAssessment(
+            classical_conformity=classical_conformity,
+            german_perspective=german_perspective,
+            persian_tradition=persian_tradition,
+            tajik_elements=tajik_elements,
+            modernist_features=modernist_features,
+            overall_quality=overall_quality
+        )
+    
+    @staticmethod
+    def _assess_classical_conformity(structural: StructuralAnalysis) -> float:
+        """Assess conformity to classical prosodic rules"""
+        score = 0.0
+        
+        # Meter identification confidence
+        if structural.aruz_analysis.confidence == MeterConfidence.HIGH:
+            score += 0.4
+        elif structural.aruz_analysis.confidence == MeterConfidence.MEDIUM:
+            score += 0.25
+        elif structural.aruz_analysis.confidence == MeterConfidence.LOW:
+            score += 0.1
+        
+        # Pattern accuracy
+        score += structural.aruz_analysis.pattern_accuracy * 0.3
+        
+        # Prosodic consistency
+        score += structural.prosodic_consistency * 0.2
+        
+        # Stanza form (classical forms get higher score)
+        classical_forms = {
+            StanzaForm.GHAZAL, StanzaForm.QASIDA, StanzaForm.RUBAI,
+            StanzaForm.GHAZAL_WITH_RADIF, StanzaForm.QASIDA_WITH_RADIF,
+            StanzaForm.MASNAVI
+        }
+        if structural.stanza_structure in classical_forms:
+            score += 0.1
+        
+        return min(score, 1.0)
+    
+    @staticmethod
+    def _assess_german_perspective(structural: StructuralAnalysis) -> int:
+        """
+        German literary perspective (1-10).
+        Focuses on formal rigor, structural consistency.
+        """
+        score = 5  # Base score
+        
+        # Meter identification
+        if structural.aruz_analysis.identified_meter != "unknown":
+            score += 2
+        
+        # Prosodic consistency
+        if structural.prosodic_consistency > 0.8:
+            score += 1
+        elif structural.prosodic_consistency < 0.5:
+            score -= 1
+        
+        # Syllable regularity
+        if structural.syllable_std_dev < 2:
+            score += 1
+        elif structural.syllable_std_dev > 4:
+            score -= 1
+        
+        # Clear structure
+        if structural.stanza_structure != StanzaForm.UNKNOWN:
+            score += 1
+        
+        return max(1, min(10, score))
+    
+    @staticmethod
+    def _assess_persian_tradition(
+        structural: StructuralAnalysis,
+        content: ContentAnalysis
+    ) -> int:
+        """
+        Persian tradition perspective (1-10).
+        Focuses on classical elements, literary conventions.
+        """
+        score = 5  # Base score
+        
+        # Classical meter
+        if structural.aruz_analysis.identified_meter != "unknown":
+            score += 2
+        
+        # Radīf presence (valued in Persian poetry)
+        if structural.radif_analysis.radif_present:
+            score += 1
+        
+        # Classical themes
+        classical_themes = {"Love", "Mysticism", "Philosophy", "Nature"}
+        if content.primary_theme in classical_themes:
+            score += 1
+        
+        # Archaic vocabulary
+        if content.archaisms:
+            score += 1
+        
+        # Persian/Arabic literary vocabulary
+        if content.persian_arabic_ratio > 0.1:
+            score += 1
+        
+        # Classical form
+        classical_forms = {StanzaForm.GHAZAL, StanzaForm.QASIDA, StanzaForm.RUBAI}
+        if structural.stanza_structure in classical_forms:
+            score += 1
+        
+        return max(1, min(10, score))
+    
+    @staticmethod
+    def _assess_tajik_elements(content: ContentAnalysis) -> int:
+        """
+        Tajik elements perspective (1-10).
+        Focuses on regional and linguistic features.
+        """
+        score = 5  # Base score
+        
+        # Homeland theme
+        if content.theme_distribution.get("Homeland", 0) > 0:
+            score += 2
+        
+        # Unity theme (important in Tajik poetry)
+        if content.theme_distribution.get("Unity", 0) > 0:
+            score += 1
+        
+        # Contemporary register suggests modern Tajik style
+        if content.stylistic_register == "contemporary":
+            score += 1
+        elif content.stylistic_register == "traditional":
+            score += 1
+        
+        # Lexical diversity
+        if content.lexical_diversity > 0.5:
+            score += 1
+        
+        return max(1, min(10, score))
+    
+    @staticmethod
+    def _assess_modernist_features(
+        structural: StructuralAnalysis,
+        content: ContentAnalysis
+    ) -> int:
+        """
+        Modernist features assessment (1-10).
+        """
+        score = 5  # Base score
+        
+        # Free verse
+        if structural.stanza_structure == StanzaForm.FREE_VERSE:
+            score += 3
+        
+        # Neologisms
+        if content.neologisms:
+            score += 1
+        
+        # Modern register
+        if content.stylistic_register == "modern":
+            score += 2
+        
+        # High syllable variation (enjambement, etc.)
+        if structural.syllable_std_dev > 3:
+            score += 1
+        
+        # Absence of traditional forms
+        traditional_forms = {
+            StanzaForm.GHAZAL, StanzaForm.QASIDA, StanzaForm.RUBAI,
+            StanzaForm.MASNAVI
+        }
+        if structural.stanza_structure not in traditional_forms:
+            score += 1
+        
+        return max(1, min(10, score))
+
 
 # =============================================================================
 # ENHANCED TAJIK POEM ANALYZER
@@ -4135,6 +4775,7 @@ class EnhancedTajikPoemAnalyzer:
         self.structural_analyzer = StructuralAnalyzer(self.config)
         self.content_analyzer = ContentAnalyzer(self.config)
         self.modern_analyzer = ModernVerseAnalyzer()
+        self.free_verse_classifier = FreeVerseClassifier()
         self.excel_reporter = ExcelReporter()
         self.enable_corpus = enable_corpus
 
@@ -4158,6 +4799,7 @@ class EnhancedTajikPoemAnalyzer:
         # Perform basic analysis on cleaned content
         structural = self.structural_analyzer.analyze(clean_content)
         content = self.content_analyzer.analyze(clean_content)
+        literary = LiteraryAssessor.assess(structural, content)
 
         # Analyze modern metrics
         modern_metrics = self.modern_analyzer.analyze(
@@ -4165,20 +4807,33 @@ class EnhancedTajikPoemAnalyzer:
             structural.syllables_per_line
         )
 
-        # Free verse, by explicit rules (no weighted score). See pages/8_Method.py.
-        # With a metre (>= 40 % of lines in one basic measure): Nimaʾi = lines of strongly
-        # varying length (>= 20 % deviate > 30 % from the median vowel count, after re-joining
-        # staircase lines) and the measure covers < 75 % of the lines.
-        # Without a metre: free verse if >= 10 % of lines deviate, else detection failed.
-        # A reading check (data/validierung) overrides both, see corpus_core.apply_reading_check.
-        abw = self._laengen_abweichung(clean_content)
-        if structural.aruz_analysis.identified_meter not in ("unknown", "", None):
+        # Classify free verse
+        is_free_verse = self.free_verse_classifier.is_free_verse(
+            structural,
+            modern_metrics
+        )
+        # A securely identified metre (>= 40 % of lines, see _determine_overall_meter)
+        # outranks the free-verse classifier. Old behaviour: TPA_FREI_UEBERSCHREIBT=1.
+        # Nimaʾi poems (metrical lines of varying length) keep the free-verse label: the metre
+        # must cover >= 60 % of the lines to outrank the classifier.
+        if os.environ.get("TPA_FREI_UEBERSCHREIBT") != "1" and \
+                structural.aruz_analysis.identified_meter not in ("unknown", "", None):
+            # Nimaʾi: metrical lines of strongly varying length (after re-joining staircase
+            # lines) are free verse on a metrical base; the metre stays recorded.
             anteil = getattr(self.structural_analyzer, "_meter_anteil", 1.0)
-            # Nimaʾi also shows as interspersed short lines (< 60 % of the median length)
-            is_free_verse = (abw >= 0.2 and anteil < 0.75) or \
-                (self._kurzzeilen(clean_content) >= 0.15 and anteil < 0.9)
-        else:
-            is_free_verse = abw >= 0.1
+            abw = self._laengen_abweichung(clean_content)
+            schwelle = float(os.environ.get("TPA_NIMAI_ABW", "0.2"))
+            sicher = float(os.environ.get("TPA_NIMAI_ANTEIL", "0.75"))
+            # Nimaʾi: wechselnde Zeilenlaengen, und das Mass deckt nicht fast alle Zeilen
+            is_free_verse = (abw >= schwelle and anteil < sicher) or (anteil < 0.6 and is_free_verse)
+        elif os.environ.get("TPA_FREI_UEBERSCHREIBT") != "1" and not is_free_verse and \
+                self._laengen_abweichung(clean_content) >= 0.3:
+            # kein Mass und stark wechselnde Zeilenlaengen: freier Vers
+            is_free_verse = True
+        elif os.environ.get("TPA_FREI_UEBERSCHREIBT") != "1" and is_free_verse and \
+                self._laengen_abweichung(clean_content) < 0.1:
+            # isometric lines without a detected metre: detection failure, not free verse
+            is_free_verse = False
 
         # Enhance structural analysis
         enhanced_structural = self._enhance_structural_analysis(
@@ -4186,14 +4841,12 @@ class EnhancedTajikPoemAnalyzer:
             modern_metrics,
             is_free_verse
         )
-        enhanced_structural.meter_share = (
-            round(getattr(self.structural_analyzer, "_meter_anteil", 0.0), 3)
-            if structural.aruz_analysis.identified_meter not in ("unknown", "", None) else 0.0)
 
         # Create enhanced analysis
         analysis = ComprehensiveAnalysis(
             structural=enhanced_structural,
             content=content,
+            literary=literary,
             quality_metrics={},
             corpus_ready=self.enable_corpus,
             contribution_id=None
@@ -4212,26 +4865,6 @@ class EnhancedTajikPoemAnalyzer:
     def _ist_nimai(text: str) -> bool:
         """>= 20 % of the (re-joined) lines deviate by more than 30 % from the median length."""
         return EnhancedTajikPoemAnalyzer._laengen_abweichung(text) >= 0.2
-
-    @staticmethod
-    def _kurzzeilen(text: str) -> float:
-        """Share of (re-joined) lines with fewer than 60 % of the median vowel count."""
-        vok = set("аеиоуӯӣяюёэ")
-        joined = []
-        for l in (x.strip() for x in text.split("\n")):
-            if not l:
-                continue
-            f = next((c for c in l if c.isalpha()), "")
-            if joined and f and f.islower():
-                joined[-1] += " " + l
-            else:
-                joined.append(l)
-        n = [sum(c in vok for c in l.lower()) for l in joined]
-        n = [x for x in n if x]
-        if len(n) < 5:
-            return 0.0
-        med = sorted(n)[len(n) // 2]
-        return sum(x < 0.6 * med for x in n) / len(n)
 
     @staticmethod
     def _laengen_abweichung(text: str) -> float:
@@ -4268,7 +4901,15 @@ class EnhancedTajikPoemAnalyzer:
         identified_meter = structural.aruz_analysis.identified_meter
         meter_confidence = structural.meter_confidence
         
-        if is_free_verse and identified_meter == "ṭawīl":
+        # Check if it's a Haiku
+        is_haiku = structural.stanza_structure == StanzaForm.HAIKU
+        
+        if is_haiku:
+            # Haiku is a special non-ʿArūḍ form
+            identified_meter = "haiku"
+            meter_confidence = MeterConfidence.HIGH  # Haiku detection is reliable
+            is_free_verse = False  # Haiku is not free verse, it has a fixed form
+        elif is_free_verse and identified_meter == "ṭawīl":
             # ṭawīl is often false-positive for free verse
             identified_meter = "free_verse"
             meter_confidence = MeterConfidence.LOW
@@ -4279,6 +4920,9 @@ class EnhancedTajikPoemAnalyzer:
         modern_features = {
             "enjambement_density": modern_metrics.enjambement_ratio,
             "line_variation": modern_metrics.line_length_variation,
+            "prose_tendency": modern_metrics.prose_poetry_score,
+            "visual_complexity": modern_metrics.visual_structure_score,
+            "syntactic_parallelism": modern_metrics.syntactic_parallelism,
             "lexical_repetition": modern_metrics.lexical_repetition_score
         }
         
@@ -4297,41 +4941,71 @@ class EnhancedTajikPoemAnalyzer:
             meter_confidence=meter_confidence,
             modern_metrics=modern_metrics,
             is_free_verse=is_free_verse,
+            free_verse_confidence=self._calculate_free_verse_confidence(
+                structural, modern_metrics),
             modern_features=modern_features
         )
+
+    def _calculate_free_verse_confidence(self, structural: StructuralAnalysis,
+                                       modern_metrics: ModernVerseMetrics) -> float:
+        """Calculate confidence for free verse classification"""
+        indicators = [
+            (structural.prosodic_consistency < 0.4, 0.8),
+            (modern_metrics.enjambement_ratio > 0.3, 0.6),
+            (modern_metrics.line_length_variation > 0.5, 0.7),
+            (modern_metrics.prose_poetry_score > 0.6, 0.5),
+            (structural.meter_confidence.value in ['low', 'none'], 0.9)
+        ]
+        
+        confidence = sum(weight for condition, weight in indicators if condition)
+        return min(1.0, confidence / 2.5)  # Normalize
 
     def _enhance_quality_metrics(self, analysis: ComprehensiveAnalysis,
                                modern_metrics: ModernVerseMetrics) -> Dict[str, Any]:
         """Enhanced quality validation"""
         warnings = []
         recommendations = []
+        quality_score = 1.0
 
         if analysis.structural.meter_confidence == MeterConfidence.NONE:
             warnings.append("No reliable meter detected")
             recommendations.append("Manual prosodic verification recommended")
+            quality_score *= 0.7
 
         if analysis.structural.prosodic_consistency < 0.5:
             warnings.append("Low prosodic consistency")
             recommendations.append("Check for textual corruption or free verse intention")
+            quality_score *= 0.8
 
         if analysis.structural.lines < 2:
             warnings.append("Very short poem")
             recommendations.append("Statistical analysis not reliable for single lines")
+            quality_score *= 0.5
 
         # Free verse specific assessments
         free_verse_analysis = {}
         if analysis.structural.is_free_verse:
+            free_verse_assessment = self._assess_free_verse_quality(
+                analysis.structural, modern_metrics)
+            
             # Remove conflicting warnings
             if "Low prosodic consistency" in warnings:
                 warnings.remove("Low prosodic consistency")
                 warnings.append("Free verse detected - prosodic analysis limited")
             
             free_verse_analysis = {
+                "confidence": analysis.structural.free_verse_confidence,
                 "enjambement_score": modern_metrics.enjambement_ratio,
+                "prose_poetry_score": modern_metrics.prose_poetry_score,
                 "line_variation_score": modern_metrics.line_length_variation,
+                "assessment": free_verse_assessment
             }
 
+        reliability = "high" if quality_score > 0.8 else "medium" if quality_score > 0.6 else "low"
+
         result = {
+            'quality_score': round(quality_score, 2),
+            'reliability': reliability,
             'warnings': warnings,
             'recommendations': recommendations,
             'timestamp': datetime.now().isoformat()
@@ -4341,6 +5015,38 @@ class EnhancedTajikPoemAnalyzer:
             result['free_verse_analysis'] = free_verse_analysis
             
         return result
+
+    def _assess_free_verse_quality(self, structural: EnhancedStructuralAnalysis,
+                                 modern_metrics: ModernVerseMetrics) -> str:
+        """Assess quality of free verse"""
+        scores = []
+        
+        # Enjambement assessment
+        if 0.2 <= modern_metrics.enjambement_ratio <= 0.6:
+            scores.append(1.0)
+        else:
+            scores.append(0.5)
+            
+        # Line variation assessment
+        if 0.3 <= modern_metrics.line_length_variation <= 0.8:
+            scores.append(1.0)
+        else:
+            scores.append(0.5)
+            
+        # Visual structure
+        if modern_metrics.visual_structure_score > 0.2:
+            scores.append(0.8)
+            
+        avg_score = sum(scores) / len(scores) if scores else 0
+        
+        if avg_score > 0.8:
+            return "excellent_free_verse"
+        elif avg_score > 0.6:
+            return "good_free_verse"
+        elif avg_score > 0.4:
+            return "experimental_free_verse"
+        else:
+            return "irregular_free_verse"
 
     def analyze_text(self, text: str) -> List[Dict[str, Any]]:
         """Analyze text containing multiple poems"""
@@ -4493,7 +5199,7 @@ class ExcelReporter:
                 analysis.structural.stanza_structure.value,
                 global_radif,
                 analysis.structural.avg_syllables,
-                "—"
+                validation.get("quality_score", "N/A")
             ]
 
             for col_num, value in enumerate(values, 1):
@@ -4572,8 +5278,8 @@ class ExcelReporter:
 
             values = [
                 result["poem_id"],
-                "—",
-                "—",
+                validation.get("quality_score", "N/A"),
+                validation.get("reliability", "N/A"),
                 "; ".join(validation.get("warnings", [])),
                 "; ".join(validation.get("recommendations", []))
             ]
@@ -4627,6 +5333,9 @@ def main():
             print(f"  Avg Syllables: {analysis.structural.avg_syllables}")
             print(f"  Prosodic Consistency: {analysis.structural.prosodic_consistency:.2f}")
             print(f"  Free Verse: {analysis.structural.is_free_verse}")
+            if analysis.structural.is_free_verse:
+                print(f"  Free Verse Confidence: {analysis.structural.free_verse_confidence:.0%}")
+            print(f"  Quality Score: {result['validation']['quality_score']}")
             print()
 
     except Exception as e:

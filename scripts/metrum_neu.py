@@ -1,15 +1,13 @@
 """metrum_neu.py [AUTOR ...] -- Metrum-Felder (meter*, free_verse*) im Korpus mit dem aktuellen
 analyzer.py neu berechnen; alle anderen Merkmale bleiben unveraendert. Ohne Argument: alle Autoren
 ausser Farzona (deren Import rechnet ohnehin neu)."""
-import os as _os
-WURZEL = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 import json, sys, logging
 from dataclasses import asdict
-sys.path.insert(0, WURZEL)
+sys.path.insert(0, "/Users/moritzschlenstedt/Projects/tajikpoemanalyzer")
 logging.disable(logging.WARNING)
 from analyzer import EnhancedTajikPoemAnalyzer
 from corpus_core import extract_features
-F = WURZEL + "/tajik_corpus/corpus/corpus.json"
+F = "/Users/moritzschlenstedt/Projects/tajikpoemanalyzer/tajik_corpus/corpus/corpus.json"
 d = json.load(open(F, encoding="utf-8"))
 namen = sys.argv[1:]
 ids = {a for a, v in d["authors"].items() if (v["name"] in namen if namen else v["name"] != "Farzona")}
