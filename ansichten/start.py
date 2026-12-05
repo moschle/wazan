@@ -1,32 +1,86 @@
+import json
+import logging
 import sys
+import tempfile
+from dataclasses import asdict
 from pathlib import Path
 
 W = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(W))
+logging.disable(logging.WARNING)
 
 import streamlit as st
 
-from ansichten.daten import korpus, tabelle
+from ansichten.analyse import analysator, zeige
 from i18n import t
 
-st.title(f"wazan \\ {t('untertitel')}")
-for absatz in t("intro").split("\n\n"):
-    st.markdown(f"<p style='max-width:42rem'>{absatz}</p>", unsafe_allow_html=True)
+ARTEN = ["printed", "periodical", "samizdat", "manuscript", "online", "oral", "unknown"]
 
-d = korpus()
-df = tabelle()
-if df.empty:
-    st.info(t("empty"))
-    st.stop()
+st.title("wazan")
+a_datei, a_text = st.tabs([t("tab_file"), t("tab_paste")])
 
-c = st.columns(4)
-c[0].metric(t("poems"), f"{len(df):,}".replace(",", " "))
-c[1].metric(t("authors"), df["author"].nunique())
-c[2].metric(t("works"), df["work"].nunique())
-c[3].metric(t("read"), f"{(df['source'] == 'human').sum()}")
+with a_datei:
+    datei = st.file_uploader(t("file"), type=["txt", "pdf"], help=t("imp_txt"), label_visibility="collapsed")
+    if datei is not None:
+        from poem_splitter import EnhancedPoemSplitter
+        if datei.name.lower().endswith(".pdf"):
+            from pdf_handler import read_file_with_pdf_support
+            tmp = Path(tempfile.mkstemp(suffix=".pdf")[1])
+            try:
+                tmp.write_bytes(datei.getvalue())
+                text = read_file_with_pdf_support(tmp)
+            finally:
+                tmp.unlink(missing_ok=True)
+        else:
+            text = datei.getvalue().decode("utf-8", errors="replace")
+        gedichte = EnhancedPoemSplitter().split_text(text, datei.name)
+        st.markdown(f"{len(gedichte)} {t('poems_found')}")
+        with st.expander(t("show_titles")):
+            st.write([g.title for g in gedichte])
 
-st.divider()
-for name, g in df.groupby("author"):
-    frei = (g["status"] == "free_verse").mean()
-    st.markdown(f"{name} \\ {len(g)} {t('poems')} \\ {g['work'].nunique()} {t('works')} \\ "
-                f"{t('free_share')} {frei:.0%}")
+        c1, c2, c3 = st.columns(3)
+        autor = c1.text_input(t("author"))
+        werk = c2.text_input(t("work"))
+        verlag = c3.text_input(t("publisher"))
+        c4, c5, c6, c7 = st.columns(4)
+        jahr = c4.number_input(t("pub_year"), 0, 2100, 0)
+        ejahr = c5.number_input(t("comp_year"), 0, 2100, 0)
+        art = c6.selectbox(t("source_type"), ARTEN, format_func=lambda a: t("st_" + a))
+        entwurf = c7.checkbox(t("draft"))
+
+        if st.button(t("analyse_save"), disabled=not (autor.strip() and werk.strip() and gedichte)):
+            from corpus_core import Corpus, apply_reading_check
+            c = Corpus(W / "tajik_corpus")
+            fort = st.progress(0.0)
+            ok, fehler = 0, []
+            for i, g in enumerate(gedichte, 1):
+                voll = g.get_full_text()
+                try:
+                    ana = json.loads(json.dumps(asdict(analysator().analyze_poem(voll)), default=str))
+                    c.add_poem(title=g.title[:60], text=voll, author=autor.strip(), work_title=werk.strip(),
+                               analysis=ana,
+                               work_kw={"source_type": art, "publisher": verlag.strip() or None,
+                                        "publication_year": int(jahr) or None,
+                                        "composition_year": int(ejahr) or None, "is_draft": entwurf},
+                               contributor={"anonymous": True, "source_filename": datei.name})
+                    ok += 1
+                except Exception as e:  # one bad segment must not stop the batch
+                    fehler.append(f"{g.title[:40]}: {e}")
+                fort.progress(i / len(gedichte))
+            apply_reading_check(c.data)
+            c.save()
+            st.cache_data.clear()
+            st.markdown(f"{ok} {t('poems')} {t('added')}.")
+            if fehler:
+                st.warning(f"{len(fehler)} {t('not_added')}")
+                st.write(fehler)
+            st.page_link("ansichten/bibliothek.py", label=t("nav_library"))
+
+with a_text:
+    text = st.text_area(t("poem_input"), height=260, label_visibility="collapsed", placeholder=t("poem_input"))
+    if text.strip():
+        try:
+            zeige(text)
+        except ValueError as e:
+            st.warning(str(e))
+        st.caption(t("not_saved"))

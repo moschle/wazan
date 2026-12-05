@@ -7,10 +7,14 @@ st.set_page_config(page_title="wazan", page_icon="assets/favicon.png", layout="w
 
 st.markdown("""
 <style>
-html, body, .stApp, [class*="st-"], button, input, textarea, select {
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important; color: #000; }
+html, body, .stApp, p, li, td, th, label, h1, h2, h3, button, input, textarea, select,
+[data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"], [data-baseweb] {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000; }
+[data-testid="stIconMaterial"], .material-symbols-rounded, span[class*="Icon"] {
+  font-family: 'Material Symbols Rounded' !important; }
 .stApp { background: #fff; }
 .block-container { max-width: 100rem; padding: 3rem 3rem 5rem; }
+h1, h2, h3, [data-testid="stHeading"] * { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important; }
 h1 { font-weight: 500 !important; font-size: 2rem !important; letter-spacing: -.02em; margin-bottom: 3rem !important; }
 h2, h3 { font-weight: 500 !important; font-size: 1.25rem !important; letter-spacing: -.01em; }
 p, li { font-size: 1.0625rem; line-height: 1.45; }
@@ -26,22 +30,25 @@ a { color: inherit !important; text-decoration: underline; text-decoration-thick
 .skansion { font-family: Menlo, monospace; font-size: .85rem; letter-spacing: .15em; }
 .vers { margin: 0 0 .9rem 0; }
 .klein { font-size: .9375rem; }
+table.werte { border-collapse: collapse; margin: .5rem 0 1.5rem; }
+table.werte th, table.werte td { border: 0 !important; background: none !important; text-align: left; white-space: nowrap; padding: 0 2.5rem .15rem 0 !important; }
+table.werte th { font-weight: 400 !important; font-size: .875rem !important; }
+table.werte td { font-size: 1.125rem !important; }
+.stButton button p, .stDownloadButton button p, .stFormSubmitButton button p { color: #fff !important; }
 hr { border-color: #000; }
 </style>
 """, unsafe_allow_html=True)
 
 with st.sidebar:
-    st.markdown(f"wazan \\\\ {t('untertitel')}")
     st.radio(t("lang"), list(SPRACHEN), format_func=SPRACHEN.get, key="lang", horizontal=True,
              index=1, label_visibility="collapsed")
 
 seiten = [
     st.Page("ansichten/start.py", title=t("nav_start"), default=True),
-    st.Page("ansichten/gedicht.py", title=t("nav_poem"), url_path="gedicht"),
-    st.Page("ansichten/korpus.py", title=t("nav_corpus"), url_path="korpus"),
+    st.Page("ansichten/bibliothek.py", title=t("nav_library"), url_path="bibliothek"),
+    st.Page("ansichten/pruefen.py", title=t("nav_review"), url_path="pruefen"),
     st.Page("ansichten/vergleich.py", title=t("nav_compare"), url_path="vergleich"),
-    st.Page("ansichten/methode.py", title=t("nav_method"), url_path="methode"),
+    st.Page("ansichten/erklaerung.py", title=t("nav_help"), url_path="erklaerung"),
     st.Page("ansichten/daten_seite.py", title=t("nav_data"), url_path="daten"),
-    st.Page("ansichten/hinzufuegen.py", title=t("nav_import"), url_path="hinzufuegen"),
 ]
 st.navigation(seiten).run()

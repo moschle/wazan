@@ -285,6 +285,10 @@ def export_snapshot(out_dir: Path = SNAPSHOT_DIR) -> Path:
     return out_path
 
 
+# top-level names a snapshot may contain (see SNAPSHOT_PATHS)
+ERLAUBT = {Path(p).parts[0] for p in SNAPSHOT_PATHS} | {"SNAPSHOT_MANIFEST.json"}
+
+
 def restore_snapshot(archive: Path, target: Path = ROOT) -> None:
     """Restore a snapshot archive into the working directory."""
     archive = Path(archive)
@@ -298,6 +302,8 @@ def restore_snapshot(archive: Path, target: Path = ROOT) -> None:
                 raise RuntimeError(f"Unsupported entry in archive: {member.name}")
             if not (ziel / member.name).resolve().is_relative_to(ziel):
                 raise RuntimeError(f"Unsafe path in archive: {member.name}")
+            if Path(member.name).parts[0] not in ERLAUBT:
+                raise RuntimeError(f"Unexpected path in archive: {member.name}")
         tar.extractall(ziel, filter="data") if sys.version_info >= (3, 12) else tar.extractall(ziel)
     logger.info("Snapshot restored into %s", target)
 

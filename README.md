@@ -25,11 +25,12 @@ without a window: `pip install -r requirements.txt && streamlit run app.py`. tes
 
 ## what it does
 
-- **poem**: every line with its scansion (— long, ∪ short), the metre, status and source.
-- **corpus**: free verse by year, metres, a filterable list.
-- **compare**: profiles per work, author or decade; two groups with cohen's d; word fields; versions of a poem across works.
-- **method**: every rule and threshold, quoted from the code.
-- **data**: public export, full backup, restore. **add poems**: .txt in utf-8, poems separated by `*****`.
+- **start**: upload a .txt or .pdf file (poems split at `*****`, `-----` or two blank lines), or paste one text and analyse it without saving.
+- **library**: all poems with status, source and certainty; select one for its analysis and scansion (— long, ∪ short).
+- **review**: computed statuses, lowest certainty first; record a reading by hand, which then outranks the computation.
+- **compare**: overview by year and metre; profiles per work, author or decade; two groups with cohen's d; word fields; versions of a poem across works.
+- **guide and method**: how to use it, background, every rule and threshold.
+- **data**: public export, full backup, restore.
 
 interface in english, german and tajik.
 

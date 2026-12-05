@@ -81,3 +81,16 @@ def test_lesung_hat_vorrang():
     assert f0["meter_status"] == "detection_failed" and f0["meter_status_source"] == "human"
     assert f0["meter_status_auto"] == "free_verse"
     assert f1["meter_status"] == "identified" and f1["meter_status_source"] == "automatic"
+
+
+def test_sicherheit_und_lesung(tmp_path):
+    from corpus_core import add_hand_reading, certainty, reading_records
+    assert certainty({}) is None
+    assert certainty({"line_deviation": 0.5, "meter_status": "detection_failed"}) == 0.0
+    # metre found, all quantities far from the thresholds
+    assert certainty({"line_deviation": 0.0, "short_lines": 0.0, "meter_share": 1.0,
+                      "meter": "ramal", "meter_status": "identified"}) == 1.0
+    assert certainty({"line_deviation": 0.0, "short_lines": 0.0, "meter_share": 0.76,
+                      "meter": "ramal", "meter_status": "identified"}) == 0.1
+    add_hand_reading("abc", "frei", "P1", "ms", ordner=tmp_path)
+    assert reading_records(tmp_path)["abc"] == ("frei", "human")

@@ -83,7 +83,8 @@ function liste_(){
 }
 document.querySelectorAll(".sprachen button").forEach(b=>b.onclick=()=>{L=b.dataset.l;zeichne()});
 [f_a,f_s].forEach(e=>e.onchange=liste_);f_q.oninput=liste_;
-fetch("daten.json").then(r=>r.json()).then(j=>{D=j.gedichte;stand.textContent=j.stand;zeichne()});
+const esc=v=>typeof v=="string"?v.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]):v;
+fetch("daten.json").then(r=>r.json()).then(j=>{D=j.gedichte.map(g=>Object.fromEntries(Object.entries(g).map(([k,v])=>[k,esc(v)])));stand.textContent=j.stand;zeichne()});
 </script>
 </body>
 </html>

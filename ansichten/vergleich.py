@@ -5,11 +5,12 @@ from pathlib import Path
 W = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(W))
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
 import wortfelder as wf
-from ansichten.daten import korpus
+from ansichten.daten import korpus, tabelle
 from corpus_analysis import MIN_GROUP_N, compare_groups, group_poems, profile_groups
 from corpus_core import Corpus
 from i18n import t
@@ -21,7 +22,37 @@ if not corpus.data["poems"]:
     st.stop()
 
 GRUPPEN = {"work": t("work"), "author": t("author"), "decade": t("year")}
-a_prof, a_vgl, a_wf, a_fas = st.tabs([t("profiles"), t("two_groups"), t("word_fields"), t("versions")])
+a_ueb, a_prof, a_vgl, a_wf, a_fas = st.tabs([t("overview"), t("profiles"), t("two_groups"), t("word_fields"), t("versions")])
+
+with a_ueb:
+    df = tabelle()
+    st.markdown(f"### {t('timeline')}")
+    z = (df.dropna(subset=["year"]).assign(frei=lambda x: x["status"] == "free_verse")
+         .groupby(["author", "year"]).agg(n=("id", "size"), frei=("frei", "mean")).reset_index())
+    z["pct"] = (z["frei"] * 100).round(1)
+    st.altair_chart(
+        alt.Chart(z).mark_line(point=True).encode(
+            x=alt.X("year:O", title=t("year")),
+            y=alt.Y("pct:Q", title=t("share_free_pct"), scale=alt.Scale(domain=[0, 100])),
+            color=alt.Color("author:N", title=t("author"), scale=alt.Scale(range=["#000", "#888", "#bbb"])),
+            strokeDash=alt.StrokeDash("author:N", legend=None),
+            tooltip=["author", "year", "n", "pct"]),
+        use_container_width=True)
+
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown(f"### {t('metres')}")
+        m = df[df["meter"] != ""]["meter"].str.split().str[:2].str.join(" ").value_counts().head(12).reset_index()
+        m.columns = ["meter", "n"]
+        st.altair_chart(alt.Chart(m).mark_bar(color="#000").encode(x="n:Q", y=alt.Y("meter:N", sort="-x", title=None)),
+                        use_container_width=True)
+    with c2:
+        st.markdown(f"### {t('forms')}")
+        s = df["status"].map(lambda x: t("status_" + x) if x else "?").value_counts().reset_index()
+        s.columns = ["status", "n"]
+        st.altair_chart(alt.Chart(s).mark_bar(color="#000").encode(x="n:Q", y=alt.Y("status:N", sort="-x", title=None)),
+                        use_container_width=True)
+
 
 with a_prof:
     by = st.selectbox(t("group_by"), list(GRUPPEN), format_func=GRUPPEN.get, key="p_by")
@@ -29,7 +60,7 @@ with a_prof:
     for name, d in profile_groups(corpus, by).items():
         n = d["n_poems"]
         rows.append({by: name, t("poems"): n,
-                     t("free_share"): f"{d['forms'].get('free_verse', 0) / n:.0%}" if n else "",
+                     t("free_share"): f"{d['meter_status'].get('free_verse', 0) / n:.0%}" if n else "",
                      t("radif"): f"{d['radif_share']:.0%}",
                      "mtld": round(d["numeric"]["mtld"]["median"] or 0, 1)})
     st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)

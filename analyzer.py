@@ -542,6 +542,8 @@ class EnhancedStructuralAnalysis(StructuralAnalysis):
     is_free_verse: bool = False
     modern_features: Dict[str, float] = field(default_factory=dict)
     meter_share: float = 0.0  # share of lines in the identified basic measure (0 without metre)
+    line_deviation: float = 0.0  # share of lines > 30 % off the median length (free-verse rule)
+    short_lines: float = 0.0  # share of lines < 60 % of the median length (free-verse rule)
 
 @dataclass
 class ComprehensiveAnalysis:
@@ -4172,11 +4174,12 @@ class EnhancedTajikPoemAnalyzer:
         # Without a metre: free verse if >= 10 % of lines deviate, else detection failed.
         # A reading check (data/validierung) overrides both, see corpus_core.apply_reading_check.
         abw = self._laengen_abweichung(clean_content)
+        kurz = self._kurzzeilen(clean_content)
         if structural.aruz_analysis.identified_meter not in ("unknown", "", None):
             anteil = getattr(self.structural_analyzer, "_meter_anteil", 1.0)
             # Nimaʾi also shows as interspersed short lines (< 60 % of the median length)
             is_free_verse = (abw >= 0.2 and anteil < 0.75) or \
-                (self._kurzzeilen(clean_content) >= 0.15 and anteil < 0.9)
+                (kurz >= 0.15 and anteil < 0.9)
         else:
             is_free_verse = abw >= 0.1
 
@@ -4186,6 +4189,8 @@ class EnhancedTajikPoemAnalyzer:
             modern_metrics,
             is_free_verse
         )
+        enhanced_structural.line_deviation = round(abw, 3)
+        enhanced_structural.short_lines = round(kurz, 3)
         enhanced_structural.meter_share = (
             round(getattr(self.structural_analyzer, "_meter_anteil", 0.0), 3)
             if structural.aruz_analysis.identified_meter not in ("unknown", "", None) else 0.0)

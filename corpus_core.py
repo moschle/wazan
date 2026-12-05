@@ -462,6 +462,33 @@ def reading_records(ordner: Path = VALIDIERUNG) -> Dict[str, Tuple[str, str]]:
     return out
 
 
+def certainty(f: Dict) -> Optional[float]:
+    """Certainty of the computed status: distance of the deciding quantities to the nearest
+    threshold of the free-verse rules, in steps of 0.1 (= 10 percentage points), capped at 1.
+    0 = on a threshold, 1 = at least 10 points away from every threshold. A poem without a
+    found metre whose status is 'detection_failed' gets 0. None if the quantities are missing."""
+    if f.get("line_deviation") is None:
+        return None
+    if (f.get("meter_status_auto") or f.get("meter_status")) == "detection_failed":
+        return 0.0
+    abw, kurz, ant = f["line_deviation"], f.get("short_lines") or 0.0, f.get("meter_share") or 0.0
+    if f.get("meter") in (None, "", "unknown"):
+        d = [abs(abw - 0.1)]
+    else:
+        d = [abs(ant - s) for s in (0.4, 0.75, 0.9)] + [abs(abw - 0.2), abs(kurz - 0.15)]
+    return round(min(1.0, min(d) / 0.1), 2)
+
+
+def add_hand_reading(sha: str, label: str, poem_id: str = "", reviewer: str = "",
+                     ordner: Path = VALIDIERUNG) -> None:
+    """Append a reading by hand (label 'frei', 'geb', a metre family or '?') to review.jsonl."""
+    from datetime import date
+    zeile = {"id": poem_id, "label": label, "runde": "hand", "reviewer": reviewer or "hand",
+             "geprueft_von_mensch": True, "datum": date.today().isoformat(), "sha256": sha}
+    with open(ordner / "review.jsonl", "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(zeile, ensure_ascii=False) + "\n")
+
+
 def reading_labels(ordner: Path = VALIDIERUNG) -> Dict[str, str]:
     """Labels only (any source), keyed by text hash."""
     return {k: v[0] for k, v in reading_records(ordner).items()}
@@ -550,6 +577,8 @@ def extract_features(analysis: Dict) -> Dict:
         "meter_status": meter_status,
         "meter_status_auto": meter_status,
         "meter_share": structural.get("meter_share"),
+        "line_deviation": structural.get("line_deviation"),
+        "short_lines": structural.get("short_lines"),
         "rhyme_pattern": structural.get("rhyme_pattern"),
         "has_radif": bool(radif.get("radif_present")),
         "radif_text": radif.get("radif_text") or None,

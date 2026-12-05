@@ -34,6 +34,9 @@ def zeile(name, paare):
     ok = sum(a == b for a, b in paare)
     pr = f"{tp / (tp + fp):.1%}" if tp + fp else "-"
     re_ = f"{tp / (tp + fn):.1%}" if tp + fn else "-"
+    if not n:
+        print(f"| {name} | 0 | - | - | - |")
+        return
     print(f"| {name} | {n} | {ok} ({ok / n:.1%}) | {pr} | {re_} |")
 
 
