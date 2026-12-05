@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wazan \ tadschikische lyrik</title>
+<link rel="icon" href="favicon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:1.0625rem;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.seite{max-width:100rem;margin:0 auto;padding:3rem 3rem 5rem}
+h1{font-weight:500;font-size:2rem;line-height:1.1;letter-spacing:-.02em;margin:0 0 4rem}
+h2{font-weight:500;font-size:1.25rem;letter-spacing:-.01em;margin:4rem 0 1.45rem}
+.text{max-width:40rem}
+.sprachen{margin-bottom:2rem}.sprachen button{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
+.sprachen button.an{text-decoration:none;font-weight:500}
+.zahlen{display:flex;gap:4rem;flex-wrap:wrap;margin:2rem 0}.zahlen b{display:block;font-weight:500;font-size:1.5rem}
+.balken{display:grid;grid-template-columns:16rem 1fr 4rem;gap:.35rem 1rem;max-width:60rem;align-items:center}
+.balken i{display:block;height:.7rem;background:#000}
+.filter{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+select,input{font:inherit;border:1px solid #000;border-radius:0;padding:.35rem .5rem;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.9375rem}
+th,td{text-align:left;padding:.3rem .8rem .3rem 0;border-bottom:1px solid #ddd;vertical-align:top}
+th{font-weight:500;border-bottom:1px solid #000}
+.klein{font-size:.9375rem}
+@media (max-width:52rem){.seite{padding:1.75rem 1.25rem 4rem}h1{font-size:1.5rem;margin-bottom:2.5rem}.balken{grid-template-columns:9rem 1fr 3rem}}
+</style>
+</head>
+<body>
+<div class="seite">
+<div class="sprachen"><button data-l="de">deutsch</button> \ <button data-l="en">english</button> \ <button data-l="tg">тоҷикӣ</button></div>
+<h1>wazan \ <span data-t="sub"></span></h1>
+<div class="text"><p data-t="intro"></p><p class="klein"><a href="https://github.com/moschle/wazan">github</a> \ <a href="https://doi.org/10.5281/zenodo.22807228">doi</a> \ <span data-t="stand"></span> <span id="stand"></span></p></div>
+<div class="zahlen" id="zahlen"></div>
+<h2 data-t="h_zeit"></h2><div class="balken" id="zeit"></div>
+<h2 data-t="h_mass"></h2><div class="balken" id="mass"></div>
+<h2 data-t="h_liste"></h2>
+<div class="filter"><select id="f_a"></select><select id="f_s"></select><input id="f_q" size="24"></div>
+<table><thead><tr><th data-t="c_i"></th><th data-t="c_w"></th><th data-t="c_j"></th><th data-t="c_s"></th><th data-t="c_m"></th><th data-t="c_q"></th></tr></thead><tbody id="liste"></tbody></table>
+<p class="klein" id="mehr"></p>
+</div>
+<script>
+const T={
+sub:{de:"tadschikische lyrik",en:"tajik poetry",tg:"шеъри тоҷикӣ"},
+intro:{de:"wazan liest tadschikische gedichte auf ihr versmaß. hier stehen die abgeleiteten daten des korpus: für jedes gedicht die erste zeile, werk, jahr, einstufung und versmaß. die gedichttexte selbst werden nicht veröffentlicht.",
+en:"wazan reads tajik poems for metre. this page shows the derived data of the corpus: for every poem the first line, work, year, status and metre. the poem texts themselves are not published.",
+tg:"wazan шеърҳои тоҷикиро аз рӯи вазн мехонад. дар ин саҳифа маълумоти ҳосилшудаи корпус аст: барои ҳар шеър мисраи аввал, асар, сол, ҳолат ва вазн. матни худи шеърҳо нашр намешавад."},
+stand:{de:"stand",en:"as of",tg:"ҳолат то"},
+poems:{de:"gedichte",en:"poems",tg:"шеър"},works:{de:"werke",en:"works",tg:"асар"},
+frei:{de:"freier vers",en:"free verse",tg:"шеъри озод"},read:{de:"von hand gelesen",en:"read by hand",tg:"дастӣ хонда шуд"},
+h_zeit:{de:"freier vers nach werk",en:"free verse by work",tg:"шеъри озод аз рӯи асар"},
+h_mass:{de:"versmaße",en:"metres",tg:"вазнҳо"},h_liste:{de:"gedichte",en:"poems",tg:"шеърҳо"},
+c_i:{de:"erste zeile",en:"first line",tg:"мисраи аввал"},c_w:{de:"werk",en:"work",tg:"асар"},c_j:{de:"jahr",en:"year",tg:"сол"},
+c_s:{de:"einstufung",en:"status",tg:"ҳолат"},c_m:{de:"versmaß",en:"metre",tg:"вазн"},c_q:{de:"quelle",en:"source",tg:"манбаъ"},
+identified:{de:"metrisch",en:"metrical",tg:"вазндор"},free_verse:{de:"freier vers",en:"free verse",tg:"шеъри озод"},
+detection_failed:{de:"gebunden, maß nicht gefunden",en:"bound, metre not found",tg:"мавзун, вазн ёфт нашуд"},
+reading:{de:"gelesen",en:"read",tg:"хонда"},automatic:{de:"errechnet",en:"computed",tg:"ҳисобшуда"},
+alle:{de:"alle",en:"all",tg:"ҳама"},suche:{de:"suche",en:"search",tg:"ҷустуҷӯ"},mehr:{de:"weitere",en:"more",tg:"боз"}};
+let L=(navigator.language||"de").slice(0,2);if(!T.sub[L])L="de";let D=[];
+const t=k=>(T[k]||{})[L]||k;
+function zeichne(){
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll(".sprachen button").forEach(b=>b.className=b.dataset.l==L?"an":"");
+ document.documentElement.lang=L;
+ const n=D.length,fr=D.filter(g=>g.s=="free_verse").length,ge=D.filter(g=>g.q=="reading").length,wk=new Set(D.map(g=>g.w)).size;
+ zahlen.innerHTML=`<div><b>${n}</b>${t("poems")}</div><div><b>${wk}</b>${t("works")}</div><div><b>${Math.round(100*fr/n)} %</b>${t("frei")}</div><div><b>${Math.round(100*ge/n)} %</b>${t("read")}</div>`;
+ const w={};D.forEach(g=>{const k=g.a+" \\ "+g.w+(g.j?" ("+g.j+")":"");(w[k]=w[k]||{n:0,f:0,j:g.j||0}).n++;if(g.s=="free_verse")w[k].f++});
+ zeit.innerHTML=Object.entries(w).sort((a,b)=>a[1].j-b[1].j).map(([k,v])=>{const p=Math.round(100*v.f/v.n);return `<span class="klein">${k}</span><i style="width:${p}%"></i><span>${p} %</span>`}).join("");
+ const m={};D.forEach(g=>{if(g.m){const k=g.m.split(" ").slice(0,2).join(" ");m[k]=(m[k]||0)+1}});
+ const mx=Math.max(...Object.values(m));
+ mass.innerHTML=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k,v])=>`<span>${k}</span><i style="width:${100*v/mx}%"></i><span>${v}</span>`).join("");
+ const au=[...new Set(D.map(g=>g.a))];
+ f_a.innerHTML=`<option value="">${t("alle")}</option>`+au.map(a=>`<option${f_a.value==a?" selected":""}>${a}</option>`).join("");
+ const sv=f_s.value;f_s.innerHTML=`<option value="">${t("alle")}</option>`+["identified","free_verse","detection_failed"].map(s=>`<option value="${s}"${sv==s?" selected":""}>${t(s)}</option>`).join("");
+ f_q.placeholder=t("suche");liste_();
+}
+function liste_(){
+ const q=f_q.value.toLowerCase();
+ const r=D.filter(g=>(!f_a.value||g.a==f_a.value)&&(!f_s.value||g.s==f_s.value)&&(!q||(g.i+" "+g.w+" "+g.m).toLowerCase().includes(q)));
+ liste.innerHTML=r.slice(0,300).map(g=>`<tr><td>${g.i}</td><td>${g.w}</td><td>${g.j||""}</td><td>${t(g.s)}</td><td>${g.m}</td><td>${t(g.q)}</td></tr>`).join("");
+ mehr.textContent=r.length>300?`${r.length-300} ${t("mehr")}`:"";
+}
+document.querySelectorAll(".sprachen button").forEach(b=>b.onclick=()=>{L=b.dataset.l;zeichne()});
+[f_a,f_s].forEach(e=>e.onchange=liste_);f_q.oninput=liste_;
+fetch("daten.json").then(r=>r.json()).then(j=>{D=j.gedichte;stand.textContent=j.stand;zeichne()});
+</script>
+</body>
+</html>

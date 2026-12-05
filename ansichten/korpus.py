@@ -17,7 +17,6 @@ if df.empty:
     st.stop()
 
 with st.sidebar:
-    st.markdown(f"**{t('filter')}**")
     au = st.multiselect(t("author"), sorted(df["author"].unique()), key="k_au")
     wk = st.multiselect(t("work"), sorted(df["work"].unique()), key="k_wk")
     stt = st.multiselect(t("status"), ["identified", "free_verse", "detection_failed"],
@@ -38,7 +37,8 @@ st.altair_chart(
     alt.Chart(z).mark_line(point=True).encode(
         x=alt.X("year:O", title=t("year")),
         y=alt.Y("pct:Q", title=t("share_free_pct"), scale=alt.Scale(domain=[0, 100])),
-        color=alt.Color("author:N", title=t("author")),
+        color=alt.Color("author:N", title=t("author"), scale=alt.Scale(range=["#000", "#888", "#bbb"])),
+        strokeDash=alt.StrokeDash("author:N", legend=None),
         tooltip=["author", "year", "n", "pct"]),
     use_container_width=True)
 
@@ -47,13 +47,13 @@ with c1:
     st.subheader(t("metres"))
     m = f[f["meter"] != ""]["meter"].str.split().str[:2].str.join(" ").value_counts().head(12).reset_index()
     m.columns = ["meter", "n"]
-    st.altair_chart(alt.Chart(m).mark_bar().encode(x="n:Q", y=alt.Y("meter:N", sort="-x", title=None)),
+    st.altair_chart(alt.Chart(m).mark_bar(color="#000").encode(x="n:Q", y=alt.Y("meter:N", sort="-x", title=None)),
                     use_container_width=True)
 with c2:
     st.subheader(t("forms"))
     s = f["status"].map(lambda x: t("status_" + x) if x else "?").value_counts().reset_index()
     s.columns = ["status", "n"]
-    st.altair_chart(alt.Chart(s).mark_bar().encode(x="n:Q", y=alt.Y("status:N", sort="-x", title=None)),
+    st.altair_chart(alt.Chart(s).mark_bar(color="#000").encode(x="n:Q", y=alt.Y("status:N", sort="-x", title=None)),
                     use_container_width=True)
 
 st.subheader(f"{t('list')} ({len(f)})")

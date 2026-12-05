@@ -9,9 +9,8 @@ import streamlit as st
 from ansichten.daten import korpus, tabelle
 from i18n import t
 
-st.title("wazan")
-st.markdown(f"<p class='klein'>{t('app_sub')}</p>", unsafe_allow_html=True)
-st.write(t("intro"))
+st.title(f"wazan \\ {t('untertitel')}")
+st.markdown(f"<div style='max-width:40rem'>{t('intro')}</div>", unsafe_allow_html=True)
 
 d = korpus()
 df = tabelle()
@@ -28,5 +27,5 @@ c[3].metric(t("read"), f"{(df['source'] == 'reading').mean():.0%}")
 st.divider()
 for name, g in df.groupby("author"):
     frei = (g["status"] == "free_verse").mean()
-    st.markdown(f"**{name}** · {len(g)} {t('poems')} · {g['work'].nunique()} {t('works')} · "
+    st.markdown(f"{name} \\ {len(g)} {t('poems')} \\ {g['work'].nunique()} {t('works')} \\ "
                 f"{t('free_share')} {frei:.0%}")

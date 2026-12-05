@@ -49,7 +49,7 @@ with c2:
     pid = st.selectbox(t("poem_pick"), optionen,
                        index=optionen.index(vorwahl) if vorwahl in P else 0,
                        format_func=lambda i: "" if not i else
-                       f"{P[i]['title'][:40]} · {W_.get(P[i]['work_id'], {}).get('title', '')}")
+                       f"{P[i]['title'][:40]} \\ {W_.get(P[i]['work_id'], {}).get('title', '')}")
 with c1:
     text = st.text_area(t("poem_input"), value=P[pid]["text"] if pid else "", height=220)
 
@@ -81,7 +81,7 @@ for zeile in koerper or [z for z in text.splitlines() if z.strip()]:
     if not zeile.strip():
         continue
     muster, metrum, genau = skansion(zeile)
-    rechts = f" · {metrum} ({genau:.0%})" if metrum else ""
+    rechts = f"  {metrum} {genau:.0%}" if metrum else ""
     st.markdown(
         f"<div class='vers'><div class='tg'>{html.escape(zeile.strip())}</div>"
         f"<div class='skansion'>{muster}<span class='klein'>{html.escape(rechts)}</span></div></div>",
@@ -90,5 +90,6 @@ for zeile in koerper or [z for z in text.splitlines() if z.strip()]:
 if pid and P[pid].get("fassungen"):
     st.subheader(t("versions"))
     for v in P[pid]["fassungen"]:
-        st.markdown(f"- {v['werk']} · {v['beziehung'].replace('_', ' ')} · {v['wortuebereinstimmung']:.0%}")
+        st.markdown(f"{v['werk']} \\ {t('rel_' + v['beziehung'])} \\ {v['wortuebereinstimmung']:.0%} {t('matching')} "
+                    f"\\ {t('decided') if v.get('entschieden') else t('provisional')}")
 st.caption(t("local_note"))
