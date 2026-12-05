@@ -20,6 +20,6 @@ for p in ps[a:a + n]:
     f = p["features"]
     print(f"#{p['id']} n={len(body)} abw={E._laengen_abweichung(chr(10).join(body)):.2f} "
           f"auto={f.get('meter_status_auto')}/{f.get('meter')} radif={f.get('radif_text')}")
-    for l in body[:14]:
+    for l in body[:8]:
         print("  " + l.strip()[:64])
 print("REST", len(ps) - a - n)
