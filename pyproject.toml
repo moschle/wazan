@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wazan"
+version = "2.1.0"
+description = "Corpus and metre analysis of Tajik poetry (ʿarūż scansion, free verse, word fields)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT (code); derived data CC-BY-4.0" }
+authors = [{ name = "Moritz Schlenstedt" }]
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+py-modules = ["analyzer", "persian_meters", "corpus_core", "corpus_analysis", "wortfelder", "knowledge_export", "i18n", "config", "phonetic_system", "phonetic_utils", "poem_splitter", "pdf_handler", "radif_detector", "ocr_processor", "wazan_app"]
+packages = ["ansichten"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

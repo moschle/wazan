@@ -72,6 +72,19 @@ METREN += [
 ]
 
 
+# Erweiterung 05.12.2026 nach dem Abgleich mit P3R (Shahrestani & Haghir Chehreghani 2025,
+# 1,34 Mio. Verspaare aus Ganjoor, CC BY 4.0): Das Verzeichnis oben deckte 97,8 % der Verspaare ab.
+# Ergaenzt sind die haeufigsten fehlenden Masse, deren Familie eindeutig ist; Fussfolge in Klammern.
+METREN += [
+    ("munsariḥ musamman maṭwī manḥūr (muftaʿilun fāʿilātu muftaʿilun faʿ)", "LSSL LSLS LSSL L"),
+    ("hazaj musaddas akhrab maqbūḍ (mafʿūlu mafāʿilun mafāʿīlun)", "LLS SLSL SLLL"),
+    ("muḍāriʿ musaddas akhrab (mafʿūlu fāʿilātu mafāʿīlun)", "LLS LSLS SLLL"),
+    ("qarīb musaddas akhrab makfūf (mafʿūlu mafāʿīlu fāʿilātun)", "LLS SLLS LSLL"),
+    ("ramal musamman makhbūn (faʿilātun ×3 faʿ)", "SSLL SSLL SSLL L"),
+    ("basīṭ musamman makhbūn (mustafʿilun faʿilun ×2)", "LLSL SSL LLSL SSL"),
+]
+
+
 def _rubai():
     """Die 24 Rubai-Varianten als Schema: LL SS LL SS LL SS L; jedes SS darf zu L werden,
     das mittlere LSS (mafaʿilu) darf als SLS (mafaʿilun) stehen."""
@@ -109,6 +122,48 @@ def _passung(silben, m):
             best = r + sc
         return best
     return f(0, 0)
+
+
+def aufloesen(silben, m, mit_soll=False):
+    """Reading of a line under the metre pattern m (as in Tiryaki 2026: the scansion is the best path
+    under the chosen metre): per input symbol 'L', 'S' or 'X', or '' for an optional short syllable
+    that the metre leaves out. 'u' (i/u open) takes the value the metre asks for. None if no fit."""
+    from functools import lru_cache
+    silben, n, k = tuple(silben), len(silben), len(m)
+
+    @lru_cache(maxsize=None)
+    def f(i, j):
+        if j == k:
+            return (0.0, ()) if all(x == "o" for x in silben[i:]) else None
+        if i == n:
+            return None
+        s, best = silben[i], None
+        if s == "o":
+            r = f(i + 1, j)
+            if r is not None:
+                best = (r[0], (("", ""),) + r[1])
+            s = "S"
+        sc = 1.0 if (j == k - 1 or s == "X" or s == m[j]) else (0.9 if s == "u" else 0.0)
+        r = f(i + 1, j + 1)
+        if r is not None and (best is None or r[0] + sc > best[0]):
+            wert = "X" if j == k - 1 else (m[j] if s in ("u", "X") else s)
+            best = (r[0] + sc, ((wert, m[j]),) + r[1])
+        return best
+    r = f(0, 0)
+    if not r:
+        return None
+    return list(r[1]) if mit_soll else [w for w, _ in r[1]]
+
+
+def muster_von(name, silben):
+    """The pattern of metre `name` that fits the symbols best (a name can have several patterns)."""
+    beste, wert = None, -1.0
+    for nm, m in MUSTER:
+        if nm == name:
+            r = _passung(tuple(silben), m)
+            if r is not None and r / len(m) > wert:
+                beste, wert = m, r / len(m)
+    return beste
 
 
 def bestes_metrum(silben):

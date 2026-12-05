@@ -16,11 +16,8 @@ try:
 except ImportError:
     HAS_OCR = False
 
-try:
-    import PyPDF2
-    HAS_PDF = True
-except ImportError:
-    HAS_PDF = False
+import importlib.util
+HAS_PDF = importlib.util.find_spec("pypdf") is not None  # PyPDF2 is unmaintained (CVE-2023-36464)
 
 logger = logging.getLogger(__name__)
 

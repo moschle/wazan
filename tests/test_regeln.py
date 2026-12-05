@@ -1,0 +1,103 @@
+"""Rules of the analyzer on texts that ship with the tests (no corpus needed)."""
+import json, logging, sys
+from dataclasses import asdict
+from pathlib import Path
+import pytest
+
+W = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(W)); logging.disable(logging.WARNING)
+from analyzer import EnhancedTajikPoemAnalyzer, AruzMeterAnalyzer
+from corpus_core import extract_features, apply_reading_check
+from persian_meters import grundmass
+
+# Rūdakī (10th c., public domain), ramal musaddas maḥdhūf
+RUDAKI = """Бӯи ҷӯи Мӯлиён ояд ҳаме,
+Ёди ёри меҳрубон ояд ҳаме.
+Реги Омую дуруштиҳои ӯ
+Зери поям парниён ояд ҳаме.
+Оби Ҷайҳун аз нишоти рӯи дӯст
+Хингро то миён ояд ҳаме."""
+
+# written for this test: lines of strongly varying length, no rhyme
+FREI = """Дар кӯча
+Касе меояд оҳиста бо як сабади пур аз себҳои сурх
+Ва ман
+Аз тирезаи хона нигоҳ мекунам ба дарахтони бебарг
+Шаб
+Меафтад бар боми ҳамсоя ва гурба хоб мекунад дар зери нур
+Боз"""
+
+
+@pytest.fixture(scope="module")
+def an():
+    return EnhancedTajikPoemAnalyzer(enable_corpus=False)
+
+
+def merkmale(an, text):
+    return extract_features(json.loads(json.dumps(asdict(an.analyze_poem(text)), default=str)))
+
+
+def test_rudaki_ramal(an):
+    f = merkmale(an, RUDAKI)
+    assert f["meter_status"] == "identified"
+    assert grundmass(f["meter"]).startswith("ramal")
+    assert f["meter_share"] >= 0.5
+
+
+def test_freier_vers(an):
+    f = merkmale(an, FREI)
+    assert f["meter_status"] == "free_verse"
+
+
+def test_zeile_skansion():
+    r = AruzMeterAnalyzer().analyze_meter("Бӯи ҷӯи Мӯлиён ояд ҳаме,")
+    assert r.line_scansion and r.pattern_accuracy >= 0.85
+
+
+def test_laengen_und_kurzzeilen():
+    E = EnhancedTajikPoemAnalyzer
+    gleich = "\n".join(["Ёди ёри меҳрубон ояд ҳаме"] * 6)
+    assert E._laengen_abweichung(gleich) == 0.0
+    assert E._kurzzeilen(gleich) == 0.0
+    assert E._kurzzeilen(FREI) >= 0.15
+
+
+def test_mtld_bekannt(an):
+    ca = an.content_analyzer if hasattr(an, "content_analyzer") else None
+    if ca is None or not hasattr(ca, "_calculate_mtld"):
+        pytest.skip("content analyzer not exposed")
+    assert ca._calculate_mtld(["а"] * 5) == 0  # under 10 tokens
+    vielfalt = ca._calculate_mtld([f"w{i}" for i in range(40)])
+    einfalt = ca._calculate_mtld(["ман", "ту"] * 20)
+    assert vielfalt > einfalt
+
+
+def test_lesung_hat_vorrang():
+    d = {"poems": [{"text_sha256": "x", "features": {"meter_status": "free_verse", "meter": "unknown"}},
+                   {"text_sha256": "y", "features": {"meter_status": "identified", "meter": "ramal"}}]}
+    n = apply_reading_check(d, {"x": ("geb", "human"), "y": ("?", "llm")})
+    f0, f1 = d["poems"][0]["features"], d["poems"][1]["features"]
+    assert n == 1
+    assert f0["meter_status"] == "detection_failed" and f0["meter_status_source"] == "human"
+    assert f0["meter_status_auto"] == "free_verse"
+    assert f1["meter_status"] == "identified" and f1["meter_status_source"] == "automatic"
+
+
+def test_sicherheit_und_lesung(tmp_path):
+    from corpus_core import add_hand_reading, certainty, reading_records
+    assert certainty({}) is None
+    assert certainty({"line_deviation": 0.5, "meter_status": "detection_failed"}) == 0.0
+    # metre found, all quantities far from the thresholds
+    assert certainty({"line_deviation": 0.0, "short_lines": 0.0, "meter_share": 1.0,
+                      "meter": "ramal", "meter_status": "identified"}) == 1.0
+    assert certainty({"line_deviation": 0.0, "short_lines": 0.0, "meter_share": 0.76,
+                      "meter": "ramal", "meter_status": "identified"}) == 0.1
+    add_hand_reading("abc", "frei", "P1", "ms", ordner=tmp_path)
+    assert reading_records(tmp_path)["abc"] == ("frei", "human")
+
+
+def test_lesung_unter_metrum():
+    from persian_meters import aufloesen
+    # open i/u (u) takes the value of the metre; an optional short (o) can drop out; last = free
+    assert aufloesen("SLuuLLuLuuX", "SLLSLLSLLSL") == list("SLLSLLSLLSX")
+    assert aufloesen(["L", "o", "S", "L"], "LSL") == ["L", "", "S", "X"]

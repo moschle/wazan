@@ -36,13 +36,13 @@ class PDFTextExtractor:
             Extracted text content
 
         Raises:
-            ImportError: If PyPDF2 is not installed
+            ImportError: If pypdf is not installed
             Exception: If extraction fails
         """
         try:
-            import PyPDF2
+            import pypdf as PyPDF2
         except ImportError:
-            raise ImportError("PyPDF2 required for PDF support. Install: pip install PyPDF2")
+            raise ImportError("pypdf required for PDF support. Install: pip install pypdf")
 
         try:
             text_content = []

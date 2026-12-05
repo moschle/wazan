@@ -1,5 +1,5 @@
 {
- "beschreibung": "Handskandierte Stichproben Farzona (je 40 Gedichte, Zufallsziehung mit Seed). Label = Versmassfamilie oder 'frei' (inkl. Nimaʾi), '?' = unklar. Seed 2026 = Entwicklungsstichprobe, Seed 7 = zurueckgehaltene Teststichprobe. Nur IDs, keine Texte.",
+ "beschreibung": "Handskandierte Stichproben Farzona (je 40 Gedichte, Zufallsziehung mit Seed). Label = Versmassfamilie oder 'frei' (inkl. Nimaʾi), '?' = unklar. Seed 2026 = Entwicklungsstichprobe, Seed 7 = zurueckgehaltene Teststichprobe. Nur IDs, keine Texte. Seed 7 ohne die Überschneidung mit Seed 2026 (P1032, entfernt 05.12.2026), damit der Testteil zurückgehalten bleibt.",
  "stichproben": {
   "2026": [
    {
@@ -323,11 +323,6 @@
     "id": "P0625",
     "label": "mujt",
     "sha256": "92ce78d0c1e9cc956b148e7a9f53381016fa0ca4a1f1c9c906d2358103146d3b"
-   },
-   {
-    "id": "P1032",
-    "label": "ruba",
-    "sha256": "f230995cac412f37b11080b2fcbd0c32c2b3bffceddf5d3b56b53be5d7590ab8"
    },
    {
     "id": "P0371",

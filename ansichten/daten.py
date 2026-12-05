@@ -11,8 +11,15 @@ import streamlit as st
 
 @st.cache_data(show_spinner=False)
 def korpus() -> dict:
-    from corpus_core import Corpus
-    return Corpus(W / "tajik_corpus").data
+    from corpus_core import Corpus, apply_reading_check
+    d = Corpus(W / "tajik_corpus").data
+    apply_reading_check(d)  # readings that arrived by git pull count at once
+    return d
+
+
+def _sicherheit(f):
+    from corpus_core import certainty
+    return certainty(f)
 
 
 @st.cache_data(show_spinner=False)
@@ -31,5 +38,6 @@ def tabelle() -> pd.DataFrame:
             "form": f.get("stanza_form") or "", "lines": f.get("lines"),
             "meter_share": f.get("meter_share"), "radif": f.get("radif_text") or "",
             "mtld": f.get("mtld"),
+            "certainty": None if f.get("meter_status_source", "automatic") == "human" else _sicherheit(f),
         })
     return pd.DataFrame(rows)

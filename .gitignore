@@ -109,3 +109,5 @@ data/ocr_farzona/
 
 # Korpus-Sicherungen mit Volltexten
 tajik_corpus/corpus/*.json
+_archiv_*/
+data/extern/

@@ -25,6 +25,7 @@ BAENDE = {
     "ФАРЗОНАИ_ХУҶАНДӢ_ДЕВОН_Панҷсад_ғазали_дилангез": ("Девон. Панҷсад ғазали дилангез", 2014, "Хуҷанд", "Хуросон", 1000),
     "ФАРЗОНА_НАЙСОН": ("Найсон", 2019, "Хуҷанд", "Хуросон", 1700),
     "ФАРЗОНА_НАЙШАКАР": ("Найшакар", 2019, "Душанбе", "Маориф", 10000),
+    "ФАРЗОНА_АРҒУНУНИ_ОФТОБ": ("Арғунуни офтоб", 2020, "Душанбе", "Адиб", 1000),
 }
 # Zweibaendige Sammelausgabe (Мураттиб, Vorwort, ueberwiegend Nachdrucke): keine eigenstaendige Publikation.
 # Nachdrucke darin zaehlen als Belege (Wiederveroeffentlichung); Gedichte, die in keinem vorliegenden Band stehen,

@@ -31,6 +31,7 @@ import hashlib
 import json
 import logging
 import sys
+import shutil
 import tarfile
 import unicodedata
 from datetime import datetime, date
@@ -167,8 +168,10 @@ def _incipit(text: str, max_len: int = 60) -> str:
 def _strip_private(obj):
     """Recursively remove private text fields from nested structures."""
     if isinstance(obj, dict):
+        # a field named like a private text field is dropped only if it holds text;
+        # counts such as features.lines (number of lines) stay
         return {k: _strip_private(v) for k, v in obj.items()
-                if k not in PRIVATE_POEM_FIELDS}
+                if k not in PRIVATE_POEM_FIELDS or isinstance(v, (int, float, bool)) or v is None}
     if isinstance(obj, list):
         return [_strip_private(v) for v in obj]
     return obj
@@ -283,18 +286,39 @@ def export_snapshot(out_dir: Path = SNAPSHOT_DIR) -> Path:
     return out_path
 
 
+# top-level names a snapshot may contain (see SNAPSHOT_PATHS)
+ERLAUBT = {Path(p).parts[0] for p in SNAPSHOT_PATHS} | {"SNAPSHOT_MANIFEST.json"}
+
+
 def restore_snapshot(archive: Path, target: Path = ROOT) -> None:
     """Restore a snapshot archive into the working directory."""
     archive = Path(archive)
     if not archive.exists():
         raise FileNotFoundError(archive)
     with tarfile.open(archive, "r:gz") as tar:
-        # Refuse path traversal.
+        # Refuse path traversal, links and special files before extracting anything.
+        ziel = Path(target).resolve()
         for member in tar.getmembers():
-            member_path = (target / member.name).resolve()
-            if not str(member_path).startswith(str(target.resolve())):
+            if not (member.isfile() or member.isdir()):
+                raise RuntimeError(f"Unsupported entry in archive: {member.name}")
+            if not (ziel / member.name).resolve().is_relative_to(ziel):
                 raise RuntimeError(f"Unsafe path in archive: {member.name}")
-        tar.extractall(target)
+            if Path(member.name).parts[0] not in ERLAUBT:
+                raise RuntimeError(f"Unexpected path in archive: {member.name}")
+        # extract member by member to the checked path (no links, no paths outside the target)
+        for member in tar.getmembers():
+            pfad = (ziel / member.name).resolve()
+            if not pfad.is_relative_to(ziel):
+                raise RuntimeError(f"Unsafe path in archive: {member.name}")
+            if member.isdir():
+                pfad.mkdir(parents=True, exist_ok=True)
+                continue
+            pfad.parent.mkdir(parents=True, exist_ok=True)
+            quelle = tar.extractfile(member)
+            if quelle is None:
+                raise RuntimeError(f"Unreadable entry in archive: {member.name}")
+            with quelle, open(pfad, "wb") as aus:
+                shutil.copyfileobj(quelle, aus)
     logger.info("Snapshot restored into %s", target)
 
 

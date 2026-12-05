@@ -1,0 +1,159 @@
+"""Analysis of one poem: result, scansion, versions, and a form for a reading by hand."""
+import html
+import json
+import logging
+import sys
+from dataclasses import asdict
+from pathlib import Path
+
+W = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(W))
+logging.disable(logging.WARNING)
+
+import streamlit as st
+
+from i18n import t
+
+ZEICHEN = {"—": "—", "∪": "∪", "×": "×", "?": "·"}
+# labels of a reading by hand: status or metre family (as in data/validierung/review.jsonl)
+FAMILIEN = {"hazaj": "hazaj", "ramal": "ramal", "rajaz": "rajaz", "mudari": "muḍāriʿ", "khafif": "khafīf",
+            "mujt": "mujtathth", "munsarih": "munsariḥ", "mutaqarib": "mutaqārib", "sari": "sarīʿ",
+            "kamil": "kāmil", "muqtadab": "muqtaḍab", "ruba": "rubāʿī"}
+
+
+@st.cache_resource(show_spinner=False)
+def analysator():
+    from analyzer import EnhancedTajikPoemAnalyzer
+    return EnhancedTajikPoemAnalyzer(enable_corpus=False)
+
+
+def skansion(zeile: str):
+    """Weights of one line (— long, ∪ short) and the best metre for it."""
+    from persian_meters import aufloesen, muster_von
+    a = analysator().structural_analyzer.aruz_analyzer
+    r = a.analyze_meter(zeile)
+    m = r.identified_meter if r.identified_meter not in (None, "unknown") else ""
+    sym = getattr(a, "_letzte_symbole", None)
+    if sym:
+        # read under the recognised metre (best path, as in Tiryaki 2026); otherwise the raw weights,
+        # ⏓ = open i/u (short or long), (∪) = possible overlength
+        p = muster_von(m, sym) if m and r.pattern_accuracy >= 0.85 else None
+        gelesen = aufloesen(sym, p) if p else None
+        if gelesen:
+            z = [{"L": "—", "S": "∪", "X": "×"}[x] for x in gelesen if x]
+        else:
+            z = [{"L": "—", "S": "∪", "X": "×", "u": "⏓", "o": "(∪)"}.get(x, "·") for x in sym]
+        return " ".join(z), m, r.pattern_accuracy
+    z = []
+    for s in r.line_scansion or []:
+        w = s.get("weight") if isinstance(s, dict) else getattr(s, "weight", None)
+        z.append(ZEICHEN.get(getattr(w, "value", w), "·"))
+    return " ".join(z), m, r.pattern_accuracy
+
+
+def sicherheit_text(s):
+    if s is None:
+        return "—"
+    return f"{s:.2f} (" + (t("cert_low") if s < 0.3 else t("cert_mid") if s < 0.7 else t("cert_high")) + ")"
+
+
+def lesung_formular(p: dict, weiter=None):
+    """Form to record a reading by hand for poem p; saves and recomputes the statuses."""
+    from corpus_core import Corpus, add_hand_reading, apply_reading_check
+    optionen = ["frei", "geb", *FAMILIEN, "?"]
+    namen = {"frei": t("status_free_verse"), "geb": t("lab_bound"), "?": t("lab_unclear"), **FAMILIEN}
+    with st.form(f"lesung_{p['id']}"):
+        st.markdown(f"**{t('hand_reading')}**")
+        c1, c2 = st.columns([3, 1])
+        lab = c1.radio(t("status"), optionen, format_func=namen.get, horizontal=True, index=None,
+                       label_visibility="collapsed")
+        wer = c2.text_input(t("initials"), key=f"kuerzel_{p['id']}", value=st.session_state.get("kuerzel", ""))
+        if st.form_submit_button(t("save")) and lab:
+            st.session_state["kuerzel"] = wer
+            add_hand_reading(p["text_sha256"], lab, p["id"], wer.strip())
+            c = Corpus(W / "tajik_corpus")
+            apply_reading_check(c.data)
+            c.save()
+            st.cache_data.clear()
+            if weiter:
+                weiter()
+            st.rerun()
+
+
+ZU_LS = {"⏓": "?", "(": "", ")": "", "—": "L", "-": "L", "l": "L", "L": "L", "∪": "S", "u": "S", "U": "S", "s": "S", "S": "S", "˘": "S",
+         "v": "S", "×": "X", "x": "X", "X": "X", "·": "?"}
+
+
+def als_ls(muster: str) -> str:
+    """'— ∪ — ×' or 'LSLX' -> 'LSLX'; spaces ignored, unknown signs as '?'."""
+    return "".join(ZU_LS.get(z, "?") for z in muster if not z.isspace())
+
+
+def skansion_formular(p: dict, zeilen: list, errechnet: list):
+    """For experts: confirm or correct the scansion of every line; saved as reference lines
+    (data/validierung/skansion.jsonl) against which scripts/skansion_pruefen.py measures the method."""
+    from corpus_core import add_scansion_reading
+    with st.expander(t("scan_expert")):
+        st.caption(t("scan_expert_txt"))
+        with st.form(f"skansion_{p['id']}"):
+            eingaben = [st.text_input(z, value=e, key=f"sk_{p['id']}_{i}") for i, (z, e) in enumerate(zip(zeilen, errechnet))]
+            wer = st.text_input(t("initials"), value=st.session_state.get("kuerzel", ""), key=f"sk_wer_{p['id']}")
+            if st.form_submit_button(t("save")):
+                st.session_state["kuerzel"] = wer
+                n = add_scansion_reading(p["text_sha256"], [(z, als_ls(e), als_ls(s)) for z, e, s in
+                                                             zip(zeilen, errechnet, eingaben)], p["id"], wer.strip())
+                st.write(f"{n} {t('lines_saved')}")
+
+
+def zeige(text: str, p: dict = None, weiter=None):
+    """Show the analysis of a text; with a corpus poem p also its stored status and the reading form."""
+    from analyzer import PoemPreprocessor
+    from corpus_core import certainty, extract_features
+    ana = analysator().analyze_poem(text)
+    f = extract_features(json.loads(json.dumps(asdict(ana), default=str)))
+    f["meter_status_auto"] = f["meter_status"]
+    quelle = "automatic"
+    if p:
+        g = p.get("features", {})
+        if g.get("meter_status_source") in ("human", "llm"):
+            f["meter_status"], quelle = g["meter_status"], g["meter_status_source"]
+
+    werte = [(t("status"), t("status_" + f["meter_status"])), (t("source"), t("src_" + quelle)),
+             (t("metre"), (f.get("meter") or "—").replace("unknown", "—")),
+             (t("lines_in_metre"), f"{(f.get('meter_share') or 0):.0%}"),
+             (t("certainty"), "—" if quelle == "human" else sicherheit_text(certainty(f)))]
+    st.markdown("<table class='werte'><tr>" + "".join(f"<th>{html.escape(k)}</th>" for k, _ in werte) +
+                "</tr><tr>" + "".join(f"<td>{html.escape(str(v))}</td>" for _, v in werte) + "</tr></table>",
+                unsafe_allow_html=True)
+    if quelle != "automatic" and f["meter_status_auto"] != f["meter_status"]:
+        st.caption(f"{t('computed_was')}: {t('status_' + f['meter_status_auto'])}")
+    if f.get("radif_text"):
+        st.caption(f"{t('radif')}: {f['radif_text']}")
+
+    if p:
+        lesung_formular(p, weiter)
+
+    st.markdown(f"### {t('scansion')}")
+    st.caption(t("scansion_note"))
+    koerper = PoemPreprocessor().extract_poem_body(text).get("body_lines")
+    zeilen, errechnet = [], []
+    for zeile in koerper or [z for z in text.splitlines() if z.strip()]:
+        if not zeile.strip():
+            continue
+        muster, metrum, genau = skansion(zeile)
+        zeilen.append(zeile.strip())
+        errechnet.append(muster)
+        rechts = f"  {metrum} {genau:.0%}" if metrum else ""
+        st.markdown(
+            f"<div class='vers'><div class='tg'>{html.escape(zeile.strip())}</div>"
+            f"<div class='skansion'>{muster}<span class='klein'>{html.escape(rechts)}</span></div></div>",
+            unsafe_allow_html=True)
+
+    if p and zeilen:
+        skansion_formular(p, zeilen, errechnet)
+
+    if p and p.get("fassungen"):
+        st.markdown(f"### {t('versions')}")
+        for v in p["fassungen"]:
+            st.markdown(f"{v['werk']} \\ {t('rel_' + v['beziehung'])} \\ {v['wortuebereinstimmung']:.0%} {t('matching')} "
+                        f"\\ {t('decided') if v.get('entschieden') else t('provisional')}")

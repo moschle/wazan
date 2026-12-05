@@ -49,13 +49,16 @@ def main():
     url = f"http://127.0.0.1:{port}"
     for _ in range(120):
         try:
-            urllib.request.urlopen(url, timeout=1)
+            urllib.request.urlopen(url, timeout=1)  # nosemgrep  (fixed local address of the app's own server)
             break
         except Exception:
             time.sleep(0.5)
     try:
         webview.create_window("wazan", url, width=1280, height=860, min_size=(900, 600))
-        webview.start()
+        try:
+            webview.start(icon=str(W / "assets" / "wazan_1024.png"))
+        except TypeError:  # pywebview < 5.3 has no icon argument
+            webview.start()
     finally:
         server.terminate()
 
