@@ -10,7 +10,6 @@ import streamlit as st
 from knowledge_export import (export_public_features, export_snapshot,
                               restore_snapshot, MASTER)
 
-st.set_page_config(page_title="Export", page_icon="T", layout="wide")
 st.title("Export")
 
 st.markdown(

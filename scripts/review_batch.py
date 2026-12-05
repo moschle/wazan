@@ -1,10 +1,12 @@
 """review_batch.py STATUS START ANZAHL [AUTOR] -- Gedichte eines Metrum-Status zum Review ausgeben
 (Index, Zeilenzahl, Laengenabweichung, erste drei Zeilen). Bereits reviewte IDs werden uebersprungen.
 Texte nur lokal ausgeben, nie committen."""
+import os as _os
+WURZEL = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 import json, sys, os
-sys.path.insert(0, "/Users/moritzschlenstedt/Projects/tajikpoemanalyzer")
+sys.path.insert(0, WURZEL)
 from analyzer import EnhancedTajikPoemAnalyzer as E
-B = "/Users/moritzschlenstedt/Projects/tajikpoemanalyzer/"
+B = WURZEL + "/"
 R = B + "data/validierung/review.jsonl"
 st, a, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 autor = sys.argv[4] if len(sys.argv) > 4 else "Farzona"

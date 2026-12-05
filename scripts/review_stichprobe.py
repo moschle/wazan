@@ -1,9 +1,11 @@
 """review_stichprobe.py RUNDE [N_IDENT N_FREI N_FEHL] -- geschichtete Zufallsstichprobe (Seed = Runde) noch
 nicht reviewter Farzona-Gedichte ausgeben: Analyzer-Ergebnis + erste Zeilen. Texte nur lokal."""
+import os as _os
+WURZEL = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 import json, sys, os, random
-sys.path.insert(0, "/Users/moritzschlenstedt/Projects/tajikpoemanalyzer")
+sys.path.insert(0, WURZEL)
 from analyzer import EnhancedTajikPoemAnalyzer as E
-B = "/Users/moritzschlenstedt/Projects/tajikpoemanalyzer/"
+B = WURZEL + "/"
 R = B + "data/validierung/review.jsonl"
 runde = int(sys.argv[1])
 quoten = [int(x) for x in sys.argv[2:5]] if len(sys.argv) > 4 else [25, 15, 10]

@@ -188,7 +188,9 @@ class Corpus:
     def _load(self) -> Dict:
         if self.path.exists():
             with open(self.path, encoding="utf-8") as f:
-                return json.load(f)
+                data = json.load(f)
+            apply_reading_check(data)
+            return data
         return self._empty()
 
     def save(self) -> None:
@@ -412,13 +414,71 @@ class Corpus:
             tags.append(f"form:{f['stanza_form']}")
         if f.get("meter_status"):
             tags.append(f"status:{f['meter_status']}")
-        for theme in (f.get("themes") or {}):
-            tags.append(f"theme:{theme.lower()}")
         if f.get("has_radif"):
             tags.append("radif")
         return tags
 
 # ------------------------------------------------------------------ features
+
+VALIDIERUNG = Path(__file__).parent / "data" / "validierung"
+UNKLAR = {"?", "ocr"}
+
+
+def reading_labels(ordner: Path = VALIDIERUNG) -> Dict[str, str]:
+    """Labels from the reading check, keyed by text hash: metre family or 'frei'.
+    Sources: review.jsonl (review rounds), farzona_metrum_gold.json (hand-scanned samples),
+    dilorom_handzaehlung.json (hand count, 'Stille Stürme' appendix B). 'geb' = bound, metre
+    family not determined by reading."""
+    labels: Dict[str, str] = {}
+    r = ordner / "review.jsonl"
+    if r.exists():
+        for zeile in r.read_text(encoding="utf-8").splitlines():
+            if zeile.strip():
+                d = json.loads(zeile)
+                labels[d["sha256"]] = d["label"]
+    g = ordner / "farzona_metrum_gold.json"
+    if g.exists():
+        for stichprobe in json.loads(g.read_text(encoding="utf-8")).get("stichproben", {}).values():
+            for d in stichprobe:
+                labels[d["sha256"]] = d["label"]
+    h = ordner / "dilorom_handzaehlung.json"
+    if h.exists():
+        for d in json.loads(h.read_text(encoding="utf-8")).get("labels", []):
+            labels[d["sha256"]] = d["label"]
+    return labels
+
+
+def apply_reading_check(data: Dict, labels: Optional[Dict[str, str]] = None) -> int:
+    """A reading check outranks the automatic classification.
+
+    features.meter_status_auto keeps what the analyzer said; features.meter_status is the
+    result; features.meter_status_source is 'reading' or 'automatic'. Unclear labels
+    ('?', 'ocr') leave the automatic result in place. 'geb' (bound, family not read) gives
+    'identified' if the analyzer found a metre, else 'detection_failed' -- never free verse.
+    Returns the number of poems decided by reading."""
+    labels = reading_labels() if labels is None else labels
+    n = 0
+    for p in data.get("poems", []):
+        f = p.setdefault("features", {})
+        auto = f.get("meter_status_auto") or f.get("meter_status")
+        f["meter_status_auto"] = auto
+        lab = labels.get(p.get("text_sha256"))
+        if lab and lab not in UNKLAR:
+            if lab == "frei":
+                f["meter_status"] = "free_verse"
+            elif lab == "geb":
+                f["meter_status"] = "identified" if f.get("meter") not in (None, "", "unknown") else "detection_failed"
+            else:
+                f["meter_status"] = "identified"
+            f["meter_family_read"] = None if lab in ("frei", "geb") else lab
+            f["meter_status_source"] = "reading"
+            n += 1
+        else:
+            f["meter_status"] = auto
+            f.pop("meter_family_read", None)
+            f["meter_status_source"] = "automatic"
+    return n
+
 
 def extract_features(analysis: Dict) -> Dict:
     """Flatten the analysis into a queryable feature row.
@@ -456,7 +516,6 @@ def extract_features(analysis: Dict) -> Dict:
     else:
         var = None
 
-    themes = {k: v for k, v in (content.get("theme_distribution") or {}).items() if v}
 
     return {
         "lines": structural.get("lines"),
@@ -470,8 +529,8 @@ def extract_features(analysis: Dict) -> Dict:
         "stanza_form": form,
         "meter": meter,
         "meter_status": meter_status,
-        "meter_confidence": clean_enum(aruz.get("confidence")),
-        "meter_accuracy": aruz.get("pattern_accuracy"),
+        "meter_status_auto": meter_status,
+        "meter_share": structural.get("meter_share"),
         "rhyme_pattern": structural.get("rhyme_pattern"),
         "has_radif": bool(radif.get("radif_present")),
         "radif_text": radif.get("radif_text") or None,
@@ -480,10 +539,6 @@ def extract_features(analysis: Dict) -> Dict:
         "line_length_min": min(syllables) if syllables else None,
         "line_length_max": max(syllables) if syllables else None,
         "enjambment_score": fv.get("enjambement_score"),
-        "free_verse_confidence": fv.get("confidence"),
-        "prose_poetry_score": fv.get("prose_poetry_score"),
         "line_variation_score": fv.get("line_variation_score"),
-        "primary_theme": content.get("primary_theme"),
-        "themes": themes,
         "neologism_count": len(content.get("neologisms") or []),
     }

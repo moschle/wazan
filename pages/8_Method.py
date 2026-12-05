@@ -15,7 +15,6 @@ import streamlit as st
 
 from persian_meters import METREN, grundmass
 
-st.set_page_config(page_title="Method", page_icon="M", layout="wide")
 st.title("Method")
 st.caption("What the analyzer measures and where its decisions are made. "
            "Thresholds are quoted from the code.")
@@ -45,10 +44,27 @@ st.markdown(
 
 st.subheader("Free verse and failed detection")
 st.markdown(
-    "- **Nimāʾī**: at least 20 % of the (re-joined) lines deviate by more than 30 % from the "
-    "median vowel count. Such a poem is free verse; a recognised metre stays recorded as its metrical base.\n"
-    "- `meter_status` has three values: **identified**, **free_verse**, **detection_failed**. "
-    "Lines of even length without a metre are a failed detection, not shiʿr-i naw."
+    "Two explicit rules, no weighted score:\n"
+    "- **With a metre** (one basic measure carries ≥ 40 % of the lines): the poem is free verse "
+    "(**Nimāʾī**) if at least 20 % of the (re-joined) lines deviate by more than 30 % from the "
+    "median vowel count **and** the measure covers fewer than 75 % of the lines. The metre stays "
+    "recorded as the metrical base.\n"
+    "- **Without a metre**: free verse if at least 10 % of the lines deviate that way; "
+    "otherwise the result is **detection failed**, not free verse.\n"
+    "- **A reading check outranks both.** Poems read and labelled by hand or in a review round "
+    "(`data/validierung/`) take that label; `meter_status_source` says whether a status comes "
+    "from **reading** or is **automatic**, and `meter_status_auto` keeps the analyzer's own "
+    "result. Unclear labels (?, OCR damage) leave the automatic result in place.\n"
+    "- `meter_status` therefore has three values: **identified**, **free_verse**, **detection_failed**."
+)
+
+st.subheader("Line length and enjambment")
+st.markdown(
+    "- **Line length variation**: standard deviation of syllables per line divided by their mean "
+    "(coefficient of variation). 0 = all lines equally long.\n"
+    "- **Enjambment share**: share of line breaks where the line does not end in . ! ? and the "
+    "next line does not begin with a capital letter. Many printings capitalise every line, so "
+    "the figure undercounts there; compare it within one printing, not across printings."
 )
 
 st.subheader("Lexical diversity (MTLD)")
