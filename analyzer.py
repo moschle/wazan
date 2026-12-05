@@ -3714,6 +3714,17 @@ class StructuralAnalyzer:
             if len(joined) < len(clean_lines):
                 meters = [self.aruz_analyzer.analyze_meter(l) for l in joined]
         overall_aruz = self._determine_overall_meter(meters)
+        if overall_aruz.identified_meter == "unknown" and os.environ.get("TPA_OHNE_PAARE") != "1" \
+                and len(clean_lines) >= 6 and syllable_counts \
+                and statistics.median(syllable_counts) <= 8:
+            # Short-line strophes: two printed lines often form one hemistich. Scan pairs.
+            paare = [clean_lines[i].strip() + " " + clean_lines[i + 1].strip()
+                     for i in range(0, len(clean_lines) - 1, 2)]
+            versuch = self._determine_overall_meter([self.aruz_analyzer.analyze_meter(l) for l in paare])
+            if versuch.identified_meter != "unknown":
+                overall_aruz = versuch
+            else:
+                self._meter_anteil = 1.0
 
         return StructuralAnalysis(
             lines=actual_line_count,  # CORRECTED LINE COUNT
