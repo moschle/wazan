@@ -4174,7 +4174,9 @@ class EnhancedTajikPoemAnalyzer:
         abw = self._laengen_abweichung(clean_content)
         if structural.aruz_analysis.identified_meter not in ("unknown", "", None):
             anteil = getattr(self.structural_analyzer, "_meter_anteil", 1.0)
-            is_free_verse = abw >= 0.2 and anteil < 0.75
+            # Nimaʾi also shows as interspersed short lines (< 60 % of the median length)
+            is_free_verse = (abw >= 0.2 and anteil < 0.75) or \
+                (self._kurzzeilen(clean_content) >= 0.15 and anteil < 0.9)
         else:
             is_free_verse = abw >= 0.1
 
@@ -4210,6 +4212,26 @@ class EnhancedTajikPoemAnalyzer:
     def _ist_nimai(text: str) -> bool:
         """>= 20 % of the (re-joined) lines deviate by more than 30 % from the median length."""
         return EnhancedTajikPoemAnalyzer._laengen_abweichung(text) >= 0.2
+
+    @staticmethod
+    def _kurzzeilen(text: str) -> float:
+        """Share of (re-joined) lines with fewer than 60 % of the median vowel count."""
+        vok = set("аеиоуӯӣяюёэ")
+        joined = []
+        for l in (x.strip() for x in text.split("\n")):
+            if not l:
+                continue
+            f = next((c for c in l if c.isalpha()), "")
+            if joined and f and f.islower():
+                joined[-1] += " " + l
+            else:
+                joined.append(l)
+        n = [sum(c in vok for c in l.lower()) for l in joined]
+        n = [x for x in n if x]
+        if len(n) < 5:
+            return 0.0
+        med = sorted(n)[len(n) // 2]
+        return sum(x < 0.6 * med for x in n) / len(n)
 
     @staticmethod
     def _laengen_abweichung(text: str) -> float:
