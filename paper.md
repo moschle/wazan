@@ -30,9 +30,9 @@ Studies of modern Tajik poetry need to know which poems are written in free vers
 # State of the field
 
 <!-- [prüfen] The following works were suggested in an external review and have not been checked. Verify authors, titles and years before citing; drop any that cannot be confirmed:
-Shahrestani & Haghir Chehreghani 2025; Agirrezabal et al. 2017; Mahdavi Mazdeh 2025; Umarov & Takhmuradova 2019; Chaame 2026. -->
+Shahrestani & Haghir Chehreghani 2025; Mahdavi Mazdeh 2025; Umarov & Takhmuradova 2019; Chaame 2026. Agirrezabal et al. 2017 is verified (RANLP 2017, English and Spanish) and cited below. -->
 
-Automatic scansion of classical Persian verse exists for Perso-Arabic script. Tajik is written in Cyrillic, which marks vowel length only in part, and modern Tajik poetry mixes classical metres with free verse. *wazan* addresses Cyrillic input and the question bound versus free, not only the identification of a metre.
+Automatic scansion has been studied for stress-based verse in English and Spanish [@agirrezabal2017]. Automatic scansion of classical Persian verse exists for Perso-Arabic script. Tajik is written in Cyrillic, which marks vowel length only in part, and modern Tajik poetry mixes classical metres with free verse. *wazan* addresses Cyrillic input and the question bound versus free, not only the identification of a metre.
 
 # Validation
 

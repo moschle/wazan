@@ -17,7 +17,7 @@ except ImportError:
     HAS_OCR = False
 
 try:
-    import PyPDF2
+    import pypdf as PyPDF2  # PyPDF2 is unmaintained (CVE-2023-36464)
     HAS_PDF = True
 except ImportError:
     HAS_PDF = False

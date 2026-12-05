@@ -30,6 +30,7 @@ COPY data/ ./data/
 # Multi-page app structure
 COPY ansichten/ ./ansichten/
 COPY assets/ ./assets/
+COPY static/ ./static/
 COPY .streamlit/ ./.streamlit/
 
 # Create directories for volumes

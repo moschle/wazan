@@ -7,20 +7,23 @@ st.set_page_config(page_title="wazan", page_icon="assets/favicon.png", layout="w
 
 st.markdown("""
 <style>
+@font-face { font-family: 'PT Serif'; src: url('app/static/fonts/PT_Serif-Web-Regular.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'PT Serif'; src: url('app/static/fonts/PT_Serif-Web-Bold.ttf') format('truetype'); font-weight: 700; }
+@font-face { font-family: 'PT Serif'; src: url('app/static/fonts/PT_Serif-Web-Italic.ttf') format('truetype'); font-style: italic; }
 html, body, .stApp, p, li, td, th, label, h1, h2, h3, button, input, textarea, select,
 [data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"], [data-baseweb] {
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #000; }
+  font-family: 'PT Serif', 'Noto Serif', Georgia, serif; color: #000; }
 [data-testid="stIconMaterial"], .material-symbols-rounded, span[class*="Icon"] {
   font-family: 'Material Symbols Rounded' !important; }
 .stApp { background: #fff; }
 .block-container { max-width: 100rem; padding: 3rem 3rem 5rem; }
-h1, h2, h3, [data-testid="stHeading"] * { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important; }
-h1 { font-weight: 500 !important; font-size: 2rem !important; letter-spacing: -.02em; margin-bottom: 3rem !important; }
-h2, h3 { font-weight: 500 !important; font-size: 1.25rem !important; letter-spacing: -.01em; }
+h1, h2, h3, [data-testid="stHeading"] * { font-family: 'PT Serif', 'Noto Serif', Georgia, serif !important; }
+h1 { font-weight: 400 !important; font-size: 2.1rem !important; letter-spacing: 0; margin-bottom: 3rem !important; }
+h2, h3 { font-weight: 700 !important; font-size: 1.2rem !important; letter-spacing: 0; }
 p, li { font-size: 1.0625rem; line-height: 1.45; }
 a { color: inherit !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .stButton > button, .stDownloadButton > button, .stFormSubmitButton > button {
-  background: #000; color: #fff; border: 0; border-radius: 0; font-weight: 500; padding: .75rem 1.1rem; }
+  background: #000; color: #fff; border: 0; border-radius: 0; font-weight: 400; padding: .75rem 1.1rem; }
 .stButton > button:hover, .stDownloadButton > button:hover { background: #333; color: #fff; }
 [data-baseweb="select"] > div, textarea, input, [data-testid="stFileUploaderDropzone"] { border-radius: 0 !important; }
 [data-testid="stSidebar"] { background: #fff; border-right: 1px solid #000; }
