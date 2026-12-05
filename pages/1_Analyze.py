@@ -307,14 +307,12 @@ def display_enhanced_results(analysis: "ComprehensiveAnalysis", poem_num: int, p
         if structural.is_free_verse and structural.modern_metrics:
             st.markdown("---")
             st.markdown("**Free Verse Metrics**")
-            col1, col2, col3 = st.columns(3)
+            col1, col2 = st.columns(2)
             with col1:
                 st.write(f"Enjambement Ratio: {structural.modern_metrics.enjambement_ratio:.1%}")
             with col2:
                 st.write(f"Line Length Variation: {structural.modern_metrics.line_length_variation:.2f}")
-            with col3:
-                st.write(f"Prose Poetry Score: {structural.modern_metrics.prose_poetry_score:.1%}")
-            
+
             # Free verse assessment if available
             if hasattr(analysis, 'quality_metrics') and analysis.quality_metrics:
                 fv = getattr(analysis.quality_metrics, 'free_verse_assessment', None)

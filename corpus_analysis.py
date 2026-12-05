@@ -36,7 +36,7 @@ NUMERIC_FEATURES = [
     "lines", "words", "unique_words", "mtld",
     "syllables_mean", "syllables_variance",
     "line_length_min", "line_length_max",
-    "enjambment_score", "prose_poetry_score", "line_variation_score",
+    "enjambment_score", "line_variation_score",
     "neologism_count",
 ]
 

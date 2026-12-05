@@ -150,7 +150,6 @@ class TajikCorpusManager:
         serialized = {
             "structural": serialize_obj(analysis.structural),
             "content": serialize_obj(analysis.content),
-            "literary": serialize_obj(analysis.literary),
             "quality_metrics": validation
         }
         

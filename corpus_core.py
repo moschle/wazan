@@ -481,7 +481,6 @@ def extract_features(analysis: Dict) -> Dict:
         "line_length_max": max(syllables) if syllables else None,
         "enjambment_score": fv.get("enjambement_score"),
         "free_verse_confidence": fv.get("confidence"),
-        "prose_poetry_score": fv.get("prose_poetry_score"),
         "line_variation_score": fv.get("line_variation_score"),
         "primary_theme": content.get("primary_theme"),
         "themes": themes,
