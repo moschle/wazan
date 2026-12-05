@@ -240,6 +240,11 @@ class Corpus:
                         w[k] = v
                 return wid
         wid = Work.make_id(author_id, title, kw.get("publication_year"))
+        if kw.get("is_draft"):
+            wid += "_draft"  # a draft never takes the id of a published work
+        n, basis = 2, wid
+        while wid in self.data["works"]:  # never overwrite an existing work
+            wid, n = f"{basis}_{n}", n + 1
         self.data["works"][wid] = asdict(Work(id=wid, author_id=author_id, title=title, **kw))
         return wid
 

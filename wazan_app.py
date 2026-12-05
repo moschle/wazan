@@ -55,7 +55,10 @@ def main():
             time.sleep(0.5)
     try:
         webview.create_window("wazan", url, width=1280, height=860, min_size=(900, 600))
-        webview.start(icon=str(W / "assets" / "wazan_1024.png"))
+        try:
+            webview.start(icon=str(W / "assets" / "wazan_1024.png"))
+        except TypeError:  # pywebview < 5.3 has no icon argument
+            webview.start()
     finally:
         server.terminate()
 
