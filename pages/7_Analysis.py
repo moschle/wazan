@@ -195,8 +195,9 @@ with tab_fields:
 with tab_versions:
     st.markdown(
         "Poems that appear in two works in changed form are linked as **versions**. "
-        "They stay two poems. The relation is set by reading (scripts/fassungen.py), "
-        "not guessed; the share of matching words is only documented.")
+        "They stay two poems. Which texts belong together follows the hand-made concordance "
+        "(scripts/fassungen.py); the kind of relation is provisional, from the share of matching "
+        "words (≥ 60 % revision, 35–60 % heavy revision, < 35 % new version), until decided by reading.")
     LABEL = {"ueberarbeitung": "revision", "starke_ueberarbeitung": "heavy revision",
              "neufassung": "new version"}
     by_id = {p["id"]: p for p in corpus.data["poems"]}
@@ -215,10 +216,12 @@ with tab_versions:
             "Poem": a["title"], "Work A": W[a["work_id"]]["title"], "Work B": W[b["work_id"]]["title"],
             "Relation": LABEL.get(v["beziehung"], v["beziehung"]),
             "Matching words": f"{v['wortuebereinstimmung']:.0%}",
+            "Relation decided by reading": "yes" if v.get("entschieden") else "provisional",
             "Lines A/B": f"{len(a['text'].splitlines())}/{len(b['text'].splitlines())}",
         } for a, b, v in paare]), width="stretch", hide_index=True)
-        wahl = st.selectbox("Compare line by line", [a["title"] for a, _, _ in paare], key="ver_pick")
-        a, b, v = next(x for x in paare if x[0]["title"] == wahl)
+        namen = [f"{a['title']} ({W[a['work_id']]['title']} / {W[b['work_id']]['title']})" for a, b, _ in paare]
+        i = st.selectbox("Compare line by line", range(len(paare)), format_func=lambda k: namen[k], key="ver_pick")
+        a, b, v = paare[i]
         la = [z for z in a["text"].splitlines() if z.strip()]
         lb = [z for z in b["text"].splitlines() if z.strip()]
         html = difflib.HtmlDiff(wrapcolumn=60).make_table(

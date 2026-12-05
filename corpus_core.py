@@ -421,12 +421,14 @@ class Corpus:
 # ------------------------------------------------------------------ features
 
 VALIDIERUNG = Path(__file__).parent / "data" / "validierung"
-UNKLAR = {"?", "ocr", "geb"}
+UNKLAR = {"?", "ocr"}
 
 
 def reading_labels(ordner: Path = VALIDIERUNG) -> Dict[str, str]:
     """Labels from the reading check, keyed by text hash: metre family or 'frei'.
-    Sources: review.jsonl (review rounds) and farzona_metrum_gold.json (hand-scanned samples)."""
+    Sources: review.jsonl (review rounds), farzona_metrum_gold.json (hand-scanned samples),
+    dilorom_handzaehlung.json (hand count, 'Stille Stürme' appendix B). 'geb' = bound, metre
+    family not determined by reading."""
     labels: Dict[str, str] = {}
     r = ordner / "review.jsonl"
     if r.exists():
@@ -439,6 +441,10 @@ def reading_labels(ordner: Path = VALIDIERUNG) -> Dict[str, str]:
         for stichprobe in json.loads(g.read_text(encoding="utf-8")).get("stichproben", {}).values():
             for d in stichprobe:
                 labels[d["sha256"]] = d["label"]
+    h = ordner / "dilorom_handzaehlung.json"
+    if h.exists():
+        for d in json.loads(h.read_text(encoding="utf-8")).get("labels", []):
+            labels[d["sha256"]] = d["label"]
     return labels
 
 
@@ -447,8 +453,9 @@ def apply_reading_check(data: Dict, labels: Optional[Dict[str, str]] = None) -> 
 
     features.meter_status_auto keeps what the analyzer said; features.meter_status is the
     result; features.meter_status_source is 'reading' or 'automatic'. Unclear labels
-    ('?', 'ocr', 'geb') leave the automatic result in place. Returns the number of
-    poems decided by reading."""
+    ('?', 'ocr') leave the automatic result in place. 'geb' (bound, family not read) gives
+    'identified' if the analyzer found a metre, else 'detection_failed' -- never free verse.
+    Returns the number of poems decided by reading."""
     labels = reading_labels() if labels is None else labels
     n = 0
     for p in data.get("poems", []):
@@ -457,8 +464,13 @@ def apply_reading_check(data: Dict, labels: Optional[Dict[str, str]] = None) -> 
         f["meter_status_auto"] = auto
         lab = labels.get(p.get("text_sha256"))
         if lab and lab not in UNKLAR:
-            f["meter_status"] = "free_verse" if lab == "frei" else "identified"
-            f["meter_family_read"] = None if lab == "frei" else lab
+            if lab == "frei":
+                f["meter_status"] = "free_verse"
+            elif lab == "geb":
+                f["meter_status"] = "identified" if f.get("meter") not in (None, "", "unknown") else "detection_failed"
+            else:
+                f["meter_status"] = "identified"
+            f["meter_family_read"] = None if lab in ("frei", "geb") else lab
             f["meter_status_source"] = "reading"
             n += 1
         else:
