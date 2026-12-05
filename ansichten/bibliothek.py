@@ -14,7 +14,6 @@ st.title(t("nav_library"))
 df = tabelle()
 if df.empty:
     st.info(t("empty"))
-    st.page_link("ansichten/start.py", label=t("nav_start"))
     st.stop()
 
 c = st.columns([2, 2, 2, 3])

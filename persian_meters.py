@@ -72,6 +72,19 @@ METREN += [
 ]
 
 
+# Erweiterung 05.12.2026 nach dem Abgleich mit P3R (Shahrestani & Haghir Chehreghani 2025,
+# 1,34 Mio. Verspaare aus Ganjoor, CC BY 4.0): Das Verzeichnis oben deckte 97,8 % der Verspaare ab.
+# Ergaenzt sind die haeufigsten fehlenden Masse, deren Familie eindeutig ist; Fussfolge in Klammern.
+METREN += [
+    ("munsariḥ musamman maṭwī manḥūr (muftaʿilun fāʿilātu muftaʿilun faʿ)", "LSSL LSLS LSSL L"),
+    ("hazaj musaddas akhrab maqbūḍ (mafʿūlu mafāʿilun mafāʿīlun)", "LLS SLSL SLLL"),
+    ("muḍāriʿ musaddas akhrab (mafʿūlu fāʿilātu mafāʿīlun)", "LLS LSLS SLLL"),
+    ("qarīb musaddas akhrab makfūf (mafʿūlu mafāʿīlu fāʿilātun)", "LLS SLLS LSLL"),
+    ("ramal musamman makhbūn (faʿilātun ×3 faʿ)", "SSLL SSLL SSLL L"),
+    ("basīṭ musamman makhbūn (mustafʿilun faʿilun ×2)", "LLSL SSL LLSL SSL"),
+]
+
+
 def _rubai():
     """Die 24 Rubai-Varianten als Schema: LL SS LL SS LL SS L; jedes SS darf zu L werden,
     das mittlere LSS (mafaʿilu) darf als SLS (mafaʿilun) stehen."""

@@ -29,9 +29,9 @@ Studies of modern Tajik poetry need to know which poems are written in free vers
 
 # State of the field
 
-<!-- [prüfen] Still unverified from the external review: Shahrestani & Haghir Chehreghani 2025; Mahdavi Mazdeh 2025; Chaame 2026. A Speech Communication article (ScienceDirect pii S0167639325000378) is still to be identified. -->
+<!-- [prüfen] Still unverified from the external review: Mahdavi Mazdeh 2025. Chaame (dataset for rhyme and radif recognition in Persian poetry, ICWR 2026) exists; authors and pages still to be added. -->
 
-Automatic scansion has been studied for stress-based verse in English and Spanish [@agirrezabal2017] and, for ʿarūż, for Ottoman poetry in modern Turkish spelling [@tiryaki2026] and for Urdu [@zaman2025]. Quantitative work on Tajik literature has so far concerned vocabulary, such as frequency dictionaries [@umarov2019]. Tajik is written in Cyrillic, which marks vowel length only in part, and modern Tajik poetry mixes classical metres with free verse. *wazan* addresses Cyrillic input and the question bound versus free, not only the identification of a metre.
+Automatic scansion has been studied for stress-based verse in English and Spanish [@agirrezabal2017] and, for ʿarūż, for Ottoman poetry in modern Turkish spelling [@tiryaki2026] and for Urdu [@zaman2025]. For classical Persian in Perso-Arabic script, deep-learning classifiers have been trained on about 1.3 million couplets labelled with their metre [@shahrestani2025]; their dataset also served here to check the coverage of the metre inventory (99.5 % of the couplets after six additions). Quantitative work on Tajik literature has so far concerned vocabulary, such as frequency dictionaries [@umarov2019]. Tajik is written in Cyrillic, which marks vowel length only in part, and modern Tajik poetry mixes classical metres with free verse. *wazan* addresses Cyrillic input and the question bound versus free, not only the identification of a metre.
 
 # Validation
 

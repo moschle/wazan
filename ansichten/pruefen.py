@@ -34,6 +34,8 @@ if q.empty:
     st.stop()
 
 ids = list(q["id"])
+if st.session_state.get("r_weiter") in ids:  # set by weiter() after a save, applied before the widget exists
+    st.session_state["r_id"] = st.session_state.pop("r_weiter")
 if st.session_state.get("r_id") not in ids:
     st.session_state["r_id"] = ids[0]
 zeilen = {r.id: r for r in q.itertuples()}
@@ -44,7 +46,7 @@ st.selectbox(t("poem"), ids, key="r_id",
 
 def weiter():
     i = ids.index(st.session_state["r_id"])
-    st.session_state["r_id"] = ids[i + 1] if i + 1 < len(ids) else ids[0]
+    st.session_state["r_weiter"] = ids[i + 1] if i + 1 < len(ids) else ids[0]
 
 
 p = next(x for x in korpus()["poems"] if x["id"] == st.session_state["r_id"])

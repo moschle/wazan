@@ -74,7 +74,6 @@ with a_datei:
             if fehler:
                 st.warning(f"{len(fehler)} {t('not_added')}")
                 st.write(fehler)
-            st.page_link("ansichten/bibliothek.py", label=t("nav_library"))
 
 with a_text:
     text = st.text_area(t("poem_input"), height=260, label_visibility="collapsed", placeholder=t("poem_input"))
