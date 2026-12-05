@@ -2337,7 +2337,8 @@ class AruzMeterAnalyzer:
                 sym.append("X")
         name, acc = bestes_metrum(sym)
         from persian_meters import alle_metren
-        self._letzte_kandidaten = alle_metren(sym, 0.85)
+        # with TPA_GESAMTWAHL=1 lines also give graded evidence below 85 % (poem-level choice)
+        self._letzte_kandidaten = alle_metren(sym, 0.6 if os.environ.get("TPA_GESAMTWAHL") == "1" else 0.85)
         if name and acc >= 0.85:
             return name, acc, "".join(sym)
         return None
@@ -3844,6 +3845,7 @@ class StructuralAnalyzer:
             if os.environ.get("TPA_OHNE_GRUNDMASS") != "1":
                 from persian_meters import grundmass
                 zaehl, gewicht = Counter(), Counter()
+                alte_wahl = os.environ.get("TPA_GESAMTWAHL") != "1"  # tested 05.12.2026, not better: off
                 for m in meters:
                     namen = {m.identified_meter: m.pattern_accuracy} if m.identified_meter != "unknown" \
                         and m.pattern_accuracy >= 0.85 else {}
@@ -3857,9 +3859,30 @@ class StructuralAnalyzer:
                         beste[b] = max(beste.get(b, 0.0), acc)
                     for b, acc in beste.items():
                         zaehl[b] += 1
-                        gewicht[b] += acc - 0.8      # sichere Zeilen zaehlen mehr als knappe
-                if gewicht and zaehl[gewicht.most_common(1)[0][0]] >= max(2, 0.4 * len(meters)):
-                    basis = gewicht.most_common(1)[0][0]
+                        if alte_wahl:
+                            gewicht[b] += acc - 0.8      # sichere Zeilen zaehlen mehr als knappe
+                    if not alte_wahl:
+                        # Versuch (TPA_GESAMTWAHL=1) nach Tiryaki 2026, am 05.12.2026 geprueft: Entwicklung
+                        # 876/923 statt 877/923, Test 147/155 unveraendert -> nicht uebernommen.
+                        # Wahl des Masses fuer das ganze Gedicht: jede Zeile traegt
+                        # ihre Passung zu jedem Grundmass bei, auch unter 85 %; gezaehlt (Anteil) werden
+                        # weiter nur Zeilen ab 85 %.
+                        teil = {}
+                        for a in (m.alternative_meters or []):
+                            if isinstance(a, (list, tuple)) and len(a) == 2 and isinstance(a[1], float):
+                                b = grundmass(a[0])
+                                teil[b] = max(teil.get(b, 0.0), a[1])
+                        if m.identified_meter != "unknown":
+                            b = grundmass(m.identified_meter)
+                            teil[b] = max(teil.get(b, 0.0), m.pattern_accuracy)
+                        for b, acc in teil.items():
+                            gewicht[b] += acc - 0.6
+                schwelle = max(2, 0.4 * len(meters))
+                moeglich = [b for b, _ in gewicht.most_common() if zaehl[b] >= schwelle]
+                if alte_wahl:
+                    moeglich = [b for b, _ in gewicht.most_common(1) if zaehl[b] >= schwelle]
+                if moeglich:
+                    basis = moeglich[0]
                     # das Rubai-Schema ist dehnbar; passt das feste Dubaiti-Mass (hazaj musaddas)
                     # auf ebenso viele Zeilen, gilt dieses
                     silben = sorted(len(m.line_scansion or []) for m in meters)

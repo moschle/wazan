@@ -67,6 +67,31 @@ def lesung_formular(p: dict, weiter=None):
             st.rerun()
 
 
+ZU_LS = {"—": "L", "-": "L", "l": "L", "L": "L", "∪": "S", "u": "S", "U": "S", "s": "S", "S": "S", "˘": "S",
+         "v": "S", "×": "X", "x": "X", "X": "X", "·": "?"}
+
+
+def als_ls(muster: str) -> str:
+    """'— ∪ — ×' or 'LSLX' -> 'LSLX'; spaces ignored, unknown signs as '?'."""
+    return "".join(ZU_LS.get(z, "?") for z in muster if not z.isspace())
+
+
+def skansion_formular(p: dict, zeilen: list, errechnet: list):
+    """For experts: confirm or correct the scansion of every line; saved as reference lines
+    (data/validierung/skansion.jsonl) against which scripts/skansion_pruefen.py measures the method."""
+    from corpus_core import add_scansion_reading
+    with st.expander(t("scan_expert")):
+        st.caption(t("scan_expert_txt"))
+        with st.form(f"skansion_{p['id']}"):
+            eingaben = [st.text_input(z, value=e, key=f"sk_{p['id']}_{i}") for i, (z, e) in enumerate(zip(zeilen, errechnet))]
+            wer = st.text_input(t("initials"), value=st.session_state.get("kuerzel", ""), key=f"sk_wer_{p['id']}")
+            if st.form_submit_button(t("save")):
+                st.session_state["kuerzel"] = wer
+                n = add_scansion_reading(p["text_sha256"], [(z, als_ls(e), als_ls(s)) for z, e, s in
+                                                             zip(zeilen, errechnet, eingaben)], p["id"], wer.strip())
+                st.write(f"{n} {t('lines_saved')}")
+
+
 def zeige(text: str, p: dict = None, weiter=None):
     """Show the analysis of a text; with a corpus poem p also its stored status and the reading form."""
     from analyzer import PoemPreprocessor
@@ -98,15 +123,21 @@ def zeige(text: str, p: dict = None, weiter=None):
     st.markdown(f"### {t('scansion')}")
     st.caption(t("scansion_note"))
     koerper = PoemPreprocessor().extract_poem_body(text).get("body_lines")
+    zeilen, errechnet = [], []
     for zeile in koerper or [z for z in text.splitlines() if z.strip()]:
         if not zeile.strip():
             continue
         muster, metrum, genau = skansion(zeile)
+        zeilen.append(zeile.strip())
+        errechnet.append(muster)
         rechts = f"  {metrum} {genau:.0%}" if metrum else ""
         st.markdown(
             f"<div class='vers'><div class='tg'>{html.escape(zeile.strip())}</div>"
             f"<div class='skansion'>{muster}<span class='klein'>{html.escape(rechts)}</span></div></div>",
             unsafe_allow_html=True)
+
+    if p and zeilen:
+        skansion_formular(p, zeilen, errechnet)
 
     if p and p.get("fassungen"):
         st.markdown(f"### {t('versions')}")

@@ -494,6 +494,23 @@ def add_hand_reading(sha: str, label: str, poem_id: str = "", reviewer: str = ""
         fh.write(json.dumps(zeile, ensure_ascii=False) + "\n")
 
 
+def add_scansion_reading(sha: str, zeilen, poem_id: str = "", reviewer: str = "",
+                         ordner: Path = VALIDIERUNG) -> int:
+    """Store a scansion by hand: zeilen = [(line text, computed L/S/X, by hand L/S/X)]. Only the
+    line hash is stored, never the text. Returns the number of lines written."""
+    from datetime import date
+    n = 0
+    with open(ordner / "skansion.jsonl", "a", encoding="utf-8") as fh:
+        for i, (text, ist, soll) in enumerate(zeilen):
+            if not soll or "?" in soll:
+                continue
+            fh.write(json.dumps({"id": poem_id, "sha256": sha, "vers": i, "vers_sha256": text_hash(text),
+                                 "soll": soll, "errechnet": ist, "reviewer": reviewer or "hand",
+                                 "datum": date.today().isoformat()}, ensure_ascii=False) + "\n")
+            n += 1
+    return n
+
+
 def reading_labels(ordner: Path = VALIDIERUNG) -> Dict[str, str]:
     """Labels only (any source), keyed by text hash."""
     return {k: v[0] for k, v in reading_records(ordner).items()}
