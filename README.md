@@ -1,81 +1,165 @@
-# wazan \ tajik poetry
+# wazan
 
-[![DOI](https://zenodo.org/badge/1135602419.svg)](https://doi.org/10.5281/zenodo.22807228)
+**Metre and free verse in Tajik poetry**
 
-*wazan* (persian/tajik *vazn*, metre) reads tajik poems for metre. for every poem it records whether it follows an ʿarūż metre or is free verse, which metre and form it has, its rhyme and radīf, and its vocabulary. the corpus currently holds the work of farzona and dilorom soliboeva (2,551 poems).
+[![DOI 2.1.0](https://zenodo.org/badge/DOI/10.5281/zenodo.24865059.svg)](https://doi.org/10.5281/zenodo.24865059)
+[![tests](https://github.com/moschle/wazan/actions/workflows/tests.yml/badge.svg)](https://github.com/moschle/wazan/actions/workflows/tests.yml)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
 
-formerly *tajikpoemanalyzer*; old links redirect here.
+*wazan* (Persian/Tajik *vazn*, ‘metre’) is a tool for building and analysing a corpus of Tajik poetry. For every poem it determines whether the poem follows a quantitative ʿarūż metre or is written in free verse, and records the metre, form, rhyme (qāfiya), refrain (radīf) and vocabulary. Readings by hand take precedence over the computation, and every poem records where its classification comes from.
 
-## data policy
+The corpus currently holds the work of Farzona and Dilorom Soliboeva (2,551 poems). wazan was developed for the study *Stille Stürme* (ANOR 28) and was formerly called *tajikpoemanalyzer*; old links redirect here.
 
-poem texts stay on the computer they were entered on. they are git-ignored and never exported. what is shared is the derived layer, `tajik_corpus/exports/features_public.json`: per poem a text hash, the first line, work, year, metre, form, rhyme, counts. the full backup (`python knowledge_export.py snapshot`) contains the texts and is meant for the research group only (cf. § 60d UrhG).
+**Public data (no poem texts):** [moschle.github.io/wazan](https://moschle.github.io/wazan/)
 
-public page with the derived data: `docs/` (github pages).
+---
 
-## install
+## Contents
+
+- [Quick start](#quick-start)
+- [Using the app](#using-the-app)
+- [Method](#method)
+- [Validation](#validation)
+- [Data policy](#data-policy)
+- [Reproducing the figures](#reproducing-the-figures)
+- [Project layout](#project-layout)
+- [Versions and citation](#versions-and-citation)
+- [Contributing, licence, acknowledgements](#contributing)
+
+---
+
+## Quick start
+
+Requirements: Python 3.11 or newer, Git.
 
 ```bash
 git clone https://github.com/moschle/wazan.git
 cd wazan
-python3 wazan_app.py        # own window; sets up .venv on first start
+python3 wazan_app.py
 ```
 
-macos: `bash scripts/mac_app_bauen.sh` puts `wazan.app` into ~/Applications.
-without a window: `pip install -r requirements.txt && streamlit run app.py`. tests: `pytest tests/`. docker: `./deploy.sh`.
+`wazan_app.py` sets up a virtual environment on first start and opens the app in its own window.
 
-## what it does
+| Other ways to run it | Command |
+|---|---|
+| macOS app in `~/Applications` | `bash scripts/mac_app_bauen.sh` |
+| In the browser, without a window | `pip install -r requirements.txt && streamlit run app.py` |
+| Docker (includes Tesseract with Tajik for OCR) | `./deploy.sh` |
+| Tests | `pytest tests/` |
 
-- **start**: upload a .txt or .pdf file (poems split at `*****`, `-----` or two blank lines), or paste one text and analyse it without saving.
-- **library**: all poems with status, source and certainty; select one for its analysis and scansion (— long, ∪ short).
-- **review**: computed statuses, lowest certainty first; record a reading by hand, which then outranks the computation.
-- **compare**: overview by year and metre; profiles per work, author or decade; two groups with cohen's d; word fields; versions of a poem across works.
-- **guide and method**: how to use it, background, every rule and threshold.
-- **data**: public export, full backup, restore.
+The interface is available in English, German and Tajik.
 
-interface in english, german and tajik.
+## Using the app
 
-## method in short
+| Page | What it is for |
+|---|---|
+| **Start** | Add poems from a `.txt` (UTF-8) or `.pdf` file. Poems are separated at lines of `*****` or `-----` or at two blank lines; the number of poems found is shown before anything is saved. A single text can also be pasted and analysed without saving. |
+| **Library** | All poems with status, source and certainty. Selecting a poem shows its analysis: the scansion of every line, read under the recognised metre, and other versions of the poem in other works. |
+| **Review** | The computed classifications, lowest certainty first. A reading by hand is recorded here and from then on outranks the computation. Specialists can also confirm or correct the scansion of single lines. |
+| **Compare** | Free verse by year, metres, profiles by work, author or decade, two groups against each other (Cohen's *d*), editable word fields, versions of a poem across works. |
+| **Guide and method** | Instructions, background, and every rule and threshold of the method. |
+| **Data** | Export of the public data, full backup for the research group, restoring a backup. |
 
-lines are scanned into long and short syllables and matched against persian hemistich patterns (elwell-sutton 1976, thiesen 1982); a line counts at 85 % agreement, a poem has a metre when 40 % of its lines share one basic measure. a printed line may hold a whole bayt; short-line stanzas are read in pairs. free verse is decided by explicit rules (nimāʾī: varying line length or interspersed short lines while the metre covers only part of the poem). a reading by hand outranks the computation: `data/validierung/` holds the readings (ids and hashes only), and every poem records whether its status is *read* or *computed*. each reading belongs by its hash to a development or a test share; rules are tuned on the development share and checked on the test share (`scripts/methode_pruefen.py`). word fields count base and inflected forms (`wortfelder.py`, checked against the counts printed in the monograph, `tests/`).
+## Method
 
-## validation
+**Syllable weight.** Each line is split into syllables. Long: ӣ, ӯ, о, е or a closed syllable. Short: an open syllable with а. An open syllable with и or у may be short or long, since Tajik spelling does not distinguish i/ī and u/ū. The last syllable is free. Liaison (*vaṣl*) and hiatus are applied before matching.
 
-status sources: *counted by hand* (182 poems: hand count of dilorom soliboeva in *stille stürme*, appendix b; hand-scanned samples of farzona), *machine reading* (896 poems read by claude, not checked by a person), *computed* (1,473). a reading outranks the computation; the computed result is always kept (`meter_status_auto`).
+**Metre.** Every line is matched against the hemistich patterns of Persian prosody (Elwell-Sutton 1976; Thiesen 1982). A line counts for a metre at 85 % positional agreement. A printed line may hold a whole bayt; in short-line stanzas two lines are read as one hemistich if no metre is found otherwise. A poem has a metre when at least 40 % of its lines, and at least two, share one basic measure. The inventory covers 99.5 % of the 1.34 million couplets of classical Persian poetry in P3R (Shahrestani & Haghir Chehreghani 2025).
 
-agreement of the computed status (free vs. bound) with the hand counts, `python scripts/validierung.py` (public files only):
+**Free verse.** Decided by explicit rules, not by a weighted score:
 
-| set | n | agreement | precision free | recall free |
-|---|---|---|---|---|
-| farzona, development sample (seed 2026) | 39 | 97.4 % | 100 % | 80.0 % |
-| farzona, held-out sample (seed 7) | 36 | 100 % | 100 % | 100 % |
-| dilorom, hand count | 107 | 98.1 % | 100 % | 96.9 % |
-| all hand counts | 182 | 98.4 % | 100 % | 96.2 % |
+- *With a metre* (the Nimāʾī type): free if at least 20 % of the lines deviate by more than 30 % from the median length while the metre covers less than 75 % of the lines, or if at least 15 % of the lines are shorter than 60 % of the median while the metre covers less than 90 %.
+- *Without a metre*: free if at least 10 % of the lines deviate in this way; otherwise the poem counts as bound verse whose metre was not found.
 
-machine readings and hand counts overlap in two poems only; the reliability of the machine readings is not established. switches that restore earlier behaviour for comparison (`TPA_*`) are listed on the method page.
+**Certainty.** How far the deciding quantities lie from the nearest threshold of these rules, in steps of ten percentage points (0 = on a threshold, 1 = clear). The review page presents the least certain poems first.
 
-## changes since 1.2.0
+**Readings.** Every poem records the source of its classification: *counted by hand*, *machine reading* (by a language model, not checked by a person) or *computed*. A reading by hand outranks a machine reading, and both outrank the computation; the computed result is always kept alongside. Each reading belongs by its text hash to a development or a test share, and rules are tuned on the development share only.
 
-2.1.0 (5 Dec 2026): sources of every status (hand, machine reading, computed), validation against the hand counts, review page ordered by certainty, scansion by hand for specialists, metre inventory checked against P3R, external checks (Tajik Shahnameh, P3R via ParsTranslit), new interface.
+**Vocabulary.** Lexical diversity as MTLD (McCarthy & Jarvis 2010). Word fields are editable lists of words; base and inflected forms are counted, without title and dedication.
 
+Every rule that changed since 1.2.0 can be switched back for comparison with an environment variable (`TPA_*`); the list is on the method page.
 
-1.2.0 is the version cited in *stille stürme* (anor 28) and stays available under its doi. 2.0 removes measures without a stated basis (literary scores, haiku detection, prose-poetry score, theme and register detection, several free-verse indices, quality score), replaces the weighted free-verse score by rules, lets readings by hand outrank the computation, adds word fields, links versions of a poem following the concordance in the monograph's appendix b, and rebuilds the interface.
+## Validation
 
-## layout
+Agreement of the computed classification (free vs. bound) with poems counted by hand:
 
-- `analyzer.py`, `persian_meters.py` scansion, metre, rhyme, free verse
-- `corpus_core.py` corpus (author, work, poem, attestations, readings)
-- `corpus_analysis.py`, `wortfelder.py` comparisons, word fields
-- `app.py`, `ansichten/`, `i18n.py` interface; `wazan_app.py` window
-- `scripts/` maintenance, reading check, ocr pipeline (`ocr_tesseract.py`)
+| Set | Poems | Agreement | Precision, free verse | Recall, free verse |
+|---|---:|---:|---:|---:|
+| Farzona, development sample | 39 | 97.4 % | 100 % | 80.0 % |
+| Farzona, held-out sample | 36 | 100 % | 100 % | 100 % |
+| Dilorom Soliboeva, hand count (*Stille Stürme*, appendix B) | 107 | 98.1 % | 100 % | 96.9 % |
+| **All hand counts** | **182** | **98.4 %** | **100 %** | **96.2 %** |
 
-## contributing
+External checks of the metre recognition, on collections whose metre is known:
 
-see `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`.
+| Collection | Result |
+|---|---|
+| Tajik Shahnameh (mutaqārib throughout), 2,500 consecutive hemistichs | 84.1 % of hemistichs and all 125 sections of 20 hemistichs recognised as mutaqārib |
+| P3R, 500 passages of classical Persian poetry, transliterated into Tajik Cyrillic with ParsTranslit (Merchant & Tang 2026) | right basic measure for 67.4 % of hemistichs and 88.2 % of passages; transliteration errors included |
 
-## cite
+Limits: the 896 machine readings overlap with hand counts in two poems only, so their reliability is not established. A scansion line by line can be measured once specialists have scanned lines by hand in the app (`scripts/skansion_pruefen.py`). The boundary between free verse on a metrical basis and bound verse set in broken lines remains a matter of reading; the hand counts remain authoritative.
 
-see `CITATION.cff`. moritz schlenstedt, orcid 0009-0008-0483-093X.
+## Data policy
 
-## licence
+Poem texts stay on the computer on which they were entered. They are excluded from the repository and are never exported.
 
-code: mit. data: derived data cc-by-4.0; poem texts are not part of this repository.
+- **Public:** a derived layer per poem (text hash, first line, work, year, metre, form, rhyme, counts) in `tajik_corpus/exports/features_public.json`, published on the [public page](https://moschle.github.io/wazan/). Licence CC BY 4.0.
+- **Research group only:** the full backup including the texts (`python knowledge_export.py snapshot`), cf. § 60d UrhG.
+- **Readings** are stored by text hash only (`data/validierung/`).
+
+What others add does not appear automatically: shared readings and derived data arrive through the repository (`git pull`), texts only through a backup exchanged within the research group.
+
+## Reproducing the figures
+
+| Figure | Command | Needs |
+|---|---|---|
+| Agreement with the hand counts | `python scripts/validierung.py` | public files only |
+| Development vs. test share for a rule change | `python scripts/methode_pruefen.py out.json` | local corpus |
+| Coverage of the metre inventory | `python scripts/p3r_abdeckung.py P3R.csv` | [P3R](https://github.com/m-shahrestani/Prosody-Recognition-in-Persian-Poetry) |
+| Tajik Shahnameh | `python scripts/shahname_pruefen.py aligned_verse_and_chapters.json` | [Tajiki-Shahname](https://github.com/language-ml/Tajiki-Shahname) |
+| P3R in Tajik Cyrillic | `python scripts/p3r_kyrillisch.py P3R.csv ct2_fatg out.tsv` then `python scripts/p3r_pruefen.py out.tsv` | P3R, [ParsTranslit](https://github.com/merchantrayyan/ParsTranslit) model |
+| Scansion line by line | `python scripts/skansion_pruefen.py` | lines scanned by hand in the app |
+
+External data belong in `data/extern/`, which is git-ignored.
+
+## Project layout
+
+| Path | Content |
+|---|---|
+| `analyzer.py`, `persian_meters.py` | scansion, metre inventory, rhyme, free-verse rules |
+| `corpus_core.py` | corpus model (author, work, poem, attestation), readings, certainty |
+| `corpus_analysis.py`, `wortfelder.py` | comparisons, word fields |
+| `app.py`, `ansichten/`, `i18n.py` | interface; `wazan_app.py` opens it in a window |
+| `knowledge_export.py` | public export, backup, restore |
+| `data/validierung/` | readings by hand and by machine (hashes only) |
+| `scripts/` | validation, external checks, import and OCR pipeline |
+| `docs/` | public page |
+| `tests/` | rules, export schema, app pages in three languages |
+| `paper.md`, `paper.bib` | draft of a software paper |
+
+## Versions and citation
+
+| Version | DOI | Note |
+|---|---|---|
+| 2.1.0 (5 Dec 2026) | [10.5281/zenodo.24865059](https://doi.org/10.5281/zenodo.24865059) | current version |
+| 1.2.0 | [10.5281/zenodo.22807228](https://doi.org/10.5281/zenodo.22807228) | the version cited in *Stille Stürme* (ANOR 28); stays available |
+
+Version 2 removed measures without a stated basis (literary scores, haiku and prose-poetry scores, theme and register detection, several free-verse indices, a quality score), replaced the weighted free-verse score by explicit rules, gave readings by hand precedence, and added word fields and versions of poems across works. Version 2.1 added the source of every classification, the validation, the review page, the external checks and the new interface. Details in the [release notes](https://github.com/moschle/wazan/releases).
+
+Please cite the version you used. Metadata are in [`CITATION.cff`](CITATION.cff); GitHub offers them as BibTeX or APA under “Cite this repository”.
+
+> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.1.0, 2026. https://doi.org/10.5281/zenodo.24865059
+
+## Contributing
+
+Issues and pull requests are welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). In short: poem texts never enter the repository, rules are tuned on the development share and reported on the test share, and interface strings are added in all three languages.
+
+## Licence
+
+Code: MIT. Derived data: CC BY 4.0. Poem texts are not part of this repository.
+
+## Acknowledgements
+
+The work arose from a collaboration with Ovloqul Xokiroev.
+
+Author: Moritz Schlenstedt · ORCID [0009-0008-0483-093X](https://orcid.org/0009-0008-0483-093X)
