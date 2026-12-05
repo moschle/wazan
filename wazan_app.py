@@ -37,7 +37,7 @@ def freier_port() -> int:
 
 
 def main():
-    if Path(sys.executable).resolve() != PY.resolve():
+    if Path(sys.prefix).resolve() != VENV.resolve():
         einrichten()
         os.execv(str(PY), [str(PY), __file__, *sys.argv[1:]])
     import webview
