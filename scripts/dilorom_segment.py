@@ -2,8 +2,10 @@
 Neues Gedicht: Zeile ganz in Grossbuchstaben (Titel) oder Trenner ***. Folgen zwei Titel direkt
 aufeinander, ist der erste ein eigenes Gedicht nur, wenn dazwischen Text steht; Widmungen in Klammern
 oder mit Ба/Барои + Name bleiben beim Gedicht."""
+import os as _os
+WURZEL = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 import re, sys, json
-D = "/Users/moritzschlenstedt/Projects/tajikpoemanalyzer/data/"
+D = WURZEL + "/data/"
 DATEIEN = {"T": "dilorom_soliboeva_tufonhoi_sokit.txt", "E": "dilorom_entwurf_bo_anore_khamhun.txt",
            "B": "dilorom_bo_anore_khamhun.txt"}
 

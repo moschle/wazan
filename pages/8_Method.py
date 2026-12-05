@@ -15,7 +15,6 @@ import streamlit as st
 
 from persian_meters import METREN, grundmass
 
-st.set_page_config(page_title="Method", page_icon="M", layout="wide")
 st.title("Method")
 st.caption("What the analyzer measures and where its decisions are made. "
            "Thresholds are quoted from the code.")

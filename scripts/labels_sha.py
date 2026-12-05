@@ -1,6 +1,8 @@
 """labels_sha.py -- Review- und Gold-Labels um text_sha256 ergaenzen (IDs koennen sich bei Neuaufbau verschieben)."""
+import os as _os
+WURZEL = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 import json
-B = "/Users/moritzschlenstedt/Projects/tajikpoemanalyzer/"
+B = WURZEL + "/"
 d = json.load(open(B + "tajik_corpus/corpus/corpus.json", encoding="utf-8"))
 S = {p["id"]: p["text_sha256"] for p in d["poems"]}
 R = B + "data/validierung/review.jsonl"

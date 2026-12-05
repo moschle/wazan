@@ -18,7 +18,6 @@ from corpus_analysis import (MIN_GROUP_N, align_by_title, attestation_report,
                              compare_groups, evolution, group_poems,
                              profile_groups, witness_divergence)
 
-st.set_page_config(page_title="Analysis", page_icon="A", layout="wide")
 st.title("Corpus analysis")
 
 corpus = Corpus()
