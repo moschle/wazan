@@ -94,3 +94,10 @@ def test_sicherheit_und_lesung(tmp_path):
                       "meter": "ramal", "meter_status": "identified"}) == 0.1
     add_hand_reading("abc", "frei", "P1", "ms", ordner=tmp_path)
     assert reading_records(tmp_path)["abc"] == ("frei", "human")
+
+
+def test_lesung_unter_metrum():
+    from persian_meters import aufloesen
+    # open i/u (u) takes the value of the metre; an optional short (o) can drop out; last = free
+    assert aufloesen("SLuuLLuLuuX", "SLLSLLSLLSL") == list("SLLSLLSLLSX")
+    assert aufloesen(["L", "o", "S", "L"], "LSL") == ["L", "", "S", "X"]

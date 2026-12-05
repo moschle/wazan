@@ -29,12 +29,25 @@ def analysator():
 
 def skansion(zeile: str):
     """Weights of one line (— long, ∪ short) and the best metre for it."""
-    r = analysator().structural_analyzer.aruz_analyzer.analyze_meter(zeile)
+    from persian_meters import aufloesen, muster_von
+    a = analysator().structural_analyzer.aruz_analyzer
+    r = a.analyze_meter(zeile)
+    m = r.identified_meter if r.identified_meter not in (None, "unknown") else ""
+    sym = getattr(a, "_letzte_symbole", None)
+    if sym:
+        # read under the recognised metre (best path, as in Tiryaki 2026); otherwise the raw weights,
+        # ⏓ = open i/u (short or long), (∪) = possible overlength
+        p = muster_von(m, sym) if m and r.pattern_accuracy >= 0.85 else None
+        gelesen = aufloesen(sym, p) if p else None
+        if gelesen:
+            z = [{"L": "—", "S": "∪", "X": "×"}[x] for x in gelesen if x]
+        else:
+            z = [{"L": "—", "S": "∪", "X": "×", "u": "⏓", "o": "(∪)"}.get(x, "·") for x in sym]
+        return " ".join(z), m, r.pattern_accuracy
     z = []
     for s in r.line_scansion or []:
         w = s.get("weight") if isinstance(s, dict) else getattr(s, "weight", None)
         z.append(ZEICHEN.get(getattr(w, "value", w), "·"))
-    m = r.identified_meter if r.identified_meter not in (None, "unknown") else ""
     return " ".join(z), m, r.pattern_accuracy
 
 
@@ -67,7 +80,7 @@ def lesung_formular(p: dict, weiter=None):
             st.rerun()
 
 
-ZU_LS = {"—": "L", "-": "L", "l": "L", "L": "L", "∪": "S", "u": "S", "U": "S", "s": "S", "S": "S", "˘": "S",
+ZU_LS = {"⏓": "?", "(": "", ")": "", "—": "L", "-": "L", "l": "L", "L": "L", "∪": "S", "u": "S", "U": "S", "s": "S", "S": "S", "˘": "S",
          "v": "S", "×": "X", "x": "X", "X": "X", "·": "?"}
 
 

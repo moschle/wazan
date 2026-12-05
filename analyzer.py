@@ -1115,9 +1115,13 @@ class ClassicalPhonology:
         if os.environ.get("TPA_KURZES_O") == "1":
             self.short_vowels = set('аеиоуэ')
             self.long_vowels = set('ӣӯ')
-        else:
+        elif "e" not in os.environ.get("TPA_VOKALREGELN", ""):
             self.short_vowels = set('аиуэ')
             self.long_vowels = set('ӣӯое')
+        else:
+            # э is the spelling of е at the word start and after a vowel (Эрон = Ērān): long like е
+            self.short_vowels = set('аиу')
+            self.long_vowels = set('ӣӯоеэ')
         self.compound_vowels = {'я': 'a', 'ю': 'u', 'ё': 'o'}
         
         # Diphthongs that make syllables heavy
@@ -2297,9 +2301,16 @@ class AruzMeterAnalyzer:
         dec = [self.phonology._decompose_syllable(unicodedata.normalize('NFC', syl.strip().lower()))
                for _, syl in syllable_tuples]
         regeln = os.environ.get("TPA_OHNE_VASL") != "1"
+        quelle = []  # syllable behind every symbol and whether it ends a word (overlength: 2 symbols)
         for i, ((pos, syl), w) in enumerate(zip(syllable_tuples, weights)):
+            if i:
+                vorher = syllable_tuples[i - 1]
+                quelle.extend([(vorher[1].strip(), vorher[0] + len(vorher[1]) != pos)] * (len(sym) - len(quelle)))
             s = dec[i]
             nxt = dec[i + 1] if i + 1 < n else None
+            vok_regeln = os.environ.get("TPA_VOKALREGELN", "")
+            wortende_i = i + 1 >= n or syllable_tuples[i + 1][0] != pos + len(syl)
+            wortanfang_i = i == 0 or syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) != pos
             # ё/я/ю/е tragen ein j im Anlaut: kein vokalischer Anlaut
             vok_folgt = nxt is not None and not getattr(nxt, "onset", "x") and nxt.nucleus not in "ёяюе"
             if regeln and i < n - 1 and s is not None and s.nucleus == "ё" and not s.coda \
@@ -2319,6 +2330,9 @@ class AruzMeterAnalyzer:
             elif regeln and vok_folgt and s is not None and not s.coda and w == SyllableType.LIGHT:
                 # Hiat (verlorenes ʿayn/hamza, Izafa nach -ī): Laenge offen
                 sym.append("u")
+            elif w == SyllableType.HEAVY and "i" in vok_regeln and s is not None and not s.coda and s.nucleus == 'ӣ' \
+                    and wortende_i and wortanfang_i:
+                sym.append("u")             # чӣ, кӣ: einsilbiges -ӣ ist oft kurz
             elif w == SyllableType.HEAVY:
                 sym.append("L")
                 if s is not None and not s.is_diphthong:
@@ -2332,10 +2346,21 @@ class AruzMeterAnalyzer:
                         # i/u kann ungeschriebenes ī/ū sein (pīr, nīz): Ueberlaenge offen
                         sym.append("o")
             elif w == SyllableType.LIGHT:
-                sym.append("u" if s is not None and not s.coda and s.nucleus in ('и', 'у') else "S")
+                # open i/u: short or long; word-final open а (тоза, ҳама) may be lengthened
+                # Rules from the Shahnameh check (scripts/shahname_pruefen.py), off by default:
+                # TPA_VOKALREGELN=a / e / i. On 05.12.2026 they fixed syllables in the Shahnameh but
+                # made free/bound worse (test 144/155 instead of 147) and P3R passages 85.0 % vs 88.2 %.
+                frei = s is not None and not s.coda and (s.nucleus in ('и', 'у') or (
+                    "a" in vok_regeln and wortende_i and s.nucleus == 'а'))
+                sym.append("u" if frei else "S")
             else:
                 sym.append("X")
+        if syllable_tuples:
+            quelle.extend([(syllable_tuples[-1][1].strip(), True)] * (len(sym) - len(quelle)))
+        self._letzte_silben = quelle
         name, acc = bestes_metrum(sym)
+        self._letzte_symbole = list(sym)
+
         from persian_meters import alle_metren
         # with TPA_GESAMTWAHL=1 lines also give graded evidence below 85 % (poem-level choice)
         self._letzte_kandidaten = alle_metren(sym, 0.6 if os.environ.get("TPA_GESAMTWAHL") == "1" else 0.85)

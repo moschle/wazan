@@ -33,7 +33,7 @@ T = {
     'lines_in_metre': {'en': 'Lines in metre', 'de': 'Verse im Maß', 'tg': 'Мисраъҳо дар вазн'},
     'radif': {'en': 'Radīf', 'de': 'Radīf', 'tg': 'Радиф'},
     'scansion': {'en': 'Scansion', 'de': 'Skansion', 'tg': 'Тақтеъ'},
-    'scansion_note': {'en': '— long \\ ∪ short \\ × free. A line counts for a metre at 85 % agreement.', 'de': '— lang \\ ∪ kurz \\ × frei. Ein Vers zählt für ein Maß ab 85 % Übereinstimmung.', 'tg': '— дароз \\ ∪ кӯтоҳ \\ × озод. Мисраъ аз 85 % мутобиқат ба вазн ҳисоб мешавад.'},
+    'scansion_note': {'en': '— long \\ ∪ short \\ × free \\ ⏓ short or long. A line counts for a metre at 85 % agreement; it is then shown as read under that metre.', 'de': '— lang \\ ∪ kurz \\ × frei \\ ⏓ kurz oder lang. Ein Vers zählt für ein Maß ab 85 % Übereinstimmung und wird dann so gezeigt, wie er in diesem Maß gelesen wird.', 'tg': '— дароз \\ ∪ кӯтоҳ \\ × озод. Мисраъ аз 85 % мутобиқат ба вазн ҳисоб мешавад.'},
     'versions': {'en': 'Other versions', 'de': 'Andere Fassungen', 'tg': 'Таҳрирҳои дигар'},
     'author': {'en': 'Author', 'de': 'Autor:in', 'tg': 'Муаллиф'},
     'work': {'en': 'Work', 'de': 'Werk', 'tg': 'Асар'},
