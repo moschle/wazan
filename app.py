@@ -7,9 +7,9 @@ st.set_page_config(page_title="wazan", page_icon="assets/favicon.png", layout="w
 
 st.markdown("""
 <style>
-@font-face { font-family: 'PT Serif'; src: url('app/static/fonts/PT_Serif-Web-Regular.ttf') format('truetype'); font-weight: 400; }
-@font-face { font-family: 'PT Serif'; src: url('app/static/fonts/PT_Serif-Web-Bold.ttf') format('truetype'); font-weight: 700; }
-@font-face { font-family: 'PT Serif'; src: url('app/static/fonts/PT_Serif-Web-Italic.ttf') format('truetype'); font-style: italic; }
+@font-face { font-family: 'PT Serif'; src: url('app/static/fonts/PT_Serif-Web-Regular.ttf') format('truetype'); font-display: swap; font-weight: 400; }
+@font-face { font-family: 'PT Serif'; src: url('app/static/fonts/PT_Serif-Web-Bold.ttf') format('truetype'); font-display: swap; font-weight: 700; }
+@font-face { font-family: 'PT Serif'; src: url('app/static/fonts/PT_Serif-Web-Italic.ttf') format('truetype'); font-display: swap; font-style: italic; }
 html, body, .stApp, p, li, td, th, label, h1, h2, h3, button, input, textarea, select,
 [data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"], [data-baseweb] {
   font-family: 'PT Serif', 'Noto Serif', Georgia, serif; color: #000; }
