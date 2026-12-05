@@ -412,8 +412,6 @@ class Corpus:
             tags.append(f"form:{f['stanza_form']}")
         if f.get("meter_status"):
             tags.append(f"status:{f['meter_status']}")
-        for theme in (f.get("themes") or {}):
-            tags.append(f"theme:{theme.lower()}")
         if f.get("has_radif"):
             tags.append("radif")
         return tags
@@ -456,7 +454,6 @@ def extract_features(analysis: Dict) -> Dict:
     else:
         var = None
 
-    themes = {k: v for k, v in (content.get("theme_distribution") or {}).items() if v}
 
     return {
         "lines": structural.get("lines"),
@@ -482,7 +479,5 @@ def extract_features(analysis: Dict) -> Dict:
         "enjambment_score": fv.get("enjambement_score"),
         "free_verse_confidence": fv.get("confidence"),
         "line_variation_score": fv.get("line_variation_score"),
-        "primary_theme": content.get("primary_theme"),
-        "themes": themes,
         "neologism_count": len(content.get("neologisms") or []),
     }

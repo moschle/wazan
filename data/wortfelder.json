@@ -1,0 +1,122 @@
+{
+  "_info": "Wortfelder für wazan. Jedes Feld ist frei veränderbar; eigene Felder einfach ergänzen. Gezählt werden Grundform und gebeugte Formen (siehe wortfelder.py). Es wird kein Thema zugewiesen.",
+  "felder": {
+    "Liebe": {
+      "name_en": "Love",
+      "name_tg": "عشق",
+      "woerter": [
+        "муҳаббат",
+        "ишқ",
+        "дил",
+        "маҳбуб",
+        "ёр",
+        "дилбар",
+        "ошиқ",
+        "маъшуқ"
+      ],
+      "herkunft": "Beispielfeld (frühere Themenliste), frei veränderbar"
+    },
+    "Natur": {
+      "name_en": "Nature",
+      "name_tg": "طبیعت",
+      "woerter": [
+        "дарё",
+        "кӯҳ",
+        "гул",
+        "баҳор",
+        "навбаҳор",
+        "осмон",
+        "офтоб",
+        "моҳ",
+        "ситора"
+      ],
+      "herkunft": "Beispielfeld (frühere Themenliste), frei veränderbar"
+    },
+    "Heimat": {
+      "name_en": "Homeland",
+      "name_tg": "وطن",
+      "woerter": [
+        "ватан",
+        "тоҷикистон",
+        "чашма",
+        "диёр",
+        "марзу бум",
+        "кишвар"
+      ],
+      "herkunft": "Beispielfeld (frühere Themenliste), frei veränderbar"
+    },
+    "Religion": {
+      "name_en": "Religion",
+      "name_tg": "دین",
+      "woerter": [
+        "худо",
+        "ҷаннат",
+        "ибодат",
+        "намоз",
+        "масҷид",
+        "аллоҳ",
+        "паёмбар"
+      ],
+      "herkunft": "Beispielfeld (frühere Themenliste), frei veränderbar"
+    },
+    "Mystik": {
+      "name_en": "Mysticism",
+      "name_tg": "تصوف",
+      "woerter": [
+        "тариқат",
+        "мақом",
+        "ҳақиқат",
+        "маърифат",
+        "ваҳдат",
+        "фано"
+      ],
+      "herkunft": "Beispielfeld (frühere Themenliste), frei veränderbar"
+    },
+    "Philosophie": {
+      "name_en": "Philosophy",
+      "name_tg": "فلسفه",
+      "woerter": [
+        "ҳикмат",
+        "дониш",
+        "хирад",
+        "ақл",
+        "маънӣ",
+        "ҷаҳон",
+        "ҳастӣ"
+      ],
+      "herkunft": "Beispielfeld (frühere Themenliste), frei veränderbar"
+    },
+    "Klang und Stille": {
+      "name_en": "Sound and silence",
+      "woerter": [
+        "садо",
+        "овоз",
+        "сукут"
+      ],
+      "herkunft": "Stille Stürme (ANOR 28), Kap. 5"
+    },
+    "Nacht": {
+      "name_en": "Night",
+      "woerter": [
+        "шаб"
+      ],
+      "herkunft": "Stille Stürme (ANOR 28), Kap. 5"
+    },
+    "Unbehagen": {
+      "name_en": "Unease",
+      "woerter": [
+        "ғам",
+        "андӯҳ",
+        "танҳо"
+      ],
+      "herkunft": "Stille Stürme (ANOR 28), Kap. 5"
+    },
+    "Jemand": {
+      "name_en": "Someone",
+      "woerter": [
+        "касе"
+      ],
+      "herkunft": "Stille Stürme (ANOR 28), Kap. 5"
+    }
+  }
+}

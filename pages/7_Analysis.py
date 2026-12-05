@@ -7,7 +7,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import pandas as pd
+import difflib
+
 import streamlit as st
+
+import wortfelder as wf
 
 from corpus_core import Corpus
 from corpus_analysis import (MIN_GROUP_N, align_by_title, attestation_report,
@@ -23,8 +27,8 @@ if not corpus.data["poems"]:
             "scripts/migrate_corpus.py.")
     st.stop()
 
-tab_profile, tab_compare, tab_time, tab_witness = st.tabs(
-    ["Profiles", "Compare", "Over time", "Witnesses"])
+tab_profile, tab_compare, tab_time, tab_witness, tab_fields, tab_versions = st.tabs(
+    ["Profiles", "Compare", "Over time", "Witnesses", "Word fields", "Versions"])
 
 with tab_profile:
     by = st.selectbox("Group by", ["work", "author", "source_type", "period",
@@ -119,3 +123,106 @@ with tab_witness:
             st.dataframe(pd.DataFrame([
                 {"Poem": r["title"], "Sources": ", ".join(r["works"])} for r in report
             ]), width="stretch", hide_index=True)
+
+
+# --- Word fields -------------------------------------------------------------
+with tab_fields:
+    st.markdown(
+        "A **word field** is a named list of words. wazan counts the base form and its "
+        "inflected forms (plural, iżofa, possessive, case and copula endings) in the poem "
+        "text, without title or dedication. The enclitic *-u/-vu* ('and') does not count. "
+        "No theme is assigned: you see the hits, nothing else. "
+        "A free word search is a field with one word.")
+    felder = wf.laden()
+    namen = list(felder)
+    c1, c2 = st.columns([2, 3])
+    with c1:
+        wahl = st.multiselect("Fields", namen, default=namen[:3], key="wf_pick")
+        suche = st.text_input("Free search (words separated by commas)", key="wf_search")
+        with st.expander("Edit or add a field"):
+            alt = st.selectbox("Field", ["(new field)"] + namen, key="wf_edit")
+            name = st.text_input("Name", "" if alt == "(new field)" else alt, key="wf_name")
+            woerter = st.text_area("Words, one per line or comma-separated",
+                                   "" if alt == "(new field)" else "\n".join(felder[alt]),
+                                   key="wf_words")
+            if st.button("Save field", key="wf_save") and name.strip():
+                neu = dict(felder)
+                if alt != "(new field)" and alt != name:
+                    neu.pop(alt, None)
+                neu[name.strip()] = [w for w in woerter.replace(",", "\n").splitlines() if w.strip()]
+                wf.speichern(neu)
+                st.success(f"Saved: {name}")
+                st.rerun()
+    aktiv = {n: felder[n] for n in wahl}
+    if suche.strip():
+        aktiv["Search: " + suche.strip()] = [w.strip() for w in suche.split(",") if w.strip()]
+    with c2:
+        by = st.selectbox("Count by", ["work", "author", "year"], key="wf_by")
+    if aktiv:
+        W, A = corpus.data["works"], corpus.data["authors"]
+        def gruppe(p):
+            w = W.get(p["work_id"], {})
+            if by == "work":
+                return w.get("title", "?")
+            if by == "author":
+                return A.get(p["author_id"], {}).get("name", "?")
+            return w.get("composition_year") or w.get("publication_year") or "?"
+        z = wf.korpus_zaehlung(corpus.data["poems"], aktiv, gruppe)
+        n_poems = {}
+        for p in corpus.data["poems"]:
+            n_poems[gruppe(p)] = n_poems.get(gruppe(p), 0) + 1
+        rows = []
+        for g in sorted(z, key=str):
+            row = {by.capitalize(): g, "Poems": n_poems[g]}
+            for f in aktiv:
+                row[f"{f} (hits)"] = z[g][f]["gesamt"]
+                row[f"{f} (poems)"] = z[g][f]["gedichte"]
+            rows.append(row)
+        df = pd.DataFrame(rows)
+        st.dataframe(df, width="stretch", hide_index=True)
+        if by == "year" and len(df) > 1:
+            st.line_chart(df.set_index("Year")[[f"{f} (hits)" for f in aktiv]])
+        st.caption("Hits = occurrences; poems = poems with at least one hit. "
+                   "Compare groups of different size with care.")
+        with st.expander("Show every hit (verse by verse)"):
+            for p in corpus.data["poems"]:
+                for f, r in wf.treffer(p["text"], aktiv).items():
+                    for nr, vers, formen in r["verse"]:
+                        st.markdown(f"**{p['title']}** ({W.get(p['work_id'], {}).get('title', '')}), "
+                                    f"v. {nr} · *{f}*: {vers} — `{', '.join(formen)}`")
+
+# --- Versions ----------------------------------------------------------------
+with tab_versions:
+    st.markdown(
+        "Poems that appear in two works in changed form are linked as **versions**. "
+        "They stay two poems. The relation is set by reading (scripts/fassungen.py), "
+        "not guessed; the share of matching words is only documented.")
+    LABEL = {"ueberarbeitung": "revision", "starke_ueberarbeitung": "heavy revision",
+             "neufassung": "new version"}
+    by_id = {p["id"]: p for p in corpus.data["poems"]}
+    W = corpus.data["works"]
+    gesehen, paare = set(), []
+    for p in corpus.data["poems"]:
+        for v in p.get("fassungen") or []:
+            key = tuple(sorted((p["id"], v["poem_id"])))
+            if key not in gesehen and v["poem_id"] in by_id:
+                gesehen.add(key)
+                paare.append((p, by_id[v["poem_id"]], v))
+    if not paare:
+        st.info("No linked versions yet.")
+    else:
+        st.dataframe(pd.DataFrame([{
+            "Poem": a["title"], "Work A": W[a["work_id"]]["title"], "Work B": W[b["work_id"]]["title"],
+            "Relation": LABEL.get(v["beziehung"], v["beziehung"]),
+            "Matching words": f"{v['wortuebereinstimmung']:.0%}",
+            "Lines A/B": f"{len(a['text'].splitlines())}/{len(b['text'].splitlines())}",
+        } for a, b, v in paare]), width="stretch", hide_index=True)
+        wahl = st.selectbox("Compare line by line", [a["title"] for a, _, _ in paare], key="ver_pick")
+        a, b, v = next(x for x in paare if x[0]["title"] == wahl)
+        la = [z for z in a["text"].splitlines() if z.strip()]
+        lb = [z for z in b["text"].splitlines() if z.strip()]
+        html = difflib.HtmlDiff(wrapcolumn=60).make_table(
+            la, lb, W[a["work_id"]]["title"], W[b["work_id"]]["title"])
+        st.markdown(html, unsafe_allow_html=True)
+        st.caption("Highlighted: changed, added or removed lines. Texts are shown "
+                   "locally only and are never exported.")

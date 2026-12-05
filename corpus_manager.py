@@ -408,21 +408,6 @@ git push origin contributions-{datetime.now().strftime('%Y%m%d')}
         except AttributeError:
             pass
             
-        # Theme tags
-        try:
-            for theme, count in analysis.content.theme_distribution.items():
-                if count > 0:
-                    tags.append(f"theme:{theme.lower()}")
-        except AttributeError:
-            pass
-                
-        # Register tag
-        try:
-            register = analysis.content.stylistic_register
-            if register:
-                tags.append(f"register:{register}")
-        except AttributeError:
-            pass
         
         # Free verse tag
         try:

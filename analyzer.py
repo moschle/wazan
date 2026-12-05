@@ -346,17 +346,6 @@ class AnalysisConfig:
     medium_confidence_threshold: float = 0.70
     low_confidence_threshold: float = 0.50
 
-    # Extended theme taxonomy
-    themes: Dict[str, List[str]] = field(default_factory=lambda: {
-        "Love": ["муҳаббат", "ишқ", "дил", "маҳбуб", "ёр", "дилбар", "ошиқ", "маъшуқ", "ҷонон", "нигор"],
-        "Nature": ["дарё", "кӯҳ", "гул", "баҳор", "навбаҳор", "осмон", "офтоб", "моҳ", "ситора", "боғ", "чаман", "сарв"],
-        "Homeland": ["ватан", "тоҷикистон", "чашма", "диёр", "марзу бум", "кишвар", "миллат", "халқ"],
-        "Religion": ["худо", "ҷаннат", "ибодат", "намоз", "масҷид", "аллоҳ", "паёмбар", "қуръон"],
-        "Mysticism": ["тариқат", "мақом", "ҳақиқат", "маърифат", "ваҳдат", "фано", "суфӣ", "дарвеш"],
-        "Philosophy": ["ҳикмат", "дониш", "хирад", "ақл", "маънӣ", "ҷаҳон", "ҳастӣ", "фано", "бақо"],
-        "Time": ["замон", "рӯзгор", "умр", "ҳаёт", "марг", "фардо", "дирӯз", "имрӯз"],
-        "Unity": ["ваҳдат", "ҳамбастагӣ", "иттиҳод", "якдилӣ", "ҳамдилӣ"]
-    })
 
 
 @dataclass
@@ -531,10 +520,7 @@ class ContentAnalysis:
     word_frequencies: List[Tuple[str, int]]
     neologisms: List[str]
     archaisms: List[str]
-    theme_distribution: Dict[str, int]
-    primary_theme: str
     lexical_diversity: float                    # Type-token ratio
-    stylistic_register: str                     # formal, informal, archaic, etc.
     total_words: int
     unique_words: int
     persian_arabic_ratio: float                 # Ratio of Persian/Arabic loanwords
@@ -4140,37 +4126,19 @@ class ContentAnalyzer:
         neologisms = self._find_neologisms(words)
         archaisms = self._find_archaisms(words)
         
-        # Analyze themes
-        theme_distribution = self._analyze_themes(words)
-        
         # Calculate lexical diversity using MTLD (McCarthy & Jarvis 2010)
         total_words = len(words)
         unique_words = len(set(words))
         lexical_diversity = self._calculate_mtld(words)
         
-        # Determine stylistic register
-        stylistic_register = self._determine_register(words, archaisms, neologisms)
-        
         # Persian/Arabic ratio
         persian_arabic_ratio = self._calculate_persian_arabic_ratio(words)
-        
-        # Primary theme
-        # Only report a primary theme when at least one theme keyword was
-        # actually found; otherwise "Love" (the first dict key) was returned
-        # for every poem with zero theme hits.
-        if theme_distribution and max(theme_distribution.values()) > 0:
-            primary_theme = max(theme_distribution.items(), key=lambda x: x[1])[0]
-        else:
-            primary_theme = "Undetermined"
         
         return ContentAnalysis(
             word_frequencies=word_freq.most_common(20),
             neologisms=neologisms[:self.config.max_neologisms],
             archaisms=list(archaisms),
-            theme_distribution=theme_distribution,
-            primary_theme=primary_theme,
             lexical_diversity=round(lexical_diversity, 3),
-            stylistic_register=stylistic_register,
             total_words=total_words,
             unique_words=unique_words,
             persian_arabic_ratio=persian_arabic_ratio
@@ -4229,36 +4197,6 @@ class ContentAnalyzer:
     def _find_archaisms(self, words: List[str]) -> Set[str]:
         """Find archaic words"""
         return set(word for word in words if word in self.archaisms)
-
-    def _analyze_themes(self, words: List[str]) -> Dict[str, int]:
-        """Analyze thematic distribution"""
-        theme_counts = {}
-        
-        for theme, keywords in self.config.themes.items():
-            count = sum(1 for word in words if word in keywords)
-            theme_counts[theme] = count
-        
-        return theme_counts
-
-    def _determine_register(self, words: List[str], archaisms: Set[str],
-                           neologisms: List[str]) -> str:
-        """Determine stylistic register"""
-        total_words = len(words)
-        
-        if not total_words:
-            return "unknown"
-        
-        archaic_ratio = len(archaisms) / total_words
-        neologism_ratio = len(neologisms) / total_words
-        
-        if archaic_ratio > 0.05:
-            return "classical"
-        elif neologism_ratio > 0.05:
-            return "modern"
-        elif archaic_ratio > 0.02 and neologism_ratio < 0.02:
-            return "neo-classical"
-        else:
-            return "contemporary"
 
     def _calculate_persian_arabic_ratio(self, words: List[str]) -> float:
         """Calculate ratio of Persian/Arabic loanwords"""

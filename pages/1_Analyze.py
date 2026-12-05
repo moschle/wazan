@@ -339,10 +339,6 @@ def display_enhanced_results(analysis: "ComprehensiveAnalysis", poem_num: int, p
             word_str = ", ".join([f"{w} ({c})" for w, c in top_words])
             st.write(word_str)
         
-        # Themes
-        if hasattr(content, 'themes') and content.themes:
-            st.write(f"Themes: {', '.join(content.themes[:5])}")
-        
         # Quality metrics
         if hasattr(analysis, 'quality_metrics') and analysis.quality_metrics:
             qm = analysis.quality_metrics

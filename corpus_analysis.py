@@ -148,7 +148,6 @@ def profile_groups(corpus: Corpus, by: str = "work") -> Dict[str, Dict]:
             "meter_status": dict(Counter(f.get("meter_status") for f in feats)),
             "meters": dict(Counter(f.get("meter") for f in feats
                                    if f.get("meter") and f["meter"] != "unknown")),
-            "themes": dict(Counter(t for f in feats for t in (f.get("themes") or {}))),
             "radif_share": round(sum(1 for f in feats if f.get("has_radif")) / len(feats), 3),
             "numeric": {k: describe([f.get(k) for f in feats]) for k in NUMERIC_FEATURES},
         }
