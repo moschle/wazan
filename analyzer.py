@@ -541,6 +541,7 @@ class EnhancedStructuralAnalysis(StructuralAnalysis):
     modern_metrics: Optional[ModernVerseMetrics] = None
     is_free_verse: bool = False
     modern_features: Dict[str, float] = field(default_factory=dict)
+    meter_share: float = 0.0  # share of lines in the identified basic measure (0 without metre)
 
 @dataclass
 class ComprehensiveAnalysis:
@@ -4172,6 +4173,9 @@ class EnhancedTajikPoemAnalyzer:
             modern_metrics,
             is_free_verse
         )
+        enhanced_structural.meter_share = (
+            round(getattr(self.structural_analyzer, "_meter_anteil", 0.0), 3)
+            if structural.aruz_analysis.identified_meter not in ("unknown", "", None) else 0.0)
 
         # Create enhanced analysis
         analysis = ComprehensiveAnalysis(
@@ -4268,22 +4272,18 @@ class EnhancedTajikPoemAnalyzer:
         """Enhanced quality validation"""
         warnings = []
         recommendations = []
-        quality_score = 1.0
 
         if analysis.structural.meter_confidence == MeterConfidence.NONE:
             warnings.append("No reliable meter detected")
             recommendations.append("Manual prosodic verification recommended")
-            quality_score *= 0.7
 
         if analysis.structural.prosodic_consistency < 0.5:
             warnings.append("Low prosodic consistency")
             recommendations.append("Check for textual corruption or free verse intention")
-            quality_score *= 0.8
 
         if analysis.structural.lines < 2:
             warnings.append("Very short poem")
             recommendations.append("Statistical analysis not reliable for single lines")
-            quality_score *= 0.5
 
         # Free verse specific assessments
         free_verse_analysis = {}
@@ -4298,11 +4298,7 @@ class EnhancedTajikPoemAnalyzer:
                 "line_variation_score": modern_metrics.line_length_variation,
             }
 
-        reliability = "high" if quality_score > 0.8 else "medium" if quality_score > 0.6 else "low"
-
         result = {
-            'quality_score': round(quality_score, 2),
-            'reliability': reliability,
             'warnings': warnings,
             'recommendations': recommendations,
             'timestamp': datetime.now().isoformat()
@@ -4464,7 +4460,7 @@ class ExcelReporter:
                 analysis.structural.stanza_structure.value,
                 global_radif,
                 analysis.structural.avg_syllables,
-                validation.get("quality_score", "N/A")
+                "—"
             ]
 
             for col_num, value in enumerate(values, 1):
@@ -4543,8 +4539,8 @@ class ExcelReporter:
 
             values = [
                 result["poem_id"],
-                validation.get("quality_score", "N/A"),
-                validation.get("reliability", "N/A"),
+                "—",
+                "—",
                 "; ".join(validation.get("warnings", [])),
                 "; ".join(validation.get("recommendations", []))
             ]
@@ -4598,7 +4594,6 @@ def main():
             print(f"  Avg Syllables: {analysis.structural.avg_syllables}")
             print(f"  Prosodic Consistency: {analysis.structural.prosodic_consistency:.2f}")
             print(f"  Free Verse: {analysis.structural.is_free_verse}")
-            print(f"  Quality Score: {result['validation']['quality_score']}")
             print()
 
     except Exception as e:

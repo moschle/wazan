@@ -235,7 +235,7 @@ def display_classical_results(analysis, poem_num: int, poem_text: str):
         with col1:
             st.metric("Meter", structural.aruz_analysis.identified_meter.title())
         with col2:
-            st.metric("Confidence", structural.meter_confidence.value.title())
+            st.metric("Lines in metre", f"{getattr(structural, 'meter_share', 0):.0%}")
         with col3:
             st.metric("Lines", structural.lines)
         
@@ -273,7 +273,7 @@ def display_enhanced_results(analysis: "ComprehensiveAnalysis", poem_num: int, p
             else:
                 st.metric("Meter", structural.aruz_analysis.identified_meter.title())
         with col2:
-            st.metric("Confidence", structural.meter_confidence.value.title())
+            st.metric("Lines in metre", f"{getattr(structural, 'meter_share', 0):.0%}")
         with col3:
             st.metric("Lines", structural.lines)  # CORRECT COUNT
         with col4:
