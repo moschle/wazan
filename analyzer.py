@@ -531,21 +531,15 @@ class ModernVerseMetrics:
     """Metrics for modern/free verse poetry"""
     enjambement_count: int = 0
     enjambement_ratio: float = 0.0
-    semantic_density: float = 0.0  # Words per line
     line_length_variation: float = 0.0  # CV of syllables per line
-    visual_structure_score: float = 0.0
     caesura_distribution: List[int] = field(default_factory=list)
-    syntactic_parallelism: float = 0.0
     lexical_repetition_score: float = 0.0
-    breath_group_length: float = 0.0  # Average sentence length in words
-    pause_frequency: float = 0.0  # Punctuation per line
 
 @dataclass
 class EnhancedStructuralAnalysis(StructuralAnalysis):
     """Enhanced structural analysis with modern metrics"""
     modern_metrics: Optional[ModernVerseMetrics] = None
     is_free_verse: bool = False
-    free_verse_confidence: float = 0.0
     modern_features: Dict[str, float] = field(default_factory=dict)
 
 @dataclass
@@ -3354,9 +3348,6 @@ class ModernVerseAnalyzer:
         metrics.enjambement_count = self._count_enjambements(lines)
         metrics.enjambement_ratio = metrics.enjambement_count / max(len(lines) - 1, 1)
 
-        # Semantic density (words per line)
-        metrics.semantic_density = self._calculate_semantic_density(lines)
-
         # Line length variation
         if syllable_counts:
             metrics.line_length_variation = self._calculate_line_variation(syllable_counts)
@@ -3369,25 +3360,11 @@ class ModernVerseAnalyzer:
                     stdev = statistics.stdev(char_counts) if len(char_counts) > 1 else 0
                     metrics.line_length_variation = stdev / mean_val
 
-        # Prose-poetry score
-
-        # Visual structure
-        metrics.visual_structure_score = self._analyze_visual_structure(poem_content)
-
         # Caesura distribution
         metrics.caesura_distribution = self._analyze_caesura_distribution(lines)
 
-        # Syntactic parallelism
-        metrics.syntactic_parallelism = self._calculate_syntactic_parallelism(lines)
-
         # Lexical repetition
         metrics.lexical_repetition_score = self._calculate_lexical_repetition(lines)
-
-        # Breath group length
-        metrics.breath_group_length = self._analyze_breath_groups(poem_content)
-
-        # Pause frequency
-        metrics.pause_frequency = self._calculate_pause_frequency(lines)
 
         return metrics
 
@@ -3408,11 +3385,6 @@ class ModernVerseAnalyzer:
                 count += 1
 
         return count
-
-    def _calculate_semantic_density(self, lines: List[str]) -> float:
-        """Calculate semantic density (words per line)"""
-        word_counts = [len(re.findall(r'[\wӣӯ]+', line)) for line in lines]
-        return statistics.mean(word_counts) if word_counts else 0
 
     def _calculate_line_variation(self, syllable_counts: List[int]) -> float:
         """Calculate coefficient of variation of line lengths"""
@@ -3435,36 +3407,6 @@ class ModernVerseAnalyzer:
 
         return stdev / mean_val if mean_val != 0 else 0.0
 
-    def _analyze_visual_structure(self, poem_content: str) -> float:
-        """Analyze visual structure (indentations, blank lines)"""
-        lines = poem_content.split('\n')
-
-        if len(lines) < 2:
-            return 0
-
-        # Count indentations
-        indent_count = 0
-        for line in lines:
-            if line.startswith((' ', '\t')) and line.strip():
-                indent_count += 1
-
-        # Count blank line blocks
-        empty_line_blocks = 0
-        in_empty_block = False
-
-        for line in lines:
-            if not line.strip():
-                if not in_empty_block:
-                    empty_line_blocks += 1
-                    in_empty_block = True
-            else:
-                in_empty_block = False
-
-        visual_score = (indent_count / len(lines) * 0.5 +
-                       empty_line_blocks / len(lines) * 0.5)
-
-        return min(1.0, visual_score)
-
     def _analyze_caesura_distribution(self, lines: List[str]) -> List[int]:
         """Analyze caesura distribution"""
         caesura_positions = []
@@ -3474,34 +3416,6 @@ class ModernVerseAnalyzer:
                 caesura_positions.append(i)
 
         return caesura_positions
-
-    def _calculate_syntactic_parallelism(self, lines: List[str]) -> float:
-        """Calculate syntactic parallelism"""
-        if len(lines) < 2:
-            return 0
-
-        parallel_pairs = 0
-        total_pairs = 0
-
-        for i in range(len(lines) - 1):
-            line1 = lines[i].lower()
-            line2 = lines[i + 1].lower()
-
-            # Remove punctuation
-            line1 = re.sub(r'[^\wӣӯ\s]', '', line1)
-            line2 = re.sub(r'[^\wӣӯ\s]', '', line2)
-
-            # Count words
-            words1 = line1.split()
-            words2 = line2.split()
-
-            if len(words1) > 1 and len(words2) > 1:
-                # Check for similar word order (beginnings)
-                if words1[0] == words2[0]:
-                    parallel_pairs += 1
-                total_pairs += 1
-
-        return parallel_pairs / total_pairs if total_pairs > 0 else 0
 
     def _calculate_lexical_repetition(self, lines: List[str]) -> float:
         """Calculate lexical repetition"""
@@ -3522,61 +3436,6 @@ class ModernVerseAnalyzer:
         total_unique_words = len(word_counts)
 
         return repeated_words / total_unique_words if total_unique_words > 0 else 0
-
-    def _analyze_breath_groups(self, poem_content: str) -> float:
-        """Analyze breath groups (sentence lengths)"""
-        # Find sentence endings
-        sentences = re.split(r'[.!?;]+', poem_content)
-        sentences = [s.strip() for s in sentences if s.strip()]
-
-        if not sentences:
-            return 0
-
-        # Words per sentence
-        words_per_sentence = []
-        for sentence in sentences:
-            words = re.findall(r'[\wӣӯ]+', sentence)
-            if words:
-                words_per_sentence.append(len(words))
-
-        return statistics.mean(words_per_sentence) if words_per_sentence else 0
-
-    def _calculate_pause_frequency(self, lines: List[str]) -> float:
-        """Calculate pause frequency (punctuation per line)"""
-        if not lines:
-            return 0
-
-        punctuation_count = 0
-        for line in lines:
-            punctuation_count += sum(1 for char in line if char in self.punctuation)
-
-        return punctuation_count / len(lines)
-
-
-
-class FreeVerseClassifier:
-    """Classifier for free verse poetry"""
-
-    @staticmethod
-    def is_free_verse(structural_analysis, modern_metrics: ModernVerseMetrics) -> bool:
-        """Determine if a poem is free verse"""
-        criteria = {
-            'meter_confidence_low': structural_analysis.meter_confidence.value in ['low', 'none'],
-            'prosodic_inconsistency': structural_analysis.prosodic_consistency < 0.5,
-            'enjambement_high': modern_metrics.enjambement_ratio > 0.3,
-            'line_variation_high': modern_metrics.line_length_variation > 0.4
-        }
-
-        weights = {
-            'meter_confidence_low': 2.0,
-            'prosodic_inconsistency': 1.5,
-            'enjambement_high': 1.0,
-            'line_variation_high': 1.0
-        }
-
-        score = sum(weights[k] for k, v in criteria.items() if v)
-
-        return score >= 2.5  # Threshold
 
 
 # =============================================================================
@@ -4264,7 +4123,6 @@ class EnhancedTajikPoemAnalyzer:
         self.structural_analyzer = StructuralAnalyzer(self.config)
         self.content_analyzer = ContentAnalyzer(self.config)
         self.modern_analyzer = ModernVerseAnalyzer()
-        self.free_verse_classifier = FreeVerseClassifier()
         self.excel_reporter = ExcelReporter()
         self.enable_corpus = enable_corpus
 
@@ -4295,33 +4153,18 @@ class EnhancedTajikPoemAnalyzer:
             structural.syllables_per_line
         )
 
-        # Classify free verse
-        is_free_verse = self.free_verse_classifier.is_free_verse(
-            structural,
-            modern_metrics
-        )
-        # A securely identified metre (>= 40 % of lines, see _determine_overall_meter)
-        # outranks the free-verse classifier. Old behaviour: TPA_FREI_UEBERSCHREIBT=1.
-        # Nimaʾi poems (metrical lines of varying length) keep the free-verse label: the metre
-        # must cover >= 60 % of the lines to outrank the classifier.
-        if os.environ.get("TPA_FREI_UEBERSCHREIBT") != "1" and \
-                structural.aruz_analysis.identified_meter not in ("unknown", "", None):
-            # Nimaʾi: metrical lines of strongly varying length (after re-joining staircase
-            # lines) are free verse on a metrical base; the metre stays recorded.
+        # Free verse, by explicit rules (no weighted score). See pages/8_Method.py.
+        # With a metre (>= 40 % of lines in one basic measure): Nimaʾi = lines of strongly
+        # varying length (>= 20 % deviate > 30 % from the median vowel count, after re-joining
+        # staircase lines) and the measure covers < 75 % of the lines.
+        # Without a metre: free verse if >= 10 % of lines deviate, else detection failed.
+        # A reading check (data/validierung) overrides both, see corpus_core.apply_reading_check.
+        abw = self._laengen_abweichung(clean_content)
+        if structural.aruz_analysis.identified_meter not in ("unknown", "", None):
             anteil = getattr(self.structural_analyzer, "_meter_anteil", 1.0)
-            abw = self._laengen_abweichung(clean_content)
-            schwelle = float(os.environ.get("TPA_NIMAI_ABW", "0.2"))
-            sicher = float(os.environ.get("TPA_NIMAI_ANTEIL", "0.75"))
-            # Nimaʾi: wechselnde Zeilenlaengen, und das Mass deckt nicht fast alle Zeilen
-            is_free_verse = (abw >= schwelle and anteil < sicher) or (anteil < 0.6 and is_free_verse)
-        elif os.environ.get("TPA_FREI_UEBERSCHREIBT") != "1" and not is_free_verse and \
-                self._laengen_abweichung(clean_content) >= 0.3:
-            # kein Mass und stark wechselnde Zeilenlaengen: freier Vers
-            is_free_verse = True
-        elif os.environ.get("TPA_FREI_UEBERSCHREIBT") != "1" and is_free_verse and \
-                self._laengen_abweichung(clean_content) < 0.1:
-            # isometric lines without a detected metre: detection failure, not free verse
-            is_free_verse = False
+            is_free_verse = abw >= 0.2 and anteil < 0.75
+        else:
+            is_free_verse = abw >= 0.1
 
         # Enhance structural analysis
         enhanced_structural = self._enhance_structural_analysis(
@@ -4399,8 +4242,6 @@ class EnhancedTajikPoemAnalyzer:
         modern_features = {
             "enjambement_density": modern_metrics.enjambement_ratio,
             "line_variation": modern_metrics.line_length_variation,
-            "visual_complexity": modern_metrics.visual_structure_score,
-            "syntactic_parallelism": modern_metrics.syntactic_parallelism,
             "lexical_repetition": modern_metrics.lexical_repetition_score
         }
         
@@ -4419,23 +4260,8 @@ class EnhancedTajikPoemAnalyzer:
             meter_confidence=meter_confidence,
             modern_metrics=modern_metrics,
             is_free_verse=is_free_verse,
-            free_verse_confidence=self._calculate_free_verse_confidence(
-                structural, modern_metrics),
             modern_features=modern_features
         )
-
-    def _calculate_free_verse_confidence(self, structural: StructuralAnalysis,
-                                       modern_metrics: ModernVerseMetrics) -> float:
-        """Calculate confidence for free verse classification"""
-        indicators = [
-            (structural.prosodic_consistency < 0.4, 0.8),
-            (modern_metrics.enjambement_ratio > 0.3, 0.6),
-            (modern_metrics.line_length_variation > 0.5, 0.7),
-            (structural.meter_confidence.value in ['low', 'none'], 0.9)
-        ]
-        
-        confidence = sum(weight for condition, weight in indicators if condition)
-        return min(1.0, confidence / 2.5)  # Normalize
 
     def _enhance_quality_metrics(self, analysis: ComprehensiveAnalysis,
                                modern_metrics: ModernVerseMetrics) -> Dict[str, Any]:
@@ -4462,19 +4288,14 @@ class EnhancedTajikPoemAnalyzer:
         # Free verse specific assessments
         free_verse_analysis = {}
         if analysis.structural.is_free_verse:
-            free_verse_assessment = self._assess_free_verse_quality(
-                analysis.structural, modern_metrics)
-            
             # Remove conflicting warnings
             if "Low prosodic consistency" in warnings:
                 warnings.remove("Low prosodic consistency")
                 warnings.append("Free verse detected - prosodic analysis limited")
             
             free_verse_analysis = {
-                "confidence": analysis.structural.free_verse_confidence,
                 "enjambement_score": modern_metrics.enjambement_ratio,
                 "line_variation_score": modern_metrics.line_length_variation,
-                "assessment": free_verse_assessment
             }
 
         reliability = "high" if quality_score > 0.8 else "medium" if quality_score > 0.6 else "low"
@@ -4491,38 +4312,6 @@ class EnhancedTajikPoemAnalyzer:
             result['free_verse_analysis'] = free_verse_analysis
             
         return result
-
-    def _assess_free_verse_quality(self, structural: EnhancedStructuralAnalysis,
-                                 modern_metrics: ModernVerseMetrics) -> str:
-        """Assess quality of free verse"""
-        scores = []
-        
-        # Enjambement assessment
-        if 0.2 <= modern_metrics.enjambement_ratio <= 0.6:
-            scores.append(1.0)
-        else:
-            scores.append(0.5)
-            
-        # Line variation assessment
-        if 0.3 <= modern_metrics.line_length_variation <= 0.8:
-            scores.append(1.0)
-        else:
-            scores.append(0.5)
-            
-        # Visual structure
-        if modern_metrics.visual_structure_score > 0.2:
-            scores.append(0.8)
-            
-        avg_score = sum(scores) / len(scores) if scores else 0
-        
-        if avg_score > 0.8:
-            return "excellent_free_verse"
-        elif avg_score > 0.6:
-            return "good_free_verse"
-        elif avg_score > 0.4:
-            return "experimental_free_verse"
-        else:
-            return "irregular_free_verse"
 
     def analyze_text(self, text: str) -> List[Dict[str, Any]]:
         """Analyze text containing multiple poems"""
@@ -4809,8 +4598,6 @@ def main():
             print(f"  Avg Syllables: {analysis.structural.avg_syllables}")
             print(f"  Prosodic Consistency: {analysis.structural.prosodic_consistency:.2f}")
             print(f"  Free Verse: {analysis.structural.is_free_verse}")
-            if analysis.structural.is_free_verse:
-                print(f"  Free Verse Confidence: {analysis.structural.free_verse_confidence:.0%}")
             print(f"  Quality Score: {result['validation']['quality_score']}")
             print()
 

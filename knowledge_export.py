@@ -73,7 +73,7 @@ PRIVATE_POEM_FIELDS = {"text", "raw_text", "normalized_text", "lines", "body"}
 PUBLIC_ANALYSIS_KEYS = {
     "structural": {"syllables_per_line", "avg_syllables", "syllable_std_dev",
                    "prosodic_consistency", "stanza_structure", "rhyme_pattern",
-                   "is_free_verse", "free_verse_confidence", "meter_confidence"},
+                   "is_free_verse", "meter_confidence"},
     "quality_metrics": {"quality_score", "reliability", "free_verse_analysis"},
     # numbers only: no word lists from the content block
     "content": {"total_words", "unique_words", "lexical_diversity",
