@@ -3,6 +3,7 @@ app (data/validierung/skansion.jsonl), as in Tiryaki (2026): share of lines scan
 and share of correct syllables, for the development and the test share (poem hash e/f = test).
 'X' (free syllable) agrees with anything. The scansion is recomputed with the current code."""
 import json
+from pathlib import Path
 import logging
 import os
 import sys
@@ -23,14 +24,14 @@ def main():
         print("no lines scanned by hand yet (data/validierung/skansion.jsonl)")
         return
     soll = {}
-    for z in open(f, encoding="utf-8"):
+    for z in Path(f).read_text(encoding="utf-8").splitlines():
         if z.strip():
             d = json.loads(z)
             soll[d["vers_sha256"]] = d  # the latest reading of a line counts
     from analyzer import EnhancedTajikPoemAnalyzer, PoemPreprocessor
     from corpus_core import text_hash
     a = EnhancedTajikPoemAnalyzer(enable_corpus=False).structural_analyzer.aruz_analyzer
-    korpus = json.load(open(os.path.join(W, "tajik_corpus", "corpus", "corpus.json"), encoding="utf-8"))
+    korpus = json.loads(Path(os.path.join(W, "tajik_corpus", "corpus", "corpus.json")).read_text(encoding="utf-8"))
     texte = {p["text_sha256"]: p["text"] for p in korpus["poems"]}
     erg = {"dev": [0, 0, 0, 0], "test": [0, 0, 0, 0]}  # lines, lines correct, syllables, syllables correct
     for d in soll.values():

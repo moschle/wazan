@@ -209,17 +209,17 @@ class PoemPreprocessor:
             if pos == 0 and self.is_title_line(line, pos):
                 title = line
                 metadata_indices.add(orig_idx)
-                self.logger.debug(f"Detected title: '{line}'")
+                self.logger.debug("Detected title: %r", line)
                 
             elif self.is_dedication_line(line):
                 dedication = line
                 metadata_indices.add(orig_idx)
-                self.logger.debug(f"Detected dedication: '{line}'")
+                self.logger.debug("Detected dedication: %r", line)
                 
             elif self.is_epigraph_line(line):
                 epigraph = line
                 metadata_indices.add(orig_idx)
-                self.logger.debug(f"Detected epigraph: '{line}'")
+                self.logger.debug("Detected epigraph: %r", line)
                 
             elif pos > 0 and self.is_title_line(line, pos):
                 # Secondary title/subtitle
@@ -2230,7 +2230,7 @@ class AruzMeterAnalyzer:
             syllable_tuples = self.phonetics._syllabify(clean_line)
             
             if not syllable_tuples:
-                self.logger.warning(f"No syllables found in line: {line[:50]}...")
+                self.logger.warning("No syllables found in line: %r", line[:50])
                 return self._create_empty_analysis("No syllables found")
 
             # Determine syllable weights
@@ -2289,7 +2289,7 @@ class AruzMeterAnalyzer:
                 )
 
         except Exception as e:
-            self.logger.error(f"Meter analysis failed for line '{line[:50]}...': {e}", exc_info=True)
+            self.logger.error("Meter analysis failed for line %r: %s", line[:50], e, exc_info=True)
             return self._create_empty_analysis(f"Analysis error: {str(e)}")
 
     def _match_persian(self, syllable_tuples, weights):
@@ -2814,7 +2814,7 @@ class RhymeRadifAnalyzer:
                 phonetic = str(phonetic_result)
                 
         except Exception as e:
-            self.logger.warning(f"Phonetic analysis failed for '{last_word}': {e}")
+            self.logger.warning("Phonetic analysis failed for %r: %s", last_word, e)
             phonetic = last_word.lower()
         
         # Extract rawi (the key consonant of the rhyme - usually last consonant before final vowel)

@@ -49,7 +49,7 @@ def main():
     url = f"http://127.0.0.1:{port}"
     for _ in range(120):
         try:
-            urllib.request.urlopen(url, timeout=1)
+            urllib.request.urlopen(url, timeout=1)  # nosemgrep: fixed local address of the app's own server
             break
         except Exception:
             time.sleep(0.5)

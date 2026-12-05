@@ -5,6 +5,7 @@ ParsTranslit (Merchant & Tang 2026; ctranslate2 model ct2_fatg from
 github.com/merchantrayyan/ParsTranslit). Output: passage, metre (Ganjoor), Cyrillic hemistich.
 The transliteration has its own errors (normalised CER about 0.05); the set is no perfect gold standard."""
 import csv
+from pathlib import Path
 import random
 import re
 import sys
@@ -21,7 +22,7 @@ def zeichen(text):
 def main():
     quelle, modell, ziel = sys.argv[1:4]
     n = int(sys.argv[4]) if len(sys.argv) > 4 else 500
-    zeilen = list(csv.DictReader(open(quelle, encoding="utf-8")))
+    zeilen = list(csv.DictReader(Path(quelle).read_text(encoding="utf-8").splitlines()))
     # passages: runs of consecutive rows with the same metre (P3R keeps a poem's couplets together)
     laeufe, start = [], 0
     for i in range(1, len(zeilen) + 1):

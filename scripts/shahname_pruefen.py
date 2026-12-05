@@ -22,7 +22,7 @@ VOK = "аеиоуӯӣяюёэ"
 
 
 def zeilen(pfad):
-    d = json.load(open(pfad, encoding="utf-8"))
+    d = json.loads(Path(pfad).read_text(encoding="utf-8"))
     v = [re.sub(r'[!?"”“„*\d]+', "", z).strip() for c in d for z in c["tajik_verse"]]
     return [z for z in v if len(z.split()) >= 3]
 

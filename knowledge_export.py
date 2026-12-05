@@ -31,6 +31,7 @@ import hashlib
 import json
 import logging
 import sys
+import shutil
 import tarfile
 import unicodedata
 from datetime import datetime, date
@@ -304,7 +305,20 @@ def restore_snapshot(archive: Path, target: Path = ROOT) -> None:
                 raise RuntimeError(f"Unsafe path in archive: {member.name}")
             if Path(member.name).parts[0] not in ERLAUBT:
                 raise RuntimeError(f"Unexpected path in archive: {member.name}")
-        tar.extractall(ziel, filter="data") if sys.version_info >= (3, 12) else tar.extractall(ziel)
+        # extract member by member to the checked path (no links, no paths outside the target)
+        for member in tar.getmembers():
+            pfad = (ziel / member.name).resolve()
+            if not pfad.is_relative_to(ziel):
+                raise RuntimeError(f"Unsafe path in archive: {member.name}")
+            if member.isdir():
+                pfad.mkdir(parents=True, exist_ok=True)
+                continue
+            pfad.parent.mkdir(parents=True, exist_ok=True)
+            quelle = tar.extractfile(member)
+            if quelle is None:
+                raise RuntimeError(f"Unreadable entry in archive: {member.name}")
+            with quelle, open(pfad, "wb") as aus:
+                shutil.copyfileobj(quelle, aus)
     logger.info("Snapshot restored into %s", target)
 
 

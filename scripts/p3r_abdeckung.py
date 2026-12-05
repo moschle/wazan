@@ -4,6 +4,7 @@ persian_meters.METREN. Download: https://github.com/m-shahrestani/Prosody-Recogn
 (dataset/P3R.csv, git lfs). Prints the coverage and the most frequent metres that are missing."""
 import collections
 import csv
+from pathlib import Path
 import os
 import sys
 
@@ -41,7 +42,7 @@ def bekannt():
 
 
 if __name__ == "__main__":
-    n = collections.Counter(r["PROSODY"].strip() for r in csv.DictReader(open(sys.argv[1], encoding="utf-8")))
+    n = collections.Counter(r["PROSODY"].strip() for r in csv.DictReader(Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()))
     o, ges = bekannt(), sum(n.values())
     fehlt = [(c, p) for p, c in n.most_common() if not ((m := muster(p)) and m[:-1] in o)]
     print(f"{ges} couplets, {len(n)} metres, covered {100 * (1 - sum(c for c, _ in fehlt) / ges):.1f} %")

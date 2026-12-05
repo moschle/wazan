@@ -31,7 +31,7 @@ def familie_von(prosodie):
 def main():
     a = EnhancedTajikPoemAnalyzer(enable_corpus=False).structural_analyzer.aruz_analyzer
     abschn = collections.defaultdict(list)
-    for z in csv.DictReader(open(sys.argv[1], encoding="utf-8"), delimiter="\t"):
+    for z in csv.DictReader(Path(sys.argv[1]).read_text(encoding="utf-8").splitlines(), delimiter="\t"):
         abschn[z["abschnitt"]].append(z)
     zeile = collections.Counter()
     ab_ok = ab_n = 0

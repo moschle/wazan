@@ -8,4 +8,5 @@ k = []
 for b in sys.argv[3:]:
     a, e = (int(x) for x in b.split("-"))
     k += [{"s": p, "a": aktion} for p in range(a, e + 1)]
-subprocess.run([sys.executable, str(Path(__file__).parent / "korr.py"), ordner, "0", json.dumps(k, ensure_ascii=False)], check=True)
+subprocess.run([  # nosemgrep: own script, arguments as a list, no shell
+    sys.executable, str(Path(__file__).parent / "korr.py"), ordner, "0", json.dumps(k, ensure_ascii=False)], check=True)

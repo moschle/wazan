@@ -11,7 +11,7 @@ import streamlit as st
 
 import wortfelder as wf
 from ansichten.daten import korpus, tabelle
-from corpus_analysis import MIN_GROUP_N, compare_groups, group_poems, profile_groups
+from corpus_analysis import compare_groups, group_poems, profile_groups
 from corpus_core import Corpus
 from i18n import t
 
