@@ -111,3 +111,6 @@ data/ocr_farzona/
 tajik_corpus/corpus/*.json
 _archiv_*/
 data/extern/
+
+# Local maintenance scripts (stay on the maintainer's machine)
+scripts/werkstatt/
