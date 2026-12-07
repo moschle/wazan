@@ -54,10 +54,13 @@ def aktualisieren():
         tag = neuestes_release()
         if not tag:
             return  # offline, or no published release
-        # the published tag from origin replaces any local tag of the same name
-        if git("fetch", "--quiet", "--no-tags", "origin", f"+refs/tags/{tag}:refs/tags/{tag}").returncode:
+        # into a ref of its own: local tags stay as they are
+        if git("fetch", "--quiet", "--no-tags", "origin", "+main:refs/wazan/main",
+               f"+refs/tags/{tag}:refs/wazan/release", timeout=30).returncode:
             return
-        ziel = f"refs/tags/{tag}^{{commit}}"
+        ziel = "refs/wazan/release^{commit}"
+        if git("merge-base", "--is-ancestor", ziel, "refs/wazan/main").returncode:
+            return  # the release is not on main of origin
         if git("rev-parse", "HEAD").stdout == git("rev-parse", ziel).stdout:
             return  # up to date
         if git("merge-base", "--is-ancestor", "HEAD", ziel).returncode:
@@ -67,8 +70,9 @@ def aktualisieren():
             return
         if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
             return  # branch switched meanwhile
-        if git("merge", "--ff-only", "--no-overwrite-ignore", "--quiet", ziel, timeout=60).returncode:
-            print(f"wazan {tag} is available but was not applied: a local file is in the way.")
+        ergebnis = git("merge", "--ff-only", "--no-overwrite-ignore", "--quiet", ziel, timeout=60)
+        if ergebnis.returncode:
+            print(f"wazan {tag} is available but was not applied: {ergebnis.stderr.strip()}")
             return
         print(f"wazan updated to {tag}.")
     except (OSError, subprocess.SubprocessError):
@@ -87,8 +91,12 @@ def einrichten():
     if bereit and subprocess.run([str(PY), "-c", "import streamlit, webview, altair"],
                                  stderr=subprocess.DEVNULL).returncode == 0:
         return
-    subprocess.check_call([str(PY), "-m", "pip", "install", "-q", "--upgrade", "pip"])
-    subprocess.check_call([str(PY), "-m", "pip", "install", "-q", "-r", str(W / "requirements.txt")])
+    if subprocess.run([str(PY), "-m", "pip", "install", "-q", "-r", str(W / "requirements.txt")]).returncode:
+        if subprocess.run([str(PY), "-c", "import streamlit, webview, altair"],
+                          stderr=subprocess.DEVNULL).returncode:
+            raise SystemExit("wazan: the packages in requirements.txt could not be installed.")
+        print("wazan: packages could not be updated now (offline?); starting with the installed ones.")
+        return
     MARKE.write_text(stand)  # only after pip succeeded
 
 
@@ -99,7 +107,7 @@ def freier_port() -> int:
 
 
 def main():
-    if not os.environ.get("WAZAN_BEREIT"):
+    if not (os.environ.get("WAZAN_BEREIT") and Path(sys.prefix).resolve() == VENV.resolve()):
         aktualisieren()
         einrichten()
         os.environ["WAZAN_BEREIT"] = "1"

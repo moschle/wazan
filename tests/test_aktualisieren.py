@@ -1,4 +1,5 @@
 """The update on start: published release only, never past it, never over a local file."""
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -13,7 +14,7 @@ pytestmark = pytest.mark.skipif(shutil.which("git") is None, reason="git missing
 def sh(ordner, *args):
     subprocess.run(["git", "-C", str(ordner), *args], check=True, capture_output=True,
                    env={"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
-                        "GIT_COMMITTER_EMAIL": "t@t", "PATH": "/usr/bin:/bin:/usr/local/bin"})
+                        "GIT_COMMITTER_EMAIL": "t@t", "PATH": os.environ["PATH"]})
 
 
 @pytest.fixture
@@ -74,3 +75,18 @@ def test_ohne_release_keine_aenderung(repos, monkeypatch):
     monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "")
     wazan_app.aktualisieren()
     assert kopf(lokal) == vorher
+
+
+def test_lokaler_tag_bleibt(repos, monkeypatch):
+    up, lokal = repos
+    (up / "a.txt").write_text("2")
+    sh(up, "commit", "-qam", "2")
+    sh(up, "tag", "v2")
+    (lokal / "a.txt").write_text("geaendert")  # blocks the update
+    eigen = kopf(lokal)
+    sh(lokal, "tag", "v2")
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v2")
+    wazan_app.aktualisieren()
+    tag = subprocess.run(["git", "-C", str(lokal), "rev-parse", "v2^{commit}"], capture_output=True,
+                         text=True).stdout.strip()
+    assert tag == eigen and kopf(lokal) == eigen
