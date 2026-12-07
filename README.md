@@ -143,9 +143,9 @@ External data belong in `data/extern/`, which is git-ignored.
 | Version | DOI | Note |
 |---|---|---|
 | 2.1.2 (7 Dec 2026) | on Zenodo | current version: safer update on start |
-| 2.1.1 (7 Dec 2026) | on Zenodo | scripts sorted, update on start |
+| 2.1.1 (7 Dec 2026) | [10.5281/zenodo.24955428](https://doi.org/10.5281/zenodo.24955428) | scripts sorted, update on start |
 | 2.1.0 (5 Dec 2026) | [10.5281/zenodo.24865059](https://doi.org/10.5281/zenodo.24865059) | |
-| 1.2.0 | [10.5281/zenodo.22807228](https://doi.org/10.5281/zenodo.22807228) | the version cited in *Stille Stürme* (ANOR 28); stays available |
+| 1.2.0 (2 Nov 2026) | [10.5281/zenodo.23887774](https://doi.org/10.5281/zenodo.23887774) | the version cited in *Stille Stürme* (ANOR 28); stays available |
 
 Version 2 removed measures without a stated basis (literary scores, haiku and prose-poetry scores, theme and register detection, several free-verse indices, a quality score), replaced the weighted free-verse score by explicit rules, gave readings by hand precedence, and added word fields and versions of poems across works. Version 2.1 added the source of every classification, the validation, the review page, the external checks and the new interface. Details in the [release notes](https://github.com/moschle/wazan/releases).
 
