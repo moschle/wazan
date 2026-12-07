@@ -4,7 +4,7 @@ Automatik-Ergebnis, alle Verse (gekürzt). Bereits gelesene Texte werden übersp
 Texte nur lokal ausgeben, nie committen."""
 import json, sys, logging
 from pathlib import Path
-W = Path(__file__).resolve().parent.parent
+W = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(W)); logging.disable(logging.WARNING)
 from corpus_core import reading_labels
 from analyzer import PoemPreprocessor, EnhancedTajikPoemAnalyzer as E

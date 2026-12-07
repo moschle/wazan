@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-KORR = Path(__file__).resolve().parent.parent / "data" / "ocr_farzona" / "korrekturen.json"
+KORR = Path(__file__).resolve().parent.parent.parent / "data" / "ocr_farzona" / "korrekturen.json"
 
 
 def main():

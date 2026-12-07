@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from farzona_import import ALLE, SAMMELBAENDE  # noqa: E402
 
-OUT = Path(__file__).resolve().parent.parent / "data" / "ocr_farzona"
+OUT = Path(__file__).resolve().parent.parent.parent / "data" / "ocr_farzona"
 
 
 def main():

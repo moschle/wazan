@@ -2,12 +2,12 @@
 (Segmentierung: dilorom_segment.py; Ergebnis T 40, E 34, B 33 wie in der Handzaehlung).
 Gleiche Texte in mehreren Fassungen bleiben ein Datensatz mit mehreren Belegen (attestations)."""
 import os as _os
-WURZEL = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+WURZEL = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import json, sys, logging
 from dataclasses import asdict
 from pathlib import Path
 sys.path.insert(0, WURZEL)
-sys.path.insert(0, WURZEL + "/scripts")
+sys.path.insert(0, WURZEL + "/scripts/werkstatt")
 logging.disable(logging.WARNING)
 from analyzer import EnhancedTajikPoemAnalyzer
 from corpus_core import Corpus

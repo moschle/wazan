@@ -12,7 +12,7 @@ What it repairs, per poem:
     meter_status
 
 Usage:
-    python scripts/migrate_corpus.py [--master PATH] [--author NAME] [--dry-run]
+    python scripts/werkstatt/migrate_corpus.py [--master PATH] [--author NAME] [--dry-run]
 
 The old master.json is left untouched; the result is written to
 tajik_corpus/corpus/corpus.json.
@@ -24,7 +24,7 @@ import logging
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from corpus_core import Corpus, title_key  # noqa: E402
 

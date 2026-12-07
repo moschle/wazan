@@ -7,7 +7,7 @@ import logging
 import os
 import sys
 
-WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WURZEL = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, WURZEL)
 logging.disable(logging.WARNING)
 from analyzer import EnhancedTajikPoemAnalyzer as A, PoemPreprocessor

@@ -4,7 +4,7 @@ TPA_OHNE_PAARE). Teil 'test' = Prüfsumme beginnt mit e/f oder Gold-Stichprobe S
 import json, sys, logging
 from dataclasses import asdict
 from pathlib import Path
-W = Path(__file__).resolve().parent.parent
+W = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(W)); logging.disable(logging.WARNING)
 from corpus_core import reading_labels, extract_features
 from analyzer import EnhancedTajikPoemAnalyzer

@@ -14,7 +14,7 @@ Die Originaldateien in tajik_corpus/contributions/ bleiben unverändert.
 """
 import sys as _sys
 from pathlib import Path as _Path
-_sys.path.insert(0, str(_Path(__file__).parent.parent))
+_sys.path.insert(0, str(_Path(__file__).parent.parent.parent))
 
 import json
 import os
@@ -27,7 +27,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 # Pfade
-SCRIPT_DIR = Path(__file__).parent.parent
+SCRIPT_DIR = Path(__file__).parent.parent.parent
 CONTRIBUTIONS_LOCAL = SCRIPT_DIR / "tajik_corpus" / "contributions"
 CONTRIBUTIONS_PUBLIC = SCRIPT_DIR / "tajik_corpus" / "contributions_public"
 

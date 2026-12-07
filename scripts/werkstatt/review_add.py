@@ -2,7 +2,7 @@
 Label = Versmassfamilie (hazaj, ramal, rajaz, mujt, khafif, mudari, sari, ruba, munsarih, mutaqarib, kamil ...),
 'frei', 'ocr' (Text zu beschaedigt) oder '?'. Optional Unterform nach Doppelpunkt: hazaj:ashtar."""
 import os as _os
-WURZEL = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+WURZEL = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import json, sys, datetime
 R = WURZEL + "/data/validierung/review.jsonl"
 runde = int(sys.argv[1])

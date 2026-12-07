@@ -5,7 +5,7 @@ Volltexte bleiben lokal; oeffentlich wird nur knowledge_export.py features."""
 import json, sys, time, logging
 from dataclasses import asdict
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 logging.disable(logging.WARNING)
 from analyzer import EnhancedTajikPoemAnalyzer
 from corpus_core import Corpus
@@ -49,7 +49,7 @@ def main():
         i = args.index("--limit"); limit = int(args[i + 1]); del args[i:i + 2]
     vols = sorted(args or list(ALLE), key=rang)   # Erstdrucke zuerst, Sammelausgabe nach gleichem Jahr
     an = EnhancedTajikPoemAnalyzer(enable_corpus=False)
-    c = Corpus(Path(__file__).resolve().parent.parent / "tajik_corpus")
+    c = Corpus(Path(__file__).resolve().parent.parent.parent / "tajik_corpus")
     erst = json.load(open(DIR.parent / "dubletten.json", encoding="utf-8"))
     df = DIR.parent / "datierung.json"            # Zeitraum fuer nur in der Sammelausgabe belegte Gedichte
     dat = json.load(open(df, encoding="utf-8")) if df.exists() else {}

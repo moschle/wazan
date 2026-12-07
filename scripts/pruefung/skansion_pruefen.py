@@ -8,7 +8,7 @@ import logging
 import os
 import sys
 
-W = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, W)
 sys.path.insert(0, os.path.join(W, "ansichten"))
 logging.disable(logging.WARNING)

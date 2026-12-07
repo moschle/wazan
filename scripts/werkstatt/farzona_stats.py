@@ -3,7 +3,7 @@
 import json
 from collections import Counter
 from pathlib import Path
-d = json.load(open(Path(__file__).resolve().parent.parent / "tajik_corpus/corpus/corpus.json", encoding="utf-8"))
+d = json.load(open(Path(__file__).resolve().parent.parent.parent / "tajik_corpus/corpus/corpus.json", encoding="utf-8"))
 aid = next(a for a, v in d["authors"].items() if v["name"] == "Farzona")
 works = {w: v for w, v in d["works"].items() if v["author_id"] == aid}
 ps = [p for p in d["poems"] if p["author_id"] == aid]

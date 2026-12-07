@@ -6,12 +6,12 @@ Welche Texte Fassungen desselben Gedichts sind, entscheidet die Konkordanz von H
 („Stille Stürme“, Anhang B), keine automatische Ähnlichkeitssuche.
 
 Beziehungen:  ueberarbeitung | starke_ueberarbeitung | neufassung
-Aufruf:       python scripts/fassungen.py [--dry-run]
+Aufruf:       python scripts/werkstatt/fassungen.py [--dry-run]
 """
 import difflib, json, re, sys
 from pathlib import Path
 
-WURZEL = Path(__file__).resolve().parent.parent
+WURZEL = Path(__file__).resolve().parent.parent.parent
 KORPUS = WURZEL / "tajik_corpus" / "corpus" / "corpus.json"
 
 # Nach der Konkordanz in „Stille Stürme“, Anhang B (data/validierung/dilorom_handzaehlung.json):

@@ -3,7 +3,7 @@ feature export. Only derived data: first line, work, year, metre, status, source
 import json
 from pathlib import Path
 
-W = Path(__file__).resolve().parent.parent
+W = Path(__file__).resolve().parent.parent.parent
 d = json.loads((W / "tajik_corpus/exports/features_public.json").read_text(encoding="utf-8"))
 WK, AU = d["works"], d["authors"]
 gedichte = []

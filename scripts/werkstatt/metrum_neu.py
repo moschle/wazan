@@ -2,7 +2,7 @@
 analyzer.py neu berechnen; alle anderen Merkmale bleiben unveraendert. Ohne Argument: alle Autoren
 ausser Farzona (deren Import rechnet ohnehin neu)."""
 import os as _os
-WURZEL = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+WURZEL = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import json, sys, logging
 from dataclasses import asdict
 sys.path.insert(0, WURZEL)

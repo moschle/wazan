@@ -2,7 +2,7 @@
 (Index, Zeilenzahl, Laengenabweichung, erste drei Zeilen). Bereits reviewte IDs werden uebersprungen.
 Texte nur lokal ausgeben, nie committen."""
 import os as _os
-WURZEL = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+WURZEL = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import json, sys, os
 sys.path.insert(0, WURZEL)
 from analyzer import EnhancedTajikPoemAnalyzer as E

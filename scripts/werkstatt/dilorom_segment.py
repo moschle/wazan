@@ -3,7 +3,7 @@ Neues Gedicht: Zeile ganz in Grossbuchstaben (Titel) oder Trenner ***. Folgen zw
 aufeinander, ist der erste ein eigenes Gedicht nur, wenn dazwischen Text steht; Widmungen in Klammern
 oder mit Ба/Барои + Name bleiben beim Gedicht."""
 import os as _os
-WURZEL = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+WURZEL = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import re, sys, json
 D = WURZEL + "/data/"
 DATEIEN = {"T": "dilorom_soliboeva_tufonhoi_sokit.txt", "E": "dilorom_entwurf_bo_anore_khamhun.txt",

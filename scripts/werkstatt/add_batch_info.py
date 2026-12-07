@@ -18,7 +18,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 # Pfade
-SCRIPT_DIR = Path(__file__).parent
+SCRIPT_DIR = Path(__file__).resolve().parent.parent.parent
 CONTRIBUTIONS_DIR = SCRIPT_DIR / "tajik_corpus" / "contributions"
 
 # Batch-Mapping basierend auf Timestamps in den Dateinamen

@@ -1,6 +1,6 @@
 """review_eval.py [-v] -- aktuellen analyzer gegen alle Review- und Gold-Labels pruefen (Familienebene)."""
 import os as _os
-WURZEL = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+WURZEL = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import json, sys, logging, unicodedata
 from collections import Counter
 from dataclasses import asdict

@@ -7,14 +7,14 @@ Auf derselben Basis wird der neue Wert (Mittel aus Vorwaerts- und Rueckwaerts-MT
 alle anderen Analysefelder bleiben unberuehrt. Ohne Treffer gilt der Text.
 Geschrieben werden features.mtld und analysis.content.lexical_diversity.
 
-    python3 scripts/mtld_neu.py          # Probelauf
-    python3 scripts/mtld_neu.py --write  # corpus.json schreiben (Sicherung daneben)
+    python3 scripts/werkstatt/mtld_neu.py          # Probelauf
+    python3 scripts/werkstatt/mtld_neu.py --write  # corpus.json schreiben (Sicherung daneben)
 """
 import json, re, shutil, sys
 from datetime import date
 from pathlib import Path
 
-CORPUS = Path(__file__).resolve().parent.parent / "tajik_corpus" / "corpus" / "corpus.json"
+CORPUS = Path(__file__).resolve().parent.parent.parent / "tajik_corpus" / "corpus" / "corpus.json"
 T = 0.72
 
 

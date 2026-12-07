@@ -4,7 +4,7 @@ Jede Lesung bekommt über ihre Prüfsumme festen Anteil: 'test' (erstes Zeichen 
 wird für die Methodenentwicklung nicht angesehen) oder 'entwicklung'."""
 import json, sys, datetime
 from pathlib import Path
-W = Path(__file__).resolve().parent.parent
+W = Path(__file__).resolve().parent.parent.parent
 d = json.loads((W / "tajik_corpus/corpus/corpus.json").read_text(encoding="utf-8"))
 S = {p["id"]: p["text_sha256"] for p in d["poems"]}
 runde = int(sys.argv[1])

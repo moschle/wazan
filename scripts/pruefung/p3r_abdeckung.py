@@ -8,7 +8,7 @@ from pathlib import Path
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from persian_meters import METREN
 
 # afāʿīl as written in Ganjoor -> L long, S short
