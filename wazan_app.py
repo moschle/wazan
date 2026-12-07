@@ -6,8 +6,12 @@ Starts the local Streamlit server on a free port and shows it in a native window
 
 First start: creates .venv in the project folder and installs requirements.txt.
 Every start: if this is a Git checkout on the branch main without local changes to tracked
-files, it is brought up to the newest release first. WAZAN_KEIN_UPDATE=1 switches this off.
+files, it is brought up to the newest published release first (never over a local file);
+packages are reinstalled when requirements.txt changed. WAZAN_KEIN_UPDATE=1 switches the
+update off.
 """
+import hashlib
+import json
 import os
 import socket
 import subprocess
@@ -21,47 +25,71 @@ VENV = W / ".venv"
 PY = VENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
 
-def git(*args):
+RELEASES = "https://api.github.com/repos/moschle/wazan/releases/latest"
+MARKE = VENV / ".wazan-requirements"  # fingerprint of the last successful installation
+
+
+def git(*args, timeout: int = 10):
     return subprocess.run(["git", "-C", str(W), *args], capture_output=True, text=True,
-                          timeout=30, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+                          timeout=timeout, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
 
 
-def aktualisieren() -> bool:
-    """Update to the newest release tag. True if requirements.txt changed."""
+def neuestes_release() -> str:
+    """Tag of the newest published release (no prereleases) on GitHub, or ''."""
+    try:
+        anfrage = urllib.request.Request(RELEASES, headers={"Accept": "application/vnd.github+json"})
+        with urllib.request.urlopen(anfrage, timeout=5) as antwort:  # nosemgrep  (fixed https address)
+            return str(json.load(antwort).get("tag_name", ""))
+    except Exception:
+        return ""
+
+
+def aktualisieren():
+    """Fast-forward a clean checkout on main to the newest published release."""
     if os.environ.get("WAZAN_KEIN_UPDATE") or not (W / ".git").exists():
-        return False
+        return
     try:
         if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
-            return False
-        if git("fetch", "--quiet", "--tags", "origin", "main").returncode:
-            return False  # offline or no remote
-        neu = git("describe", "--tags", "--abbrev=0", "origin/main").stdout.strip()
-        alt = git("describe", "--tags", "--abbrev=0", "HEAD").stdout.strip()
-        if not neu or neu == alt or git("merge-base", "--is-ancestor", "HEAD", neu).returncode:
-            return False  # up to date, or local commits beyond the release
+            return
+        tag = neuestes_release()
+        if not tag:
+            return  # offline, or no published release
+        # the published tag from origin replaces any local tag of the same name
+        if git("fetch", "--quiet", "--no-tags", "origin", f"+refs/tags/{tag}:refs/tags/{tag}").returncode:
+            return
+        ziel = f"refs/tags/{tag}^{{commit}}"
+        if git("rev-parse", "HEAD").stdout == git("rev-parse", ziel).stdout:
+            return  # up to date
+        if git("merge-base", "--is-ancestor", "HEAD", ziel).returncode:
+            return  # local commits beyond the release: leave the checkout alone
         if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
-            print(f"wazan {neu} is available; not updated because tracked files were changed here.")
-            return False
-        req = (W / "requirements.txt").read_bytes()
-        if git("merge", "--ff-only", "--quiet", neu).returncode:
-            return False
-        print(f"wazan updated from {alt or 'an earlier version'} to {neu}.")
-        return (W / "requirements.txt").read_bytes() != req
+            print(f"wazan {tag} is available; not updated because tracked files were changed here.")
+            return
+        if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
+            return  # branch switched meanwhile
+        if git("merge", "--ff-only", "--no-overwrite-ignore", "--quiet", ziel, timeout=60).returncode:
+            print(f"wazan {tag} is available but was not applied: a local file is in the way.")
+            return
+        print(f"wazan updated to {tag}.")
     except (OSError, subprocess.SubprocessError):
-        return False
+        return
 
 
-def einrichten(neue_pakete: bool = False):
+def einrichten():
+    """Create .venv and install requirements.txt whenever it differs from the last successful installation."""
     if not PY.exists():
         subprocess.check_call([sys.executable, "-m", "venv", str(VENV)])
+    stand = hashlib.sha256((W / "requirements.txt").read_bytes()).hexdigest()
     try:
-        subprocess.check_call([str(PY), "-c", "import streamlit, webview, altair"],
-                              stderr=subprocess.DEVNULL)
-        if neue_pakete:
-            raise subprocess.CalledProcessError(1, "requirements.txt changed")
-    except subprocess.CalledProcessError:
-        subprocess.check_call([str(PY), "-m", "pip", "install", "-q", "--upgrade", "pip"])
-        subprocess.check_call([str(PY), "-m", "pip", "install", "-q", "-r", str(W / "requirements.txt")])
+        bereit = MARKE.read_text().strip() == stand
+    except OSError:
+        bereit = False
+    if bereit and subprocess.run([str(PY), "-c", "import streamlit, webview, altair"],
+                                 stderr=subprocess.DEVNULL).returncode == 0:
+        return
+    subprocess.check_call([str(PY), "-m", "pip", "install", "-q", "--upgrade", "pip"])
+    subprocess.check_call([str(PY), "-m", "pip", "install", "-q", "-r", str(W / "requirements.txt")])
+    MARKE.write_text(stand)  # only after pip succeeded
 
 
 def freier_port() -> int:
@@ -71,8 +99,10 @@ def freier_port() -> int:
 
 
 def main():
-    if Path(sys.prefix).resolve() != VENV.resolve():
-        einrichten(aktualisieren())
+    if not os.environ.get("WAZAN_BEREIT"):
+        aktualisieren()
+        einrichten()
+        os.environ["WAZAN_BEREIT"] = "1"
         os.execv(str(PY), [str(PY), __file__, *sys.argv[1:]])
     import webview
     port = freier_port()
