@@ -58,7 +58,9 @@ def aktualisieren():
         if git("fetch", "--quiet", "--no-tags", "origin", "+main:refs/wazan/main",
                f"+refs/tags/{tag}:refs/wazan/release", timeout=30).returncode:
             return
-        ziel = "refs/wazan/release^{commit}"
+        ziel = git("rev-parse", "--verify", "refs/wazan/release^{commit}").stdout.strip()
+        if not ziel:
+            return
         if git("merge-base", "--is-ancestor", ziel, "refs/wazan/main").returncode:
             return  # the release is not on main of origin
         if git("rev-parse", "HEAD").stdout == git("rev-parse", ziel).stdout:
@@ -91,13 +93,14 @@ def einrichten():
     if bereit and subprocess.run([str(PY), "-c", "import streamlit, webview, altair"],
                                  stderr=subprocess.DEVNULL).returncode == 0:
         return
-    if subprocess.run([str(PY), "-m", "pip", "install", "-q", "-r", str(W / "requirements.txt")]).returncode:
-        if subprocess.run([str(PY), "-c", "import streamlit, webview, altair"],
+    anforderungen = str(W / "requirements.txt")
+    if subprocess.run([str(PY), "-m", "pip", "install", "-q", "-r", anforderungen]).returncode:
+        # offline? go on only if everything in requirements.txt is already installed
+        if subprocess.run([str(PY), "-m", "pip", "install", "-q", "--no-index", "-r", anforderungen],
                           stderr=subprocess.DEVNULL).returncode:
             raise SystemExit("wazan: the packages in requirements.txt could not be installed.")
-        print("wazan: packages could not be updated now (offline?); starting with the installed ones.")
-        return
-    MARKE.write_text(stand)  # only after pip succeeded
+        print("wazan: package index not reachable; all required packages are already installed.")
+    MARKE.write_text(stand)  # only once every package is installed
 
 
 def freier_port() -> int:
