@@ -2,7 +2,7 @@
 
 **Metre and free verse in Tajik poetry**
 
-[![DOI 2.1.0](https://zenodo.org/badge/DOI/10.5281/zenodo.24865059.svg)](https://doi.org/10.5281/zenodo.24865059)
+[![DOI 2.1.2](https://zenodo.org/badge/DOI/10.5281/zenodo.24955910.svg)](https://doi.org/10.5281/zenodo.24955910)
 [![tests](https://github.com/moschle/wazan/actions/workflows/tests.yml/badge.svg)](https://github.com/moschle/wazan/actions/workflows/tests.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
 
@@ -142,7 +142,7 @@ External data belong in `data/extern/`, which is git-ignored.
 
 | Version | DOI | Note |
 |---|---|---|
-| 2.1.2 (7 Dec 2026) | on Zenodo | current version: safer update on start |
+| 2.1.2 (7 Dec 2026) | [10.5281/zenodo.24955910](https://doi.org/10.5281/zenodo.24955910) | current version: safer update on start |
 | 2.1.1 (7 Dec 2026) | on Zenodo | scripts sorted, update on start |
 | 2.1.0 (5 Dec 2026) | [10.5281/zenodo.24865059](https://doi.org/10.5281/zenodo.24865059) | |
 | 1.2.0 | [10.5281/zenodo.22807228](https://doi.org/10.5281/zenodo.22807228) | the version cited in *Stille Stürme* (ANOR 28); stays available |
@@ -151,7 +151,7 @@ Version 2 removed measures without a stated basis (literary scores, haiku and pr
 
 Please cite the version you used. Metadata are in [`CITATION.cff`](CITATION.cff); GitHub offers them as BibTeX or APA under “Cite this repository”.
 
-> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.1.0, 2026. https://doi.org/10.5281/zenodo.24865059
+> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.1.2, 2026. https://doi.org/10.5281/zenodo.24955910
 
 ## Contributing
 
