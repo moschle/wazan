@@ -35,11 +35,11 @@ Automatic scansion has been studied for stress-based verse in English and Spanis
 
 # Validation
 
-Agreement of the computed status (free vs. bound) with 182 poems counted by hand: 98.4 %; precision for free verse 100 %, recall 96.2 %. On a held-out sample of 36 Farzona poems, not used for tuning: 100 %. 896 further statuses rest on machine readings that no person has checked; their reliability is not established. Script: `scripts/validierung.py`.
+Agreement of the computed status (free vs. bound) with 182 poems counted by hand: 98.4 %; precision for free verse 100 %, recall 96.2 %. On a held-out sample of 36 Farzona poems, not used for tuning: 100 %. 896 further statuses rest on machine readings that no person has checked; their reliability is not established. Script: `scripts/pruefung/validierung.py`.
 
 # External checks
 
-Two collections with a known metre serve as further checks of the scansion. In 2,500 consecutive hemistichs of the Tajik Shahnameh (OCR of a Tajik edition, all in mutaqārib), 84.1 % of the hemistichs and all 125 sections of 20 hemistichs are recognised as mutaqārib (`scripts/shahname_pruefen.py`). 500 passages of P3R [@shahrestani2025], transliterated into Tajik Cyrillic with ParsTranslit [@merchant2026], give the right basic measure for 67.4 % of the hemistichs and 88.2 % of the passages (`scripts/p3r_kyrillisch.py`, `scripts/p3r_pruefen.py`); transliteration errors are included in these figures. Rules suggested by the syllable errors in the Shahnameh (word-final open а, э as long vowel, monosyllabic -ӣ) improved the syllables there but worsened the free-verse decision on the held-out sample and are kept off.
+Two collections with a known metre serve as further checks of the scansion. In 2,500 consecutive hemistichs of the Tajik Shahnameh (OCR of a Tajik edition, all in mutaqārib), 84.1 % of the hemistichs and all 125 sections of 20 hemistichs are recognised as mutaqārib (`scripts/pruefung/shahname_pruefen.py`). 500 passages of P3R [@shahrestani2025], transliterated into Tajik Cyrillic with ParsTranslit [@merchant2026], give the right basic measure for 67.4 % of the hemistichs and 88.2 % of the passages (`scripts/pruefung/p3r_kyrillisch.py`, `scripts/pruefung/p3r_pruefen.py`); transliteration errors are included in these figures. Rules suggested by the syllable errors in the Shahnameh (word-final open а, э as long vowel, monosyllabic -ӣ) improved the syllables there but worsened the free-verse decision on the held-out sample and are kept off.
 
 # Acknowledgements
 

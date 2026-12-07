@@ -91,7 +91,7 @@ def als_ls(muster: str) -> str:
 
 def skansion_formular(p: dict, zeilen: list, errechnet: list):
     """For experts: confirm or correct the scansion of every line; saved as reference lines
-    (data/validierung/skansion.jsonl) against which scripts/skansion_pruefen.py measures the method."""
+    (data/validierung/skansion.jsonl) against which scripts/pruefung/skansion_pruefen.py measures the method."""
     from corpus_core import add_scansion_reading
     with st.expander(t("scan_expert")):
         st.caption(t("scan_expert_txt"))

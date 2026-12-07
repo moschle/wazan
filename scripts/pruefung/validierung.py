@@ -10,7 +10,7 @@ Unclear labels ('?', 'ocr') are left out."""
 import json
 from pathlib import Path
 
-W = Path(__file__).resolve().parent.parent
+W = Path(__file__).resolve().parent.parent.parent
 V = W / "data" / "validierung"
 exp = json.loads((W / "tajik_corpus/exports/features_public.json").read_text(encoding="utf-8"))
 auto = {p["text_sha256"]: p["features"].get("meter_status_auto") for p in exp["poems"]}

@@ -38,7 +38,7 @@ cd wazan
 python3 wazan_app.py
 ```
 
-`wazan_app.py` sets up a virtual environment on first start and opens the app in its own window.
+`wazan_app.py` sets up a virtual environment on first start and opens the app in its own window. On every start it looks for a newer release and, if there is one, updates the checkout to it before the app opens (only on the branch `main` and only without local changes to tracked files; your corpus is never touched). Set `WAZAN_KEIN_UPDATE=1` to switch this off.
 
 | Other ways to run it | Command |
 |---|---|
@@ -97,7 +97,7 @@ External checks of the metre recognition, on collections whose metre is known:
 | Tajik Shahnameh (mutaqārib throughout), 2,500 consecutive hemistichs | 84.1 % of hemistichs and all 125 sections of 20 hemistichs recognised as mutaqārib |
 | P3R, 500 passages of classical Persian poetry, transliterated into Tajik Cyrillic with ParsTranslit (Merchant & Tang 2026) | right basic measure for 67.4 % of hemistichs and 88.2 % of passages; transliteration errors included |
 
-Limits: the 896 machine readings overlap with hand counts in two poems only, so their reliability is not established. A scansion line by line can be measured once specialists have scanned lines by hand in the app (`scripts/skansion_pruefen.py`). The boundary between free verse on a metrical basis and bound verse set in broken lines remains a matter of reading; the hand counts remain authoritative.
+Limits: the 896 machine readings overlap with hand counts in two poems only, so their reliability is not established. A scansion line by line can be measured once specialists have scanned lines by hand in the app (`scripts/pruefung/skansion_pruefen.py`). The boundary between free verse on a metrical basis and bound verse set in broken lines remains a matter of reading; the hand counts remain authoritative.
 
 ## Data policy
 
@@ -113,12 +113,12 @@ What others add does not appear automatically: shared readings and derived data 
 
 | Figure | Command | Needs |
 |---|---|---|
-| Agreement with the hand counts | `python scripts/validierung.py` | public files only |
-| Development vs. test share for a rule change | `python scripts/methode_pruefen.py out.json` | local corpus |
-| Coverage of the metre inventory | `python scripts/p3r_abdeckung.py P3R.csv` | [P3R](https://github.com/m-shahrestani/Prosody-Recognition-in-Persian-Poetry) |
-| Tajik Shahnameh | `python scripts/shahname_pruefen.py aligned_verse_and_chapters.json` | [Tajiki-Shahname](https://github.com/language-ml/Tajiki-Shahname) |
-| P3R in Tajik Cyrillic | `python scripts/p3r_kyrillisch.py P3R.csv ct2_fatg out.tsv` then `python scripts/p3r_pruefen.py out.tsv` | P3R, [ParsTranslit](https://github.com/merchantrayyan/ParsTranslit) model |
-| Scansion line by line | `python scripts/skansion_pruefen.py` | lines scanned by hand in the app |
+| Agreement with the hand counts | `python scripts/pruefung/validierung.py` | public files only |
+| Development vs. test share for a rule change | `python scripts/pruefung/methode_pruefen.py out.json` | local corpus |
+| Coverage of the metre inventory | `python scripts/pruefung/p3r_abdeckung.py P3R.csv` | [P3R](https://github.com/m-shahrestani/Prosody-Recognition-in-Persian-Poetry) |
+| Tajik Shahnameh | `python scripts/pruefung/shahname_pruefen.py aligned_verse_and_chapters.json` | [Tajiki-Shahname](https://github.com/language-ml/Tajiki-Shahname) |
+| P3R in Tajik Cyrillic | `python scripts/pruefung/p3r_kyrillisch.py P3R.csv ct2_fatg out.tsv` then `python scripts/pruefung/p3r_pruefen.py out.tsv` | P3R, [ParsTranslit](https://github.com/merchantrayyan/ParsTranslit) model |
+| Scansion line by line | `python scripts/pruefung/skansion_pruefen.py` | lines scanned by hand in the app |
 
 External data belong in `data/extern/`, which is git-ignored.
 
@@ -132,7 +132,8 @@ External data belong in `data/extern/`, which is git-ignored.
 | `app.py`, `ansichten/`, `i18n.py` | interface; `wazan_app.py` opens it in a window |
 | `knowledge_export.py` | public export, backup, restore |
 | `data/validierung/` | readings by hand and by machine (hashes only) |
-| `scripts/` | validation, external checks, import and OCR pipeline |
+| `scripts/pruefung/` | validation and external checks (see the table above) |
+| `scripts/ocr_tesseract.py` | local OCR for Tajik Cyrillic PDFs |
 | `docs/` | public page |
 | `tests/` | rules, export schema, app pages in three languages |
 | `paper.md`, `paper.bib` | draft of a software paper |
@@ -141,7 +142,8 @@ External data belong in `data/extern/`, which is git-ignored.
 
 | Version | DOI | Note |
 |---|---|---|
-| 2.1.0 (5 Dec 2026) | [10.5281/zenodo.24865059](https://doi.org/10.5281/zenodo.24865059) | current version |
+| 2.1.1 (7 Dec 2026) | on Zenodo | current version: scripts sorted, update on start |
+| 2.1.0 (5 Dec 2026) | [10.5281/zenodo.24865059](https://doi.org/10.5281/zenodo.24865059) | |
 | 1.2.0 | [10.5281/zenodo.22807228](https://doi.org/10.5281/zenodo.22807228) | the version cited in *Stille Stürme* (ANOR 28); stays available |
 
 Version 2 removed measures without a stated basis (literary scores, haiku and prose-poetry scores, theme and register detection, several free-verse indices, a quality score), replaced the weighted free-verse score by explicit rules, gave readings by hand precedence, and added word fields and versions of poems across works. Version 2.1 added the source of every classification, the validation, the review page, the external checks and the new interface. Details in the [release notes](https://github.com/moschle/wazan/releases).

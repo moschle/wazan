@@ -2352,7 +2352,7 @@ class AruzMeterAnalyzer:
                         sym.append("o")
             elif w == SyllableType.LIGHT:
                 # open i/u: short or long; word-final open а (тоза, ҳама) may be lengthened
-                # Rules from the Shahnameh check (scripts/shahname_pruefen.py), off by default:
+                # Rules from the Shahnameh check (scripts/pruefung/shahname_pruefen.py), off by default:
                 # TPA_VOKALREGELN=a / e / i. On 05.12.2026 they fixed syllables in the Shahnameh but
                 # made free/bound worse (test 144/155 instead of 147) and P3R passages 85.0 % vs 88.2 %.
                 frei = s is not None and not s.coda and (s.nucleus in ('и', 'у') or (

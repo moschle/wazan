@@ -20,8 +20,8 @@ sit below a wide gap; handle these in the splitting step, not by changing the OC
 
 Requirements: tesseract with the Tajik model (`tgk.traineddata`, e.g. `brew install tesseract
 tesseract-lang`), poppler (`pdftoppm`), Pillow. Splitting the page text into poems is a separate,
-book-specific step: see scripts/farzona_split.py for a worked example (table of contents as anchors,
-ornaments, running heads, footnotes, rubāʿī and ghazal rules, a corrections file from page review).
+book-specific step (table of contents as anchors, ornaments, running heads, footnotes, rubāʿī and
+ghazal rules, corrections from page review); the app's Start page splits plain text at separators.
 """
 import argparse, csv, os, shutil, subprocess, tempfile
 from concurrent.futures import ThreadPoolExecutor
