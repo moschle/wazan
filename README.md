@@ -38,7 +38,7 @@ cd wazan
 python3 wazan_app.py
 ```
 
-`wazan_app.py` sets up a virtual environment on first start and opens the app in its own window. On every start it looks for a newer release and, if there is one, updates the checkout to it before the app opens (only on the branch `main` and only without local changes to tracked files; your corpus is never touched). Set `WAZAN_KEIN_UPDATE=1` to switch this off.
+`wazan_app.py` sets up a virtual environment on first start and opens the app in its own window. On every start it looks for the newest published release and, if there is one, updates the checkout to it before the app opens (only on the branch `main`, only without local changes to tracked files, and never over a local file such as your corpus). Set `WAZAN_KEIN_UPDATE=1` to switch this off.
 
 | Other ways to run it | Command |
 |---|---|
@@ -142,7 +142,8 @@ External data belong in `data/extern/`, which is git-ignored.
 
 | Version | DOI | Note |
 |---|---|---|
-| 2.1.1 (7 Dec 2026) | on Zenodo | current version: scripts sorted, update on start |
+| 2.1.2 (7 Dec 2026) | on Zenodo | current version: safer update on start |
+| 2.1.1 (7 Dec 2026) | on Zenodo | scripts sorted, update on start |
 | 2.1.0 (5 Dec 2026) | [10.5281/zenodo.24865059](https://doi.org/10.5281/zenodo.24865059) | |
 | 1.2.0 | [10.5281/zenodo.22807228](https://doi.org/10.5281/zenodo.22807228) | the version cited in *Stille Stürme* (ANOR 28); stays available |
 

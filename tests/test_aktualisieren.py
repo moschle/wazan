@@ -1,0 +1,92 @@
+"""The update on start: published release only, never past it, never over a local file."""
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+import wazan_app
+
+pytestmark = pytest.mark.skipif(shutil.which("git") is None, reason="git missing")
+
+
+def sh(ordner, *args):
+    subprocess.run(["git", "-C", str(ordner), *args], check=True, capture_output=True,
+                   env={"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+                        "GIT_COMMITTER_EMAIL": "t@t", "PATH": os.environ["PATH"]})
+
+
+@pytest.fixture
+def repos(tmp_path, monkeypatch):
+    up = tmp_path / "up"
+    up.mkdir()
+    sh(up, "init", "-q", "-b", "main")
+    (up / ".gitignore").write_text("daten/\n")
+    (up / "a.txt").write_text("1")
+    sh(up, "add", ".")
+    sh(up, "commit", "-qm", "1")
+    sh(up, "tag", "v1")
+    sh(tmp_path, "clone", "-q", str(up), "lokal")
+    lokal = tmp_path / "lokal"
+    monkeypatch.setattr(wazan_app, "W", lokal)
+    monkeypatch.delenv("WAZAN_KEIN_UPDATE", raising=False)
+    return up, lokal
+
+
+def kopf(ordner):
+    return subprocess.run(["git", "-C", str(ordner), "rev-parse", "HEAD"], capture_output=True,
+                          text=True).stdout.strip()
+
+
+def test_springt_auf_veroeffentlichtes_release(repos, monkeypatch):
+    up, lokal = repos
+    (up / "a.txt").write_text("2")
+    sh(up, "commit", "-qam", "2")
+    sh(up, "tag", "v2")
+    v2 = kopf(up)
+    (up / "a.txt").write_text("3")
+    sh(up, "commit", "-qam", "3")
+    sh(up, "tag", "v3-test")  # not published
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v2")
+    wazan_app.aktualisieren()
+    assert kopf(lokal) == v2
+
+
+def test_ueberschreibt_keine_lokale_datei(repos, monkeypatch):
+    up, lokal = repos
+    (lokal / "daten").mkdir()
+    (lokal / "daten" / "korpus.json").write_text("lokal")
+    (up / "daten").mkdir()
+    (up / "daten" / "korpus.json").write_text("fremd")
+    sh(up, "add", "-f", "daten/korpus.json")
+    sh(up, "commit", "-qm", "2")
+    sh(up, "tag", "v2")
+    vorher = kopf(lokal)
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v2")
+    wazan_app.aktualisieren()
+    assert (lokal / "daten" / "korpus.json").read_text() == "lokal"
+    assert kopf(lokal) == vorher
+
+
+def test_ohne_release_keine_aenderung(repos, monkeypatch):
+    up, lokal = repos
+    vorher = kopf(lokal)
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "")
+    wazan_app.aktualisieren()
+    assert kopf(lokal) == vorher
+
+
+def test_lokaler_tag_bleibt(repos, monkeypatch):
+    up, lokal = repos
+    (up / "a.txt").write_text("2")
+    sh(up, "commit", "-qam", "2")
+    sh(up, "tag", "v2")
+    (lokal / "a.txt").write_text("geaendert")  # blocks the update
+    eigen = kopf(lokal)
+    sh(lokal, "tag", "v2")
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v2")
+    wazan_app.aktualisieren()
+    tag = subprocess.run(["git", "-C", str(lokal), "rev-parse", "v2^{commit}"], capture_output=True,
+                         text=True).stdout.strip()
+    assert tag == eigen and kopf(lokal) == eigen
