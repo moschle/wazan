@@ -96,10 +96,12 @@ def einrichten():
     anforderungen = str(W / "requirements.txt")
     if subprocess.run([str(PY), "-m", "pip", "install", "-q", "-r", anforderungen]).returncode:
         # offline? go on only if everything in requirements.txt is already installed
-        if subprocess.run([str(PY), "-m", "pip", "install", "-q", "--no-index", "-r", anforderungen],
-                          stderr=subprocess.DEVNULL).returncode:
-            raise SystemExit("wazan: the packages in requirements.txt could not be installed.")
-        print("wazan: package index not reachable; all required packages are already installed.")
+        vorhanden = subprocess.run([str(PY), "-m", "pip", "install", "-q", "--no-index", "-r", anforderungen],
+                                   stderr=subprocess.DEVNULL).returncode == 0
+        if not vorhanden or subprocess.run([str(PY), "-c", "import streamlit, webview, altair, openpyxl"],
+                                           stderr=subprocess.DEVNULL).returncode:
+            raise SystemExit("wazan: the packages in requirements.txt could not be installed (see above).")
+        print("wazan: packages could not be updated (see above); starting with the installed ones.")
     MARKE.write_text(stand)  # only once every package is installed
 
 
