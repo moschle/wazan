@@ -110,3 +110,12 @@ def test_beispiele():
         aus = subprocess.run([sys.executable, str(W / "examples" / "analyse.py"), str(W / "examples" / datei)],
                              capture_output=True, text=True, check=True).stdout
         assert f"meter_status    {status}" in aus
+
+
+def test_keine_fremde_skansion():
+    """A line without Persian weights must not keep the weights of the line before."""
+    a = AruzMeterAnalyzer()
+    a.analyze_meter("Бӯи ҷӯи Мӯлиён ояд ҳаме,")
+    assert a._letzte_symbole
+    a.analyze_meter("...")
+    assert a._letzte_symbole == []

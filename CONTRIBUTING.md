@@ -4,7 +4,7 @@ Issues and pull requests are welcome at https://github.com/moschle/wazan.
 
 ## Reporting a problem
 
-Open an [issue](https://github.com/moschle/wazan/issues). For a wrong classification, give the work, the first line of the poem and what you expected (free verse or which metre); do not paste the full text of a poem that is under copyright. For a crash, give the command, the operating system, the Python version and the error message.
+Open an [issue](https://github.com/moschle/wazan/issues). For a wrong classification, give the work, the poem's id or text hash (shown in the Library) and what you expected (free verse or which metre). Quote lines only if you may publish them; a short public-domain or self-written text that shows the same problem is even better. For a crash, give the command, the operating system, the Python version and the error message.
 
 ## Getting help
 

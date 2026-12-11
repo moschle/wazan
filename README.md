@@ -49,7 +49,7 @@ python3 wazan_app.py
 
 On Linux the window needs GTK or Qt (see the [pywebview documentation](https://pywebview.flowrl.com/guide/installation.html)); without them, use `streamlit run app.py`.
 
-**Without the app.** `python examples/analyse.py examples/rudaki.txt` prints the scansion of every line of a poem by Rūdakī and its metre; `examples/free_verse.txt` gives a free-verse poem. Any UTF-8 text file with one line of verse per line can be passed. The repository ships without poem texts, so these two files are also the quickest check that an installation works.
+**Without the app.** After `pip install -r requirements.txt` (or with `.venv/bin/python`, which `wazan_app.py` sets up on first start), `python examples/analyse.py examples/rudaki.txt` prints the scansion of every line of a poem by Rūdakī and its metre; `examples/free_verse.txt` gives a free-verse poem. Any UTF-8 text file with one line of verse per line can be passed. The repository ships without poem texts, so these two files are also the quickest check that an installation works.
 
 The interface is available in English, German and Tajik.
 
@@ -165,7 +165,7 @@ Issues and pull requests are welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md) a
 
 ## Licence
 
-Code: MIT ([`LICENSE`](LICENSE)). Derived data: CC BY 4.0 ([`LICENSE-DATA.md`](LICENSE-DATA.md)). Poem texts are not part of this repository.
+Code: MIT ([`LICENSE`](LICENSE)). Derived data: CC BY 4.0 ([`LICENSE-DATA.md`](LICENSE-DATA.md)). Poem texts are not part of this repository, apart from the two examples described there.
 
 ## Acknowledgements
 

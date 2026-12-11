@@ -2227,6 +2227,8 @@ class AruzMeterAnalyzer:
 
     def analyze_meter(self, line: str) -> AruzAnalysis:
         """Analyze a single line of poetry for ʿArūḍ meter using foot-based approach."""
+        # weights of this call only: a line without Persian weights must not show the previous line's
+        self._letzte_symbole, self._letzte_silben = [], []
         try:
             clean_line = self._clean_line(line)
             if not clean_line:
