@@ -1,4 +1,5 @@
-# Tajik Poetry Analyzer - Dockerfile
+# wazan in a container (with Tesseract for OCR). Build from the repository folder:
+#   docker build -f docker/Dockerfile .      or      docker/start.sh
 
 FROM python:3.11-slim
 
@@ -21,13 +22,12 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Application code
-COPY *.py ./
+# Application code: the package wazan (src/wazan/) and the Streamlit entry point app.py
+COPY app.py ./
+COPY src/ ./src/
 COPY data/ ./data/
-
-# Multi-page app structure
-COPY ansichten/ ./ansichten/
 COPY assets/ ./assets/
+COPY examples/ ./examples/
 COPY static/ ./static/
 COPY .streamlit/ ./.streamlit/
 
@@ -38,7 +38,7 @@ RUN mkdir -p /app/exports /app/uploads /app/tajik_corpus /app/tajik_poetry_libra
 EXPOSE 8501
 
 # Environment
-ENV PYTHONPATH=/app
+ENV PYTHONPATH=/app/src
 ENV PYTHONUNBUFFERED=1
 
 # Health check

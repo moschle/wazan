@@ -1,0 +1,30 @@
+# wazan in a container. Start from the repository folder with docker/start.sh,
+# or: docker compose -f docker/compose.yml up -d --build
+# Paths are relative to this folder (docker/).
+
+services:
+  tajik-analyzer:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: tajik-poetry-analyzer
+    ports:
+      - "8501:8501"
+    volumes:
+      # Persist data and exports
+      - ../data:/app/data
+      - ../exports:/app/exports
+      - ../uploads:/app/uploads
+      # Corpus data (persistent)
+      - ../tajik_corpus:/app/tajik_corpus
+      - ../tajik_poetry_library:/app/tajik_poetry_library
+    environment:
+      - PYTHONPATH=/app/src
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
