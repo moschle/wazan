@@ -11,13 +11,14 @@ license = { text = "MIT (code); derived data CC-BY-4.0" }
 authors = [{ name = "Moritz Schlenstedt" }]
 dynamic = ["version", "dependencies"]
 
-[tool.setuptools]
-py-modules = ["analyzer", "persian_meters", "corpus_core", "corpus_analysis", "wortfelder", "knowledge_export", "i18n", "poem_splitter", "pdf_handler", "ocr_processor", "wazan_app"]
-packages = ["ansichten"]
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.setuptools.dynamic]
-version = { attr = "corpus_core.__version__" }
+version = { attr = "wazan.corpus_core.__version__" }
 dependencies = { file = ["requirements.txt"] }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# src: the package wazan; the repository folder: wazan_app.py (start and update)
+pythonpath = ["src", "."]

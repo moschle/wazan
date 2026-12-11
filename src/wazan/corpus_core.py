@@ -43,6 +43,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from wazan import WURZEL
+
 __version__ = "2.2.0"
 
 
@@ -463,7 +465,7 @@ class Corpus:
 
 # ------------------------------------------------------------------ features
 
-VALIDIERUNG = Path(__file__).parent / "data" / "validierung"
+VALIDIERUNG = WURZEL / "data" / "validierung"
 UNKLAR = {"?", "ocr"}
 
 

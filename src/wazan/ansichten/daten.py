@@ -1,26 +1,23 @@
 """Shared, cached access to the local corpus for the views."""
-import sys
-from pathlib import Path
 
-W = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(W))
 
 import pandas as pd
 import streamlit as st
 
-from corpus_core import form_label
+from wazan import WURZEL as W
+from wazan.corpus_core import form_label
 
 
 @st.cache_data(show_spinner=False)
 def korpus() -> dict:
-    from corpus_core import Corpus, apply_reading_check
+    from wazan.corpus_core import Corpus, apply_reading_check
     d = Corpus(W / "tajik_corpus").data
     apply_reading_check(d)  # readings that arrived by git pull count at once
     return d
 
 
 def _sicherheit(f):
-    from corpus_core import certainty
+    from wazan.corpus_core import certainty
     return certainty(f)
 
 

@@ -1,18 +1,16 @@
 import json
 import logging
-import sys
 import tempfile
 from dataclasses import asdict
 from pathlib import Path
 
-W = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(W))
 logging.disable(logging.WARNING)
 
 import streamlit as st
 
-from ansichten.analyse import analysator, zeige
-from i18n import t
+from wazan import WURZEL as W
+from wazan.ansichten.analyse import analysator, zeige
+from wazan.i18n import t
 
 ARTEN = ["printed", "periodical", "samizdat", "manuscript", "online", "oral", "unknown"]
 
@@ -22,9 +20,9 @@ a_datei, a_text = st.tabs([t("tab_file"), t("tab_paste")])
 with a_datei:
     datei = st.file_uploader(t("file"), type=["txt", "pdf"], help=t("imp_txt"), label_visibility="collapsed")
     if datei is not None:
-        from poem_splitter import EnhancedPoemSplitter
+        from wazan.poem_splitter import EnhancedPoemSplitter
         if datei.name.lower().endswith(".pdf"):
-            from pdf_handler import read_file_with_pdf_support
+            from wazan.pdf_handler import read_file_with_pdf_support
             tmp = Path(tempfile.mkstemp(suffix=".pdf")[1])
             try:
                 tmp.write_bytes(datei.getvalue())
@@ -49,7 +47,7 @@ with a_datei:
         entwurf = c7.checkbox(t("draft"))
 
         if st.button(t("analyse_save"), disabled=not (autor.strip() and werk.strip() and gedichte)):
-            from corpus_core import Corpus, apply_reading_check
+            from wazan.corpus_core import Corpus, apply_reading_check
             c = Corpus(W / "tajik_corpus")
             fort = st.progress(0.0)
             ok, fehler = 0, []

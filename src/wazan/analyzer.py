@@ -1771,7 +1771,7 @@ class AruzMeterAnalyzer:
 
     def _match_persian(self, syllable_tuples, weights):
         """Symbols L/S/u/X per prosodic position (overlong = L+S) and best Persian metre (>= 0.85)."""
-        from persian_meters import bestes_metrum
+        from wazan.persian_meters import bestes_metrum
         long_v = self.phonology.long_vowels
         sym = []
         n = len(syllable_tuples)
@@ -1838,7 +1838,7 @@ class AruzMeterAnalyzer:
         name, acc = bestes_metrum(sym)
         self._letzte_symbole = list(sym)
 
-        from persian_meters import alle_metren
+        from wazan.persian_meters import alle_metren
         # with TPA_GESAMTWAHL=1 lines also give graded evidence below 85 % (poem-level choice)
         self._letzte_kandidaten = alle_metren(sym, 0.6 if os.environ.get("TPA_GESAMTWAHL") == "1" else 0.85)
         if name and acc >= 0.85:
@@ -3340,7 +3340,7 @@ class StructuralAnalyzer:
             # A poem has a metre only if at least 40 % of its lines carry the same metre with
             # >= 85 % pattern accuracy; single chance matches in free verse do not count.
             if os.environ.get("TPA_OHNE_GRUNDMASS") != "1":
-                from persian_meters import grundmass
+                from wazan.persian_meters import grundmass
                 zaehl, gewicht = Counter(), Counter()
                 alte_wahl = os.environ.get("TPA_GESAMTWAHL") != "1"  # tested 05.12.2026, not better: off
                 for m in meters:

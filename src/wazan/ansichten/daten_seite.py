@@ -1,14 +1,11 @@
-import sys
 import tempfile
 from pathlib import Path
 
-W = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(W))
 
 import streamlit as st
 
-from i18n import t
-from knowledge_export import export_public_features, export_snapshot, restore_snapshot
+from wazan.i18n import t
+from wazan.knowledge_export import export_public_features, export_snapshot, restore_snapshot
 
 st.title(t("nav_data"))
 c1, c2 = st.columns(2, gap="large")

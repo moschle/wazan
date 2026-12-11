@@ -5,10 +5,10 @@ from pathlib import Path
 import pytest
 
 W = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(W)); logging.disable(logging.WARNING)
-from analyzer import EnhancedTajikPoemAnalyzer, AruzMeterAnalyzer
-from corpus_core import extract_features, apply_reading_check
-from persian_meters import grundmass
+sys.path.insert(0, str(W / "src")); logging.disable(logging.WARNING)
+from wazan.analyzer import EnhancedTajikPoemAnalyzer, AruzMeterAnalyzer
+from wazan.corpus_core import extract_features, apply_reading_check
+from wazan.persian_meters import grundmass
 
 # Rūdakī (10th c., public domain), ramal musaddas maḥdhūf
 RUDAKI = """Бӯи ҷӯи Мӯлиён ояд ҳаме,
@@ -84,7 +84,7 @@ def test_lesung_hat_vorrang():
 
 
 def test_sicherheit_und_lesung(tmp_path):
-    from corpus_core import add_hand_reading, certainty, reading_records
+    from wazan.corpus_core import add_hand_reading, certainty, reading_records
     assert certainty({}) is None
     assert certainty({"line_deviation": 0.5, "meter_status": "detection_failed"}) == 0.0
     # metre found, all quantities far from the thresholds
@@ -97,7 +97,7 @@ def test_sicherheit_und_lesung(tmp_path):
 
 
 def test_lesung_unter_metrum():
-    from persian_meters import aufloesen
+    from wazan.persian_meters import aufloesen
     # open i/u (u) takes the value of the metre; an optional short (o) can drop out; last = free
     assert aufloesen("SLuuLLuLuuX", "SLLSLLSLLSL") == list("SLLSLLSLLSX")
     assert aufloesen(["L", "o", "S", "L"], "LSL") == ["L", "", "S", "X"]

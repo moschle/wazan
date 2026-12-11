@@ -27,7 +27,7 @@ def test_restore_sicher(tmp_path):
     """A snapshot is restored to the target; paths outside it are refused."""
     import io
     import tarfile
-    from knowledge_export import restore_snapshot
+    from wazan.knowledge_export import restore_snapshot
     gut, boese = tmp_path / "gut.tar.gz", tmp_path / "boese.tar.gz"
     for arc, name in ((gut, "data/wortfelder.json"), (boese, "../ausserhalb")):
         with tarfile.open(arc, "w:gz") as t:
@@ -45,8 +45,8 @@ def test_restore_sicher(tmp_path):
 
 def test_bereinigen_behaelt_herkunft():
     """Cleaning an old export keeps who computed the classifications and records who cleaned it."""
-    from knowledge_export import PUBLIC_SCHEMA_VERSION, clean_public
-    from corpus_core import software_version
+    from wazan.knowledge_export import PUBLIC_SCHEMA_VERSION, clean_public
+    from wazan.corpus_core import software_version
     alt = {"schema_version": "3.0.0", "metadata": {"software_version": "2.1.0 (3fccae9)"},
            "statistics": {"by_form": {"free_verse": 2, "no_fixed_form": 1, "rubai": 3}},
            "neologisms_by_work": {"W": {"x": 1}},
@@ -69,8 +69,8 @@ def test_bereinigen_behaelt_herkunft():
 
 def test_version_alter_gedichte_nicht_ueberschrieben(tmp_path):
     """Poems without a stamp next to stamped ones: the export says 'mixed', not the new version."""
-    from knowledge_export import export_public_features
-    from corpus_core import Corpus
+    from wazan.knowledge_export import export_public_features
+    from wazan.corpus_core import Corpus
     c = Corpus(tmp_path / "k")
     c.add_poem(title="a", text="Як мисраъ\nДу мисраъ", author="A", work_title="W")
     assert c.data["poems"][-1]["analysed_with"] is None  # no analysis, no credit

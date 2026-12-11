@@ -9,8 +9,7 @@ import os
 import sys
 
 W = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, W)
-sys.path.insert(0, os.path.join(W, "ansichten"))
+sys.path.insert(0, os.path.join(W, "src"))
 logging.disable(logging.WARNING)
 
 
@@ -28,8 +27,8 @@ def main():
         if z.strip():
             d = json.loads(z)
             soll[d["vers_sha256"]] = d  # the latest reading of a line counts
-    from analyzer import EnhancedTajikPoemAnalyzer, PoemPreprocessor
-    from corpus_core import text_hash
+    from wazan.analyzer import EnhancedTajikPoemAnalyzer, PoemPreprocessor
+    from wazan.corpus_core import text_hash
     a = EnhancedTajikPoemAnalyzer(enable_corpus=False).structural_analyzer.aruz_analyzer
     korpus = json.loads(Path(os.path.join(W, "tajik_corpus", "corpus", "corpus.json")).read_text(encoding="utf-8"))
     texte = {p["text_sha256"]: p["text"] for p in korpus["poems"]}

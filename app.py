@@ -1,10 +1,17 @@
-"""wazan. start: streamlit run app.py, or the wazan app."""
+"""wazan. start: streamlit run app.py, or the wazan app (python3 wazan_app.py)."""
 import os
+import sys
+from pathlib import Path
 
-import streamlit as st
+# The package lives in src/wazan/; this makes it importable without installing it.
+SRC = str(Path(__file__).resolve().parent / "src")
+if SRC not in sys.path:
+    sys.path.insert(0, SRC)
 
-from corpus_core import software_version
-from i18n import SPRACHEN, t
+import streamlit as st  # noqa: E402
+
+from wazan.corpus_core import software_version  # noqa: E402
+from wazan.i18n import SPRACHEN, t  # noqa: E402
 
 st.set_page_config(page_title="wazan", page_icon="assets/favicon.png", layout="wide")
 
@@ -65,11 +72,11 @@ if os.environ.get("WAZAN_NEUSTART"):
     st.stop()
 
 seiten = [
-    st.Page("ansichten/start.py", title=t("nav_start"), default=True),
-    st.Page("ansichten/bibliothek.py", title=t("nav_library"), url_path="bibliothek"),
-    st.Page("ansichten/pruefen.py", title=t("nav_review"), url_path="pruefen"),
-    st.Page("ansichten/vergleich.py", title=t("nav_compare"), url_path="vergleich"),
-    st.Page("ansichten/erklaerung.py", title=t("nav_help"), url_path="erklaerung"),
-    st.Page("ansichten/daten_seite.py", title=t("nav_data"), url_path="daten"),
+    st.Page("src/wazan/ansichten/start.py", title=t("nav_start"), default=True),
+    st.Page("src/wazan/ansichten/bibliothek.py", title=t("nav_library"), url_path="bibliothek"),
+    st.Page("src/wazan/ansichten/pruefen.py", title=t("nav_review"), url_path="pruefen"),
+    st.Page("src/wazan/ansichten/vergleich.py", title=t("nav_compare"), url_path="vergleich"),
+    st.Page("src/wazan/ansichten/erklaerung.py", title=t("nav_help"), url_path="erklaerung"),
+    st.Page("src/wazan/ansichten/daten_seite.py", title=t("nav_data"), url_path="daten"),
 ]
 st.navigation(seiten).run()

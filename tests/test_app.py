@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 W = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(W))
+sys.path.insert(0, str(W / "src"))
 from streamlit.testing.v1 import AppTest
 
 SEITEN = ["start", "bibliothek", "pruefen", "vergleich", "erklaerung", "daten_seite"]
@@ -19,7 +19,7 @@ def test_app():
 @pytest.mark.parametrize("seite", SEITEN)
 @pytest.mark.parametrize("lang", ["de", "en", "tg"])
 def test_seite(seite, lang):
-    at = AppTest.from_file(str(W / "ansichten" / f"{seite}.py"), default_timeout=120)
+    at = AppTest.from_file(str(W / "src" / "wazan" / "ansichten" / f"{seite}.py"), default_timeout=120)
     at.session_state["lang"] = lang
     at.run()
     assert not at.exception
@@ -27,11 +27,11 @@ def test_seite(seite, lang):
 
 def test_pruefen_speichern(tmp_path, monkeypatch):
     """Saving a reading on the review page moves on to the next poem without an exception."""
-    import corpus_core
+    from wazan import corpus_core
     gespeichert = []
     monkeypatch.setattr(corpus_core, "add_hand_reading", lambda *a, **k: gespeichert.append(a))
     monkeypatch.setattr(corpus_core.Corpus, "save", lambda self: None)  # never touch the real corpus
-    at = AppTest.from_file(str(W / "ansichten" / "pruefen.py"), default_timeout=120)
+    at = AppTest.from_file(str(W / "src" / "wazan" / "ansichten" / "pruefen.py"), default_timeout=120)
     at.run()
     if at.exception or not at.selectbox:
         pytest.skip("empty corpus")

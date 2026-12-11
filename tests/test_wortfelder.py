@@ -4,8 +4,8 @@ import json, logging, sys
 from pathlib import Path
 import pytest
 WURZEL = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(WURZEL)); logging.disable(logging.WARNING)
-import wortfelder as wf
+sys.path.insert(0, str(WURZEL / "src")); logging.disable(logging.WARNING)
+from wazan import wortfelder as wf
 KORPUS = WURZEL / "tajik_corpus" / "corpus" / "corpus.json"
 SOLL = {"Tūfonhoi sokit": {("садо",): 32, ("садо", "овоз", "сукут"): 41, ("шаб",): 25,
                            ("касе",): 17, ("ғам", "андӯҳ", "танҳо"): 28},

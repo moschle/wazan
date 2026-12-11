@@ -11,10 +11,10 @@ from pathlib import Path
 import pytest
 
 W = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(W)); logging.disable(logging.WARNING)
-from analyzer import AruzMeterAnalyzer, EnhancedTajikPoemAnalyzer as E  # noqa: E402
-from corpus_core import extract_features  # noqa: E402
-from persian_meters import _passung, grundmass  # noqa: E402
+sys.path.insert(0, str(W / "src")); logging.disable(logging.WARNING)
+from wazan.analyzer import AruzMeterAnalyzer, EnhancedTajikPoemAnalyzer as E  # noqa: E402
+from wazan.corpus_core import extract_features  # noqa: E402
+from wazan.persian_meters import _passung, grundmass  # noqa: E402
 
 RAMAL = "ramal musaddas maḥdhūf"
 RUDAKI = (W / "examples" / "rudaki.txt").read_text(encoding="utf-8").splitlines()

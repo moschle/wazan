@@ -1,15 +1,9 @@
-import sys
-from pathlib import Path
-
-W = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(W))
-
 import pandas as pd
 import streamlit as st
 
-from ansichten.analyse import zeige
-from ansichten.daten import korpus, tabelle
-from i18n import t
+from wazan.ansichten.analyse import zeige
+from wazan.ansichten.daten import korpus, tabelle
+from wazan.i18n import t
 
 st.title(t("nav_review"))
 st.caption(t("review_txt"))

@@ -8,9 +8,9 @@ import json, sys, logging
 from dataclasses import asdict
 from pathlib import Path
 W = Path(__file__).resolve().parent.parent.parent
-sys.path.insert(0, str(W)); logging.disable(logging.WARNING)
-from corpus_core import reading_records, extract_features
-from analyzer import EnhancedTajikPoemAnalyzer
+sys.path.insert(0, str(W / "src")); logging.disable(logging.WARNING)
+from wazan.corpus_core import reading_records, extract_features
+from wazan.analyzer import EnhancedTajikPoemAnalyzer
 MIT_MASCHINE = "--mit-maschine" in sys.argv
 sys.argv = [a for a in sys.argv if a != "--mit-maschine"]
 R = {k: v for k, v in reading_records().items() if MIT_MASCHINE or v[1] == "human"}

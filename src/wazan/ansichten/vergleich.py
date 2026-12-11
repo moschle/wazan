@@ -1,19 +1,16 @@
 import difflib
-import sys
-from pathlib import Path
 
-W = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(W))
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-import wortfelder as wf
-from ansichten.daten import korpus, tabelle
-from corpus_analysis import compare_groups, group_poems, profile_groups
-from corpus_core import Corpus
-from i18n import t
+from wazan import wortfelder as wf
+from wazan import WURZEL as W
+from wazan.ansichten.daten import korpus, tabelle
+from wazan.corpus_analysis import compare_groups, group_poems, profile_groups
+from wazan.corpus_core import Corpus
+from wazan.i18n import t
 
 st.title(t("nav_compare"))
 corpus = Corpus(W / "tajik_corpus")
