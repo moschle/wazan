@@ -6,9 +6,10 @@ Starts the local Streamlit server on a free port and shows it in a native window
 
 First start: creates .venv in the project folder and installs requirements.txt.
 Every start: if this is a Git checkout on the branch main without local changes to tracked
-files, it is brought up to the newest published release first (never over a local file);
-packages are reinstalled when requirements.txt changed. WAZAN_KEIN_UPDATE=1 switches the
-update off.
+files and a newer published release exists, the app offers it in the sidebar; nothing changes
+until the user confirms (never over a local file). WAZAN_UPDATE=1 applies it on start without
+asking (the behaviour of 2.1.1/2.1.2); WAZAN_KEIN_UPDATE=1 switches the check off. Packages are
+reinstalled when requirements.txt changed.
 """
 import hashlib
 import json
@@ -44,41 +45,47 @@ def neuestes_release() -> str:
         return ""
 
 
-def aktualisieren():
-    """Fast-forward a clean checkout on main to the newest published release."""
+def aktualisieren(nur_pruefen: bool = False) -> str:
+    """Fast-forward a clean checkout on main to the newest published release.
+
+    nur_pruefen=True changes nothing and only returns the tag that would be applied.
+    Returns the tag applied (or applicable), else ''."""
     if os.environ.get("WAZAN_KEIN_UPDATE") or not (W / ".git").exists():
-        return
+        return ""
     try:
         if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
-            return
+            return ""
         tag = neuestes_release()
         if not tag:
-            return  # offline, or no published release
+            return ""  # offline, or no published release
         # into a ref of its own: local tags stay as they are
         if git("fetch", "--quiet", "--no-tags", "origin", "+main:refs/wazan/main",
                f"+refs/tags/{tag}:refs/wazan/release", timeout=30).returncode:
-            return
+            return ""
         ziel = git("rev-parse", "--verify", "refs/wazan/release^{commit}").stdout.strip()
         if not ziel:
-            return
+            return ""
         if git("merge-base", "--is-ancestor", ziel, "refs/wazan/main").returncode:
-            return  # the release is not on main of origin
+            return ""  # the release is not on main of origin
         if git("rev-parse", "HEAD").stdout == git("rev-parse", ziel).stdout:
-            return  # up to date
+            return ""  # up to date
         if git("merge-base", "--is-ancestor", "HEAD", ziel).returncode:
-            return  # local commits beyond the release: leave the checkout alone
+            return ""  # local commits beyond the release: leave the checkout alone
         if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
             print(f"wazan {tag} is available; not updated because tracked files were changed here.")
-            return
+            return ""
+        if nur_pruefen:
+            return tag
         if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
-            return  # branch switched meanwhile
+            return ""  # branch switched meanwhile
         ergebnis = git("merge", "--ff-only", "--no-overwrite-ignore", "--quiet", ziel, timeout=60)
         if ergebnis.returncode:
             print(f"wazan {tag} is available but was not applied: {ergebnis.stderr.strip()}")
-            return
+            return ""
         print(f"wazan updated to {tag}.")
+        return tag
     except (OSError, subprocess.SubprocessError):
-        return
+        return ""
 
 
 def einrichten():
@@ -113,7 +120,10 @@ def freier_port() -> int:
 
 def main():
     if not (os.environ.get("WAZAN_BEREIT") and Path(sys.prefix).resolve() == VENV.resolve()):
-        aktualisieren()
+        if os.environ.get("WAZAN_UPDATE") == "1":
+            aktualisieren()
+        else:
+            os.environ["WAZAN_NEUES_RELEASE"] = aktualisieren(nur_pruefen=True)
         einrichten()
         os.environ["WAZAN_BEREIT"] = "1"
         os.execv(str(PY), [str(PY), __file__, *sys.argv[1:]])
@@ -136,6 +146,14 @@ def main():
             webview.start(icon=str(W / "assets" / "wazan_1024.png"))
         except TypeError:  # pywebview < 5.3 has no icon argument
             webview.start()
+    except Exception as fehler:  # no GTK/Qt (Linux without GUI libraries): use the browser
+        import webbrowser
+        print(f"wazan: no window available ({fehler}); opening {url} in the browser. Ctrl+C stops wazan.")
+        webbrowser.open(url)
+        try:
+            server.wait()
+        except KeyboardInterrupt:
+            pass
     finally:
         server.terminate()
 

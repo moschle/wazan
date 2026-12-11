@@ -5,8 +5,13 @@ a fresh clone without poem texts. Uses meter_status_auto (the computation before
 and reports agreement on free verse vs. bound verse:
   - per human set: Farzona development sample (seed 2026), Farzona held-out sample (seed 7),
     Dilorom hand count ('Stille Stürme', appendix B)
+  - all human readings, split into the development and the held-out share as defined in paper.md:
+    held-out = text hash beginning with e or f, or in the Farzona sample seed 7 (the same split as
+    methode_pruefen.py); rules are tuned on the development share only
   - LLM readings (review.jsonl, not checked by a person) against the human readings where both exist
-Unclear labels ('?', 'ocr') are left out."""
+Unclear labels ('?', 'ocr') are left out. A reading whose hash is missing from the export, or a poem
+without meter_status_auto, stops the script with an error instead of being skipped."""
+import sys
 import json
 from pathlib import Path
 
@@ -41,13 +46,25 @@ def zeile(name, paare):
 
 
 print("| set | n | agreement | precision free verse | recall free verse |\n|---|---|---|---|---|")
-alle = []
+fehlt = [r["sha256"] for rows in sets.values() for r in rows
+         if r["label"] not in UNKLAR and auto.get(r["sha256"]) is None]
+if fehlt:
+    sys.exit(f"{len(fehlt)} readings have no computed status in features_public.json, e.g. {fehlt[0][:12]}")
+seed7 = {r["sha256"] for r in sets["farzona_test (seed 7)"]}
+alle, dev, test = [], [], []
 for name, rows in sets.items():
-    p = [(auto[r["sha256"]] == "free_verse", r["label"] == "frei") for r in rows
-         if r["label"] not in UNKLAR and r["sha256"] in auto]
+    p = []
+    for r in rows:
+        if r["label"] in UNKLAR:
+            continue
+        paar = (auto[r["sha256"]] == "free_verse", r["label"] == "frei")
+        p.append(paar)
+        (test if r["sha256"][0] in "ef" or r["sha256"] in seed7 else dev).append(paar)
     alle += p
     zeile(name, p)
 zeile("all human readings", alle)
+zeile("development share (all human readings)", dev)
+zeile("held-out share (hash e/f or seed 7)", test)
 human = {r["sha256"]: r["label"] for rows in sets.values() for r in rows if r["label"] not in UNKLAR}
 both = [(llm[k] == "frei", human[k] == "frei") for k in llm if k in human]
 if both:

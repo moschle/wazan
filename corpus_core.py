@@ -43,6 +43,31 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+__version__ = "2.1.2"
+
+
+def software_commit() -> str:
+    """Short commit of the checkout this code runs from, or '' outside a Git checkout."""
+    import subprocess
+    try:
+        r = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "--short", "HEAD"],
+                           capture_output=True, text=True, timeout=5)
+        return r.stdout.strip() if r.returncode == 0 else ""
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def software_version() -> str:
+    """Version and commit, e.g. '2.1.2 (5c04742)': written into exports and readings."""
+    c = software_commit()
+    return f"{__version__} ({c})" if c else __version__
+
+
+def form_label(form: Optional[str]) -> Optional[str]:
+    """Stanza form as published. The form detector's 'free_verse' only means that no fixed form
+    (ghazal, rubāʿī, masnavī ...) was found; whether a poem is free verse is meter_status alone."""
+    return "no_fixed_form" if form in ("free_verse", "free verse") else form
+
 logger = logging.getLogger(__name__)
 
 SCHEMA_VERSION = "3.0.0"
@@ -315,7 +340,7 @@ class Corpus:
             "unique_words": len(self.data.get("vocabulary", {})),
             "total_words": sum(p["features"].get("words") or 0 for p in poems),
             "by_source_type": self._count(lambda p: self.work_of(p).get("source_type")),
-            "by_form": self._count(lambda p: p["features"].get("stanza_form")),
+            "by_form": self._count(lambda p: form_label(p["features"].get("stanza_form"))),
             "by_meter_status": self._count(lambda p: p["features"].get("meter_status")),
             "by_author": self._count(lambda p: self.data["authors"][p["author_id"]]["name"]),
             "multiply_attested": sum(1 for p in poems if len(p.get("attestations", [])) > 1),
@@ -416,7 +441,7 @@ class Corpus:
         if f.get("meter") and f["meter"] != "unknown":
             tags.append(f"meter:{f['meter']}")
         if f.get("stanza_form"):
-            tags.append(f"form:{f['stanza_form']}")
+            tags.append(f"form:{form_label(f['stanza_form'])}")
         if f.get("meter_status"):
             tags.append(f"status:{f['meter_status']}")
         if f.get("has_radif"):
@@ -489,7 +514,8 @@ def add_hand_reading(sha: str, label: str, poem_id: str = "", reviewer: str = ""
     """Append a reading by hand (label 'frei', 'geb', a metre family or '?') to review.jsonl."""
     from datetime import date
     zeile = {"id": poem_id, "label": label, "runde": "hand", "reviewer": reviewer or "hand",
-             "geprueft_von_mensch": True, "datum": date.today().isoformat(), "sha256": sha}
+             "geprueft_von_mensch": True, "datum": date.today().isoformat(), "sha256": sha,
+             "wazan_version": software_version()}
     with open(ordner / "review.jsonl", "a", encoding="utf-8") as fh:
         fh.write(json.dumps(zeile, ensure_ascii=False) + "\n")
 
@@ -506,7 +532,8 @@ def add_scansion_reading(sha: str, zeilen, poem_id: str = "", reviewer: str = ""
                 continue
             fh.write(json.dumps({"id": poem_id, "sha256": sha, "vers": i, "vers_sha256": text_hash(text),
                                  "soll": soll, "errechnet": ist, "reviewer": reviewer or "hand",
-                                 "datum": date.today().isoformat()}, ensure_ascii=False) + "\n")
+                                 "datum": date.today().isoformat(), "wazan_version": software_version()},
+                                ensure_ascii=False) + "\n")
             n += 1
     return n
 
@@ -594,7 +621,7 @@ def extract_features(analysis: Dict) -> Dict:
         # which it is not — it is McCarthy & Jarvis MTLD). Persist it under
         # the correct name so the metric the thesis argues from is queryable.
         "mtld": content.get("lexical_diversity"),
-        "stanza_form": form,
+        "stanza_form": form_label(form),
         "meter": meter,
         "meter_status": meter_status,
         "meter_status_auto": meter_status,
@@ -610,5 +637,4 @@ def extract_features(analysis: Dict) -> Dict:
         "line_length_max": max(syllables) if syllables else None,
         "enjambment_score": fv.get("enjambement_score"),
         "line_variation_score": fv.get("line_variation_score"),
-        "neologism_count": len(content.get("neologisms") or []),
     }

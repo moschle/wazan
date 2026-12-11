@@ -1,0 +1,129 @@
+"""The prosodic rules one by one: vaṣl, hiatus, open и/у, overlength, the free-verse thresholds.
+
+Each test names the rule as README (Method) and paper.md state it. Where the scansion is known to
+go wrong, the test is marked xfail with the reason, so that a fix shows up as XPASS."""
+import json
+import logging
+import sys
+from dataclasses import asdict
+from pathlib import Path
+
+import pytest
+
+W = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(W)); logging.disable(logging.WARNING)
+from analyzer import AruzMeterAnalyzer, EnhancedTajikPoemAnalyzer as E  # noqa: E402
+from corpus_core import extract_features  # noqa: E402
+from persian_meters import _passung, grundmass  # noqa: E402
+
+RAMAL = "ramal musaddas maḥdhūf"
+RUDAKI = (W / "examples" / "rudaki.txt").read_text(encoding="utf-8").splitlines()
+
+
+def symbole(zeile: str) -> str:
+    a = AruzMeterAnalyzer()
+    a.analyze_meter(zeile)
+    return "".join(a._letzte_symbole)
+
+
+def status(text: str) -> dict:
+    an = E(enable_corpus=False)
+    return extract_features(json.loads(json.dumps(asdict(an.analyze_poem(text)), default=str)))
+
+
+def zeilen(*silben: int) -> str:
+    """Lines with the given numbers of vowels, each starting with a capital (no re-joining)."""
+    return "\n".join("Ба" + " ба" * (n - 1) for n in silben)
+
+
+# --- line by line: the Rūdakī example --------------------------------------------------------
+
+@pytest.mark.parametrize("nr", [0, 2, 3, 4, 5])
+def test_rudaki_zeile_ramal(nr):
+    r = AruzMeterAnalyzer().analyze_meter(RUDAKI[nr])
+    assert r.identified_meter == RAMAL and r.pattern_accuracy >= 0.85
+
+
+@pytest.mark.xfail(strict=True, reason="е counts as long: 'меҳ' (mihr, short i) is read as overlong, "
+                                       "so the line is matched as rubāʿī; see README, Limits")
+def test_rudaki_zeile_2_ramal():
+    assert AruzMeterAnalyzer().analyze_meter(RUDAKI[1]).identified_meter == RAMAL
+
+
+# --- syllable rules ---------------------------------------------------------------------------
+
+def test_vasl():
+    """A final consonant binds to the vowel of the next word: дил андар = di-lan-dar."""
+    assert symbole("дил андар ғам") == "uLLX"      # ди open, i/u: short or long
+
+
+def test_vasl_ausgeschaltet(monkeypatch):
+    monkeypatch.setenv("TPA_OHNE_VASL", "1")
+    assert symbole("дил андар ғам") == "LLLX"
+
+
+def test_vasl_wirkt_auf_das_metrum(monkeypatch):
+    zeile = "Агар он турки шерозӣ ба даст орад дили моро"
+    r = AruzMeterAnalyzer().analyze_meter(zeile)
+    assert r.identified_meter == "hazaj musamman sālim" and r.pattern_accuracy >= 0.95
+    monkeypatch.setenv("TPA_OHNE_VASL", "1")
+    ohne = AruzMeterAnalyzer().analyze_meter(zeile)
+    assert ohne.pattern_accuracy < r.pattern_accuracy
+
+
+def test_hiat(monkeypatch):
+    """Open short syllable before a vowel (lost ʿayn/hamza, izafat): its length stays open."""
+    assert symbole("ҳама ӯ") == "SuX"
+    monkeypatch.setenv("TPA_OHNE_VASL", "1")
+    assert symbole("ҳама ӯ") == "SSX"
+
+
+def test_offenes_i_u_und_geschlossen():
+    """Open и/у is ambiguous (u); closed и/у may hide ī/ū, so the overlength is optional (o)."""
+    assert symbole("дил дар ғам") == "LoLX"
+    assert symbole("ҳама бод") == "SSX"           # open а is short
+
+
+def test_ueberlaenge():
+    """Long vowel + consonant (kār) or vowel + two consonants (dūst) = long + short."""
+    assert symbole("кор бод") == "LSX"
+    assert symbole("дӯст бод") == "LSX"
+
+
+def test_offene_position_kostet_ein_zehntel():
+    """An open и/у position that the metre fills differently costs 0.1, a fixed one 1.0."""
+    m = "LLLLLSLLLSL"
+    assert _passung(tuple("LLLLLSLLLSX"), m) == 11.0
+    assert _passung(tuple("LuLLLSLLLSX"), m) == pytest.approx(10.9)
+    assert _passung(tuple("LSLLLSLLLSX"), m) == 10.0
+
+
+# --- free-verse rules: thresholds exactly on and next to the limit ---------------------------
+
+def test_laengenabweichung_schwelle():
+    """> 30 % from the median: 14 of median 10 deviates, 13 does not."""
+    assert E._laengen_abweichung(zeilen(10, 10, 10, 10, 14)) == 0.2
+    assert E._laengen_abweichung(zeilen(10, 10, 10, 10, 13)) == 0.0
+
+
+def test_kurzzeilen_schwelle():
+    """< 60 % of the median: 5 of median 10 is short, 6 is not."""
+    assert E._kurzzeilen(zeilen(10, 10, 10, 10, 5)) == 0.2
+    assert E._kurzzeilen(zeilen(10, 10, 10, 10, 6)) == 0.0
+
+
+def test_kurzes_gedicht_ohne_metrum_ist_frei():
+    """2-4 lines without a metre count as free verse (too few lines for a median); 5 equal lines
+    without a metre are bound verse whose metre was not found."""
+    vier = ["Ман имрӯз ба бозор рафтам зуд", "Ту дирӯз ба мактаб омадӣ зуд",
+            "Вай пагоҳ ба хона меояд зуд", "Мо ҳамеша ба кор меравем зуд"]
+    assert E._laengen_abweichung("\n".join(vier)) == 0.1
+    assert status("\n".join(vier))["meter_status"] == "free_verse"
+    fuenf = vier + ["Шумо ҳам ба шаҳр меоед зуд"]
+    assert status("\n".join(fuenf))["meter_status"] == "detection_failed"
+
+
+def test_metrum_mindestens_vierzig_prozent():
+    """A poem has a metre when ≥ 40 % of its lines, and at least two, share one basic measure."""
+    f = status("\n".join(RUDAKI))
+    assert grundmass(f["meter"]).startswith("ramal") and f["meter_share"] == pytest.approx(5 / 6, abs=0.01)

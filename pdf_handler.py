@@ -6,7 +6,6 @@ Integrates PDF and OCR functionality into the original analyzer
 
 import logging
 from pathlib import Path
-from typing import Optional
 
 logger = logging.getLogger(__name__)
 

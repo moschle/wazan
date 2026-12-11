@@ -2,7 +2,6 @@
 import os
 import shutil
 import subprocess
-from pathlib import Path
 
 import pytest
 
@@ -90,3 +89,17 @@ def test_lokaler_tag_bleibt(repos, monkeypatch):
     tag = subprocess.run(["git", "-C", str(lokal), "rev-parse", "v2^{commit}"], capture_output=True,
                          text=True).stdout.strip()
     assert tag == eigen and kopf(lokal) == eigen
+
+
+def test_nur_pruefen_aendert_nichts(repos, monkeypatch):
+    """Without confirmation the checkout stays where it is; the tag is only reported."""
+    up, lokal = repos
+    vorher = kopf(lokal)
+    (up / "a.txt").write_text("2")
+    sh(up, "commit", "-qam", "2")
+    sh(up, "tag", "v2")
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v2")
+    assert wazan_app.aktualisieren(nur_pruefen=True) == "v2"
+    assert kopf(lokal) == vorher
+    assert wazan_app.aktualisieren() == "v2"
+    assert kopf(lokal) == kopf(up)

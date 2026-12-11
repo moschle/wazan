@@ -1,6 +1,9 @@
 """wazan. start: streamlit run app.py, or the wazan app."""
+import os
+
 import streamlit as st
 
+from corpus_core import software_version
 from i18n import SPRACHEN, t
 
 st.set_page_config(page_title="wazan", page_icon="assets/favicon.png", layout="wide")
@@ -45,6 +48,18 @@ hr { border-color: #000; }
 with st.sidebar:
     st.radio(t("lang"), list(SPRACHEN), format_func=SPRACHEN.get, key="lang", horizontal=True,
              index=1, label_visibility="collapsed")
+    neu = os.environ.get("WAZAN_NEUES_RELEASE", "")
+    if neu and st.session_state.get("aktualisiert") != neu:
+        st.info(t("update_available").format(tag=neu))
+        if st.button(t("update_now").format(tag=neu)):
+            import wazan_app
+            if wazan_app.aktualisieren() == neu:
+                st.session_state["aktualisiert"] = neu
+            else:
+                st.error(t("update_failed"))
+    if st.session_state.get("aktualisiert"):
+        st.success(t("update_done").format(tag=st.session_state["aktualisiert"]))
+    st.caption(f"wazan {software_version()}")
 
 seiten = [
     st.Page("ansichten/start.py", title=t("nav_start"), default=True),

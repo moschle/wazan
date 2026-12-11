@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 try:
     import pytesseract
-    from PIL import Image
+    from PIL import Image  # noqa: F401  (Pillow is needed by pytesseract)
     HAS_OCR = True
 except ImportError:
     HAS_OCR = False
@@ -87,7 +87,7 @@ class TajikOCREngine:
             # Versuche pdf2image für vollständige Konvertierung
             try:
                 from pdf2image import convert_from_path
-                logger.info(f"Converting PDF to images using pdf2image")
+                logger.info("Converting PDF to images using pdf2image")
                 return convert_from_path(str(pdf_path), dpi=300)
             except ImportError:
                 logger.warning("pdf2image not installed - OCR requires pdf2image package")

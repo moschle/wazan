@@ -41,3 +41,13 @@ def test_pruefen_speichern(tmp_path, monkeypatch):
     assert not at.exception
     assert gespeichert
     assert at.selectbox(key="r_id").value != erst
+
+
+def test_update_wird_angeboten_nicht_ausgefuehrt(monkeypatch):
+    """A newer release is offered in the sidebar; the version is shown; nothing is applied."""
+    monkeypatch.setenv("WAZAN_NEUES_RELEASE", "v9.9.9")
+    at = AppTest.from_file(str(W / "app.py"), default_timeout=120)
+    at.run()
+    assert not at.exception
+    assert any("v9.9.9" in i.value for i in at.sidebar.info)
+    assert any(c.value.startswith("wazan ") for c in at.sidebar.caption)

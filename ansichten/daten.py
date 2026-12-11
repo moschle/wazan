@@ -8,6 +8,8 @@ sys.path.insert(0, str(W))
 import pandas as pd
 import streamlit as st
 
+from corpus_core import form_label
+
 
 @st.cache_data(show_spinner=False)
 def korpus() -> dict:
@@ -35,7 +37,7 @@ def tabelle() -> pd.DataFrame:
             "year": w.get("composition_year") or w.get("publication_year"),
             "status": f.get("meter_status"), "source": f.get("meter_status_source", "automatic"),
             "meter": f.get("meter") if f.get("meter") not in (None, "unknown") else "",
-            "form": f.get("stanza_form") or "", "lines": f.get("lines"),
+            "form": form_label(f.get("stanza_form")) or "", "lines": f.get("lines"),
             "meter_share": f.get("meter_share"), "radif": f.get("radif_text") or "",
             "mtld": f.get("mtld"),
             "certainty": None if f.get("meter_status_source", "automatic") == "human" else _sicherheit(f),
