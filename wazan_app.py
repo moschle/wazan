@@ -7,8 +7,8 @@ Starts the local Streamlit server on a free port and shows it in a native window
 First start: creates .venv in the project folder and installs requirements.txt.
 Every start: if this is a Git checkout on the branch main without local changes to tracked
 files and a newer published release exists, the app offers it in the sidebar; nothing changes
-until the user confirms (never over a local file). WAZAN_UPDATE=1 applies it on start without
-asking (the behaviour of 2.1.1/2.1.2); WAZAN_KEIN_UPDATE=1 switches the check off. Packages are
+until the user confirms, and only the confirmed release is applied; wazan then has to be restarted (never over a local file). WAZAN_UPDATE=1 applies it on start without
+asking (the behaviour of 2.1.1 and 2.1.2); WAZAN_KEIN_UPDATE=1 switches the check off. Packages are
 reinstalled when requirements.txt changed.
 """
 import hashlib
@@ -45,11 +45,12 @@ def neuestes_release() -> str:
         return ""
 
 
-def aktualisieren(nur_pruefen: bool = False) -> str:
+def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "") -> str:
     """Fast-forward a clean checkout on main to the newest published release.
 
-    nur_pruefen=True changes nothing and only returns the tag that would be applied.
-    Returns the tag applied (or applicable), else ''."""
+    nur_pruefen=True changes nothing in the checkout and only returns the tag that would be applied.
+    nur_tag: apply only this release (the one the user confirmed); if a different one is now the
+    newest, nothing is applied. Returns the tag applied (or applicable), else ''."""
     if os.environ.get("WAZAN_KEIN_UPDATE") or not (W / ".git").exists():
         return ""
     try:
@@ -58,8 +59,10 @@ def aktualisieren(nur_pruefen: bool = False) -> str:
         tag = neuestes_release()
         if not tag:
             return ""  # offline, or no published release
+        if nur_tag and tag != nur_tag:
+            return ""  # a newer release appeared after the offer: ask again on the next start
         # into a ref of its own: local tags stay as they are
-        if git("fetch", "--quiet", "--no-tags", "origin", "+main:refs/wazan/main",
+        if git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "origin", "+main:refs/wazan/main",
                f"+refs/tags/{tag}:refs/wazan/release", timeout=30).returncode:
             return ""
         ziel = git("rev-parse", "--verify", "refs/wazan/release^{commit}").stdout.strip()
@@ -149,7 +152,8 @@ def main():
     except Exception as fehler:  # no GTK/Qt (Linux without GUI libraries): use the browser
         import webbrowser
         print(f"wazan: no window available ({fehler}); opening {url} in the browser. Ctrl+C stops wazan.")
-        webbrowser.open(url)
+        if not webbrowser.open(url):
+            print(f"wazan: no browser found either. Open {url} by hand.")
         try:
             server.wait()
         except KeyboardInterrupt:

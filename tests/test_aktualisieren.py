@@ -103,3 +103,16 @@ def test_nur_pruefen_aendert_nichts(repos, monkeypatch):
     assert kopf(lokal) == vorher
     assert wazan_app.aktualisieren() == "v2"
     assert kopf(lokal) == kopf(up)
+
+
+def test_nur_das_bestaetigte_release(repos, monkeypatch):
+    """If a newer release appeared after the offer, the confirmed one is not replaced by it."""
+    up, lokal = repos
+    vorher = kopf(lokal)
+    for n in ("2", "3"):
+        (up / "a.txt").write_text(n)
+        sh(up, "commit", "-qam", n)
+        sh(up, "tag", f"v{n}")
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v3")
+    assert wazan_app.aktualisieren(nur_tag="v2") == ""
+    assert kopf(lokal) == vorher

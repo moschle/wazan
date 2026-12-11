@@ -79,6 +79,10 @@ PUBLIC_ANALYSIS_KEYS = {
     # numbers only: no word lists from the content block
     "content": {"total_words", "unique_words", "lexical_diversity"},
 }
+# Version of the public format (independent of the corpus schema): 3.1.0 = stanza_form without
+# 'free_verse', no neologism_count / is_free_verse / prosodic_consistency / persian_arabic_ratio,
+# not_in_lexicon_by_work instead of neologisms_by_work, metadata.software_version and exported_with.
+PUBLIC_SCHEMA_VERSION = "3.1.0"
 # Feature fields that are not published (neologism_count was the number of words missing from
 # the lexicon, cut off at 10: not a count of neologisms).
 UNPUBLISHED_FEATURES = {"neologism_count"}
@@ -151,8 +155,10 @@ def _public_analysis(analysis: dict) -> dict:
 
 def clean_public(public: dict) -> dict:
     """Bring a public export to the published schema: one free-verse decision (meter_status),
-    stanza_form without 'free_verse', no unpublished fields, software version in the metadata.
-    Idempotent; also applied to exports written by earlier versions."""
+    stanza_form without 'free_verse', no unpublished fields. Idempotent; also applied to exports
+    written by earlier versions. metadata.software_version (the code that computed the
+    classifications) is never filled in here: if it is not known, it stays 'unknown'.
+    metadata.exported_with is the code that wrote or cleaned the file."""
     from corpus_core import form_label, software_version
     for p in public.get("poems", []):
         f = p.get("features") or {}
@@ -171,7 +177,9 @@ def clean_public(public: dict) -> dict:
     if "neologisms_by_work" in public:
         public["not_in_lexicon_by_work"] = public.pop("neologisms_by_work")
     meta = public.setdefault("metadata", {})
-    meta.setdefault("software_version", software_version())
+    meta.setdefault("software_version", "unknown")
+    meta["exported_with"] = software_version()
+    public["schema_version"] = PUBLIC_SCHEMA_VERSION
     return public
 
 
@@ -255,7 +263,15 @@ def export_public_features(master_path: Path = MASTER,
         "not_in_lexicon_by_work": _not_in_lexicon_by_work(master.get("poems", [])),
         "poems": poems_out,
     }
-    public["metadata"]["software_version"] = __import__("corpus_core").software_version()
+    # the classifications were computed when the poems were analysed, not now: keep what the corpus
+    # records (metadata.software_version of master.json), else 'unknown'
+    versionen = {p.get("analysed_with") for p in master.get("poems", [])} - {None}
+    if len(versionen) == 1:
+        public["metadata"]["software_version"] = versionen.pop()
+    elif versionen:
+        public["metadata"]["software_version"] = "mixed: see poems[].analysed_with"
+    else:
+        public["metadata"]["software_version"] = master.get("metadata", {}).get("software_version", "unknown")
     clean_public(public)
 
     out_path = out_path or EXPORT_DIR / "features_public.json"

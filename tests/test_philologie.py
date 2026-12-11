@@ -124,6 +124,13 @@ def test_kurzes_gedicht_ohne_metrum_ist_frei():
 
 
 def test_metrum_mindestens_vierzig_prozent():
-    """A poem has a metre when ≥ 40 % of its lines, and at least two, share one basic measure."""
-    f = status("\n".join(RUDAKI))
-    assert grundmass(f["meter"]).startswith("ramal") and f["meter_share"] == pytest.approx(5 / 6, abs=0.01)
+    """A poem has a metre when ≥ 40 % of its lines, and at least two, share one basic measure:
+    2 of 5 lines suffice, 1 of 5 and 2 of 6 do not, and 1 of 2 does not either (fewer than two)."""
+    ramal = [RUDAKI[0], RUDAKI[3]]
+    prosa = ["Ман имрӯз ба бозор рафтам зуд", "Ту дирӯз ба мактаб омадӣ зуд",
+             "Вай пагоҳ ба хона меояд зуд", "Мо ҳамеша ба кор меравем зуд"]
+    f = status("\n".join(ramal + prosa[:3]))
+    assert grundmass(f["meter"]).startswith("ramal") and f["meter_share"] == pytest.approx(0.4)
+    assert status("\n".join(ramal[:1] + prosa))["meter"] == "unknown"
+    assert status("\n".join(ramal + prosa))["meter"] == "unknown"
+    assert status("\n".join([ramal[0], prosa[0]]))["meter"] == "unknown"

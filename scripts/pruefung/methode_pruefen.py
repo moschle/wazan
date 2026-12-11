@@ -2,8 +2,8 @@
 gelesenen Gedichte berechnen und mit der Lesung vergleichen. Schalter über Umgebungsvariablen
 (TPA_OHNE_BAYT, TPA_OHNE_PAARE ...). Teil 'test' = Prüfsumme beginnt mit e/f oder Gold-Stichprobe Seed 7.
 
-Standard seit 2.1.2: nur Lesungen von Hand. Mit --mit-maschine auch die ungeprüften Maschinenlesungen
-(so wurden die Regeländerungen bis 2.1.0 verglichen); jede Zeile der Ausgabe trägt ihre Quelle."""
+Standard seit 2.2.0: nur Lesungen von Hand. Mit --mit-maschine auch die ungeprüften Maschinenlesungen
+(so wurden die Regeländerungen bis 2.1.2 verglichen); jede Zeile der Ausgabe trägt ihre Quelle."""
 import json, sys, logging
 from dataclasses import asdict
 from pathlib import Path

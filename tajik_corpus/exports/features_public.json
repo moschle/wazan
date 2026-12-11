@@ -1,5 +1,5 @@
 {
- "schema_version": "3.0.0",
+ "schema_version": "3.1.0",
  "metadata": {
   "created": "2026-08-10T09:36:16",
   "language": "tg",
@@ -12,7 +12,8 @@
   "note": "Derived data only. Poem texts are identified by SHA-256 hash and incipit; full texts are not part of this export.",
   "license": "CC-BY-4.0 (derived data)",
   "software_version": "2.1.0 (3fccae9)",
-  "cleaned": "fields brought to the published schema with 2.1.2 (knowledge_export.clean_public); classifications unchanged"
+  "exported_with": "2.2.0 (375c921)",
+  "cleaned": "fields brought to public schema 3.1.0 by knowledge_export.clean_public; classifications unchanged"
  },
  "statistics": {
   "authors": 2,

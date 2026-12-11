@@ -51,3 +51,12 @@ def test_update_wird_angeboten_nicht_ausgefuehrt(monkeypatch):
     assert not at.exception
     assert any("v9.9.9" in i.value for i in at.sidebar.info)
     assert any(c.value.startswith("wazan ") for c in at.sidebar.caption)
+
+
+def test_nach_update_nur_neustart(monkeypatch):
+    """After an update in the running app, the pages stop and ask for a restart."""
+    monkeypatch.setenv("WAZAN_NEUSTART", "v9.9.9")
+    at = AppTest.from_file(str(W / "app.py"), default_timeout=120)
+    at.run()
+    assert not at.exception
+    assert any("v9.9.9" in s.value for s in at.success)

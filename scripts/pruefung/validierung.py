@@ -4,7 +4,7 @@ Joins tajik_corpus/exports/features_public.json with data/validierung/ by SHA-25
 a fresh clone without poem texts. Uses meter_status_auto (the computation before any reading)
 and reports agreement on free verse vs. bound verse:
   - per human set: Farzona development sample (seed 2026), Farzona held-out sample (seed 7),
-    Dilorom hand count ('Stille Stürme', appendix B)
+    Dilorom hand count ('Stille Stürme', appendix B), readings by hand entered in the app
   - all human readings, split into the development and the held-out share as defined in paper.md:
     held-out = text hash beginning with e or f, or in the Farzona sample seed 7 (the same split as
     methode_pruefen.py); rules are tuned on the development share only
@@ -25,12 +25,19 @@ gold = json.loads((V / "farzona_metrum_gold.json").read_text(encoding="utf-8"))[
 sets = {"farzona_entwicklung (seed 2026)": gold.get("2026", []),
         "farzona_test (seed 7)": gold.get("7", []),
         "dilorom_handzaehlung": json.loads((V / "dilorom_handzaehlung.json").read_text(encoding="utf-8"))["labels"]}
-llm = {}
+llm, hand_app = {}, {}
 for z in (V / "review.jsonl").read_text(encoding="utf-8").splitlines():
     if z.strip():
         d = json.loads(z)
-        if not d.get("geprueft_von_mensch") and d["label"] not in UNKLAR:
+        if d["label"] in UNKLAR:
+            continue
+        if d.get("geprueft_von_mensch"):
+            hand_app[d["sha256"]] = {"sha256": d["sha256"], "label": d["label"]}  # the later one wins
+        else:
             llm[d["sha256"]] = d["label"]
+# readings by hand entered in the app (review page); same weight as the hand counts above
+schon = {r["sha256"] for rows in sets.values() for r in rows}
+sets["readings by hand in the app (review.jsonl)"] = [r for k, r in hand_app.items() if k not in schon]
 
 
 def zeile(name, paare):

@@ -43,11 +43,23 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-__version__ = "2.1.2"
+__version__ = "2.2.0"
+
+
+_COMMIT: Optional[str] = None
 
 
 def software_commit() -> str:
-    """Short commit of the checkout this code runs from, or '' outside a Git checkout."""
+    """Short commit of the checkout this code was loaded from, or '' outside a Git checkout.
+    Read once per process: after an update the running code is still the old one until restart."""
+    global _COMMIT
+    if _COMMIT is not None:
+        return _COMMIT
+    _COMMIT = _git_commit()
+    return _COMMIT
+
+
+def _git_commit() -> str:
     import subprocess
     try:
         r = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "--short", "HEAD"],
@@ -58,7 +70,7 @@ def software_commit() -> str:
 
 
 def software_version() -> str:
-    """Version and commit, e.g. '2.1.2 (5c04742)': written into exports and readings."""
+    """Version and commit, e.g. '2.2.0 (5c04742)': written into exports and readings."""
     c = software_commit()
     return f"{__version__} ({c})" if c else __version__
 
@@ -312,6 +324,7 @@ class Corpus:
                               "added": datetime.now().isoformat(timespec="seconds")}],
             "features": extract_features(analysis or {}),
             "analysis": analysis or {},
+            "analysed_with": software_version(),
         }
         self.data["poems"].append(entry)
         self._update_vocabulary(text)

@@ -49,17 +49,20 @@ with st.sidebar:
     st.radio(t("lang"), list(SPRACHEN), format_func=SPRACHEN.get, key="lang", horizontal=True,
              index=1, label_visibility="collapsed")
     neu = os.environ.get("WAZAN_NEUES_RELEASE", "")
-    if neu and st.session_state.get("aktualisiert") != neu:
+    if neu and not os.environ.get("WAZAN_NEUSTART"):
         st.info(t("update_available").format(tag=neu))
         if st.button(t("update_now").format(tag=neu)):
             import wazan_app
-            if wazan_app.aktualisieren() == neu:
-                st.session_state["aktualisiert"] = neu
+            if wazan_app.aktualisieren(nur_tag=neu) == neu:
+                # the code on disk is now newer than the code loaded here: stop until restart
+                os.environ["WAZAN_NEUSTART"] = neu
             else:
                 st.error(t("update_failed"))
-    if st.session_state.get("aktualisiert"):
-        st.success(t("update_done").format(tag=st.session_state["aktualisiert"]))
     st.caption(f"wazan {software_version()}")
+
+if os.environ.get("WAZAN_NEUSTART"):
+    st.success(t("update_done").format(tag=os.environ["WAZAN_NEUSTART"]))
+    st.stop()
 
 seiten = [
     st.Page("ansichten/start.py", title=t("nav_start"), default=True),
