@@ -73,7 +73,7 @@ function zeichne(){
  const au=[...new Set(D.map(g=>g.a))];
  f_a.innerHTML=`<option value="">${t("alle")}</option>`+au.map(a=>`<option${f_a.value==a?" selected":""}>${a}</option>`).join("");
  const sv=f_s.value;f_s.innerHTML=`<option value="">${t("alle")}</option>`+["identified","free_verse","detection_failed"].map(s=>`<option value="${s}"${sv==s?" selected":""}>${t(s)}</option>`).join("");
- f_q.placeholder=t("suche");f_q.ariaLabel=t("suche");f_a.ariaLabel=t("autor");f_s.ariaLabel=t("c_s");liste_();
+ f_q.placeholder=t("suche");f_q.setAttribute("aria-label",t("suche"));f_a.setAttribute("aria-label",t("autor"));f_s.setAttribute("aria-label",t("c_s"));liste_();
 }
 function liste_(){
  const q=f_q.value.toLowerCase();
