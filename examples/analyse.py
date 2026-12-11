@@ -37,7 +37,8 @@ def skansion(aruz, zeile):
 
 
 def main(pfad: str) -> None:
-    text = Path(pfad).read_text(encoding="utf-8").strip()
+    # reading the file named on the command line is the purpose of this script
+    text = Path(pfad).read_text(encoding="utf-8").strip()  # NOSONAR
     analysator = EnhancedTajikPoemAnalyzer(enable_corpus=False)
     aruz = analysator.structural_analyzer.aruz_analyzer
     for zeile in text.splitlines():
