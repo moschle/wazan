@@ -324,7 +324,7 @@ class Corpus:
                               "added": datetime.now().isoformat(timespec="seconds")}],
             "features": extract_features(analysis or {}),
             "analysis": analysis or {},
-            "analysed_with": software_version(),
+            "analysed_with": software_version() if analysis else None,  # no analysis, no credit
         }
         self.data["poems"].append(entry)
         self._update_vocabulary(text)

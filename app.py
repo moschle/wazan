@@ -53,7 +53,7 @@ with st.sidebar:
         st.info(t("update_available").format(tag=neu))
         if st.button(t("update_now").format(tag=neu)):
             import wazan_app
-            if wazan_app.aktualisieren(nur_tag=neu) == neu:
+            if wazan_app.aktualisieren(nur_tag=neu, nur_commit=os.environ.get("WAZAN_NEUES_COMMIT", "")) == neu:
                 # the code on disk is now newer than the code loaded here: stop until restart
                 os.environ["WAZAN_NEUSTART"] = neu
             else:

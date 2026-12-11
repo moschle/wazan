@@ -36,7 +36,7 @@ for z in (V / "review.jsonl").read_text(encoding="utf-8").splitlines():
         else:
             llm[d["sha256"]] = d["label"]
 # readings by hand entered in the app (review page); same weight as the hand counts above
-schon = {r["sha256"] for rows in sets.values() for r in rows}
+schon = {r["sha256"] for rows in sets.values() for r in rows if r["label"] not in UNKLAR}  # ?/ocr: the app reading counts
 sets["readings by hand in the app (review.jsonl)"] = [r for k, r in hand_app.items() if k not in schon]
 
 

@@ -45,12 +45,18 @@ def neuestes_release() -> str:
         return ""
 
 
-def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "") -> str:
+ZIEL = ""  # commit of the release found by the last call (offered to the user together with its tag)
+
+
+def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "", nur_commit: str = "") -> str:
     """Fast-forward a clean checkout on main to the newest published release.
 
     nur_pruefen=True changes nothing in the checkout and only returns the tag that would be applied.
     nur_tag: apply only this release (the one the user confirmed); if a different one is now the
-    newest, nothing is applied. Returns the tag applied (or applicable), else ''."""
+    newest, nothing is applied. nur_commit: apply only if the tag still points to this commit.
+    Returns the tag applied (or applicable), else ''; its commit is left in ZIEL."""
+    global ZIEL
+    ZIEL = ""
     if os.environ.get("WAZAN_KEIN_UPDATE") or not (W / ".git").exists():
         return ""
     try:
@@ -61,14 +67,20 @@ def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "") -> str:
             return ""  # offline, or no published release
         if nur_tag and tag != nur_tag:
             return ""  # a newer release appeared after the offer: ask again on the next start
-        # into a ref of its own: local tags stay as they are
-        if git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "origin", "+main:refs/wazan/main",
-               f"+refs/tags/{tag}:refs/wazan/release", timeout=30).returncode:
-            return ""
-        ziel = git("rev-parse", "--verify", "refs/wazan/release^{commit}").stdout.strip()
-        if not ziel:
-            return ""
-        if git("merge-base", "--is-ancestor", ziel, "refs/wazan/main").returncode:
+        # into refs of this run only (local tags, origin/main and FETCH_HEAD stay as they are)
+        eigen = f"refs/wazan/{os.getpid()}"
+        try:
+            if git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--refmap=", "origin",
+                   f"+main:{eigen}/main", f"+refs/tags/{tag}:{eigen}/release", timeout=30).returncode:
+                return ""
+            ziel = git("rev-parse", "--verify", f"{eigen}/release^{{commit}}").stdout.strip()
+            auf_main = ziel and not git("merge-base", "--is-ancestor", ziel, f"{eigen}/main").returncode
+        finally:
+            for ref in ("main", "release"):
+                git("update-ref", "-d", f"{eigen}/{ref}")
+        if not ziel or (nur_commit and ziel != nur_commit):
+            return ""  # the tag was moved after the offer
+        if not auf_main:
             return ""  # the release is not on main of origin
         if git("rev-parse", "HEAD").stdout == git("rev-parse", ziel).stdout:
             return ""  # up to date
@@ -77,6 +89,7 @@ def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "") -> str:
         if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
             print(f"wazan {tag} is available; not updated because tracked files were changed here.")
             return ""
+        ZIEL = ziel
         if nur_pruefen:
             return tag
         if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
@@ -127,6 +140,7 @@ def main():
             aktualisieren()
         else:
             os.environ["WAZAN_NEUES_RELEASE"] = aktualisieren(nur_pruefen=True)
+            os.environ["WAZAN_NEUES_COMMIT"] = ZIEL
         einrichten()
         os.environ["WAZAN_BEREIT"] = "1"
         os.execv(str(PY), [str(PY), __file__, *sys.argv[1:]])

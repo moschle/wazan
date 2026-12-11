@@ -116,3 +116,41 @@ def test_nur_das_bestaetigte_release(repos, monkeypatch):
     monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v3")
     assert wazan_app.aktualisieren(nur_tag="v2") == ""
     assert kopf(lokal) == vorher
+
+
+def test_verschobener_tag_wird_nicht_eingespielt(repos, monkeypatch):
+    """The offer carries the commit: if the tag is moved afterwards, nothing is applied."""
+    up, lokal = repos
+    vorher = kopf(lokal)
+    (up / "a.txt").write_text("2")
+    sh(up, "commit", "-qam", "2")
+    sh(up, "tag", "v2")
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v2")
+    assert wazan_app.aktualisieren(nur_pruefen=True) == "v2"
+    angeboten = wazan_app.ZIEL
+    assert angeboten == kopf(up)
+    (up / "a.txt").write_text("3")
+    sh(up, "commit", "-qam", "3")
+    sh(up, "tag", "-f", "v2")
+    assert wazan_app.aktualisieren(nur_tag="v2", nur_commit=angeboten) == ""
+    assert kopf(lokal) == vorher
+
+
+def test_pruefen_laesst_origin_main(repos, monkeypatch):
+    """Checking for an update moves neither origin/main nor FETCH_HEAD and leaves no refs behind."""
+    up, lokal = repos
+
+    def ref(name):
+        return subprocess.run(["git", "-C", str(lokal), "rev-parse", "-q", "--verify", name],
+                              capture_output=True, text=True).stdout.strip()
+    vorher = ref("origin/main")
+    (up / "a.txt").write_text("2")
+    sh(up, "commit", "-qam", "2")
+    sh(up, "tag", "v2")
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v2")
+    assert wazan_app.aktualisieren(nur_pruefen=True) == "v2"
+    assert ref("origin/main") == vorher
+    assert not (lokal / ".git" / "FETCH_HEAD").exists()
+    reste = subprocess.run(["git", "-C", str(lokal), "for-each-ref", "refs/wazan"], capture_output=True,
+                           text=True).stdout.strip()
+    assert reste == ""

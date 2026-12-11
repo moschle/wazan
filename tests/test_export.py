@@ -65,3 +65,18 @@ def test_bereinigen_behaelt_herkunft():
     assert clean_public(alt) == d  # idempotent
     neu = clean_public({"poems": []})
     assert neu["metadata"]["software_version"] == "unknown"
+
+
+def test_version_alter_gedichte_nicht_ueberschrieben(tmp_path):
+    """Poems without a stamp next to stamped ones: the export says 'mixed', not the new version."""
+    from knowledge_export import export_public_features
+    from corpus_core import Corpus
+    c = Corpus(tmp_path / "k")
+    c.add_poem(title="a", text="Як мисраъ\nДу мисраъ", author="A", work_title="W")
+    assert c.data["poems"][-1]["analysed_with"] is None  # no analysis, no credit
+    master = {"metadata": {"software_version": "2.1.0"},
+              "poems": [{"text": "x", "analysed_with": None}, {"text": "y", "analysed_with": "2.2.0 (abc)"}]}
+    p = tmp_path / "master.json"
+    p.write_text(json.dumps(master), encoding="utf-8")
+    out = json.loads(export_public_features(p, tmp_path / "out.json").read_text(encoding="utf-8"))
+    assert out["metadata"]["software_version"].startswith("mixed")
