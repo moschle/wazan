@@ -17,7 +17,7 @@ date: 11 December 2026
 bibliography: paper.bib
 ---
 
-<!-- Before submission (Moritz): check the affiliation, the funding line, the entry schlenstedt2026 in paper.bib, and the AI usage disclosure. Then delete this comment. -->
+<!-- Before submission (Moritz): check the affiliation and the funding line. Then delete this comment. -->
 
 # Summary
 
@@ -47,9 +47,7 @@ Readings by hand outrank machine readings, and both outrank the computation; the
 
 # AI usage disclosure
 
-Generative AI was used throughout the development. Most of the code was written with Claude (Anthropic), first in chat sessions on claude.ai (2025) and from 2026 with Claude Code, using models of the Claude Opus and Sonnet families [prüfen: versions]. The first versions contained measures generated in this way that had no stated basis, among them literary scores, a haiku detector and a weighted free-verse score; they were removed in version 2.0 after a review of every measure by the author, and the remaining rules were checked against readings by hand as described above. 899 poems carry a machine reading made with Claude Opus 5.5 (recorded in `data/validierung/review.jsonl`), which decides the status of 896 of them; these are labelled as machine readings, are never counted as readings by hand, and are not used in the validation figures. The automated code reviewers Qodo and CodeRabbit commented on pull requests. A first draft of this paper and of the documentation was written with Claude and revised by the author. The research question, the criteria for free verse, the thresholds, the data policy and the decision which measures to keep were made by the author, who checked the outputs against the texts and the hand counts and takes responsibility for the software and the paper.
-
-<!-- Moritz: name the exact models and versions you used (e.g. Claude Opus 4.x, Sonnet 4.x, Opus 5.x) and correct the years if needed. -->
+Generative AI was used throughout the development. Most of the code was generated with large language models, mainly DeepSeek and Claude (Anthropic; chat interfaces in 2025, Claude Code in 2026), and partly written by hand. The model versions used for code generation were not recorded; the machine readings described below name their model. The first versions contained measures generated in this way that had no stated basis, among them literary scores, a haiku detector and a weighted free-verse score; they were removed in version 2.0 after a review of every measure by the author, and the remaining rules were checked against readings by hand as described above. 899 poems carry a machine reading made with Claude Opus 5.5 (recorded in `data/validierung/review.jsonl`), which decides the status of 896 of them; these are labelled as machine readings, are never counted as readings by hand, and are not used in the validation figures. The automated code reviewers Qodo and CodeRabbit commented on pull requests. A first draft of this paper and of the documentation was written with Claude Opus 5.5 and revised by the author. The research question, the criteria for free verse, the thresholds, the data policy and the decision which measures to keep were made by the author, who checked the outputs against the texts and the hand counts and takes responsibility for the software and the paper.
 
 # Acknowledgements
 
