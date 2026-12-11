@@ -24,8 +24,10 @@ docker compose -f docker/compose.yml down            # stop
 ```
 
 After a change to the code, `up -d --build` builds the image again. A container from the former
-`docker-compose.yml` in the repository folder has the same name; `start.sh` replaces it, by hand
-remove it once with `docker rm -f tajik-poetry-analyzer` (the data are in the mounted folders). Another port: change
+`docker-compose.yml` in the repository folder has the same name; `start.sh` builds the new image
+first and then replaces it if it mounts this folder's `data/`. By hand: check with
+`docker inspect tajik-poetry-analyzer` that it is this folder's, then `docker rm -f tajik-poetry-analyzer`
+(the data are in the mounted folders). Another port: change
 `"8501:8501"` in `compose.yml`, e.g. to `"8502:8501"`.
 
 ## Files

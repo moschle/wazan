@@ -14,17 +14,26 @@ if ! docker compose version &> /dev/null; then
     exit 1
 fi
 
+mkdir -p data exports uploads tajik_corpus/corpus tajik_corpus/exports tajik_poetry_library
+
+# Build first: if the build fails, a running container stays untouched.
+"${COMPOSE[@]}" build
+
 # A container of the same name from the former docker-compose.yml (another Compose project) would
-# block the new one. It holds no data of its own (everything is in the mounted folders).
+# block the new one. It is replaced only if it serves this repository folder (its /app/data is our
+# data/); it holds no data of its own, everything is in the mounted folders.
 alt=$(docker ps -a --filter name='^/tajik-poetry-analyzer$' --format '{{.Label "com.docker.compose.project"}}')
 if [[ -n "$alt" && "$alt" != "wazan" ]]; then
+    quelle=$(docker inspect --format '{{range .Mounts}}{{if eq .Destination "/app/data"}}{{.Source}}{{end}}{{end}}' tajik-poetry-analyzer)
+    if [[ "$quelle" != "$(pwd -P)/data" ]]; then
+        echo "A container tajik-poetry-analyzer of another folder is in the way ($quelle); left as it is." >&2
+        exit 1
+    fi
     echo "Replacing the container tajik-poetry-analyzer of the former setup ($alt)."
     docker rm -f tajik-poetry-analyzer > /dev/null
 fi
 
-mkdir -p data exports uploads tajik_corpus/corpus tajik_corpus/exports tajik_poetry_library
-
-"${COMPOSE[@]}" up -d --build
+"${COMPOSE[@]}" up -d
 
 echo "Waiting for wazan ..."
 bereit=0
