@@ -128,7 +128,7 @@ class TajikTitleExtractor:
         # Patterns that indicate a title line
         self.title_patterns = [
             # Numbered title: "1. ВАҚТ" or "I. МОДАР"
-            re.compile(r'^\s*[\dIVXLCDM]+[\.\)]\s*(.+)$'),
+            re.compile(r'^\s*[\dIVXLCDM]+[.)]\s*(\S.*)$'),
             # ALL CAPS title (common in Tajik)
             re.compile(r'^[А-ЯҒӢҚӮҲҶЁA-Z\s]+$'),
             # Short line without punctuation

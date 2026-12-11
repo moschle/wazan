@@ -449,48 +449,6 @@ class ProsodyValidator:
 
         return validation
 
-    @staticmethod
-    def validate_rhyme_analysis(rhymes: List[str], confidences: List[float]) -> Dict[str, Any]:
-        """
-        Validate rhyme scheme analysis
-        """
-        validation = {
-            "is_valid": True,
-            "rhyme_quality": "unknown",
-            "warnings": [],
-            "statistics": {}
-        }
-
-        if not rhymes:
-            validation["warnings"].append("No rhymes detected")
-            validation["is_valid"] = False
-            return validation
-
-        # Calculate statistics
-        avg_confidence = sum(confidences) / len(confidences) if confidences else 0
-        validation["statistics"] = {
-            "total_lines": len(rhymes),
-            "unique_rhymes": len(set(rhymes)),
-            "average_confidence": avg_confidence,
-            "rhyme_density": len(set(rhymes)) / len(rhymes) if rhymes else 0
-        }
-
-        # Assess rhyme quality
-        if avg_confidence >= 0.8:
-            validation["rhyme_quality"] = "high"
-        elif avg_confidence >= 0.6:
-            validation["rhyme_quality"] = "medium"
-        else:
-            validation["rhyme_quality"] = "low"
-            validation["warnings"].append("Low rhyme detection confidence")
-
-        # Check for reasonable rhyme schemes
-        rhyme_density = validation["statistics"]["rhyme_density"]
-        if rhyme_density > 0.8:
-            validation["warnings"].append("Very few repeated rhymes - may not be rhyming verse")
-
-        return validation
-
 
 def export_validation_report(analysis_results: Dict[str, Any], output_file: str):
     """
