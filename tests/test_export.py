@@ -75,7 +75,8 @@ def test_version_alter_gedichte_nicht_ueberschrieben(tmp_path):
     c.add_poem(title="a", text="Як мисраъ\nДу мисраъ", author="A", work_title="W")
     assert c.data["poems"][-1]["analysed_with"] is None  # no analysis, no credit
     master = {"metadata": {"software_version": "2.1.0"},
-              "poems": [{"text": "x", "analysed_with": None}, {"text": "y", "analysed_with": "2.2.0 (abc)"}]}
+              "poems": [{"text": "x", "analysis": {"a": 1}}, {"text": "y", "analysis": {"a": 1}, "analysed_with": "2.2.0 (abc)"},
+                        {"text": "z", "analysis": {}, "analysed_with": None}]}
     p = tmp_path / "master.json"
     p.write_text(json.dumps(master), encoding="utf-8")
     out = json.loads(export_public_features(p, tmp_path / "out.json").read_text(encoding="utf-8"))

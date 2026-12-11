@@ -265,7 +265,8 @@ def export_public_features(master_path: Path = MASTER,
     }
     # the classifications were computed when the poems were analysed, not now: keep what the corpus
     # records (metadata.software_version of master.json), else 'unknown'
-    versionen = {p.get("analysed_with") for p in master.get("poems", [])}
+    # poems without an analysis computed nothing and are left out; analysed poems without a stamp are older
+    versionen = {p.get("analysed_with") for p in master.get("poems", []) if p.get("analysis")}
     if None in versionen and len(versionen) > 1:  # older poems without a stamp next to stamped ones
         public["metadata"]["software_version"] = "mixed: see poems[].analysed_with"
         # poems without analysed_with: the version master.json records for the corpus (not for unanalysed poems)

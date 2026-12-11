@@ -113,8 +113,9 @@ def test_nur_das_bestaetigte_release(repos, monkeypatch):
         (up / "a.txt").write_text(n)
         sh(up, "commit", "-qam", n)
         sh(up, "tag", f"v{n}")
+    v3 = kopf(up)
     monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v3")
-    assert wazan_app.aktualisieren(nur_tag="v2") == ""
+    assert wazan_app.aktualisieren(nur_tag="v2", nur_commit=v3) == ""  # valid commit, but not the confirmed tag
     assert kopf(lokal) == vorher
 
 
