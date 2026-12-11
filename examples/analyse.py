@@ -6,6 +6,11 @@
 Prints the scansion of every line of verse (— long, ∪ short, × free, ⏓ open и/у) with
 the metre found for it, then the poem's status (identified metre / free verse / not found) and
 the quantities the free-verse rules look at.
+
+Title, dedication and epigraph are separated exactly as in the app and in the
+corpus (analyzer.PoemPreprocessor), and are listed as "not analysed". Like the
+app, this takes a short first line without final punctuation for a title; to
+have such a line scanned, end it with a comma or a full stop.
 """
 import json
 import logging
