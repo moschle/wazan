@@ -153,7 +153,7 @@ def main():
         try:
             server.wait()
         except KeyboardInterrupt:
-            pass
+            print("wazan stopped.")  # Ctrl+C is the way to end wazan in the browser; finally stops the server
     finally:
         server.terminate()
 

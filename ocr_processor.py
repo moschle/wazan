@@ -9,14 +9,13 @@ from typing import List, Optional
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
 
+import importlib.util
+
 try:
     import pytesseract
-    from PIL import Image  # noqa: F401  (Pillow is needed by pytesseract)
-    HAS_OCR = True
+    HAS_OCR = importlib.util.find_spec("PIL") is not None  # Pillow is needed by pytesseract
 except ImportError:
     HAS_OCR = False
-
-import importlib.util
 HAS_PDF = importlib.util.find_spec("pypdf") is not None  # PyPDF2 is unmaintained (CVE-2023-36464)
 
 logger = logging.getLogger(__name__)
