@@ -16,7 +16,7 @@ RUDAKI = """Бӯи ҷӯи Мӯлиён ояд ҳаме,
 Реги Омую дуруштиҳои ӯ
 Зери поям парниён ояд ҳаме.
 Оби Ҷайҳун аз нишоти рӯи дӯст
-Хингро то миён ояд ҳаме."""
+Хинги моро то миён ояд ҳаме."""
 
 # written for this test: lines of strongly varying length, no rhyme
 FREI = """Дар кӯча
@@ -41,7 +41,7 @@ def test_rudaki_ramal(an):
     f = merkmale(an, RUDAKI)
     assert f["meter_status"] == "identified"
     assert grundmass(f["meter"]).startswith("ramal")
-    assert f["meter_share"] >= 0.5
+    assert f["meter_share"] >= 0.8
 
 
 def test_freier_vers(an):

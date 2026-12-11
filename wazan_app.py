@@ -6,9 +6,10 @@ Starts the local Streamlit server on a free port and shows it in a native window
 
 First start: creates .venv in the project folder and installs requirements.txt.
 Every start: if this is a Git checkout on the branch main without local changes to tracked
-files, it is brought up to the newest published release first (never over a local file);
-packages are reinstalled when requirements.txt changed. WAZAN_KEIN_UPDATE=1 switches the
-update off.
+files and a newer published release exists, the app offers it in the sidebar; nothing changes
+until the user confirms, and only the confirmed release is applied; wazan then has to be restarted (never over a local file). WAZAN_UPDATE=1 applies it on start without
+asking (the behaviour of 2.1.1 and 2.1.2); WAZAN_KEIN_UPDATE=1 switches the check off. Packages are
+reinstalled when requirements.txt changed.
 """
 import hashlib
 import json
@@ -44,41 +45,65 @@ def neuestes_release() -> str:
         return ""
 
 
-def aktualisieren():
-    """Fast-forward a clean checkout on main to the newest published release."""
+ZIEL = ""  # commit of the release found by the last call (offered to the user together with its tag)
+
+
+def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "", nur_commit: str = "") -> str:
+    """Fast-forward a clean checkout on main to the newest published release.
+
+    nur_pruefen=True changes nothing in the checkout and only returns the tag that would be applied.
+    nur_tag: apply only this release (the one the user confirmed); if a different one is now the
+    newest, nothing is applied. nur_commit: apply only if the tag still points to this commit.
+    Returns the tag applied (or applicable), else ''; its commit is left in ZIEL."""
+    global ZIEL
+    ZIEL = ""
     if os.environ.get("WAZAN_KEIN_UPDATE") or not (W / ".git").exists():
-        return
+        return ""
     try:
         if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
-            return
+            return ""
         tag = neuestes_release()
         if not tag:
-            return  # offline, or no published release
-        # into a ref of its own: local tags stay as they are
-        if git("fetch", "--quiet", "--no-tags", "origin", "+main:refs/wazan/main",
-               f"+refs/tags/{tag}:refs/wazan/release", timeout=30).returncode:
-            return
-        ziel = git("rev-parse", "--verify", "refs/wazan/release^{commit}").stdout.strip()
-        if not ziel:
-            return
-        if git("merge-base", "--is-ancestor", ziel, "refs/wazan/main").returncode:
-            return  # the release is not on main of origin
+            return ""  # offline, or no published release
+        if nur_tag and tag != nur_tag:
+            return ""  # a newer release appeared after the offer: ask again on the next start
+        if nur_tag and not nur_commit:
+            return ""  # a confirmed update needs the commit that was offered with the tag
+        # into refs of this run only (local tags, origin/main and FETCH_HEAD stay as they are)
+        eigen = f"refs/wazan/{os.getpid()}"
+        try:
+            if git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--refmap=", "origin",
+                   f"+main:{eigen}/main", f"+refs/tags/{tag}:{eigen}/release", timeout=30).returncode:
+                return ""
+            ziel = git("rev-parse", "--verify", f"{eigen}/release^{{commit}}").stdout.strip()
+            auf_main = ziel and not git("merge-base", "--is-ancestor", ziel, f"{eigen}/main").returncode
+        finally:
+            for ref in ("main", "release"):
+                git("update-ref", "-d", f"{eigen}/{ref}")
+        if not ziel or (nur_commit and ziel != nur_commit):
+            return ""  # the tag was moved after the offer
+        if not auf_main:
+            return ""  # the release is not on main of origin
         if git("rev-parse", "HEAD").stdout == git("rev-parse", ziel).stdout:
-            return  # up to date
+            return ""  # up to date
         if git("merge-base", "--is-ancestor", "HEAD", ziel).returncode:
-            return  # local commits beyond the release: leave the checkout alone
+            return ""  # local commits beyond the release: leave the checkout alone
         if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
             print(f"wazan {tag} is available; not updated because tracked files were changed here.")
-            return
+            return ""
+        ZIEL = ziel
+        if nur_pruefen:
+            return tag
         if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
-            return  # branch switched meanwhile
+            return ""  # branch switched meanwhile
         ergebnis = git("merge", "--ff-only", "--no-overwrite-ignore", "--quiet", ziel, timeout=60)
         if ergebnis.returncode:
             print(f"wazan {tag} is available but was not applied: {ergebnis.stderr.strip()}")
-            return
+            return ""
         print(f"wazan updated to {tag}.")
+        return tag
     except (OSError, subprocess.SubprocessError):
-        return
+        return ""
 
 
 def einrichten():
@@ -113,7 +138,11 @@ def freier_port() -> int:
 
 def main():
     if not (os.environ.get("WAZAN_BEREIT") and Path(sys.prefix).resolve() == VENV.resolve()):
-        aktualisieren()
+        if os.environ.get("WAZAN_UPDATE") == "1":
+            aktualisieren()
+        else:
+            os.environ["WAZAN_NEUES_RELEASE"] = aktualisieren(nur_pruefen=True)
+            os.environ["WAZAN_NEUES_COMMIT"] = ZIEL
         einrichten()
         os.environ["WAZAN_BEREIT"] = "1"
         os.execv(str(PY), [str(PY), __file__, *sys.argv[1:]])
@@ -136,6 +165,15 @@ def main():
             webview.start(icon=str(W / "assets" / "wazan_1024.png"))
         except TypeError:  # pywebview < 5.3 has no icon argument
             webview.start()
+    except Exception as fehler:  # no GTK/Qt (Linux without GUI libraries): use the browser
+        import webbrowser
+        print(f"wazan: no window available ({fehler}); opening {url} in the browser. Ctrl+C stops wazan.")
+        if not webbrowser.open(url):
+            print(f"wazan: no browser found either. Open {url} by hand.")
+        try:
+            server.wait()
+        except KeyboardInterrupt:
+            print("wazan stopped.")  # Ctrl+C is the way to end wazan in the browser; finally stops the server
     finally:
         server.terminate()
 

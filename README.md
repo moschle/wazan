@@ -38,7 +38,7 @@ cd wazan
 python3 wazan_app.py
 ```
 
-`wazan_app.py` sets up a virtual environment on first start and opens the app in its own window. On every start it looks for the newest published release and, if there is one, updates the checkout to it before the app opens (only on the branch `main`, only without local changes to tracked files, and never over a local file such as your corpus). Set `WAZAN_KEIN_UPDATE=1` to switch this off.
+`wazan_app.py` sets up a virtual environment on first start and opens the app in its own window. On every start it looks for the newest published release; if there is one, the sidebar offers it, and nothing changes until you confirm (only on the branch `main`, only without local changes to tracked files, and never over a local file such as your corpus). The sidebar shows the version in use; exports and readings record it. `WAZAN_UPDATE=1` updates on start without asking, `WAZAN_KEIN_UPDATE=1` switches the check off.
 
 | Other ways to run it | Command |
 |---|---|
@@ -47,7 +47,7 @@ python3 wazan_app.py
 | Docker (includes Tesseract with Tajik for OCR) | `./deploy.sh` |
 | Tests | `pytest tests/` |
 
-On Linux the window needs GTK or Qt (see the [pywebview documentation](https://pywebview.flowrl.com/guide/installation.html)); without them, use `streamlit run app.py`.
+On Linux the window needs GTK or Qt (see the [pywebview documentation](https://pywebview.flowrl.com/guide/installation.html)); without them, `wazan_app.py` opens the app in the browser instead.
 
 **Without the app.** After `pip install -r requirements.txt` (or with `.venv/bin/python`, which `wazan_app.py` sets up on first start), `python examples/analyse.py examples/rudaki.txt` prints the scansion of every line of a poem by Rūdakī and its metre; `examples/free_verse.txt` gives a free-verse poem. Any UTF-8 text file with one line of verse per line can be passed; as in the app, a short first line without final punctuation is read as a title and not scanned. The repository ships without poem texts, so these two files are also the quickest check that an installation works.
 
@@ -66,18 +66,19 @@ The interface is available in English, German and Tajik.
 
 ## Method
 
-**Syllable weight.** Each line is split into syllables. Long: ӣ, ӯ, о, е or a closed syllable. Short: an open syllable with а. An open syllable with и or у may be short or long, since Tajik spelling does not distinguish i/ī and u/ū. The last syllable is free. Liaison (*vaṣl*) and hiatus are applied before matching.
+**Syllable weight.** Each line is split into syllables. Long: ӣ, ӯ, о, е, ё or a closed syllable. Short: an open syllable with а. An open syllable with и or у may be short or long, since Tajik spelling does not distinguish i/ī and u/ū; in matching it takes the value the metre asks for at a cost of 0.1 of a position. The last syllable is free. A long vowel with a final consonant (*kār*) or a vowel with two final consonants (*dūst*) is overlong and counts long + short, except before -н; when и, у or ӯ is closed by a single consonant other than н (it may hide ī, ū or ō), the extra short syllable is optional. Liaison (*vaṣl*: a final consonant binds to the vowel of the next word) and hiatus (an open short syllable before a vowel stays open) are applied before matching.
 
-**Metre.** Every line is matched against the hemistich patterns of Persian prosody (Elwell-Sutton 1976; Thiesen 1982). A line counts for a metre at 85 % positional agreement. A printed line may hold a whole bayt; in short-line stanzas two lines are read as one hemistich if no metre is found otherwise. A poem has a metre when at least 40 % of its lines, and at least two, share one basic measure. The inventory covers 99.5 % of the 1.34 million couplets of classical Persian poetry in P3R (Shahrestani & Haghir Chehreghani 2025).
+**Metre.** Every line is matched against the hemistich patterns of Persian prosody (Elwell-Sutton 1976; Thiesen 1982). A line counts for a metre at 85 % positional agreement; if no Persian pattern reaches it, the line is matched against the 16 Arabic basic metres with their *zihāfāt*. This fallback has no free positions except the last: open и/у count short, and the overlength rule is applied strictly (a single final consonant other than н adds a short after ӯ, not after и/у). A printed line may hold a whole bayt; in short-line stanzas (median at most 8 syllables, at least 6 lines) two lines are read as one hemistich if no metre is found otherwise; continuation lines that begin in lower case are joined to the line before. A poem has a metre when at least 40 % of its lines, and at least two, share one basic measure. The inventory covers 99.5 % of the 1.34 million couplets of classical Persian poetry in P3R (Shahrestani & Haghir Chehreghani 2025).
 
 **Free verse.** Decided by explicit rules, not by a weighted score:
 
 - *With a metre* (the Nimāʾī type): free if at least 20 % of the lines deviate by more than 30 % from the median length while the metre covers less than 75 % of the lines, or if at least 15 % of the lines are shorter than 60 % of the median while the metre covers less than 90 %.
 - *Without a metre*: free if at least 10 % of the lines deviate in this way; otherwise the poem counts as bound verse whose metre was not found.
+- Line length is the number of vowel letters. A poem of 2 to 4 lines has too few lines for a median and counts as deviating: without a metre it is free verse, with a metre it stays bound. A single line without a metre counts as not found.
 
 **Certainty.** How far the deciding quantities lie from the nearest threshold of these rules, in steps of ten percentage points (0 = on a threshold, 1 = clear). The review page presents the least certain poems first.
 
-**Readings.** Every poem records the source of its classification: *counted by hand*, *machine reading* (by a language model, not checked by a person) or *computed*. A reading by hand outranks a machine reading, and both outrank the computation; the computed result is always kept alongside. Each reading belongs by its text hash to a development or a test share, and rules are tuned on the development share only.
+**Readings.** Every poem records the source of its classification: *counted by hand*, *machine reading* (by a language model, not checked by a person) or *computed*. A reading by hand outranks a machine reading, and both outrank the computation; the computed result is always kept alongside. Each reading belongs by its text hash to a development or a held-out share (hash beginning with e or f, or the Farzona sample drawn with seed 7), and rules are tuned on the development share only; the held-out share is consulted only to reject a change that would worsen it, so it is not an untouched test set. Up to version 2.1.2, rule changes were compared on all readings, the unchecked machine readings included; since 2.2.0 `scripts/pruefung/methode_pruefen.py` uses readings by hand only (`--mit-maschine` restores the old comparison).
 
 **Vocabulary.** Lexical diversity as MTLD (McCarthy & Jarvis 2010). Word fields are editable lists of words; base and inflected forms are counted, without title and dedication.
 
@@ -93,6 +94,8 @@ Agreement of the computed classification (free vs. bound) with poems counted by 
 | Farzona, held-out sample | 36 | 100 % | 100 % | 100 % |
 | Dilorom Soliboeva, hand count (*Stille Stürme*, appendix B) | 107 | 98.1 % | 100 % | 96.9 % |
 | **All hand counts** | **182** | **98.4 %** | **100 %** | **96.2 %** |
+| of these: development share | 126 | 97.6 % | 100 % | 95.1 % |
+| of these: held-out share (hash e/f or seed 7) | 56 | 100 % | 100 % | 100 % |
 
 External checks of the metre recognition, on collections whose metre is known:
 
@@ -101,7 +104,7 @@ External checks of the metre recognition, on collections whose metre is known:
 | Tajik Shahnameh (mutaqārib throughout), 2,500 consecutive hemistichs | 84.1 % of hemistichs and all 125 sections of 20 hemistichs recognised as mutaqārib |
 | P3R, 500 passages of classical Persian poetry, transliterated into Tajik Cyrillic with ParsTranslit (Merchant & Tang 2026) | right basic measure for 67.4 % of hemistichs and 88.2 % of passages; transliteration errors included |
 
-Limits: the 899 machine readings overlap with hand counts in two poems only, so their reliability is not established. A scansion line by line can be measured once specialists have scanned lines by hand in the app (`scripts/pruefung/skansion_pruefen.py`). The boundary between free verse on a metrical basis and bound verse set in broken lines remains a matter of reading; the hand counts remain authoritative.
+Limits: the 899 machine readings overlap with hand counts in two poems only, so their reliability is not established. The scansion of single lines, syllable by syllable, has not been validated; the Shahnameh check measures the metre found per hemistich, not the syllables. It can be measured once specialists have scanned lines by hand in the app (`scripts/pruefung/skansion_pruefen.py`). Known errors: е always counts long, also where it stands for short i (меҳр, шеър), which adds a false overlength; in the Rūdakī example this misreads one line of six (marked as an expected failure in `tests/test_philologie.py`). The figures above are computed from the classifications stored in `features_public.json` (made with version 2.1.0, commit 3fccae9); the rules in use have not changed since. The boundary between free verse on a metrical basis and bound verse set in broken lines remains a matter of reading; the hand counts remain authoritative.
 
 ## Data policy
 
@@ -139,7 +142,7 @@ External data belong in `data/extern/`, which is git-ignored.
 | `scripts/pruefung/` | validation and external checks (see the table above) |
 | `scripts/ocr_tesseract.py` | local OCR for Tajik Cyrillic PDFs |
 | `docs/` | public page |
-| `tests/` | rules, export schema, app pages in three languages |
+| `tests/` | syllable rules and thresholds, readings, export schema, update, app pages in three languages |
 | `examples/` | two short poems and a script that analyses a text file without the app |
 | `paper.md`, `paper.bib` | software paper (JOSS) |
 

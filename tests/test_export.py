@@ -41,3 +41,44 @@ def test_restore_sicher(tmp_path):
     with pytest.raises(RuntimeError):
         restore_snapshot(boese, ziel)
     assert not (tmp_path / "ausserhalb").exists()
+
+
+def test_bereinigen_behaelt_herkunft():
+    """Cleaning an old export keeps who computed the classifications and records who cleaned it."""
+    from knowledge_export import PUBLIC_SCHEMA_VERSION, clean_public
+    from corpus_core import software_version
+    alt = {"schema_version": "3.0.0", "metadata": {"software_version": "2.1.0 (3fccae9)"},
+           "statistics": {"by_form": {"free_verse": 2, "no_fixed_form": 1, "rubai": 3}},
+           "neologisms_by_work": {"W": {"x": 1}},
+           "poems": [{"features": {"stanza_form": "free_verse", "neologism_count": 10, "meter_status": "identified"},
+                      "analysis": {"structural": {"is_free_verse": True, "meter_share": 1.0},
+                                   "content": {"persian_arabic_ratio": 0.1, "total_words": 5}}}]}
+    d = clean_public(alt)
+    assert d["metadata"]["software_version"] == "2.1.0 (3fccae9)"
+    assert d["metadata"]["exported_with"] == software_version()
+    assert d["schema_version"] == PUBLIC_SCHEMA_VERSION
+    assert d["statistics"]["by_form"] == {"no_fixed_form": 3, "rubai": 3}
+    f, a = d["poems"][0]["features"], d["poems"][0]["analysis"]
+    assert f == {"stanza_form": "no_fixed_form", "meter_status": "identified"}
+    assert "is_free_verse" not in a["structural"] and "persian_arabic_ratio" not in a["content"]
+    assert "not_in_lexicon_by_work" in d and "neologisms_by_work" not in d
+    assert clean_public(alt) == d  # idempotent
+    neu = clean_public({"poems": []})
+    assert neu["metadata"]["software_version"] == "unknown"
+
+
+def test_version_alter_gedichte_nicht_ueberschrieben(tmp_path):
+    """Poems without a stamp next to stamped ones: the export says 'mixed', not the new version."""
+    from knowledge_export import export_public_features
+    from corpus_core import Corpus
+    c = Corpus(tmp_path / "k")
+    c.add_poem(title="a", text="Як мисраъ\nДу мисраъ", author="A", work_title="W")
+    assert c.data["poems"][-1]["analysed_with"] is None  # no analysis, no credit
+    master = {"metadata": {"software_version": "2.1.0"},
+              "poems": [{"text": "x", "analysis": {"a": 1}}, {"text": "y", "analysis": {"a": 1}, "analysed_with": "2.2.0 (abc)"},
+                        {"text": "z", "analysis": {}, "analysed_with": None}]}
+    p = tmp_path / "master.json"
+    p.write_text(json.dumps(master), encoding="utf-8")
+    out = json.loads(export_public_features(p, tmp_path / "out.json").read_text(encoding="utf-8"))
+    assert out["metadata"]["software_version"].startswith("mixed")
+    assert out["metadata"]["software_version_unstamped"] == "2.1.0"
