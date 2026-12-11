@@ -17,7 +17,7 @@ Two-layer data policy:
     hashes, incipit (first line, max. 60 chars, for scholarly
     identification), bibliographic metadata and the full analysis layer
     (meter, rhyme, radif words, syllable counts, MTLD, ...), plus
-    word counts pooled per work (`vocabulary_by_work`, `neologisms_by_work`)
+    word counts pooled per work (`vocabulary_by_work`, `not_in_lexicon_by_work`)
     for analyses of vocabulary over time. Texts cannot be reconstructed
     from this export.
 
@@ -36,7 +36,6 @@ import tarfile
 import unicodedata
 from datetime import datetime, date
 from pathlib import Path
-from typing import Optional
 from typing import Optional
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -72,14 +71,21 @@ PRIVATE_POEM_FIELDS = {"text", "raw_text", "normalized_text", "lines", "body"}
 # they reconstruct a usable skeleton of the poem. The public export therefore
 # ships the aggregated `features` row plus a numeric whitelist only.
 PUBLIC_ANALYSIS_KEYS = {
+    # no second free-verse flag (is_free_verse, stanza_structure) beside features.meter_status,
+    # and no measures without a stated basis (prosodic_consistency, persian_arabic_ratio)
     "structural": {"syllables_per_line", "avg_syllables", "syllable_std_dev",
-                   "prosodic_consistency", "stanza_structure", "rhyme_pattern",
-                   "is_free_verse", "meter_share"},
+                   "rhyme_pattern", "meter_share"},
     "quality_metrics": {"free_verse_analysis"},
     # numbers only: no word lists from the content block
-    "content": {"total_words", "unique_words", "lexical_diversity",
-                "persian_arabic_ratio"},
+    "content": {"total_words", "unique_words", "lexical_diversity"},
 }
+# Version of the public format (independent of the corpus schema): 3.1.0 = stanza_form without
+# 'free_verse', no neologism_count / is_free_verse / prosodic_consistency / persian_arabic_ratio,
+# not_in_lexicon_by_work instead of neologisms_by_work, metadata.software_version and exported_with.
+PUBLIC_SCHEMA_VERSION = "3.1.0"
+# Feature fields that are not published (neologism_count was the number of words missing from
+# the lexicon, cut off at 10: not a count of neologisms).
+UNPUBLISHED_FEATURES = {"neologism_count"}
 # Words rarer than this are dropped from the shared frequency list: hapax
 # legomena are what make a text identifiable.
 VOCAB_MIN_COUNT = 3
@@ -118,7 +124,9 @@ def _vocabulary_by_work(poems: list) -> dict:
     return {wid: dict(c.most_common()) for wid, c in out.items()}
 
 
-def _neologisms_by_work(poems: list) -> dict:
+def _not_in_lexicon_by_work(poems: list) -> dict:
+    """Words the analyzer did not find in data/tajik_lexicon.json, pooled per work (at most 10 per
+    poem). Not neologisms: misspellings, OCR errors and rare inflected forms are included."""
     out = {}
     for p in poems:
         neo = ((p.get("analysis") or {}).get("content") or {}).get("neologisms") or []
@@ -143,6 +151,36 @@ def _public_analysis(analysis: dict) -> dict:
                      "detected_pattern", "expected_pattern"}
         }
     return out
+
+
+def clean_public(public: dict) -> dict:
+    """Bring a public export to the published schema: one free-verse decision (meter_status),
+    stanza_form without 'free_verse', no unpublished fields. Idempotent; also applied to exports
+    written by earlier versions. metadata.software_version (the code that computed the
+    classifications) is never filled in here: if it is not known, it stays 'unknown'.
+    metadata.exported_with is the code that wrote or cleaned the file."""
+    from corpus_core import form_label, software_version
+    for p in public.get("poems", []):
+        f = p.get("features") or {}
+        for k in UNPUBLISHED_FEATURES:
+            f.pop(k, None)
+        if "stanza_form" in f:
+            f["stanza_form"] = form_label(f["stanza_form"])
+        if "analysis" in p:
+            p["analysis"] = _public_analysis(p["analysis"])
+    stats = public.get("statistics") or {}
+    if isinstance(stats.get("by_form"), dict):
+        neu: dict = {}
+        for k, v in stats["by_form"].items():
+            neu[form_label(k)] = neu.get(form_label(k), 0) + v
+        stats["by_form"] = neu
+    if "neologisms_by_work" in public:
+        public["not_in_lexicon_by_work"] = public.pop("neologisms_by_work")
+    meta = public.setdefault("metadata", {})
+    meta.setdefault("software_version", "unknown")
+    meta["exported_with"] = software_version()
+    public["schema_version"] = PUBLIC_SCHEMA_VERSION
+    return public
 
 
 def _normalize(text: str) -> str:
@@ -222,9 +260,25 @@ def export_public_features(master_path: Path = MASTER,
         "vocabulary": {w: c for w, c in (master.get("vocabulary") or {}).items()
                        if c >= VOCAB_MIN_COUNT},
         "vocabulary_by_work": _vocabulary_by_work(master.get("poems", [])),
-        "neologisms_by_work": _neologisms_by_work(master.get("poems", [])),
+        "not_in_lexicon_by_work": _not_in_lexicon_by_work(master.get("poems", [])),
         "poems": poems_out,
     }
+    # the classifications were computed when the poems were analysed, not now: keep what the corpus
+    # records (metadata.software_version of master.json), else 'unknown'
+    # poems without an analysis computed nothing and are left out; analysed poems without a stamp are older
+    versionen = {p.get("analysed_with") for p in master.get("poems", []) if p.get("analysis")}
+    if None in versionen and len(versionen) > 1:  # older poems without a stamp next to stamped ones
+        public["metadata"]["software_version"] = "mixed: see poems[].analysed_with"
+        # poems without analysed_with: the version master.json records for the corpus (not for unanalysed poems)
+        public["metadata"]["software_version_unstamped"] = master.get("metadata", {}).get(
+            "software_version", "unknown")
+    elif None in versionen or not versionen:
+        public["metadata"]["software_version"] = master.get("metadata", {}).get("software_version", "unknown")
+    elif len(versionen) == 1:
+        public["metadata"]["software_version"] = versionen.pop()
+    else:
+        public["metadata"]["software_version"] = "mixed: see poems[].analysed_with"
+    clean_public(public)
 
     out_path = out_path or EXPORT_DIR / "features_public.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)

@@ -16,7 +16,7 @@ RUDAKI = """Бӯи ҷӯи Мӯлиён ояд ҳаме,
 Реги Омую дуруштиҳои ӯ
 Зери поям парниён ояд ҳаме.
 Оби Ҷайҳун аз нишоти рӯи дӯст
-Хингро то миён ояд ҳаме."""
+Хинги моро то миён ояд ҳаме."""
 
 # written for this test: lines of strongly varying length, no rhyme
 FREI = """Дар кӯча
@@ -41,7 +41,7 @@ def test_rudaki_ramal(an):
     f = merkmale(an, RUDAKI)
     assert f["meter_status"] == "identified"
     assert grundmass(f["meter"]).startswith("ramal")
-    assert f["meter_share"] >= 0.5
+    assert f["meter_share"] >= 0.8
 
 
 def test_freier_vers(an):
@@ -101,3 +101,21 @@ def test_lesung_unter_metrum():
     # open i/u (u) takes the value of the metre; an optional short (o) can drop out; last = free
     assert aufloesen("SLuuLLuLuuX", "SLLSLLSLLSL") == list("SLLSLLSLLSX")
     assert aufloesen(["L", "o", "S", "L"], "LSL") == ["L", "", "S", "X"]
+
+
+def test_beispiele():
+    """examples/ runs and gives the expected status for both poems."""
+    import subprocess
+    for datei, status in (("rudaki.txt", "identified"), ("free_verse.txt", "free_verse")):
+        aus = subprocess.run([sys.executable, str(W / "examples" / "analyse.py"), str(W / "examples" / datei)],
+                             capture_output=True, text=True, check=True).stdout
+        assert f"meter_status    {status}" in aus
+
+
+def test_keine_fremde_skansion():
+    """A line without Persian weights must not keep the weights of the line before."""
+    a = AruzMeterAnalyzer()
+    a.analyze_meter("Бӯи ҷӯи Мӯлиён ояд ҳаме,")
+    assert a._letzte_symbole
+    a.analyze_meter("...")
+    assert a._letzte_symbole == []

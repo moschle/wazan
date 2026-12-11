@@ -26,7 +26,7 @@ import math
 from collections import Counter, defaultdict
 from typing import Any, Callable, Dict, List, Optional
 
-from corpus_core import Corpus
+from corpus_core import Corpus, form_label
 
 logger = logging.getLogger(__name__)
 
@@ -37,7 +37,6 @@ NUMERIC_FEATURES = [
     "syllables_mean", "syllables_variance",
     "line_length_min", "line_length_max",
     "enjambment_score", "line_variation_score",
-    "neologism_count",
 ]
 
 
@@ -144,7 +143,7 @@ def profile_groups(corpus: Corpus, by: str = "work") -> Dict[str, Dict]:
         feats = [p["features"] for p in poems]
         result[name] = {
             "n_poems": len(poems),
-            "forms": dict(Counter(f.get("stanza_form") for f in feats)),
+            "forms": dict(Counter(form_label(f.get("stanza_form")) for f in feats)),
             "meter_status": dict(Counter(f.get("meter_status") for f in feats)),
             "meters": dict(Counter(f.get("meter") for f in feats
                                    if f.get("meter") and f["meter"] != "unknown")),
@@ -174,8 +173,8 @@ def compare_groups(corpus: Corpus, by: str, a: str, b: str) -> Dict[str, Any]:
         "underpowered": len(fa) < MIN_GROUP_N or len(fb) < MIN_GROUP_N,
         "features": {},
         "form_shift": {
-            a: dict(Counter(f.get("stanza_form") for f in fa)),
-            b: dict(Counter(f.get("stanza_form") for f in fb)),
+            a: dict(Counter(form_label(f.get("stanza_form")) for f in fa)),
+            b: dict(Counter(form_label(f.get("stanza_form")) for f in fb)),
         },
     }
     for key in NUMERIC_FEATURES:
@@ -304,7 +303,6 @@ def attestation_report(corpus: Corpus) -> List[Dict]:
 
 
 if __name__ == "__main__":
-    import json
     c = Corpus()
     print("== Profile by work ==")
     prof = profile_groups(c, "work")

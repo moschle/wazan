@@ -21,16 +21,13 @@ import json
 import logging
 import unicodedata
 import statistics
-from collections import Counter, defaultdict
-from dataclasses import dataclass, field, asdict
+from collections import Counter
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple, Any, Set, Union
+from typing import Dict, List, Optional, Tuple, Any, Set
 from enum import Enum
 from datetime import datetime
 
-import openpyxl
-from openpyxl.styles import Font, Alignment, Border, Side, PatternFill
-from openpyxl.chart import BarChart, Reference, Series
 
 # Configure logging
 logging.basicConfig(
@@ -561,221 +558,6 @@ class ComprehensiveAnalysis:
 
 
 # =============================================================================
-# SYLLABLE CONSISTENCY VALIDATOR
-# =============================================================================
-
-class SyllableConsistencyValidator:
-    """Validate syllable consistency for meter assignment"""
-    
-    # Expected syllable counts for each meter (min, max, typical)
-    # Based on standard Persian/Tajik versification
-    METER_SYLLABLE_SPECS = {
-        # Circle 1: المختلف
-        'ṭawīl': {'min': 12, 'max': 16, 'typical': 14, 'feet': 4},
-        'madīd': {'min': 9, 'max': 13, 'typical': 11, 'feet': 3},
-        'basīṭ': {'min': 12, 'max': 16, 'typical': 14, 'feet': 4},
-        
-        # Circle 2: المؤتلف  
-        'wāfir': {'min': 11, 'max': 15, 'typical': 13, 'feet': 4},
-        'kāmil': {'min': 11, 'max': 15, 'typical': 13, 'feet': 4},
-        
-        # Circle 3: المجتلب
-        'hazaj': {'min': 14, 'max': 18, 'typical': 16, 'feet': 4},
-        'rajaz': {'min': 14, 'max': 18, 'typical': 16, 'feet': 4},
-        'ramal': {'min': 13, 'max': 17, 'typical': 15, 'feet': 4},
-        
-        # Circle 4: المشتبه
-        'sarīʿ': {'min': 10, 'max': 14, 'typical': 12, 'feet': 3},
-        'munsariḥ': {'min': 10, 'max': 14, 'typical': 12, 'feet': 3},
-        'khafīf': {'min': 13, 'max': 17, 'typical': 15, 'feet': 3},
-        'muḍāriʿ': {'min': 10, 'max': 14, 'typical': 12, 'feet': 3},
-        'muqtaḍab': {'min': 8, 'max': 12, 'typical': 10, 'feet': 2},
-        'mujtath': {'min': 10, 'max': 14, 'typical': 12, 'feet': 3},
-        
-        # Circle 5: المتفق
-        'mutaqārib': {'min': 14, 'max': 18, 'typical': 16, 'feet': 4},
-        'mutadārik': {'min': 14, 'max': 18, 'typical': 16, 'feet': 4},
-        
-        # Special
-        'free_verse': {'min': 3, 'max': 30, 'typical': 10, 'feet': 0},
-    }
-    
-    # Thresholds
-    MAX_CV_CLASSICAL = 0.15      # 15% CV for classical meter
-    MAX_CV_SEMI_FREE = 0.25     # 25% CV for semi-regular
-    MAX_CV_FREE_VERSE = 0.35    # 35%+ suggests free verse
-    
-    def __init__(self):
-        self.logger = logging.getLogger(f"{__name__}.SyllableValidator")
-    
-    def calculate_stats(self, syllable_counts: List[int]) -> dict:
-        """Calculate comprehensive syllable statistics"""
-        if not syllable_counts:
-            return self._empty_stats()
-        
-        if len(syllable_counts) == 1:
-            return {
-                'count': 1,
-                'mean': syllable_counts[0],
-                'median': syllable_counts[0],
-                'std_dev': 0,
-                'cv': 0,
-                'min': syllable_counts[0],
-                'max': syllable_counts[0],
-                'range': 0,
-                'mode': syllable_counts[0],
-                'outliers': []
-            }
-        
-        n = len(syllable_counts)
-        mean = sum(syllable_counts) / n
-        sorted_counts = sorted(syllable_counts)
-        median = sorted_counts[n // 2] if n % 2 else (sorted_counts[n//2 - 1] + sorted_counts[n//2]) / 2
-        
-        variance = sum((x - mean) ** 2 for x in syllable_counts) / n
-        std_dev = variance ** 0.5
-        cv = std_dev / mean if mean > 0 else 0
-        
-        # Find mode
-        from collections import Counter
-        count_freq = Counter(syllable_counts)
-        mode = count_freq.most_common(1)[0][0]
-        
-        # Find outliers (more than 2 std devs from mean)
-        outliers = [i for i, x in enumerate(syllable_counts) if abs(x - mean) > 2 * std_dev]
-        
-        return {
-            'count': n,
-            'mean': round(mean, 2),
-            'median': median,
-            'std_dev': round(std_dev, 2),
-            'cv': round(cv, 3),
-            'min': min(syllable_counts),
-            'max': max(syllable_counts),
-            'range': max(syllable_counts) - min(syllable_counts),
-            'mode': mode,
-            'outliers': outliers
-        }
-    
-    def _empty_stats(self) -> dict:
-        return {
-            'count': 0, 'mean': 0, 'median': 0, 'std_dev': 0, 'cv': 0,
-            'min': 0, 'max': 0, 'range': 0, 'mode': 0, 'outliers': []
-        }
-    
-    def validate_meter(self, meter: str, syllable_counts: List[int]) -> dict:
-        """
-        Validate if a meter assignment is plausible.
-        """
-        if not syllable_counts:
-            return {
-                'valid': False,
-                'confidence_adjustment': 0.0,
-                'issues': ['No syllable data'],
-                'stats': self._empty_stats(),
-                'suggested_form': 'unknown'
-            }
-        
-        stats = self.calculate_stats(syllable_counts)
-        issues = []
-        confidence_adj = 1.0
-        
-        # === Check coefficient of variation ===
-        if stats['cv'] > self.MAX_CV_FREE_VERSE:
-            issues.append(f"Very high syllable variation (CV={stats['cv']:.0%}) - likely free verse")
-            confidence_adj *= 0.3
-        elif stats['cv'] > self.MAX_CV_SEMI_FREE:
-            issues.append(f"High syllable variation (CV={stats['cv']:.0%})")
-            confidence_adj *= 0.5
-        elif stats['cv'] > self.MAX_CV_CLASSICAL:
-            issues.append(f"Moderate syllable variation (CV={stats['cv']:.0%})")
-            confidence_adj *= 0.7
-        
-        # === Check against meter specifications ===
-        meter_lower = meter.lower().replace('ʿ', '').replace('ā', 'a').replace('ī', 'i').replace('ū', 'u')
-        
-        # Try to find matching meter spec
-        matched_spec = None
-        for spec_name, spec in self.METER_SYLLABLE_SPECS.items():
-            spec_normalized = spec_name.lower().replace('ʿ', '').replace('ā', 'a').replace('ī', 'i').replace('ū', 'u')
-            if spec_normalized in meter_lower or meter_lower in spec_normalized:
-                matched_spec = (spec_name, spec)
-                break
-        
-        if matched_spec and meter != 'unknown':
-            spec_name, spec = matched_spec
-            
-            # Check if mean is in expected range
-            if stats['mean'] < spec['min'] - 2:
-                issues.append(f"Average syllables ({stats['mean']:.1f}) below expected for {spec_name} ({spec['min']}-{spec['max']})")
-                confidence_adj *= 0.6
-            elif stats['mean'] > spec['max'] + 2:
-                issues.append(f"Average syllables ({stats['mean']:.1f}) above expected for {spec_name} ({spec['min']}-{spec['max']})")
-                confidence_adj *= 0.6
-        
-        # === Check for outliers ===
-        if stats['outliers']:
-            if len(stats['outliers']) > len(syllable_counts) * 0.2:
-                issues.append(f"Many outlier lines ({len(stats['outliers'])} of {len(syllable_counts)})")
-                confidence_adj *= 0.7
-        
-        # === Check range ===
-        if stats['range'] > 6:
-            issues.append(f"Large syllable range ({stats['min']}-{stats['max']})")
-            confidence_adj *= 0.8
-        
-        # === Determine suggested form ===
-        if stats['cv'] > self.MAX_CV_FREE_VERSE:
-            suggested_form = 'free_verse'
-        elif stats['cv'] > self.MAX_CV_SEMI_FREE:
-            suggested_form = 'semi_regular'
-        else:
-            suggested_form = 'classical'
-        
-        return {
-            'valid': len(issues) == 0,
-            'confidence_adjustment': round(confidence_adj, 2),
-            'issues': issues,
-            'stats': stats,
-            'suggested_form': suggested_form
-        }
-    
-    def find_best_meter_match(self, syllable_counts: List[int]) -> List[tuple]:
-        """
-        Find meters that best match the syllable pattern.
-        Returns list of (meter_name, match_score) tuples.
-        """
-        if not syllable_counts:
-            return []
-        
-        stats = self.calculate_stats(syllable_counts)
-        mean = stats['mean']
-        
-        matches = []
-        for meter_name, spec in self.METER_SYLLABLE_SPECS.items():
-            if meter_name in ('free_verse',):
-                continue
-            
-            # Calculate how well the mean matches
-            if spec['min'] <= mean <= spec['max']:
-                # Perfect range match
-                distance = abs(mean - spec['typical'])
-                score = 1.0 - (distance / 5)  # Normalize
-            else:
-                # Out of range
-                if mean < spec['min']:
-                    distance = spec['min'] - mean
-                else:
-                    distance = mean - spec['max']
-                score = max(0, 0.5 - (distance / 10))
-            
-            if score > 0.3:
-                matches.append((meter_name, round(score, 2)))
-        
-        return sorted(matches, key=lambda x: -x[1])[:5]
-
-
-# =============================================================================
 # PHONETICS
 # =============================================================================
 
@@ -797,10 +579,10 @@ class PersianTajikPhonetics:
             'е': 'e',
             # Arabic script consonants
             'ب': 'b', 'پ': 'p', 'ت': 't', 'ث': 's', 'ج': 'ʤ', 'چ': 'ʧ',
-            'ح': 'ħ', 'خ': 'x', 'д': 'd', 'ذ': 'z', 'ر': 'r', 'ز': 'z',
+            'ح': 'ħ', 'خ': 'x', 'د': 'd', 'ذ': 'z', 'ر': 'r', 'ز': 'z',
             'ژ': 'ʒ', 'س': 's', 'ش': 'ʃ', 'ص': 's', 'ض': 'z', 'ط': 't',
-            'ظ': 'z', 'ع': 'ʔ', 'غ': 'ɣ', 'ф': 'f', 'ق': 'q', 'ک': 'k',
-            'گ': 'g', 'ل': 'l', 'м': 'm', 'н': 'n', 'و': 'w', 'ه': 'h',
+            'ظ': 'z', 'ع': 'ʔ', 'غ': 'ɣ', 'ف': 'f', 'ق': 'q', 'ک': 'k',
+            'گ': 'g', 'ل': 'l', 'م': 'm', 'ن': 'n', 'و': 'w', 'ه': 'h',
             'ی': 'j',
         }
 
@@ -1132,7 +914,7 @@ class ClassicalPhonology:
         # Diphthongs that make syllables heavy
         self.diphthongs = {'ай', 'ой', 'уй', 'ей', 'ӯй', 'ав', 'ов'}
         
-        # Consonants for coda detection (corrected: removed vowels 'е' and 'и')
+        # Consonants for coda detection
         self.consonants = set('бвгғджзйклмнпрстфхҳчҷшъьқ')
         
         # Special cases where 'о' represents Persian long 'ā'
@@ -1768,318 +1550,6 @@ class MeterRegistry:
         return sorted(self._meters.values(), key=lambda m: -m.frequency_weight)
     
 # =============================================================================
-# EXTENDED ZIHAFAT REGISTRY - All Classical Variations
-# =============================================================================
-
-class ExtendedZihafatRegistry:
-    """
-    Complete registry of Zihāfāt (metrical variations/licenses).
-    
-    Zihāfāt are the permissible modifications to the base feet in Arabic/Persian prosody.
-    They allow flexibility while maintaining the essential character of the meter.
-    """
-    
-    def __init__(self):
-        self.logger = logging.getLogger(f"{__name__}.ExtendedZihafatRegistry")
-        self.zihafat = self._build_zihafat()
-        self.foot_variants = self._build_foot_variants()
-    
-    def _build_zihafat(self) -> Dict[str, dict]:
-        """
-        Build complete zihāfāt dictionary.
-        
-        Categories:
-        1. Single-letter modifications (حذف حرف واحد)
-        2. Double modifications (زحافات مركبة)
-        3. Final-foot modifications (علل)
-        """
-        return {
-            # === SINGLE MODIFICATIONS (زحافات مفردة) ===
-            
-            # خبن (Khabn) - Remove second letter (س from مُسْتَفْعِلُنْ → مُتَفْعِلُنْ)
-            'khabn': {
-                'name_ar': 'خَبْن',
-                'description': 'Removal of second quiescent letter',
-                'transforms': {
-                    # Original → Modified
-                    (SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY): 
-                        (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),
-                    # مُسْتَفْعِلُنْ → مُتَفْعِلُنْ  (- - u - → u - u -)
-                    (SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY):
-                        (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),
-                    # فَاعِلَاتُنْ → فَعِلَاتُنْ (- u - - → u u - -)
-                    (SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY):
-                        (SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY),
-                },
-                'affected_feet': ['mustafʿilun', 'fāʿilātun', 'mafāʿīlun']
-            },
-            
-            # طي (Ṭayy) - Remove fourth letter
-            'tayy': {
-                'name_ar': 'طَيّ',
-                'description': 'Removal of fourth quiescent letter',
-                'transforms': {
-                    # مُسْتَفْعِلُنْ → مُسْتَعِلُنْ (- - u - → - - u u -)
-                    (SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY):
-                        (SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY),
-                    # مَفْعُولَاتُ → مَفْعُلَاتُ
-                },
-                'affected_feet': ['mustafʿilun', 'mafʿūlātu']
-            },
-            
-            # قبض (Qabḍ) - Remove fifth letter
-            'qabd': {
-                'name_ar': 'قَبْض',
-                'description': 'Removal of fifth quiescent letter',
-                'transforms': {
-                    # فَعُولُنْ → فَعُولُ (u - - → u - u)
-                    (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY):
-                        (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT),
-                    # مَفَاعِيلُنْ → مَفَاعِلُنْ (u - - - → u - u -)
-                    (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY):
-                        (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),
-                },
-                'affected_feet': ['faʿūlun', 'mafāʿīlun']
-            },
-            
-            # عصب (ʿAṣb) - Make fifth letter quiescent
-            'asb': {
-                'name_ar': 'عَصْب',
-                'description': 'Making fifth letter quiescent',
-                'transforms': {
-                    # مُفَاعَلَتُنْ → مُفَاعَلْتُنْ (u - u u - → u - - -)
-                    (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY):
-                        (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY),
-                },
-                'affected_feet': ['mufāʿalatun']
-            },
-            
-            # وقص (Waqṣ) - Remove second letter of mutafāʿilun
-            'waqs': {
-                'name_ar': 'وَقْص',
-                'description': 'Removal of second letter from mutafāʿilun',
-                'transforms': {
-                    # مُتَفَاعِلُنْ → مُفَاعِلُنْ (u u - u - → u - u -)
-                    (SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY):
-                        (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),
-                },
-                'affected_feet': ['mutafāʿilun']
-            },
-            
-            # إضمار (Iḍmār) - Make second letter quiescent  
-            'idmar': {
-                'name_ar': 'إِضْمَار',
-                'description': 'Making second letter quiescent',
-                'transforms': {
-                    # مُتَفَاعِلُنْ → مُتْفَاعِلُنْ (u u - u - → - - u -)
-                    (SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY):
-                        (SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),
-                },
-                'affected_feet': ['mutafāʿilun']
-            },
-            
-            # === COMPOUND MODIFICATIONS (زحافات مركبة) ===
-            
-            # خبل (Khabl) = خبن + طي
-            'khabl': {
-                'name_ar': 'خَبْل',
-                'description': 'Combination of khabn and ṭayy',
-                'transforms': {
-                    # مُسْتَفْعِلُنْ → مُتَعِلُنْ (- - u - → u u u -)
-                    (SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY):
-                        (SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY),
-                },
-                'affected_feet': ['mustafʿilun']
-            },
-            
-            # شكل (Shakl) = خبن + كف
-            'shakl': {
-                'name_ar': 'شَكْل',
-                'description': 'Combination of khabn and kaff',
-                'transforms': {
-                    # فَاعِلَاتُنْ → فَعِلَاتُ (- u - - → u u - u)
-                    (SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY):
-                        (SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT),
-                },
-                'affected_feet': ['fāʿilātun']
-            },
-            
-            # خرب (Kharb) = خرم + كف
-            'kharb': {
-                'name_ar': 'خَرْب',
-                'description': 'Combination of kharm and kaff',
-                'transforms': {
-                    # مَفَاعِيلُنْ → فَاعِيلُ (u - - - → - - u)
-                    (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY):
-                        (SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT),
-                },
-                'affected_feet': ['mafāʿīlun']
-            },
-            
-            # === FINAL-FOOT MODIFICATIONS (علل) ===
-            
-            # قطع (Qaṭʿ) - Cut final letter
-            'qat': {
-                'name_ar': 'قَطْع',
-                'description': 'Cutting the final letter and making previous quiescent',
-                'transforms': {
-                    # فَاعِلُنْ → فَاعِلْ (- u - → - u -)
-                    (SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY):
-                        (SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),
-                    # مُتَفَاعِلُنْ → مُتَفَاعِلْ
-                },
-                'affected_feet': ['fāʿilun', 'mutafāʿilun'],
-                'position': 'final'
-            },
-            
-            # حذف (Ḥadhf) - Remove final watad
-            'hadhf': {
-                'name_ar': 'حَذْف',
-                'description': 'Removal of final watad (two letters)',
-                'transforms': {
-                    # فَعُولُنْ → فَعُو (u - - → u -)
-                    (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY):
-                        (SyllableType.LIGHT, SyllableType.HEAVY),
-                    # مَفَاعِيلُنْ → مَفَاعِي (u - - - → u - -)
-                    (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY):
-                        (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY),
-                },
-                'affected_feet': ['faʿūlun', 'mafāʿīlun'],
-                'position': 'final'
-            },
-            
-            # قصر (Qaṣr) - Shortening
-            'qasr': {
-                'name_ar': 'قَصْر',
-                'description': 'Shortening the final syllable',
-                'transforms': {
-                    # فَاعِلَاتُنْ → فَاعِلَاتْ (- u - - → - u - -)
-                    # Already heavy, just confirms
-                },
-                'affected_feet': ['fāʿilātun'],
-                'position': 'final'
-            },
-            
-            # بتر (Batr) - حذف + قطع
-            'batr': {
-                'name_ar': 'بَتْر',
-                'description': 'Combination of ḥadhf and qaṭʿ',
-                'transforms': {
-                    # فَعُولُنْ → فَعْ (u - - → -)
-                    (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY):
-                        (SyllableType.HEAVY,),
-                },
-                'affected_feet': ['faʿūlun'],
-                'position': 'final'
-            },
-            
-            # تسبيغ (Tasbīgh) - Adding letter to final sabab
-            'tasbigh': {
-                'name_ar': 'تَسْبِيغ',
-                'description': 'Adding a letter to final light sabab',
-                'transforms': {
-                    # فَاعِلَاتُنْ → فَاعِلَاتَانْ
-                },
-                'affected_feet': ['fāʿilātun'],
-                'position': 'final'
-            },
-        }
-    
-    def _build_foot_variants(self) -> Dict[str, List[tuple]]:
-        """
-        Build all acceptable variants for each foot type.
-        Returns dict mapping foot name to list of acceptable syllable patterns.
-        """
-        variants = {
-            # فَعُولُنْ (faʿūlun) - u - -
-            'faʿūlun': [
-                (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY),      # Standard
-                (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT),      # قبض (qabḍ)
-                (SyllableType.LIGHT, SyllableType.HEAVY),                          # حذف (ḥadhf)
-                (SyllableType.HEAVY,),                                             # بتر (batr)
-            ],
-            
-            # مَفَاعِيلُنْ (mafāʿīlun) - u - - -
-            'mafāʿīlun': [
-                (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY),  # Standard
-                (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),  # قبض
-                (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY),                      # حذف
-                (SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY),                      # خرم (kharm)
-                (SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT),                      # خرب
-            ],
-            
-            # فَاعِلَاتُنْ (fāʿilātun) - - u - -
-            'fāʿilātun': [
-                (SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY),  # Standard
-                (SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY),  # خبن
-                (SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT),  # كف (kaff)
-                (SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT),  # شكل
-                (SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),                      # حذف
-            ],
-            
-            # فَاعِلُنْ (fāʿilun) - - u -
-            'fāʿilun': [
-                (SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),      # Standard
-                (SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY),      # خبن
-                (SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.LIGHT),      # قطع → فاعلْ
-                (SyllableType.HEAVY, SyllableType.HEAVY),                          # تشعيث
-            ],
-            
-            # مُسْتَفْعِلُنْ (mustafʿilun) - - - u -
-            'mustafʿilun': [
-                (SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),  # Standard
-                (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),  # خبن
-                (SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY),  # طي
-                (SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY),  # خبل
-                (SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY),                      # طي + قطع
-            ],
-            
-            # مُتَفَاعِلُنْ (mutafāʿilun) - u u - u -
-            'mutafāʿilun': [
-                (SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),  # Standard
-                (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),  # وقص
-                (SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),  # إضمار
-                (SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY),  # عصب
-            ],
-            
-            # مُفَاعَلَتُنْ (mufāʿalatun) - u - u u -
-            'mufāʿalatun': [
-                (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY),  # Standard
-                (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY),  # عصب
-                (SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY),  # عقل
-            ],
-            
-            # مَفْعُولَاتُ (mafʿūlātu) - - - u -
-            'mafʿūlātu': [
-                (SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT),  # Standard
-                (SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.LIGHT),  # طي
-                (SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT),  # خبن
-            ],
-        }
-        
-        return variants
-    
-    def get_all_variants(self, foot_name: str) -> List[tuple]:
-        """Get all acceptable variants for a foot"""
-        foot_key = foot_name.lower().replace('ʿ', '').replace('ā', 'a').replace('ī', 'i').replace('ū', 'u')
-    
-        # Direct lookup in foot_variants dictionary
-        if foot_key in self.foot_variants:
-            return self.foot_variants[foot_key]
-        
-        # If not found, try partial matching
-        for key in self.foot_variants:
-            # Try to match without diacritics or with partial name
-            clean_key = key.replace('ʿ', '').replace('ā', 'a').replace('ī', 'i').replace('ū', 'u')
-            if clean_key == foot_key or foot_key in clean_key or clean_key in foot_key:
-                return self.foot_variants[key]
-        
-        # Return empty list if no match found
-        self.logger.warning(f"No variants found for foot: {foot_name} (key: {foot_key})")
-        return []
-
-
-# =============================================================================
 # FOOT VARIANT BUILDER
 # =============================================================================
 
@@ -2227,6 +1697,8 @@ class AruzMeterAnalyzer:
 
     def analyze_meter(self, line: str) -> AruzAnalysis:
         """Analyze a single line of poetry for ʿArūḍ meter using foot-based approach."""
+        # weights of this call only: a line without Persian weights must not show the previous line's
+        self._letzte_symbole, self._letzte_silben = [], []
         try:
             clean_line = self._clean_line(line)
             if not clean_line:
@@ -2409,9 +1881,6 @@ class AruzMeterAnalyzer:
         """Analyze the prosodic weight of each syllable"""
         weights = []
         total = len(syllable_tuples)
-        
-        # Build word list for context lookup
-        words = original_line.split() if original_line else []
         
         for i, (pos, syl_text) in enumerate(syllable_tuples):
             # Find which word this syllable belongs to
@@ -3107,14 +2576,12 @@ class RhymeRadifAnalyzer:
         consonants = set('бвгғдежзйклмнпрстфхҳчҷшъьқbcdfghjklmnpqrstvwxyz')
         
         # Find the last consonant before final vowel(s)
-        in_final_vowels = True
         for i in range(len(last_word) - 1, -1, -1):
             char = last_word[i]
             if char in vowels:
                 continue
             elif char in consonants:
                 return char
-            in_final_vowels = False
         
         return ""
 
@@ -4190,7 +3657,6 @@ class EnhancedTajikPoemAnalyzer:
         self.structural_analyzer = StructuralAnalyzer(self.config)
         self.content_analyzer = ContentAnalyzer(self.config)
         self.modern_analyzer = ModernVerseAnalyzer()
-        self.excel_reporter = ExcelReporter()
         self.enable_corpus = enable_corpus
 
         logger.info("EnhancedTajikPoemAnalyzer initialized with free verse detection")
@@ -4220,7 +3686,7 @@ class EnhancedTajikPoemAnalyzer:
             structural.syllables_per_line
         )
 
-        # Free verse, by explicit rules (no weighted score). See pages/8_Method.py.
+        # Free verse, by explicit rules (no weighted score). See ansichten/erklaerung.py (method page).
         # With a metre (>= 40 % of lines in one basic measure): Nimaʾi = lines of strongly
         # varying length (>= 20 % deviate > 30 % from the median vowel count, after re-joining
         # staircase lines) and the measure covers < 75 % of the lines.
@@ -4307,6 +3773,9 @@ class EnhancedTajikPoemAnalyzer:
         n = [sum(c in vok for c in l.lower()) for l in joined]
         n = [x for x in n if x]
         if len(n) < 5:
+            # Too few lines for a median. 2-4 lines count as deviating (0.1): without a metre such a
+            # short poem is free verse, with a metre it stays bound (0.1 < 0.2). One line: 0.0, so
+            # without a metre 'detection_failed'. Documented in README (Method) and paper.md.
             return 0.0 if len(n) < 2 else 0.1
         med = sorted(n)[len(n) // 2]
         return sum(abs(x - med) > 0.3 * med for x in n) / len(n)
@@ -4423,30 +3892,6 @@ class EnhancedTajikPoemAnalyzer:
 
         return results
 
-    def analyze_file(self, filepath: str, output_file: Optional[str] = None) -> List[Dict[str, Any]]:
-        """Analyze poems from a file"""
-        try:
-            file_path = Path(filepath)
-            if not file_path.exists():
-                raise FileNotFoundError(f"File not found: {filepath}")
-
-            with open(file_path, 'r', encoding='utf-8') as f:
-                text = f.read()
-
-            results = self.analyze_text(text)
-
-            if output_file is None:
-                output_file = f"{file_path.stem}_enhanced_analysis.xlsx"
-
-            self.excel_reporter.create_report(results, output_file)
-
-            logger.info(f"Enhanced analysis complete. Results saved to {output_file}")
-            return results
-
-        except Exception as e:
-            logger.error(f"Error analyzing file {filepath}: {e}")
-            raise
-
     def _split_poems(self, text: str) -> List[PoemData]:
         """Split text into individual poems"""
         text = unicodedata.normalize('NFC', text)
@@ -4483,215 +3928,3 @@ class EnhancedTajikPoemAnalyzer:
                 ))
 
         return poems
-
-
-# =============================================================================
-# EXCEL REPORTER
-# =============================================================================
-
-class ExcelReporter:
-    """Excel report generation"""
-
-    def __init__(self):
-        self.header_font = Font(bold=True, color="FFFFFF")
-        self.header_fill = PatternFill(start_color="4F81BD", end_color="4F81BD", fill_type="solid")
-        self.border = Border(
-            left=Side(style='thin'), right=Side(style='thin'),
-            top=Side(style='thin'), bottom=Side(style='thin')
-        )
-        self.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
-
-    def create_report(self, results: List[Dict[str, Any]], filename: str = "tajik_poetry_analysis.xlsx"):
-        """Create Excel report"""
-        try:
-            wb = openpyxl.Workbook()
-            self._create_overview_sheet(wb, results)
-            self._create_structural_sheet(wb, results)
-            self._create_quality_sheet(wb, results)
-
-            wb.save(filename)
-            logger.info(f"Report saved as: {filename}")
-
-        except Exception as e:
-            logger.error(f"Error creating report: {e}")
-            raise
-
-    def _create_overview_sheet(self, wb: openpyxl.Workbook, results: List[Dict[str, Any]]):
-        """Create overview sheet with correct line counts"""
-        ws = wb.active
-        ws.title = "Overview"
-
-        headers = [
-            "ID", "Title", "Lines", "Meter", "Confidence", "Rhyme Pattern",
-            "Stanza Form", "Radīf", "Avg Syllables", "Quality Score"
-        ]
-
-        for col_num, header in enumerate(headers, 1):
-            cell = ws.cell(row=1, column=col_num, value=header)
-            cell.font = self.header_font
-            cell.fill = self.header_fill
-            cell.border = self.border
-
-        for row_num, result in enumerate(results, 2):
-            analysis = result["analysis"]
-            validation = result.get("validation", {})
-            
-            # Detect global Radīf
-            structural = analysis.structural
-            radif_values = [r.radif for r in structural.rhyme_scheme if r.radif]
-            global_radif = radif_values[0] if radif_values and len(set(radif_values)) == 1 else "—"
-
-            values = [
-                result["poem_id"],
-                result["title"],
-                analysis.structural.lines,  # CORRECT LINE COUNT FROM PREPROCESSING
-                analysis.structural.aruz_analysis.identified_meter,
-                analysis.structural.meter_confidence.value,
-                analysis.structural.rhyme_pattern,
-                analysis.structural.stanza_structure.value,
-                global_radif,
-                analysis.structural.avg_syllables,
-                "—"
-            ]
-
-            for col_num, value in enumerate(values, 1):
-                cell = ws.cell(row=row_num, column=col_num, value=value)
-                cell.border = self.border
-
-    def _create_structural_sheet(self, wb: openpyxl.Workbook, results: List[Dict[str, Any]]):
-        """Create structural analysis sheet with Radīf detection"""
-        ws = wb.create_sheet(title="Structural Analysis")
-
-        # NEW: Added "Global Radīf" and "Radīf Frequency" columns
-        headers = [
-            "Poem ID", "Line #", "Line Text", "Syllables", "Meter Pattern",
-            "Qāfiyeh", "Radīf", "Rhyme Type", "Global Radīf", "Stanza Form"
-        ]
-
-        for col_num, header in enumerate(headers, 1):
-            cell = ws.cell(row=1, column=col_num, value=header)
-            cell.font = self.header_font
-            cell.fill = self.header_fill
-
-        row_num = 2
-        for result in results:
-            poem_id = result["poem_id"]
-            content = result["content"]
-            structural = result["analysis"].structural
-            
-            # Detect if poem has global Radīf
-            # Check if all rhyme_scheme entries have same radif
-            radif_values = [r.radif for r in structural.rhyme_scheme if r.radif]
-            global_radif = radif_values[0] if radif_values and len(set(radif_values)) == 1 else ""
-            stanza_form = structural.stanza_structure.value
-
-            lines = [line.strip() for line in content.split('\n') if line.strip()]
-
-            for line_idx, line in enumerate(lines):
-                syllable_count = structural.syllables_per_line[line_idx] if line_idx < len(
-                    structural.syllables_per_line) else 0
-
-                if line_idx < len(structural.syllable_patterns):
-                    pattern = ''.join([s.weight.value for s in structural.syllable_patterns[line_idx]])
-                else:
-                    pattern = ""
-
-                if line_idx < len(structural.rhyme_scheme):
-                    rhyme = structural.rhyme_scheme[line_idx]
-                    qafiya = rhyme.qafiya
-                    radif = rhyme.radif
-                    rhyme_type = rhyme.rhyme_type
-                else:
-                    qafiya = radif = rhyme_type = ""
-
-                values = [
-                    poem_id, line_idx + 1, line, syllable_count, pattern,
-                    qafiya, radif, rhyme_type, global_radif, stanza_form
-                ]
-
-                for col_num, value in enumerate(values, 1):
-                    ws.cell(row=row_num, column=col_num, value=value)
-
-                row_num += 1
-
-    def _create_quality_sheet(self, wb: openpyxl.Workbook, results: List[Dict[str, Any]]):
-        """Create quality metrics sheet"""
-        ws = wb.create_sheet(title="Quality Metrics")
-
-        headers = ["Poem ID", "Quality Score", "Reliability", "Warnings", "Recommendations"]
-
-        for col_num, header in enumerate(headers, 1):
-            cell = ws.cell(row=1, column=col_num, value=header)
-            cell.font = self.header_font
-            cell.fill = self.header_fill
-
-        for row_num, result in enumerate(results, 2):
-            validation = result.get("validation", {})
-
-            values = [
-                result["poem_id"],
-                "—",
-                "—",
-                "; ".join(validation.get("warnings", [])),
-                "; ".join(validation.get("recommendations", []))
-            ]
-
-            for col_num, value in enumerate(values, 1):
-                ws.cell(row=row_num, column=col_num, value=value)
-
-
-# =============================================================================
-# MAIN FUNCTION
-# =============================================================================
-
-def main():
-    """Main function demonstrating the enhanced analyzer"""
-    sample_text = """
-Дар кӯҳсори ватан гулҳо мешукуфанд,
-Дили ошиқ аз муҳаббат меларзад.
-Баҳори нав ба замин таҷдид меорад,
-Навиди хушҳолии мардум мерасад.
-
-*****
-
-Эй ватан, эй модари меҳрубон,
-Дар оғӯши ту ёфтам ҷон.
-Кӯҳҳои ту сари фалак расида,
-Дарёҳои ту ҷовидон.
-"""
-
-    try:
-        print("=== TAJIK POETRY ANALYZER DEMONSTRATION ===\n")
-        
-        # Test Enhanced Analyzer
-        print("ENHANCED ANALYSIS MODE (with free verse detection and improved ʿArūḍ):")
-        enhanced_analyzer = EnhancedTajikPoemAnalyzer()
-        enhanced_results = enhanced_analyzer.analyze_text(sample_text)
-        
-        for result in enhanced_results:
-            analysis = result["analysis"]
-            print(f"--- {result['title']} (Enhanced) ---")
-            print(f"  Lines: {analysis.structural.lines}")
-            print(f"  Meter: {analysis.structural.aruz_analysis.identified_meter}")
-            print(f"  Meter Arabic Name: {analysis.structural.aruz_analysis.meter_arabic}")
-            print(f"  Confidence: {analysis.structural.meter_confidence.value}")
-            print(f"  Pattern Accuracy: {analysis.structural.aruz_analysis.pattern_accuracy:.2f}")
-            print(f"  Variations Detected: {', '.join(analysis.structural.aruz_analysis.variations_detected) or 'None'}")
-            print(f"  Rhyme Pattern: {analysis.structural.rhyme_pattern}")
-            print(f"  Stanza Form: {analysis.structural.stanza_structure.value}")
-            print(f"  Radif Present: {analysis.structural.radif_analysis.radif_present}")
-            if analysis.structural.radif_analysis.radif_present:
-                print(f"  Radif Text: {analysis.structural.radif_analysis.radif_text}")
-            print(f"  Avg Syllables: {analysis.structural.avg_syllables}")
-            print(f"  Prosodic Consistency: {analysis.structural.prosodic_consistency:.2f}")
-            print(f"  Free Verse: {analysis.structural.is_free_verse}")
-            print()
-
-    except Exception as e:
-        logger.error(f"Error in main: {e}")
-        import traceback
-        traceback.print_exc()
-
-
-if __name__ == "__main__":
-    main()

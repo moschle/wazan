@@ -5,11 +5,17 @@ permissions:
 jobs:
   pytest:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - run: pip install streamlit pandas numpy altair pytest scipy openpyxl
+          python-version: ${{ matrix.python-version }}
+      # requirements.txt pins lower bounds only; pywebview's dependency proxy_tools ships as sdist,
+      # so --only-binary :all: cannot install it. Test job only, no secrets, read-only token.
+      - run: pip install -r requirements.txt ruff # NOSONAR
+      - run: ruff check . --select F
       - run: python -m pytest -q
       - run: python scripts/pruefung/validierung.py

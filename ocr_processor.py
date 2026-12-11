@@ -9,14 +9,13 @@ from typing import List, Optional
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
 
+import importlib.util
+
 try:
     import pytesseract
-    from PIL import Image
-    HAS_OCR = True
+    HAS_OCR = importlib.util.find_spec("PIL") is not None  # Pillow is needed by pytesseract
 except ImportError:
     HAS_OCR = False
-
-import importlib.util
 HAS_PDF = importlib.util.find_spec("pypdf") is not None  # PyPDF2 is unmaintained (CVE-2023-36464)
 
 logger = logging.getLogger(__name__)
@@ -87,7 +86,7 @@ class TajikOCREngine:
             # Versuche pdf2image für vollständige Konvertierung
             try:
                 from pdf2image import convert_from_path
-                logger.info(f"Converting PDF to images using pdf2image")
+                logger.info("Converting PDF to images using pdf2image")
                 return convert_from_path(str(pdf_path), dpi=300)
             except ImportError:
                 logger.warning("pdf2image not installed - OCR requires pdf2image package")
