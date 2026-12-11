@@ -4,6 +4,7 @@ from pathlib import Path
 W = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(W))
 
+import pandas as pd
 import streamlit as st
 
 from ansichten.analyse import zeige
@@ -40,7 +41,7 @@ if st.session_state.get("r_id") not in ids:
     st.session_state["r_id"] = ids[0]
 zeilen = {r.id: r for r in q.itertuples()}
 st.selectbox(t("poem"), ids, key="r_id",
-             format_func=lambda i: f"{zeilen[i].certainty if zeilen[i].certainty == zeilen[i].certainty else '—'} \\ "
+             format_func=lambda i: f"{zeilen[i].certainty if pd.notna(zeilen[i].certainty) else '—'} \\ "
                                    f"{zeilen[i].title[:50]} \\ {zeilen[i].work}")
 
 

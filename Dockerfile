@@ -3,7 +3,7 @@
 FROM python:3.11-slim
 
 # System dependencies for OCR and PDF processing
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     tesseract-ocr \
     tesseract-ocr-fas \
     tesseract-ocr-tgk \
@@ -20,8 +20,6 @@ WORKDIR /app
 # Python dependencies
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-
-RUN pip install openpyxl
 
 # Application code
 COPY *.py ./

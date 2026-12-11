@@ -33,10 +33,10 @@ th{font-weight:500;border-bottom:1px solid #000}
 <h1>wazan \ <span data-t="sub"></span></h1>
 <div class="text"><p data-t="intro"></p><p class="klein"><a href="https://github.com/moschle/wazan">github</a> \ <a href="https://doi.org/10.5281/zenodo.22807228">doi</a> \ <span data-t="stand"></span> <span id="stand"></span></p></div>
 <div class="zahlen" id="zahlen"></div>
-<h2 data-t="h_zeit"></h2><div class="balken" id="zeit"></div>
-<h2 data-t="h_mass"></h2><div class="balken" id="mass"></div>
-<h2 data-t="h_liste"></h2>
-<div class="filter"><select id="f_a"></select><select id="f_s"></select><input id="f_q" size="24"></div>
+<h2 data-t="h_zeit">freier vers nach werk</h2><div class="balken" id="zeit"></div>
+<h2 data-t="h_mass">versmaße</h2><div class="balken" id="mass"></div>
+<h2 data-t="h_liste">gedichte</h2>
+<div class="filter"><select id="f_a" aria-label="autor"></select><select id="f_s" aria-label="einstufung"></select><input id="f_q" size="24" aria-label="suche"></div>
 <table><thead><tr><th data-t="c_i"></th><th data-t="c_w"></th><th data-t="c_j"></th><th data-t="c_s"></th><th data-t="c_m"></th><th data-t="c_q"></th></tr></thead><tbody id="liste"></tbody></table>
 <p class="klein" id="mehr"></p>
 </div>
@@ -56,7 +56,7 @@ c_s:{de:"einstufung",en:"status",tg:"ҳолат"},c_m:{de:"versmaß",en:"metre",
 identified:{de:"metrisch",en:"metrical",tg:"вазндор"},free_verse:{de:"freier vers",en:"free verse",tg:"шеъри озод"},
 detection_failed:{de:"gebunden, maß nicht gefunden",en:"bound, metre not found",tg:"мавзун, вазн ёфт нашуд"},
 human:{de:"von Hand gezählt",en:"counted by hand",tg:"дастӣ шумурда"},llm:{de:"maschinell gelesen",en:"machine reading",tg:"хониши мошинӣ"},automatic:{de:"errechnet",en:"computed",tg:"ҳисобшуда"},
-alle:{de:"alle",en:"all",tg:"ҳама"},suche:{de:"suche",en:"search",tg:"ҷустуҷӯ"},mehr:{de:"weitere",en:"more",tg:"боз"}};
+autor:{de:"autor",en:"author",tg:"муаллиф"},alle:{de:"alle",en:"all",tg:"ҳама"},suche:{de:"suche",en:"search",tg:"ҷустуҷӯ"},mehr:{de:"weitere",en:"more",tg:"боз"}};
 let L=(navigator.language||"de").slice(0,2);if(!T.sub[L])L="de";let D=[];
 const t=k=>(T[k]||{})[L]||k;
 function zeichne(){
@@ -73,7 +73,7 @@ function zeichne(){
  const au=[...new Set(D.map(g=>g.a))];
  f_a.innerHTML=`<option value="">${t("alle")}</option>`+au.map(a=>`<option${f_a.value==a?" selected":""}>${a}</option>`).join("");
  const sv=f_s.value;f_s.innerHTML=`<option value="">${t("alle")}</option>`+["identified","free_verse","detection_failed"].map(s=>`<option value="${s}"${sv==s?" selected":""}>${t(s)}</option>`).join("");
- f_q.placeholder=t("suche");liste_();
+ f_q.placeholder=t("suche");f_q.ariaLabel=t("suche");f_a.ariaLabel=t("autor");f_s.ariaLabel=t("c_s");liste_();
 }
 function liste_(){
  const q=f_q.value.toLowerCase();
