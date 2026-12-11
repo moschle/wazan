@@ -44,12 +44,12 @@ python3 wazan_app.py
 |---|---|
 | macOS app in `~/Applications` | `bash scripts/mac_app_bauen.sh` |
 | In the browser, without a window | `pip install -r requirements.txt && streamlit run app.py` |
-| Docker (includes Tesseract with Tajik for OCR) | `./deploy.sh` |
+| Docker (includes Tesseract with Tajik for OCR) | `docker/start.sh` (see [`docker/README.md`](docker/README.md)) |
 | Tests | `pytest tests/` |
 
 On Linux the window needs GTK or Qt (see the [pywebview documentation](https://pywebview.flowrl.com/guide/installation.html)); without them, `wazan_app.py` opens the app in the browser instead.
 
-**Without the app.** After `pip install -r requirements.txt` (or with `.venv/bin/python`, which `wazan_app.py` sets up on first start), `python examples/analyse.py examples/rudaki.txt` prints the scansion of every line of a poem by Rūdakī and its metre; `examples/free_verse.txt` gives a free-verse poem. Any UTF-8 text file with one line of verse per line can be passed; as in the app, a short first line without final punctuation is read as a title and not scanned. The repository ships without poem texts, so these two files are also the quickest check that an installation works.
+**Without the app.** After `pip install -r requirements.txt` (or with `.venv/bin/python`, which `wazan_app.py` sets up on first start), `python examples/analyse.py examples/rudaki.txt` prints the scansion of every line of a poem by Rūdakī and its metre; `examples/free_verse.txt` gives a free-verse poem. Any UTF-8 text file with one line of verse per line can be passed; as in the app, a short first line without final punctuation is read as a title and not scanned. The repository ships without poem texts, so these two files are also the quickest check that an installation works. The analysis can also be used as a library: `pip install -e .` installs the package `wazan` from the repository folder (e.g. `from wazan.analyzer import EnhancedTajikPoemAnalyzer`), which also holds its data and the corpus; run it from the repository folder, where the analyzer finds `data/tajik_lexicon.json`.
 
 The interface is available in English, German and Tajik.
 
@@ -111,7 +111,7 @@ Limits: the 899 machine readings overlap with hand counts in two poems only, so 
 Poem texts stay on the computer on which they were entered. They are excluded from the repository and are never exported.
 
 - **Public:** a derived layer per poem (text hash, first line, work, year, metre, form, rhyme, counts) in `tajik_corpus/exports/features_public.json`, published on the [public page](https://moschle.github.io/wazan/). Licence CC BY 4.0.
-- **Research group only:** the full backup including the texts (`python knowledge_export.py snapshot`), cf. § 60d UrhG.
+- **Research group only:** the full backup including the texts (`PYTHONPATH=src python -m wazan.knowledge_export snapshot`, or the Data page of the app), cf. § 60d UrhG.
 - **Readings** are stored by text hash only (`data/validierung/`).
 
 What others add does not appear automatically: shared readings and derived data arrive through the repository (`git pull`), texts only through a backup exchanged within the research group.
@@ -133,11 +133,17 @@ External data belong in `data/extern/`, which is git-ignored.
 
 | Path | Content |
 |---|---|
-| `analyzer.py`, `persian_meters.py` | scansion, metre inventory, rhyme, free-verse rules |
-| `corpus_core.py` | corpus model (author, work, poem, attestation), readings, certainty |
-| `corpus_analysis.py`, `wortfelder.py` | comparisons, word fields |
-| `app.py`, `ansichten/`, `i18n.py` | interface; `wazan_app.py` opens it in a window |
-| `knowledge_export.py` | public export, backup, restore |
+| `src/wazan/` | the Python package |
+| `src/wazan/analyzer.py`, `src/wazan/persian_meters.py` | scansion, metre inventory, rhyme, free-verse rules |
+| `src/wazan/corpus_core.py` | corpus model (author, work, poem, attestation), readings, certainty |
+| `src/wazan/corpus_analysis.py`, `src/wazan/wortfelder.py` | comparisons, word fields |
+| `src/wazan/knowledge_export.py` | public export, backup, restore |
+| `src/wazan/poem_splitter.py`, `src/wazan/pdf_handler.py`, `src/wazan/ocr_processor.py` | reading poems from text, PDF and scans |
+| `src/wazan/ansichten/`, `src/wazan/i18n.py` | pages and texts of the interface |
+| `app.py` | entry point of the Streamlit interface (`streamlit run app.py`) |
+| `wazan_app.py` | starts the interface in its own window, sets up `.venv`, offers updates |
+| `data/` | lexicon, word fields, validation data |
+| `docker/` | container image, compose file, start script |
 | `data/validierung/` | readings by hand and by machine (hashes only) |
 | `scripts/pruefung/` | validation and external checks (see the table above) |
 | `scripts/ocr_tesseract.py` | local OCR for Tajik Cyrillic PDFs |

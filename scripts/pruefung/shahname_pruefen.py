@@ -12,10 +12,10 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "src"))
 logging.disable(logging.WARNING)
-from analyzer import EnhancedTajikPoemAnalyzer  # noqa: E402
-from persian_meters import aufloesen, grundmass  # noqa: E402
+from wazan.analyzer import EnhancedTajikPoemAnalyzer  # noqa: E402
+from wazan.persian_meters import aufloesen, grundmass  # noqa: E402
 
 SOLL = "SLLSLLSLLSL"
 VOK = "аеиоуӯӣяюёэ"

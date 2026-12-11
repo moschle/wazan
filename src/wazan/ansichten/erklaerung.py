@@ -1,14 +1,8 @@
-import sys
-from pathlib import Path
-
-W = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(W))
-
 import pandas as pd
 import streamlit as st
 
-from i18n import sprache, t
-from persian_meters import METREN, grundmass
+from wazan.i18n import sprache, t
+from wazan.persian_meters import METREN, grundmass
 
 ANLEITUNG = {'de': '1. **Aufnehmen.** Auf der Startseite eine .txt- oder .pdf-Datei hochladen. Gedichte werden an Trennzeilen (`*****`, `-----`) oder an zwei Leerzeilen getrennt; vor dem Aufnehmen wird angezeigt, wie viele Gedichte erkannt wurden. Autor:in und Werk sind Pflicht. Ein einzelner Text lässt sich auch einfügen und ohne Speichern analysieren.\n2. **Bibliothek.** Alle aufgenommenen Gedichte mit Einstufung, Quelle und Sicherheit. Eine Zeile anklicken: darunter erscheint die Analyse mit der Skansion jedes Verses.\n3. **Prüfen.** Die errechneten Einstufungen, beginnend mit der geringsten Sicherheit. Gedicht lesen, Einstufung von Hand festlegen, speichern; das nächste folgt. Eine Lesung von Hand geht jeder Rechnung vor und wird als „von Hand gezählt“ geführt. Unter der Skansion können Fachleute die Silbenfolge jedes Verses bestätigen oder berichtigen; daran wird die Skansion Vers für Vers gemessen.\n4. **Vergleich.** Überblick nach Jahren und Versmaßen, Profile nach Werk, Autor:in oder Jahrzehnt, zwei Gruppen gegeneinander, Wortfelder, Fassungen.\n5. **Daten.** Öffentliche Daten (ohne Gedichttexte) und vollständige Sicherung der Forschungsgruppe.', 'en': '1. **Add.** Upload a .txt or .pdf file on the start page. Poems are separated at separator lines (`*****`, `-----`) or at two blank lines; before adding, the number of poems found is shown. Author and work are required. A single text can also be pasted and analysed without saving.\n2. **Library.** All poems with status, source and certainty. Click a row: the analysis with the scansion of every line appears below.\n3. **Review.** The computed statuses, lowest certainty first. Read the poem, set the status by hand, save; the next one follows. A reading by hand outranks every computation and is recorded as “counted by hand”. Below the scansion, specialists can confirm or correct the syllable sequence of each line; the scansion is measured line by line against these.\n4. **Compare.** Overview by year and metre, profiles by work, author or decade, two groups against each other, word fields, versions.\n5. **Data.** Public data (without poem texts) and the full backup for the research group.', 'tg': '1. **Илова.** Дар саҳифаи аввал файли .txt ё .pdf бор кунед. Шеърҳо бо сатрҳои ҷудокунанда (`*****`, `-----`) ё бо ду сатри холӣ ҷудо мешаванд; пеш аз илова шумораи шеърҳои ёфтшуда нишон дода мешавад. Муаллиф ва асар ҳатмист. Матни ягонаро низ метавон гузошт ва бе нигоҳ доштан таҳлил кард.\n2. **Китобхона.** Ҳамаи шеърҳо бо ҳолат, манбаъ ва дараҷаи эътимод. Сатрро интихоб кунед: таҳлил бо тақтеъи ҳар мисраъ дар поён пайдо мешавад.\n3. **Санҷиш.** Ҳолатҳои ҳисобшуда, аз камтарин эътимод сар карда. Шеърро хонед, ҳолатро дастӣ муайян кунед, нигоҳ доред; шеъри навбатӣ меояд. Хониши дастӣ аз ҳар ҳисоб болотар аст.\n4. **Муқоиса.** Шарҳ аз рӯи сол ва вазн, тавсиф аз рӯи асар, муаллиф ё даҳсола, ду гурӯҳ, майдонҳои луғавӣ, таҳрирҳо.\n5. **Маълумот.** Маълумоти оммавӣ (бе матни шеърҳо) ва нусхаи пурра барои гурӯҳи тадқиқотӣ.'}
 

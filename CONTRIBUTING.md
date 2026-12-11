@@ -16,7 +16,7 @@ Questions about installing or using wazan, or about the method, are also welcome
 - **A new rule must not be tuned on single poems.** Tune it on the development share, report the result on the held-out share (`python scripts/pruefung/methode_pruefen.py`, `python scripts/pruefung/validierung.py`) and keep the old behaviour behind a `TPA_*` switch for comparison.
 - **Readings by hand** go into `data/validierung/review.jsonl` with `geprueft_von_mensch: true`; machine readings without it.
 - Run `pytest tests/` before a pull request; the CI runs the same.
-- Interface strings live in `i18n.py` (English, German, Tajik); add all three.
+- Interface strings live in `src/wazan/i18n.py` (English, German, Tajik); add all three.
 
 Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT.md).
 

@@ -2,17 +2,14 @@
 import html
 import json
 import logging
-import sys
 from dataclasses import asdict
-from pathlib import Path
 
-W = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(W))
 logging.disable(logging.WARNING)
 
 import streamlit as st
 
-from i18n import t
+from wazan import WURZEL as W
+from wazan.i18n import t
 
 ZEICHEN = {"—": "—", "∪": "∪", "×": "×", "?": "·"}
 # labels of a reading by hand: status or metre family (as in data/validierung/review.jsonl)
@@ -23,13 +20,13 @@ FAMILIEN = {"hazaj": "hazaj", "ramal": "ramal", "rajaz": "rajaz", "mudari": "mu�
 
 @st.cache_resource(show_spinner=False)
 def analysator():
-    from analyzer import EnhancedTajikPoemAnalyzer
+    from wazan.analyzer import EnhancedTajikPoemAnalyzer
     return EnhancedTajikPoemAnalyzer(enable_corpus=False)
 
 
 def skansion(zeile: str):
     """Weights of one line (— long, ∪ short) and the best metre for it."""
-    from persian_meters import aufloesen, muster_von
+    from wazan.persian_meters import aufloesen, muster_von
     a = analysator().structural_analyzer.aruz_analyzer
     r = a.analyze_meter(zeile)
     m = r.identified_meter if r.identified_meter not in (None, "unknown") else ""
@@ -59,7 +56,7 @@ def sicherheit_text(s):
 
 def lesung_formular(p: dict, weiter=None):
     """Form to record a reading by hand for poem p; saves and recomputes the statuses."""
-    from corpus_core import Corpus, add_hand_reading, apply_reading_check
+    from wazan.corpus_core import Corpus, add_hand_reading, apply_reading_check
     optionen = ["frei", "geb", *FAMILIEN, "?"]
     namen = {"frei": t("status_free_verse"), "geb": t("lab_bound"), "?": t("lab_unclear"), **FAMILIEN}
     with st.form(f"lesung_{p['id']}"):
@@ -92,7 +89,7 @@ def als_ls(muster: str) -> str:
 def skansion_formular(p: dict, zeilen: list, errechnet: list):
     """For experts: confirm or correct the scansion of every line; saved as reference lines
     (data/validierung/skansion.jsonl) against which scripts/pruefung/skansion_pruefen.py measures the method."""
-    from corpus_core import add_scansion_reading
+    from wazan.corpus_core import add_scansion_reading
     with st.expander(t("scan_expert")):
         st.caption(t("scan_expert_txt"))
         with st.form(f"skansion_{p['id']}"):
@@ -107,8 +104,8 @@ def skansion_formular(p: dict, zeilen: list, errechnet: list):
 
 def zeige(text: str, p: dict = None, weiter=None):
     """Show the analysis of a text; with a corpus poem p also its stored status and the reading form."""
-    from analyzer import PoemPreprocessor
-    from corpus_core import certainty, extract_features
+    from wazan.analyzer import PoemPreprocessor
+    from wazan.corpus_core import certainty, extract_features
     ana = analysator().analyze_poem(text)
     f = extract_features(json.loads(json.dumps(asdict(ana), default=str)))
     f["meter_status_auto"] = f["meter_status"]

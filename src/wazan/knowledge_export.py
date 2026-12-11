@@ -21,10 +21,10 @@ Two-layer data policy:
     for analyses of vocabulary over time. Texts cannot be reconstructed
     from this export.
 
-Usage (CLI):
-    python knowledge_export.py features   # -> tajik_corpus/exports/features_public.json
-    python knowledge_export.py snapshot   # -> snapshots/knowledge_snapshot_<date>.tar.gz
-    python knowledge_export.py restore snapshots/knowledge_snapshot_2026-08-10.tar.gz
+Usage (CLI, from the repository folder):
+    PYTHONPATH=src python -m wazan.knowledge_export features   # -> tajik_corpus/exports/features_public.json
+    PYTHONPATH=src python -m wazan.knowledge_export snapshot   # -> snapshots/knowledge_snapshot_<date>.tar.gz
+    PYTHONPATH=src python -m wazan.knowledge_export restore snapshots/knowledge_snapshot_2026-08-10.tar.gz
 """
 
 import hashlib
@@ -38,10 +38,12 @@ from datetime import datetime, date
 from pathlib import Path
 from typing import Optional
 
+from wazan import WURZEL
+
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 logger = logging.getLogger("knowledge_export")
 
-ROOT = Path(__file__).parent
+ROOT = WURZEL
 CORPUS = ROOT / "tajik_corpus" / "corpus" / "corpus.json"
 MASTER = CORPUS  # backwards-compatible alias
 EXPORT_DIR = ROOT / "tajik_corpus" / "exports"
@@ -159,7 +161,7 @@ def clean_public(public: dict) -> dict:
     written by earlier versions. metadata.software_version (the code that computed the
     classifications) is never filled in here: if it is not known, it stays 'unknown'.
     metadata.exported_with is the code that wrote or cleaned the file."""
-    from corpus_core import form_label, software_version
+    from wazan.corpus_core import form_label, software_version
     for p in public.get("poems", []):
         f = p.get("features") or {}
         for k in UNPUBLISHED_FEATURES:
@@ -236,7 +238,7 @@ def export_public_features(master_path: Path = MASTER,
     # Authors and works travel with the data: without them the feature rows
     # cannot be grouped, compared or placed in time by anyone downstream.
     try:
-        from corpus_core import Corpus
+        from wazan.corpus_core import Corpus
         c = Corpus(ROOT / "tajik_corpus")
         stats, timeline = c.statistics(), c.timeline()
     except Exception:                                        # pragma: no cover

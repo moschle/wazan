@@ -8,8 +8,8 @@ from pathlib import Path
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-from persian_meters import METREN
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "src"))
+from wazan.persian_meters import METREN
 
 # afāʿīl as written in Ganjoor -> L long, S short
 FUSS = {"فع": "L", "فعولن": "SLL", "مفتعلن": "LSSL", "فاعلاتن": "LSLL", "مفاعلن": "SLSL", "فاعلن": "LSL",

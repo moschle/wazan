@@ -16,7 +16,7 @@ class PDFTextExtractor:
     def __init__(self):
         self.ocr_available = False
         try:
-            from ocr_processor import TajikOCREngine
+            from wazan.ocr_processor import TajikOCREngine
             self.ocr_engine = TajikOCREngine(max_workers=2)
             self.ocr_available = True
             logger.info("OCR engine initialized successfully")

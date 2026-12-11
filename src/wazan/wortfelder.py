@@ -17,7 +17,9 @@ import json
 import re
 from pathlib import Path
 
-DATEI = Path(__file__).parent / "data" / "wortfelder.json"
+from wazan import WURZEL
+
+DATEI = WURZEL / "data" / "wortfelder.json"
 
 # Einzelendungen; Ketten wie -ҳо-и-ам werden durch wiederholtes Abtrennen erkannt.
 ENDUNGEN = sorted({
@@ -65,7 +67,7 @@ TOKEN = re.compile(r"[\wӣӯҳқҷғ]+")
 
 def gedichtkoerper(text: str) -> list:
     """Verse ohne Titel und Widmung (über den Vorverarbeiter des Analysators)."""
-    from analyzer import PoemPreprocessor
+    from wazan.analyzer import PoemPreprocessor
     teile = PoemPreprocessor().extract_poem_body(text)
     return teile.get("body_lines") or [z for z in text.splitlines() if z.strip()]
 

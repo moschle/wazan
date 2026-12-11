@@ -26,7 +26,7 @@ import math
 from collections import Counter, defaultdict
 from typing import Any, Callable, Dict, List, Optional
 
-from corpus_core import Corpus, form_label
+from wazan.corpus_core import Corpus, form_label
 
 logger = logging.getLogger(__name__)
 
@@ -129,7 +129,7 @@ def _work_year(work: Dict) -> Optional[int]:
 
 
 def _period_of(work: Dict) -> Optional[str]:
-    from corpus_core import infer_period
+    from wazan.corpus_core import infer_period
     return infer_period(_work_year(work))
 
 
@@ -248,7 +248,7 @@ def align_by_title(corpus: Corpus, wid_a: str, wid_b: str) -> List[Dict]:
     wording changed. Title alignment gives the poem-by-poem pairs an editorial
     comparison actually needs.
     """
-    from corpus_core import title_key
+    from wazan.corpus_core import title_key
     by_title_a, by_title_b = {}, {}
     for p in corpus.data["poems"]:
         works = {a["work_id"] for a in p.get("attestations", [])} or {p["work_id"]}

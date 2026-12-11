@@ -19,12 +19,12 @@ from dataclasses import asdict
 from pathlib import Path
 
 W = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(W))
+sys.path.insert(0, str(W / "src"))
 logging.disable(logging.WARNING)
 
-from analyzer import EnhancedTajikPoemAnalyzer, PoemPreprocessor  # noqa: E402
-from corpus_core import extract_features  # noqa: E402
-from persian_meters import aufloesen, muster_von  # noqa: E402
+from wazan.analyzer import EnhancedTajikPoemAnalyzer, PoemPreprocessor  # noqa: E402
+from wazan.corpus_core import extract_features  # noqa: E402
+from wazan.persian_meters import aufloesen, muster_von  # noqa: E402
 
 # ⏓ = open syllable with и/у (short or long), (∪) = possible overlength; as in the app
 ROH = {"L": "—", "S": "∪", "X": "×", "u": "⏓", "o": "(∪)"}
