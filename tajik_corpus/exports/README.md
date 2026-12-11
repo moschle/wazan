@@ -12,4 +12,4 @@ no poem texts.
 
 schema version: see `schema_version` in the file. generated with `python knowledge_export.py features`.
 
-licence: CC BY 4.0. code: MIT (see LICENSE).
+licence: CC BY 4.0. code: MIT (see LICENSE; data: LICENSE-DATA.md).

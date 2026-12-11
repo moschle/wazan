@@ -47,6 +47,10 @@ python3 wazan_app.py
 | Docker (includes Tesseract with Tajik for OCR) | `./deploy.sh` |
 | Tests | `pytest tests/` |
 
+On Linux the window needs GTK or Qt (see the [pywebview documentation](https://pywebview.flowrl.com/guide/installation.html)); without them, use `streamlit run app.py`.
+
+**Without the app.** `python examples/analyse.py examples/rudaki.txt` prints the scansion of every line of a poem by Rūdakī and its metre; `examples/free_verse.txt` gives a free-verse poem. Any UTF-8 text file with one line of verse per line can be passed. The repository ships without poem texts, so these two files are also the quickest check that an installation works.
+
 The interface is available in English, German and Tajik.
 
 ## Using the app
@@ -97,7 +101,7 @@ External checks of the metre recognition, on collections whose metre is known:
 | Tajik Shahnameh (mutaqārib throughout), 2,500 consecutive hemistichs | 84.1 % of hemistichs and all 125 sections of 20 hemistichs recognised as mutaqārib |
 | P3R, 500 passages of classical Persian poetry, transliterated into Tajik Cyrillic with ParsTranslit (Merchant & Tang 2026) | right basic measure for 67.4 % of hemistichs and 88.2 % of passages; transliteration errors included |
 
-Limits: the 896 machine readings overlap with hand counts in two poems only, so their reliability is not established. A scansion line by line can be measured once specialists have scanned lines by hand in the app (`scripts/pruefung/skansion_pruefen.py`). The boundary between free verse on a metrical basis and bound verse set in broken lines remains a matter of reading; the hand counts remain authoritative.
+Limits: the 899 machine readings overlap with hand counts in two poems only, so their reliability is not established. A scansion line by line can be measured once specialists have scanned lines by hand in the app (`scripts/pruefung/skansion_pruefen.py`). The boundary between free verse on a metrical basis and bound verse set in broken lines remains a matter of reading; the hand counts remain authoritative.
 
 ## Data policy
 
@@ -136,7 +140,8 @@ External data belong in `data/extern/`, which is git-ignored.
 | `scripts/ocr_tesseract.py` | local OCR for Tajik Cyrillic PDFs |
 | `docs/` | public page |
 | `tests/` | rules, export schema, app pages in three languages |
-| `paper.md`, `paper.bib` | draft of a software paper |
+| `examples/` | two short poems and a script that analyses a text file without the app |
+| `paper.md`, `paper.bib` | software paper (JOSS) |
 
 ## Versions and citation
 
@@ -160,7 +165,7 @@ Issues and pull requests are welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md) a
 
 ## Licence
 
-Code: MIT. Derived data: CC BY 4.0. Poem texts are not part of this repository.
+Code: MIT ([`LICENSE`](LICENSE)). Derived data: CC BY 4.0 ([`LICENSE-DATA.md`](LICENSE-DATA.md)). Poem texts are not part of this repository.
 
 ## Acknowledgements
 

@@ -101,3 +101,12 @@ def test_lesung_unter_metrum():
     # open i/u (u) takes the value of the metre; an optional short (o) can drop out; last = free
     assert aufloesen("SLuuLLuLuuX", "SLLSLLSLLSL") == list("SLLSLLSLLSX")
     assert aufloesen(["L", "o", "S", "L"], "LSL") == ["L", "", "S", "X"]
+
+
+def test_beispiele():
+    """examples/ runs and gives the expected status for both poems."""
+    import subprocess
+    for datei, status in (("rudaki.txt", "identified"), ("free_verse.txt", "free_verse")):
+        aus = subprocess.run([sys.executable, str(W / "examples" / "analyse.py"), str(W / "examples" / datei)],
+                             capture_output=True, text=True, check=True).stdout
+        assert f"meter_status    {status}" in aus
