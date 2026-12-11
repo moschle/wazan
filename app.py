@@ -48,7 +48,7 @@ hr { border-color: #000; }
 with st.sidebar:
     st.radio(t("lang"), list(SPRACHEN), format_func=SPRACHEN.get, key="lang", horizontal=True,
              index=1, label_visibility="collapsed")
-    neu = os.environ.get("WAZAN_NEUES_RELEASE", "")
+    neu = os.environ.get("WAZAN_NEUES_RELEASE", "") if os.environ.get("WAZAN_NEUES_COMMIT") else ""
     if neu and not os.environ.get("WAZAN_NEUSTART"):
         st.info(t("update_available").format(tag=neu))
         if st.button(t("update_now").format(tag=neu)):

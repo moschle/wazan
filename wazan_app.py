@@ -67,6 +67,8 @@ def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "", nur_commit: str 
             return ""  # offline, or no published release
         if nur_tag and tag != nur_tag:
             return ""  # a newer release appeared after the offer: ask again on the next start
+        if nur_tag and not nur_commit:
+            return ""  # a confirmed update needs the commit that was offered with the tag
         # into refs of this run only (local tags, origin/main and FETCH_HEAD stay as they are)
         eigen = f"refs/wazan/{os.getpid()}"
         try:

@@ -80,3 +80,4 @@ def test_version_alter_gedichte_nicht_ueberschrieben(tmp_path):
     p.write_text(json.dumps(master), encoding="utf-8")
     out = json.loads(export_public_features(p, tmp_path / "out.json").read_text(encoding="utf-8"))
     assert out["metadata"]["software_version"].startswith("mixed")
+    assert out["metadata"]["software_version_unstamped"] == "2.1.0"

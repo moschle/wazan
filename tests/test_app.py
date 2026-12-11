@@ -46,6 +46,7 @@ def test_pruefen_speichern(tmp_path, monkeypatch):
 def test_update_wird_angeboten_nicht_ausgefuehrt(monkeypatch):
     """A newer release is offered in the sidebar; the version is shown; nothing is applied."""
     monkeypatch.setenv("WAZAN_NEUES_RELEASE", "v9.9.9")
+    monkeypatch.setenv("WAZAN_NEUES_COMMIT", "0" * 40)
     at = AppTest.from_file(str(W / "app.py"), default_timeout=120)
     at.run()
     assert not at.exception
@@ -60,3 +61,13 @@ def test_nach_update_nur_neustart(monkeypatch):
     at.run()
     assert not at.exception
     assert any("v9.9.9" in s.value for s in at.success)
+
+
+def test_kein_angebot_ohne_commit(monkeypatch):
+    """A tag without the commit it was offered with is not offered."""
+    monkeypatch.setenv("WAZAN_NEUES_RELEASE", "v9.9.9")
+    monkeypatch.delenv("WAZAN_NEUES_COMMIT", raising=False)
+    at = AppTest.from_file(str(W / "app.py"), default_timeout=120)
+    at.run()
+    assert not at.exception
+    assert not any("v9.9.9" in i.value for i in at.sidebar.info)

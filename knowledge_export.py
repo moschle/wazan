@@ -268,6 +268,9 @@ def export_public_features(master_path: Path = MASTER,
     versionen = {p.get("analysed_with") for p in master.get("poems", [])}
     if None in versionen and len(versionen) > 1:  # older poems without a stamp next to stamped ones
         public["metadata"]["software_version"] = "mixed: see poems[].analysed_with"
+        # poems without analysed_with: the version master.json records for the corpus (not for unanalysed poems)
+        public["metadata"]["software_version_unstamped"] = master.get("metadata", {}).get(
+            "software_version", "unknown")
     elif None in versionen or not versionen:
         public["metadata"]["software_version"] = master.get("metadata", {}).get("software_version", "unknown")
     elif len(versionen) == 1:

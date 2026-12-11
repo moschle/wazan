@@ -154,3 +154,17 @@ def test_pruefen_laesst_origin_main(repos, monkeypatch):
     reste = subprocess.run(["git", "-C", str(lokal), "for-each-ref", "refs/wazan"], capture_output=True,
                            text=True).stdout.strip()
     assert reste == ""
+
+
+def test_bestaetigung_braucht_commit(repos, monkeypatch):
+    """A confirmed update without the offered commit is not applied."""
+    up, lokal = repos
+    vorher = kopf(lokal)
+    (up / "a.txt").write_text("2")
+    sh(up, "commit", "-qam", "2")
+    sh(up, "tag", "v2")
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v2")
+    assert wazan_app.aktualisieren(nur_tag="v2") == ""
+    assert kopf(lokal) == vorher
+    assert wazan_app.aktualisieren(nur_tag="v2", nur_commit=kopf(up)) == "v2"
+    assert kopf(lokal) == kopf(up)

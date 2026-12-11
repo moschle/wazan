@@ -11,7 +11,8 @@ the file contains no poem texts.
 whether a poem is free verse is `meter_status` alone. `stanza_form` names a fixed form (ghazal, rubāʿī,
 masnavī ...) where one was recognised; `no_fixed_form` and `unknown` mean none was. `metadata.software_version`
 names the version and commit that computed the classifications (`unknown` if not recorded, `mixed` if poems
-were analysed with different versions: then see `poems[].analysed_with`); `metadata.exported_with` names the
+were analysed with different versions: then see `poems[].analysed_with`, and for poems without it
+`metadata.software_version_unstamped`); `metadata.exported_with` names the
 code that wrote the file. format version: `schema_version` 3.1.0 (since wazan 2.2.0; 3.0.0 had `stanza_form =
 free_verse`, `neologism_count` and `neologisms_by_work`).
 
