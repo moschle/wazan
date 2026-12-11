@@ -8,7 +8,7 @@
 
 *wazan* (Persian/Tajik *vazn*, ‘metre’) is a tool for building and analysing a corpus of Tajik poetry. For every poem it determines whether the poem follows a quantitative ʿarūż metre or is written in free verse, and records the metre, form, rhyme (qāfiya), refrain (radīf) and vocabulary. Readings by hand take precedence over the computation, and every poem records where its classification comes from.
 
-The corpus currently holds the work of Farzona and Dilorom Soliboeva (2,551 poems). wazan was developed for the study *Stille Stürme* (ANOR 28) and was formerly called *tajikpoemanalyzer*; old links redirect here.
+The corpus currently holds the work of Farzona and Dilorom Soliboeva (2,551 poems). wazan was developed for the study [*stille stürme*](https://www.degruyterbrill.com/document/isbn/9783112284926/html) (De Gruyter Brill, ANOR 28, open access, April 2027) and was formerly called *tajikpoemanalyzer*; old links redirect here.
 
 **Public data (no poem texts):** [moschle.github.io/wazan](https://moschle.github.io/wazan/)
 
@@ -92,7 +92,7 @@ Agreement of the computed classification (free vs. bound) with poems counted by 
 |---|---:|---:|---:|---:|
 | Farzona, development sample | 39 | 97.4 % | 100 % | 80.0 % |
 | Farzona, held-out sample | 36 | 100 % | 100 % | 100 % |
-| Dilorom Soliboeva, hand count (*Stille Stürme*, appendix B) | 107 | 98.1 % | 100 % | 96.9 % |
+| Dilorom Soliboeva, hand count (*stille stürme*, appendix B) | 107 | 98.1 % | 100 % | 96.9 % |
 | **All hand counts** | **182** | **98.4 %** | **100 %** | **96.2 %** |
 | of these: development share | 126 | 97.6 % | 100 % | 95.1 % |
 | of these: held-out share (hash e/f or seed 7) | 56 | 100 % | 100 % | 100 % |
@@ -154,7 +154,7 @@ External data belong in `data/extern/`, which is git-ignored.
 | 2.1.1 (7 Dec 2026) | [10.5281/zenodo.24955428](https://doi.org/10.5281/zenodo.24955428) | scripts sorted, update on start |
 | 2.1.0 (5 Dec 2026) | [10.5281/zenodo.24865059](https://doi.org/10.5281/zenodo.24865059) | |
 | 1.2.0 (2 Nov 2026) | [10.5281/zenodo.23887774](https://doi.org/10.5281/zenodo.23887774) | stays available |
-| all versions | [10.5281/zenodo.22807228](https://doi.org/10.5281/zenodo.22807228) | cited in *Stille Stürme* (ANOR 28); always leads to the newest version |
+| all versions | [10.5281/zenodo.22807228](https://doi.org/10.5281/zenodo.22807228) | cited in *stille stürme* (ANOR 28); always leads to the newest version |
 
 Version 2 removed measures without a stated basis (literary scores, haiku and prose-poetry scores, theme and register detection, several free-verse indices, a quality score), replaced the weighted free-verse score by explicit rules, gave readings by hand precedence, and added word fields and versions of poems across works. Version 2.1 added the source of every classification, the validation, the review page, the external checks and the new interface. Details in the [release notes](https://github.com/moschle/wazan/releases).
 
