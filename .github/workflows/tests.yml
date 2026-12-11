@@ -18,4 +18,6 @@ jobs:
       - run: pip install -r requirements.txt ruff # NOSONAR
       - run: ruff check . --select F
       - run: python -m pytest -q
+      - name: package builds and imports outside the repository folder
+        run: pip install --no-deps -e . && cd "$RUNNER_TEMP" && python -c "import wazan.analyzer, wazan.corpus_core, wazan.ansichten"
       - run: python scripts/pruefung/validierung.py
