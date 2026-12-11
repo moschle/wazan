@@ -11,13 +11,12 @@ authors:
     orcid: 0009-0008-0483-093X
     affiliation: 1
 affiliations:
-  - name: Independent researcher, Leipzig, Germany
+  - name: Martin Luther University Halle-Wittenberg, Germany
     index: 1
+    ror: 05gqaka33
 date: 11 December 2026
 bibliography: paper.bib
 ---
-
-<!-- Before submission (Moritz): check the affiliation and the funding line. Then delete this comment. -->
 
 # Summary
 
@@ -52,7 +51,5 @@ Generative AI was used throughout the development. Most of the code was generate
 # Acknowledgements
 
 The work arose from a collaboration with Ovloqul Xokiroev. No specific funding was received for this work.
-
-<!-- Moritz: correct the funding sentence if a grant or scholarship applies. -->
 
 # References
