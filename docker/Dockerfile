@@ -27,7 +27,7 @@ COPY app.py ./
 COPY src/ ./src/
 COPY data/ ./data/
 COPY assets/ ./assets/
-COPY examples/ ./examples/
+COPY examples/analyse.py examples/rudaki.txt examples/free_verse.txt ./examples/
 COPY static/ ./static/
 COPY .streamlit/ ./.streamlit/
 

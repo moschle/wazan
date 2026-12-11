@@ -2,6 +2,8 @@
 # or: docker compose -f docker/compose.yml up -d --build
 # Paths are relative to this folder (docker/).
 
+name: wazan
+
 services:
   tajik-analyzer:
     build:

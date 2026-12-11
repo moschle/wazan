@@ -1,8 +1,9 @@
 # wazan in Docker
 
 The image contains wazan and Tesseract with the Tajik, Persian, Russian and Arabic models for OCR.
-It contains no poem texts: `data/`, `tajik_corpus/`, `exports/` and `uploads/` of the repository
-folder are mounted into the container at runtime.
+It contains no corpus texts, only the two public sample poems of `examples/`: `data/`, `tajik_corpus/`,
+`exports/` and `uploads/` of the repository folder are mounted into the container at runtime.
+Requires Docker with the Compose plugin (`docker compose`, not the old `docker-compose`).
 
 ## Start
 
@@ -22,7 +23,9 @@ docker compose -f docker/compose.yml logs -f         # logs
 docker compose -f docker/compose.yml down            # stop
 ```
 
-After a change to the code, `up -d --build` builds the image again. Another port: change
+After a change to the code, `up -d --build` builds the image again. A container from the former
+`docker-compose.yml` in the repository folder has the same name; `start.sh` replaces it, by hand
+remove it once with `docker rm -f tajik-poetry-analyzer` (the data are in the mounted folders). Another port: change
 `"8501:8501"` in `compose.yml`, e.g. to `"8502:8501"`.
 
 ## Files
