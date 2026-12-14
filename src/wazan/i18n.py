@@ -1,4 +1,6 @@
 """interface strings: english, deutsch, тоҷикӣ. tajik wording to be proofread."""
+import math
+
 import streamlit as st
 
 SPRACHEN = {"en": "english", "de": "deutsch", "tg": "тоҷикӣ"}
@@ -166,9 +168,14 @@ def t(key: str) -> str:
     return e.get(sprache()) or e["en"]
 
 
+def fehlt(x) -> bool:
+    """True for None and for not-a-number."""
+    return x is None or (isinstance(x, float) and math.isnan(x))
+
+
 def zahl(x, stellen: int = 2) -> str:
     """Number with the decimal sign of the interface language; '—' if missing."""
-    if x is None or x != x:
+    if fehlt(x):
         return "—"
     s = f"{x:.{stellen}f}"
     return s if sprache() == "en" else s.replace(".", ",")
@@ -176,6 +183,6 @@ def zahl(x, stellen: int = 2) -> str:
 
 def prozent(x, stellen: int = 0) -> str:
     """Share 0..1 as per cent, e.g. '83 %' (with a no-break space, as in the method texts)."""
-    if x is None or x != x:
+    if fehlt(x):
         return "—"
     return zahl(x * 100, stellen) + "\u00a0%"
