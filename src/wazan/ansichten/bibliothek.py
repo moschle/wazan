@@ -31,11 +31,12 @@ st.caption(f"{len(f)} {t('poems')} \\ {t('pick_row')}")
 zeige_df = f.assign(
     status=f["status"].map(lambda x: t("status_" + x) if x else ""),
     source=f["source"].map(lambda x: t("src_" + x)),
-    year=f["year"].map(lambda x: "" if fehlt(x) else str(int(x))))[
+    year=f["year"].astype(float))[
     ["id", "title", "author", "work", "year", "status", "source", "meter", "certainty"]].rename(columns={
         "id": t("nr"), "title": t("title"), "author": t("author"), "work": t("work"), "year": t("year"), "status": t("status"),
         "source": t("source"), "meter": t("metre"), "certainty": t("certainty")})
-auswahl = st.dataframe(zeige_df.style.format({t("certainty"): lambda x: "" if fehlt(x) else zahl(x)}), hide_index=True, use_container_width=True, height=min(38 + 35 * len(zeige_df), 430),
+auswahl = st.dataframe(zeige_df.style.format({t("certainty"): lambda x: "" if fehlt(x) else zahl(x),
+                                                t("year"): lambda x: "" if fehlt(x) else str(int(x))}), hide_index=True, use_container_width=True, height=min(38 + 35 * len(zeige_df), 430),
                        on_select="rerun", selection_mode="single-row", key="k_tab")
 rows = auswahl.selection.rows if auswahl else []
 if rows:
