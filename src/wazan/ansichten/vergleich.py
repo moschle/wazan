@@ -27,9 +27,10 @@ with a_ueb:
     z = (df.dropna(subset=["year"]).assign(frei=lambda x: x["status"] == "free_verse")
          .groupby(["author", "year"]).agg(n=("id", "size"), frei=("frei", "mean")).reset_index())
     z["pct"] = (z["frei"] * 100).round(1)
+    z["anteil"] = z["frei"].map(lambda x: prozent(x, 1))
     z["year"] = z["year"].astype(int)
     tipp = [alt.Tooltip("author:N", title=t("author")), alt.Tooltip("year:O", title=t("year")),
-            alt.Tooltip("n:Q", title=t("poems")), alt.Tooltip("pct:Q", title=t("share_free_pct"))]
+            alt.Tooltip("n:Q", title=t("poems")), alt.Tooltip("anteil:N", title=t("free_share"))]
     st.altair_chart(diagramm(
         alt.Chart(z).mark_line(point=alt.OverlayMarkDef(size=45), strokeWidth=1.5).encode(
             x=alt.X("year:O", title=t("year"), axis=alt.Axis(labelAngle=0)),
@@ -84,15 +85,18 @@ with a_vgl:
             res = compare_groups(corpus, by, a, b)
             if res["underpowered"]:
                 st.caption(t("few"))
+            # fixed internal keys: a group may be called like a header ("d", "Größe")
             werte = pd.DataFrame([{
-                t("feature"): t("f_" + k), str(a): v["a"]["mean"], str(b): v["b"]["mean"],
+                "groesse": t("f_" + k), "a": v["a"]["mean"], "b": v["b"]["mean"],
                 "d": (v.get("test") or {}).get("cohens_d")} for k, v in res["features"].items()],
-                ).astype({str(a): float, str(b): float, "d": float})
-            if res["underpowered"]:  # no test below five poems, so no effect size either
+                ).astype({"a": float, "b": float, "d": float})
+            mit_d = bool(werte["d"].notna().any())  # an effect size only where a test was computed
+            if not mit_d:
                 werte = werte.drop(columns="d")
             st.dataframe(werte.style.format(zahl, subset=list(werte.columns[1:])),
+                         column_config={"groesse": t("feature"), "a": f"A \\ {a}", "b": f"B \\ {b}"},
                          hide_index=True, use_container_width=True)
-            st.caption(t("mean_values") + ("" if res["underpowered"] else " " + t("cohen")))
+            st.caption(t("mean_values") + (" " + t("cohen") if mit_d else ""))
 
 with a_wf:
     st.write(t("wf_txt"))
@@ -115,8 +119,10 @@ with a_wf:
                 "year": w.get("composition_year") or w.get("publication_year") or "?"}[by]
     if aktiv:
         z = wf.korpus_zaehlung(d["poems"], aktiv, gruppe)
-        st.dataframe(pd.DataFrame([{GRUPPEN.get(by, t("year")): str(g), **{f"{f}": z[g][f]["gesamt"] for f in aktiv}}
+        spalten = {f"f{i}": f for i, f in enumerate(aktiv)}  # internal keys: a search may be called like a header
+        st.dataframe(pd.DataFrame([{"gruppe": str(g), **{k: z[g][f]["gesamt"] for k, f in spalten.items()}}
                                    for g in sorted(z, key=str)]),
+                     column_config={"gruppe": GRUPPEN.get(by, t("year")), **spalten},
                      hide_index=True, use_container_width=True)
         with st.expander(t("every_hit")):
             for p in d["poems"]:

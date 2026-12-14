@@ -46,7 +46,11 @@ a { color: inherit !important; text-decoration: underline; text-decoration-thick
 .vers { display: grid; grid-template-columns: 2.25rem minmax(0, 34rem) minmax(0, 1fr); column-gap: .5rem;
   align-items: baseline; margin: 0 0 .9rem 0; }
 .vers .nr { font-size: .875rem; color: #666; font-variant-numeric: tabular-nums; }
-.vers .mass { font-size: .9375rem; padding-left: 2rem; white-space: nowrap; }
+.vers .mass { font-size: .9375rem; padding-left: 2rem; }
+@media (max-width: 60rem) {
+  .vers { grid-template-columns: 2.25rem minmax(0, 1fr); }
+  .vers .mass { grid-column: 2; padding-left: 0; }
+}
 .klein { font-size: .9375rem; }
 code { color: #000 !important; background: #f1f1f1 !important; border-radius: 0 !important; }
 [data-testid="stFileUploaderDropzoneInstructions"] { display: none; }
