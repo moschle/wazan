@@ -156,17 +156,18 @@ External data belong in `data/extern/`, which is git-ignored.
 
 | Version | DOI | Note |
 |---|---|---|
-| 2.1.2 (7 Dec 2026) | [10.5281/zenodo.24955910](https://doi.org/10.5281/zenodo.24955910) | current version: safer update on start |
+| 2.2.0 (14 Dec 2026) | see [all versions](https://doi.org/10.5281/zenodo.22807228) | current version: installable package, method checked against readings by hand only, export provenance, confirmed update, revised interface |
+| 2.1.2 (7 Dec 2026) | [10.5281/zenodo.24955910](https://doi.org/10.5281/zenodo.24955910) | safer update on start |
 | 2.1.1 (7 Dec 2026) | [10.5281/zenodo.24955428](https://doi.org/10.5281/zenodo.24955428) | scripts sorted, update on start |
 | 2.1.0 (5 Dec 2026) | [10.5281/zenodo.24865059](https://doi.org/10.5281/zenodo.24865059) | |
 | 1.2.0 (2 Nov 2026) | [10.5281/zenodo.23887774](https://doi.org/10.5281/zenodo.23887774) | stays available |
 | all versions | [10.5281/zenodo.22807228](https://doi.org/10.5281/zenodo.22807228) | cited in *stille stürme* (ANOR 28); always leads to the newest version |
 
-Version 2 removed measures without a stated basis (literary scores, haiku and prose-poetry scores, theme and register detection, several free-verse indices, a quality score), replaced the weighted free-verse score by explicit rules, gave readings by hand precedence, and added word fields and versions of poems across works. Version 2.1 added the source of every classification, the validation, the review page, the external checks and the new interface. Details in the [release notes](https://github.com/moschle/wazan/releases).
+Version 2 removed measures without a stated basis (literary scores, haiku and prose-poetry scores, theme and register detection, several free-verse indices, a quality score), replaced the weighted free-verse score by explicit rules, gave readings by hand precedence, and added word fields and versions of poems across works. Version 2.1 added the source of every classification, the validation, the review page, the external checks and the new interface. Version 2.2 made the core an installable package (`src/wazan`), compares rule changes on readings by hand only, records in every export which version analysed each poem, installs updates only after confirmation, and revised numbers, tables, charts and the mark of the interface; no classification rule changed. Details in the [release notes](https://github.com/moschle/wazan/releases).
 
 Please cite the version you used. Metadata are in [`CITATION.cff`](CITATION.cff); GitHub offers them as BibTeX or APA under “Cite this repository”.
 
-> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.1.2, 2026. https://doi.org/10.5281/zenodo.24955910
+> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.2.0, 2026. https://doi.org/10.5281/zenodo.22807228
 
 ## Contributing
 
