@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Tajik Poetry Analyzer - Merged Enhanced Version
+wazan: analysis of metre, form, rhyme and vocabulary
 Scientific Research Grade with Proper ʿArūḍ Analysis
 
 This implementation combines:

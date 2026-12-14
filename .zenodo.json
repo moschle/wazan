@@ -1,5 +1,5 @@
 {
-  "title": "wazan: Tajik Poetry Analyzer",
+  "title": "wazan: metre and free verse in Tajik poetry",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -21,5 +21,5 @@
   ],
   "language": "eng",
   "access_right": "open",
-  "version": "2.1.2"
+  "version": "2.2.0"
 }

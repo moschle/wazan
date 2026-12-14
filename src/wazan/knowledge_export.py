@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Knowledge export for the Tajik Poetry Analyzer.
+Knowledge export for wazan.
 
 Two-layer data policy:
 
