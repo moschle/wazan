@@ -20,9 +20,11 @@ BEWEGUNG = """<style>
 </style>"""
 
 
-def rosette(animiert: bool = False, farbe: str = "#000", grund: str = "", rand: float = 0) -> str:
+def rosette(animiert: bool = False, farbe: str = "#000", grund: str = "", rand: float = 0,
+            strich: float = 4.2) -> str:
     """The mark as an SVG document. grund: colour of a square behind it; rand: margin around
-    that square, in units of the 100-unit drawing (for app icons)."""
+    that square, in units of the 100-unit drawing (for app icons); strich: stroke width, finer
+    for large sizes."""
     innen = "".join(
         f'<g transform="rotate({i * 45})"><g class="ein"><path transform="translate(0,-21)" d="{KURZ}"/></g></g>'
         for i in range(8))
@@ -34,7 +36,7 @@ def rosette(animiert: bool = False, farbe: str = "#000", grund: str = "", rand: 
     flaeche = f'<rect x="{-h + rand}" y="{-h + rand}" width="{2 * (h - rand)}" height="{2 * (h - rand)}" fill="{grund}"/>' if grund else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-h} {-h} {2 * h} {2 * h}">'
             f'{BEWEGUNG if animiert else ""}{flaeche}'
-            f'<g fill="none" stroke="{farbe}" stroke-width="4.2">{innen}<g class="dreh">{aussen}</g></g></svg>')
+            f'<g fill="none" stroke="{farbe}" stroke-width="{strich}">{innen}<g class="dreh">{aussen}</g></g></svg>')
 
 
 def als_daten_uri(svg: str) -> str:
