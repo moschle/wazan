@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-PDF Handler for Tajik Poetry Analyzer
+PDF handler for wazan
 Integrates PDF and OCR functionality into the original analyzer
 """
 

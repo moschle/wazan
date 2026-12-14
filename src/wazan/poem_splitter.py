@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Poem Splitter and Title Extractor for Tajik Poetry Analyzer
+Poem splitter and title extractor for wazan
 ===========================================================
 
 This module handles the separation of poems from text files and
