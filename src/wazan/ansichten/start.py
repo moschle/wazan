@@ -11,10 +11,11 @@ import streamlit as st
 from wazan import WURZEL as W
 from wazan.ansichten.analyse import analysator, zeige
 from wazan.i18n import t
+from wazan.logo import als_daten_uri, rosette
 
 ARTEN = ["printed", "periodical", "samizdat", "manuscript", "online", "oral", "unknown"]
 
-st.title("wazan")
+st.markdown(f"<h1 class='wortmarke'><img src='{als_daten_uri(rosette())}' alt=''>wazan</h1>", unsafe_allow_html=True)
 a_datei, a_text = st.tabs([t("tab_file"), t("tab_paste")])
 
 with a_datei:

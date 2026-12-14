@@ -12,6 +12,7 @@ import streamlit as st  # noqa: E402
 
 from wazan.corpus_core import software_version  # noqa: E402
 from wazan.i18n import SPRACHEN, t  # noqa: E402
+from wazan.logo import als_daten_uri, rosette  # noqa: E402
 
 st.set_page_config(page_title="wazan", page_icon="assets/favicon.png", layout="wide")
 
@@ -67,8 +68,13 @@ table.werte td { font-size: 1.125rem !important; }
 .stButton button p, .stDownloadButton button p, .stFormSubmitButton button p { color: #fff !important; }
 hr { border-color: #000; }
 :root { --wazan-datei: 'WAZAN_DATEI'; }
+[data-testid="stStatusWidget"] { width: 2.75rem; height: 2.75rem; background: url("WAZAN_ARBEIT") center / contain no-repeat; }
+[data-testid="stStatusWidget"] > * { display: none !important; }
+.wortmarke { display: flex; align-items: center; gap: .9rem; font-size: 2.1rem; margin: 0 0 3rem; line-height: 1.2; }
+.wortmarke img { width: 2.6rem; height: 2.6rem; margin-right: .9rem; vertical-align: -.55rem; }
 </style>
-""".replace("WAZAN_DATEI", t("choose_file")), unsafe_allow_html=True)  # streamlit's upload button is English only
+""".replace("WAZAN_DATEI", t("choose_file")).replace("WAZAN_ARBEIT", als_daten_uri(rosette(animiert=True))),
+    unsafe_allow_html=True)  # streamlit's upload button is English only
 
 with st.sidebar:
     st.radio(t("lang"), list(SPRACHEN), format_func=SPRACHEN.get, key="lang", horizontal=True,
