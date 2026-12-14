@@ -71,3 +71,14 @@ def test_kein_angebot_ohne_commit(monkeypatch):
     at.run()
     assert not at.exception
     assert not any("v9.9.9" in i.value for i in at.sidebar.info)
+
+
+@pytest.mark.parametrize("lang,dezimal,anteil", [("de", "0,67", "83 %"), ("en", "0.67", "83 %"),
+                                                  ("tg", "0,67", "83 %")])
+def test_zahlen_in_der_oberflaechensprache(lang, dezimal, anteil, monkeypatch):
+    """Numbers carry the decimal sign of the interface language; missing values show a dash."""
+    from wazan import i18n
+    monkeypatch.setattr(i18n, "sprache", lambda: lang)
+    assert i18n.zahl(0.666) == dezimal
+    assert i18n.prozent(0.83) == anteil
+    assert i18n.zahl(None) == i18n.prozent(float("nan")) == "—"

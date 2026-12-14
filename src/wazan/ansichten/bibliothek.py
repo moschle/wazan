@@ -2,7 +2,7 @@ import streamlit as st
 
 from wazan.ansichten.analyse import zeige
 from wazan.ansichten.daten import korpus, tabelle
-from wazan.i18n import t
+from wazan.i18n import t, zahl
 
 st.title(t("nav_library"))
 df = tabelle()
@@ -30,15 +30,16 @@ if such.strip():
 st.caption(f"{len(f)} {t('poems')} \\ {t('pick_row')}")
 zeige_df = f.assign(
     status=f["status"].map(lambda x: t("status_" + x) if x else ""),
-    source=f["source"].map(lambda x: t("src_" + x)))[
+    source=f["source"].map(lambda x: t("src_" + x)),
+    year=f["year"].map(lambda x: "" if x != x or x is None else str(int(x))))[
     ["id", "title", "author", "work", "year", "status", "source", "meter", "certainty"]].rename(columns={
-        "title": t("title"), "author": t("author"), "work": t("work"), "year": t("year"), "status": t("status"),
+        "id": t("nr"), "title": t("title"), "author": t("author"), "work": t("work"), "year": t("year"), "status": t("status"),
         "source": t("source"), "meter": t("metre"), "certainty": t("certainty")})
-auswahl = st.dataframe(zeige_df, hide_index=True, use_container_width=True, height=360,
+auswahl = st.dataframe(zeige_df.style.format({t("certainty"): lambda x: "" if x != x or x is None else zahl(x)}), hide_index=True, use_container_width=True, height=min(38 + 35 * len(zeige_df), 430),
                        on_select="rerun", selection_mode="single-row", key="k_tab")
 rows = auswahl.selection.rows if auswahl else []
 if rows:
-    pid = zeige_df.iloc[rows[0]]["id"]
+    pid = zeige_df.iloc[rows[0]][t("nr")]
     p = next(x for x in korpus()["poems"] if x["id"] == pid)
     st.divider()
     st.markdown(f"## {p.get('title', '')}")

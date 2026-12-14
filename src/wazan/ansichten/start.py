@@ -19,7 +19,9 @@ a_datei, a_text = st.tabs([t("tab_file"), t("tab_paste")])
 
 with a_datei:
     datei = st.file_uploader(t("file"), type=["txt", "pdf"], help=t("imp_txt"), label_visibility="collapsed")
-    if datei is not None:
+    if datei is None:
+        st.caption(t("imp_txt"))
+    else:
         from wazan.poem_splitter import EnhancedPoemSplitter
         if datei.name.lower().endswith(".pdf"):
             from wazan.pdf_handler import read_file_with_pdf_support

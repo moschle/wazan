@@ -7,10 +7,10 @@ import streamlit as st
 
 from wazan import wortfelder as wf
 from wazan import WURZEL as W
-from wazan.ansichten.daten import korpus, tabelle
+from wazan.ansichten.daten import diagramm, korpus, tabelle
 from wazan.corpus_analysis import compare_groups, group_poems, profile_groups
 from wazan.corpus_core import Corpus
-from wazan.i18n import t
+from wazan.i18n import prozent, t, zahl
 
 st.title(t("nav_compare"))
 corpus = Corpus(W / "tajik_corpus")
@@ -27,28 +27,37 @@ with a_ueb:
     z = (df.dropna(subset=["year"]).assign(frei=lambda x: x["status"] == "free_verse")
          .groupby(["author", "year"]).agg(n=("id", "size"), frei=("frei", "mean")).reset_index())
     z["pct"] = (z["frei"] * 100).round(1)
-    st.altair_chart(
-        alt.Chart(z).mark_line(point=True).encode(
-            x=alt.X("year:O", title=t("year")),
+    z["year"] = z["year"].astype(int)
+    tipp = [alt.Tooltip("author:N", title=t("author")), alt.Tooltip("year:O", title=t("year")),
+            alt.Tooltip("n:Q", title=t("poems")), alt.Tooltip("pct:Q", title=t("share_free_pct"))]
+    st.altair_chart(diagramm(
+        alt.Chart(z).mark_line(point=alt.OverlayMarkDef(size=45), strokeWidth=1.5).encode(
+            x=alt.X("year:O", title=t("year"), axis=alt.Axis(labelAngle=0)),
             y=alt.Y("pct:Q", title=t("share_free_pct"), scale=alt.Scale(domain=[0, 100])),
             color=alt.Color("author:N", title=t("author"), scale=alt.Scale(range=["#000", "#888", "#bbb"])),
             strokeDash=alt.StrokeDash("author:N", legend=None),
-            tooltip=["author", "year", "n", "pct"]),
+            tooltip=tipp).properties(height=320)),
         use_container_width=True)
+
+    def balken(daten, spalte):
+        """Horizontal bars of counts, one row per value, whole numbers on the axis."""
+        return diagramm(alt.Chart(daten).mark_bar(color="#000", size=14).encode(
+            x=alt.X("n:Q", title=t("poems"), axis=alt.Axis(tickMinStep=1, format="d")),
+            y=alt.Y(f"{spalte}:N", sort="-x", title=None, axis=alt.Axis(labelLimit=260)),
+            tooltip=[alt.Tooltip(f"{spalte}:N", title=" "), alt.Tooltip("n:Q", title=t("poems"))])
+            .properties(height=alt.Step(26)))
 
     c1, c2 = st.columns(2)
     with c1:
         st.markdown(f"### {t('metres')}")
         m = df[df["meter"] != ""]["meter"].str.split().str[:2].str.join(" ").value_counts().head(12).reset_index()
         m.columns = ["meter", "n"]
-        st.altair_chart(alt.Chart(m).mark_bar(color="#000").encode(x="n:Q", y=alt.Y("meter:N", sort="-x", title=None)),
-                        use_container_width=True)
+        st.altair_chart(balken(m, "meter"), use_container_width=True)
     with c2:
         st.markdown(f"### {t('forms')}")
         s = df["status"].map(lambda x: t("status_" + x) if x else "?").value_counts().reset_index()
         s.columns = ["status", "n"]
-        st.altair_chart(alt.Chart(s).mark_bar(color="#000").encode(x="n:Q", y=alt.Y("status:N", sort="-x", title=None)),
-                        use_container_width=True)
+        st.altair_chart(balken(s, "status"), use_container_width=True)
 
 
 with a_prof:
@@ -56,29 +65,34 @@ with a_prof:
     rows = []
     for name, d in profile_groups(corpus, by).items():
         n = d["n_poems"]
-        rows.append({by: name, t("poems"): n,
-                     t("free_share"): f"{d['meter_status'].get('free_verse', 0) / n:.0%}" if n else "",
-                     t("radif"): f"{d['radif_share']:.0%}",
-                     "mtld": round(d["numeric"]["mtld"]["median"] or 0, 1)})
-    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        rows.append({GRUPPEN[by]: str(name), t("poems"): n,
+                     t("free_share"): d["meter_status"].get("free_verse", 0) / n if n else None,
+                     t("radif"): d["radif_share"],
+                     "MTLD (Median)": d["numeric"]["mtld"]["median"]})
+    st.dataframe(pd.DataFrame(rows).style.format({t("free_share"): prozent, t("radif"): prozent,
+                                                  "MTLD (Median)": lambda x: zahl(x, 1)}),
+                 hide_index=True, use_container_width=True)
 
 with a_vgl:
     by = st.selectbox(t("group_by"), list(GRUPPEN), format_func=GRUPPEN.get, key="v_by")
     gr = sorted(group_poems(corpus, by))
     if len(gr) >= 2:
         c1, c2 = st.columns(2)
-        a = c1.selectbox("a", gr, index=0, key="v_a")
-        b = c2.selectbox("b", gr, index=1, key="v_b")
+        a = c1.selectbox(t("group_a"), gr, index=0, key="v_a")
+        b = c2.selectbox(t("group_b"), gr, index=1, key="v_b")
         if a != b:
             res = compare_groups(corpus, by, a, b)
             if res["underpowered"]:
                 st.caption(t("few"))
-            st.dataframe(pd.DataFrame([{
-                "": k, a: round(v["a"]["mean"], 2) if v["a"]["mean"] is not None else None,
-                b: round(v["b"]["mean"], 2) if v["b"]["mean"] is not None else None,
-                "d": (v.get("test") or {}).get("cohens_d")} for k, v in res["features"].items()]),
-                hide_index=True, use_container_width=True)
-            st.caption(t("cohen"))
+            werte = pd.DataFrame([{
+                t("feature"): t("f_" + k), str(a): v["a"]["mean"], str(b): v["b"]["mean"],
+                "d": (v.get("test") or {}).get("cohens_d")} for k, v in res["features"].items()],
+                ).astype({str(a): float, str(b): float, "d": float})
+            if res["underpowered"]:  # no test below five poems, so no effect size either
+                werte = werte.drop(columns="d")
+            st.dataframe(werte.style.format(zahl, subset=list(werte.columns[1:])),
+                         hide_index=True, use_container_width=True)
+            st.caption(t("mean_values") + ("" if res["underpowered"] else " " + t("cohen")))
 
 with a_wf:
     st.write(t("wf_txt"))
@@ -101,7 +115,8 @@ with a_wf:
                 "year": w.get("composition_year") or w.get("publication_year") or "?"}[by]
     if aktiv:
         z = wf.korpus_zaehlung(d["poems"], aktiv, gruppe)
-        st.dataframe(pd.DataFrame([{by: g, **{f"{f}": z[g][f]["gesamt"] for f in aktiv}} for g in sorted(z, key=str)]),
+        st.dataframe(pd.DataFrame([{GRUPPEN.get(by, t("year")): str(g), **{f"{f}": z[g][f]["gesamt"] for f in aktiv}}
+                                   for g in sorted(z, key=str)]),
                      hide_index=True, use_container_width=True)
         with st.expander(t("every_hit")):
             for p in d["poems"]:
@@ -137,7 +152,7 @@ with a_fas:
             t("poems"): a["title"], "a": WK[a["work_id"]]["title"], "b": WK[b["work_id"]]["title"],
             t("relation"): t("rel_" + v["beziehung"]),
             "": t("decided") if v.get("entschieden") else t("provisional"),
-            t("matching"): f"{v['wortuebereinstimmung']:.0%}"} for a, b, v in paare]),
+            t("matching"): prozent(v["wortuebereinstimmung"])} for a, b, v in paare]),
             hide_index=True, use_container_width=True)
         i = st.selectbox(t("line_by_line"), range(len(paare)),
                          format_func=lambda k: f"{paare[k][0]['title']} \\ {WK[paare[k][0]['work_id']]['title']} \\ "

@@ -9,7 +9,7 @@ logging.disable(logging.WARNING)
 import streamlit as st
 
 from wazan import WURZEL as W
-from wazan.i18n import t
+from wazan.i18n import prozent, t, zahl
 
 ZEICHEN = {"—": "—", "∪": "∪", "×": "×", "?": "·"}
 # labels of a reading by hand: status or metre family (as in data/validierung/review.jsonl)
@@ -51,7 +51,7 @@ def skansion(zeile: str):
 def sicherheit_text(s):
     if s is None:
         return "—"
-    return f"{s:.2f} (" + (t("cert_low") if s < 0.3 else t("cert_mid") if s < 0.7 else t("cert_high")) + ")"
+    return f"{zahl(s)} (" + (t("cert_low") if s < 0.3 else t("cert_mid") if s < 0.7 else t("cert_high")) + ")"
 
 
 def lesung_formular(p: dict, weiter=None):
@@ -117,7 +117,7 @@ def zeige(text: str, p: dict = None, weiter=None):
 
     werte = [(t("status"), t("status_" + f["meter_status"])), (t("source"), t("src_" + quelle)),
              (t("metre"), (f.get("meter") or "—").replace("unknown", "—")),
-             (t("lines_in_metre"), f"{(f.get('meter_share') or 0):.0%}"),
+             (t("lines_in_metre"), prozent(f.get('meter_share') or 0)),
              (t("certainty"), "—" if quelle == "human" else sicherheit_text(certainty(f)))]
     st.markdown("<table class='werte'><tr>" + "".join(f"<th>{html.escape(k)}</th>" for k, _ in werte) +
                 "</tr><tr>" + "".join(f"<td>{html.escape(str(v))}</td>" for _, v in werte) + "</tr></table>",
@@ -131,7 +131,10 @@ def zeige(text: str, p: dict = None, weiter=None):
         lesung_formular(p, weiter)
 
     st.markdown(f"### {t('scansion')}")
-    st.caption(t("scansion_note"))
+    legende = t("scansion_note")
+    for z in "—∪×⏓":
+        legende = legende.replace(z + " ", f"<span class='zeichen'>{z}</span> ", 1)
+    st.caption(legende, unsafe_allow_html=True)
     koerper = PoemPreprocessor().extract_poem_body(text).get("body_lines")
     zeilen, errechnet = [], []
     for zeile in koerper or [z for z in text.splitlines() if z.strip()]:
@@ -140,10 +143,11 @@ def zeige(text: str, p: dict = None, weiter=None):
         muster, metrum, genau = skansion(zeile)
         zeilen.append(zeile.strip())
         errechnet.append(muster)
-        rechts = f"  {metrum} {genau:.0%}" if metrum else ""
+        rechts = f"{metrum} \\ {prozent(genau)}" if metrum else ""
         st.markdown(
-            f"<div class='vers'><div class='tg'>{html.escape(zeile.strip())}</div>"
-            f"<div class='skansion'>{muster}<span class='klein'>{html.escape(rechts)}</span></div></div>",
+            f"<div class='vers'><span class='nr'>{len(zeilen)}</span>"
+            f"<div><div class='tg'>{html.escape(zeile.strip())}</div><div class='skansion'>{muster}</div></div>"
+            f"<div class='mass'>{html.escape(rechts)}</div></div>",
             unsafe_allow_html=True)
 
     if p and zeilen:
@@ -152,5 +156,5 @@ def zeige(text: str, p: dict = None, weiter=None):
     if p and p.get("fassungen"):
         st.markdown(f"### {t('versions')}")
         for v in p["fassungen"]:
-            st.markdown(f"{v['werk']} \\ {t('rel_' + v['beziehung'])} \\ {v['wortuebereinstimmung']:.0%} {t('matching')} "
+            st.markdown(f"{v['werk']} \\ {t('rel_' + v['beziehung'])} \\ {prozent(v['wortuebereinstimmung'])} {t('matching')} "
                         f"\\ {t('decided') if v.get('entschieden') else t('provisional')}")

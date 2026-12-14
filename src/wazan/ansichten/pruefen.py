@@ -3,7 +3,7 @@ import streamlit as st
 
 from wazan.ansichten.analyse import zeige
 from wazan.ansichten.daten import korpus, tabelle
-from wazan.i18n import t
+from wazan.i18n import t, zahl
 
 st.title(t("nav_review"))
 st.caption(t("review_txt"))
@@ -35,7 +35,7 @@ if st.session_state.get("r_id") not in ids:
     st.session_state["r_id"] = ids[0]
 zeilen = {r.id: r for r in q.itertuples()}
 st.selectbox(t("poem"), ids, key="r_id",
-             format_func=lambda i: f"{zeilen[i].certainty if pd.notna(zeilen[i].certainty) else '—'} \\ "
+             format_func=lambda i: f"{zahl(zeilen[i].certainty) if pd.notna(zeilen[i].certainty) else '—'} \\ "
                                    f"{zeilen[i].title[:50]} \\ {zeilen[i].work}")
 
 
@@ -45,6 +45,6 @@ def weiter():
 
 
 p = next(x for x in korpus()["poems"] if x["id"] == st.session_state["r_id"])
-st.markdown(f"## {p.get('title', '')}")
 st.divider()
+st.markdown(f"## {p.get('title', '')}")
 zeige(p["text"], p, weiter)

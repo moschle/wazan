@@ -24,10 +24,11 @@ with a_met:
         return " ".join("".join("—" if c == "L" else "∪" for c in f) for f in m.split())
 
     rubai = [m for n, m in METREN if n == "rubāʿī"]
-    df = pd.DataFrame([{"": n, "∑": grundmass(n), " ": zeichen(m), "#": len(m.replace(" ", ""))}
+    df = pd.DataFrame([{t("metre"): n, t("basic_measure"): grundmass(n), t("pattern"): zeichen(m),
+                        t("syllables"): len(m.replace(" ", ""))}
                        for n, m in METREN if n != "rubāʿī"])
     st.dataframe(df, hide_index=True, use_container_width=True)
-    st.caption(f"+ rubāʿī: {len(rubai)}")
+    st.caption(f"{len(rubai)} {t('rubai_patterns')}")
 
     st.markdown("## " + {"de": "Vergleichsschalter", "en": "Comparison switches", "tg": "Калидҳои муқоиса"}.get(sprache(), "Comparison switches"))
     st.caption({"de": "Umgebungsvariablen, die einzelne Regeln abschalten oder ein früheres Verhalten wiederherstellen; nur für Vergleiche.",
