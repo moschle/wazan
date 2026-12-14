@@ -1,4 +1,6 @@
 """interface strings: english, deutsch, тоҷикӣ. tajik wording to be proofread."""
+import math
+
 import streamlit as st
 
 SPRACHEN = {"en": "english", "de": "deutsch", "tg": "тоҷикӣ"}
@@ -131,6 +133,27 @@ T = {
     'update_done': {'en': 'Updated to {tag}. Close wazan and start it again.', 'de': 'Auf {tag} aktualisiert. wazan schließen und neu starten.', 'tg': 'wazan ба {tag} навсозӣ шуд. Онро пӯшед ва аз нав кушоед.'},
     'update_failed': {'en': 'The update could not be applied; see the console. wazan goes on with the installed version.', 'de': 'Die Aktualisierung ließ sich nicht anwenden (siehe Konsole). wazan läuft mit der installierten Version weiter.', 'tg': 'Навсозӣ анҷом наёфт (ниг. консол); wazan бо версияи ҳозира кор мекунад.'},
     'lines_saved': {'en': 'lines saved.', 'de': 'Verse gespeichert.', 'tg': 'мисраъ нигоҳ дошта шуд.'},
+    'choose_file': {'en': 'Choose a file', 'de': 'Datei wählen', 'tg': 'Интихоби файл'},
+    'nr': {'en': 'No.', 'de': 'Nr.', 'tg': '№'},
+    'line': {'en': 'Line', 'de': 'Vers', 'tg': 'Мисраъ'},
+    'feature': {'en': 'Quantity', 'de': 'Größe', 'tg': 'Бузургӣ'},
+    'mean_values': {'en': 'Means per poem.', 'de': 'Mittelwerte je Gedicht.', 'tg': 'Қиматҳои миёна барои ҳар шеър.'},
+    'group_a': {'en': 'Group A', 'de': 'Gruppe A', 'tg': 'Гурӯҳи А'},
+    'group_b': {'en': 'Group B', 'de': 'Gruppe B', 'tg': 'Гурӯҳи Б'},
+    'basic_measure': {'en': 'Basic measure', 'de': 'Grundmaß', 'tg': 'Баҳр'},
+    'pattern': {'en': 'Pattern', 'de': 'Muster', 'tg': 'Намуна'},
+    'syllables': {'en': 'Syllables', 'de': 'Silben', 'tg': 'Ҳиҷоҳо'},
+    'rubai_patterns': {'en': 'rubāʿī patterns in addition', 'de': 'rubāʿī-Muster zusätzlich', 'tg': 'намунаи рубоӣ илова бар ин'},
+    'f_lines': {'en': 'Lines', 'de': 'Verse', 'tg': 'Мисраъҳо'},
+    'f_words': {'en': 'Words', 'de': 'Wörter', 'tg': 'Калимаҳо'},
+    'f_unique_words': {'en': 'Different words', 'de': 'Verschiedene Wörter', 'tg': 'Калимаҳои гуногун'},
+    'f_mtld': {'en': 'MTLD', 'de': 'MTLD', 'tg': 'MTLD'},
+    'f_syllables_mean': {'en': 'Syllables per line, mean', 'de': 'Silben je Vers, Mittel', 'tg': 'Ҳиҷо дар мисраъ, миёна'},
+    'f_syllables_variance': {'en': 'Syllables per line, variance', 'de': 'Silben je Vers, Varianz', 'tg': 'Ҳиҷо дар мисраъ, дисперсия'},
+    'f_line_length_min': {'en': 'Shortest line (syllables)', 'de': 'Kürzester Vers (Silben)', 'tg': 'Мисраи кӯтоҳтарин (ҳиҷо)'},
+    'f_line_length_max': {'en': 'Longest line (syllables)', 'de': 'Längster Vers (Silben)', 'tg': 'Мисраи дарозтарин (ҳиҷо)'},
+    'f_enjambment_score': {'en': 'Enjambment', 'de': 'Enjambement', 'tg': 'Анжамбеман'},
+    'f_line_variation_score': {'en': 'Variation of line length', 'de': 'Schwankung der Verslänge', 'tg': 'Тағйирёбии дарозии мисраъ'},
 }
 
 
@@ -143,3 +166,23 @@ def t(key: str) -> str:
     if not e:
         return key
     return e.get(sprache()) or e["en"]
+
+
+def fehlt(x) -> bool:
+    """True for None and for not-a-number."""
+    return x is None or (isinstance(x, float) and math.isnan(x))
+
+
+def zahl(x, stellen: int = 2) -> str:
+    """Number with the decimal sign of the interface language; '—' if missing."""
+    if fehlt(x):
+        return "—"
+    s = f"{x:.{stellen}f}"
+    return s if sprache() == "en" else s.replace(".", ",")
+
+
+def prozent(x, stellen: int = 0) -> str:
+    """Share 0..1 as per cent, e.g. '83 %' (with a no-break space, as in the method texts)."""
+    if fehlt(x):
+        return "—"
+    return zahl(x * 100, stellen) + "\u00a0%"

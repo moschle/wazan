@@ -40,17 +40,39 @@ a { color: inherit !important; text-decoration: underline; text-decoration-thick
 [data-testid="stMetricLabel"] p { font-size: .9375rem; }
 [data-testid="stMetricValue"] { font-weight: 500; font-size: 1.5rem; }
 .tg { font-size: 1.15rem; line-height: 1.4; }
-.skansion { font-family: Menlo, monospace; font-size: .85rem; letter-spacing: .15em; }
-.vers { margin: 0 0 .9rem 0; }
+.skansion, .zeichen { font-family: Menlo, 'DejaVu Sans Mono', 'Cascadia Mono', Consolas, monospace; }
+.skansion { font-size: .85rem; letter-spacing: .15em; }
+.zeichen { font-size: .85em; }
+.vers { display: grid; grid-template-columns: 2.25rem minmax(0, 34rem) minmax(0, 1fr); column-gap: .5rem;
+  align-items: baseline; margin: 0 0 .9rem 0; }
+.vers .nr { font-size: .875rem; color: #666; font-variant-numeric: tabular-nums; }
+.vers .mass { font-size: .9375rem; padding-left: 2rem; }
+@media (max-width: 60rem) {
+  .vers { grid-template-columns: 2.25rem minmax(0, 1fr); }
+  .vers .mass { grid-column: 2; padding-left: 0; }
+}
 .klein { font-size: .9375rem; }
+code { color: #000 !important; background: #f1f1f1 !important; border-radius: 0 !important; }
+[data-testid="stFileUploaderDropzoneInstructions"] { display: none; }
+[data-testid="stFileUploaderDropzone"] button [data-testid="stMarkdownContainer"] p { font-size: 0; }
+[data-testid="stFileUploaderDropzone"] button [data-testid="stMarkdownContainer"] p::after {
+  content: var(--wazan-datei); font-size: 1rem; }
+table.diff { border-collapse: collapse; width: 100%; font-size: 1rem; }
+table.diff td, table.diff th { border: 0 !important; padding: .1rem .6rem !important; vertical-align: top; }
+table.diff th.diff_header { font-weight: 700; text-align: left; padding-bottom: .5rem !important; }
+table.diff td.diff_header { color: #666; font-size: .8125rem; text-align: right; }
+table.diff .diff_next { display: none; }
+table.diff .diff_add, table.diff .diff_chg { background: #e4e4e4; }
+table.diff .diff_sub { background: none; text-decoration: line-through; color: #666; }
 table.werte { border-collapse: collapse; margin: .5rem 0 1.5rem; }
 table.werte th, table.werte td { border: 0 !important; background: none !important; text-align: left; white-space: nowrap; padding: 0 2.5rem .15rem 0 !important; }
 table.werte th { font-weight: 400 !important; font-size: .875rem !important; }
 table.werte td { font-size: 1.125rem !important; }
 .stButton button p, .stDownloadButton button p, .stFormSubmitButton button p { color: #fff !important; }
 hr { border-color: #000; }
+:root { --wazan-datei: 'WAZAN_DATEI'; }
 </style>
-""", unsafe_allow_html=True)
+""".replace("WAZAN_DATEI", t("choose_file")), unsafe_allow_html=True)  # streamlit's upload button is English only
 
 with st.sidebar:
     st.radio(t("lang"), list(SPRACHEN), format_func=SPRACHEN.get, key="lang", horizontal=True,

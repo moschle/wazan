@@ -40,3 +40,17 @@ def tabelle() -> pd.DataFrame:
             "certainty": None if f.get("meter_status_source", "automatic") == "human" else _sicherheit(f),
         })
     return pd.DataFrame(rows)
+
+
+SCHRIFT = "PT Serif, Noto Serif, Georgia, serif"
+
+
+def diagramm(chart):
+    """The typography of the app for an Altair chart: serif, black axes, no frame."""
+    return (chart.configure(font=SCHRIFT)
+            .configure_view(stroke=None)
+            .configure_axis(labelFont=SCHRIFT, titleFont=SCHRIFT, labelFontSize=13, titleFontSize=13,
+                            titleFontWeight="normal", labelColor="#000", titleColor="#000",
+                            domainColor="#000", tickColor="#000", gridColor="#ddd", titlePadding=10)
+            .configure_legend(labelFont=SCHRIFT, titleFont=SCHRIFT, labelFontSize=13, titleFontSize=13,
+                              titleFontWeight="normal", symbolStrokeWidth=2))
