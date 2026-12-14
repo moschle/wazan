@@ -72,8 +72,10 @@ table.werte td { font-size: 1.125rem !important; }
 .stButton button p, .stDownloadButton button p, .stFormSubmitButton button p { color: #fff !important; }
 hr { border-color: #000; }
 :root { --wazan-datei: 'WAZAN_DATEI'; }
-[data-testid="stStatusWidget"] { width: 2.75rem; height: 2.75rem; background: url("WAZAN_ARBEIT") center / contain no-repeat; }
-[data-testid="stStatusWidget"] > * { display: none !important; }
+[data-testid^="stStatusWidgetRunning"], [data-testid="stStatusWidgetNewYearsIcon"] {
+  width: 2.75rem !important; height: 2.75rem !important; background: url("WAZAN_ARBEIT") center / contain no-repeat !important;
+  animation: none !important; border: 0 !important; border-radius: 0 !important; }
+[data-testid^="stStatusWidgetRunning"] > *, [data-testid="stStatusWidgetNewYearsIcon"] > * { display: none !important; }
 .wortmarke { display: flex; align-items: center; gap: .9rem; font-size: 2.1rem; margin: 0 0 3rem; line-height: 1.2; }
 .wortmarke img { width: 2.6rem; height: 2.6rem; margin-right: .9rem; vertical-align: -.55rem; }
 </style>
