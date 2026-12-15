@@ -45,7 +45,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from wazan import WURZEL
 
-__version__ = "2.2.0"
+__version__ = "2.3.0"
 
 
 _COMMIT: Optional[str] = None
@@ -162,25 +162,47 @@ def abdrucke(poem: Dict) -> List[str]:
     return out
 
 
-def fassung_frueheren_drucks(poem: Dict, data: Dict, index: Optional[Dict[str, Dict]] = None) -> bool:
-    """True if the poem is a changed version of a poem printed earlier.
+GEAENDERT = ("ueberarbeitung", "starke_ueberarbeitung", "neufassung")
 
-    Versions stay poems of their own (the wording changed); this only marks
-    the ones whose counterpart appeared in an earlier, printed work.
+
+def _jahr(work: Dict) -> Optional[int]:
+    return work.get("publication_year") or work.get("composition_year")
+
+
+def frueherer_druck(poem: Dict, data: Dict, index: Optional[Dict[str, Dict]] = None) -> Optional[str]:
+    """How a poem with a record of its own relates to a poem printed earlier.
+
+    None: no earlier counterpart, a first printing. 'wiederabdruck': the same
+    wording found again by the full comparison. Otherwise the closest relation
+    to an earlier printed poem (ueberarbeitung, starke_ueberarbeitung,
+    neufassung): a version, which stays a poem of its own.
     """
     works = data.get("works", {})
-    eigen = works.get(poem.get("work_id"), {})
-    jahr = eigen.get("publication_year") or eigen.get("composition_year")
+    jahr = _jahr(works.get(poem.get("work_id"), {}))
     index = index if index is not None else {p["id"]: p for p in data.get("poems", [])}
+    gefunden = []
     for v in poem.get("fassungen") or []:
         other = index.get(v.get("poem_id"))
-        if not other:
-            continue
-        w = works.get(other.get("work_id"), {})
-        j = w.get("publication_year") or w.get("composition_year")
-        if not w.get("is_draft") and j and jahr and j < jahr:
-            return True
-    return False
+        w = works.get((other or {}).get("work_id"), {})
+        if other and not w.get("is_draft") and jahr and _jahr(w) and _jahr(w) < jahr:
+            gefunden.append(v.get("beziehung"))
+    for art in ("wiederabdruck",) + GEAENDERT:
+        if art in gefunden:
+            return art
+    return None
+
+
+def abdruck_arten(poem: Dict, data: Dict, index: Optional[Dict[str, Dict]] = None) -> List[Tuple[str, str]]:
+    """Every printing of a poem as (work_id, kind): 'erst' a first printing,
+    'fassung' a printing whose wording changed against an earlier one,
+    'wieder' an unchanged reprint (or one not compared in full)."""
+    frueher = frueherer_druck(poem, data, index)
+    out = [(poem["work_id"], "erst" if frueher is None else "wieder" if frueher == "wiederabdruck" else "fassung")]
+    for a in poem.get("attestations") or []:
+        wid = a.get("work_id")
+        if wid and wid not in [w for w, _ in out]:
+            out.append((wid, "fassung" if a.get("beziehung") in GEAENDERT else "wieder"))
+    return out
 
 
 @dataclass
@@ -382,6 +404,7 @@ class Corpus:
 
     def statistics(self) -> Dict:
         poems = self.data["poems"]
+        index = {p["id"]: p for p in poems}
         return {
             "authors": len(self.data["authors"]),
             "works": len(self.data["works"]),
@@ -394,7 +417,8 @@ class Corpus:
             "by_author": self._count(lambda p: self.data["authors"][p["author_id"]]["name"]),
             "multiply_attested": sum(1 for p in poems if len(p.get("attestations", [])) > 1),
             "printings": sum(len(abdrucke(p)) for p in poems),
-            "reprints": sum(len(abdrucke(p)) - 1 for p in poems),
+            "reprints": sum(k == "wieder" for p in poems for _, k in abdruck_arten(p, self.data, index)),
+            "versions": sum(k == "fassung" for p in poems for _, k in abdruck_arten(p, self.data, index)),
         }
 
     def _count(self, key) -> Dict[str, int]:

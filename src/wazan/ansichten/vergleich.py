@@ -9,7 +9,7 @@ from wazan import wortfelder as wf
 from wazan import WURZEL as W
 from wazan.ansichten.daten import abdruck_tabelle, diagramm, korpus
 from wazan.corpus_analysis import compare_groups, group_poems, profile_groups
-from wazan.corpus_core import Corpus, abdrucke
+from wazan.corpus_core import GEAENDERT, Corpus, abdrucke
 from wazan.i18n import prozent, t, zahl
 
 st.title(t("nav_compare"))
@@ -72,17 +72,17 @@ with a_ueb:
         return (x == "free_verse").mean() if len(x) else None
     baende = []
     for (au_, wk_, jahr), g in abd.groupby(["author", "work", "year"], dropna=False, sort=False):
-        neu, wieder = g[g["first"]], g[~g["first"]]
-        baende.append({"author": au_, "work": wk_ + (f" ({t('draft')})" if g["draft"].any() else ""),
-                       "year": jahr, "n": len(g), "neu": len(neu), "fassung": int(neu["revised"].sum()),
-                       "wieder": len(wieder), "frei_neu": frei(neu["status"]), "frei_wieder": frei(wieder["status"])})
+        teil = {k: g[g["kind"] == k] for k in ("erst", "fassung", "wieder")}
+        baende.append({"author": au_, "work": wk_ + (f" ({t('draft')})" if g["draft"].any() and t("draft") not in wk_ else ""),
+                       "year": jahr, "n": len(g), **{k: len(v) for k, v in teil.items()},
+                       **{"frei_" + k: frei(v["status"]) for k, v in teil.items()}})
     baende = pd.DataFrame(baende).sort_values(["author", "year", "work"], kind="stable")
-    st.dataframe(baende.style.format({"frei_neu": lambda x: "" if pd.isna(x) else prozent(x),
-                                      "frei_wieder": lambda x: "" if pd.isna(x) else prozent(x),
-                                      "year": lambda x: "" if pd.isna(x) else str(int(x))}),
+    anteil = {"frei_" + k: (lambda x: "" if pd.isna(x) else prozent(x)) for k in ("erst", "fassung", "wieder")}
+    st.dataframe(baende.style.format({**anteil, "year": lambda x: "" if pd.isna(x) else str(int(x))}),
                  column_config={"author": t("author"), "work": t("work"), "year": t("year"),
-                                "n": t("poems_in_volume"), "neu": t("first_prints"), "fassung": t("of_which_versions"),
-                                "wieder": t("reprints"), "frei_neu": t("free_first"), "frei_wieder": t("free_reprints")},
+                                "n": t("poems_in_volume"), "erst": t("first_prints"), "fassung": t("changed_versions"),
+                                "wieder": t("reprints"), "frei_erst": t("free_first"),
+                                "frei_fassung": t("free_versions"), "frei_wieder": t("free_reprints")},
                  hide_index=True, use_container_width=True)
 
 
@@ -175,25 +175,36 @@ with a_fas:
     st.write(t("versions_txt"))
     d = korpus()
     P, WK = {p["id"]: p for p in d["poems"]}, d["works"]
+    # one entry per pair: title, earlier work, later work, both texts, the relation
     paare, gesehen = [], set()
     for p in d["poems"]:
         for v in p.get("fassungen") or []:
             k = tuple(sorted((p["id"], v["poem_id"])))
             if k not in gesehen and v["poem_id"] in P:
                 gesehen.add(k)
-                paare.append((p, P[v["poem_id"]], v))
+                o = P[v["poem_id"]]
+                paare.append((p["title"], WK[p["work_id"]]["title"], WK[o["work_id"]]["title"], p["text"], o["text"], v))
+        for a in p.get("attestations") or []:  # reprints whose wording changed (full comparison)
+            if a.get("beziehung") in GEAENDERT and a.get("text"):
+                paare.append((p["title"], WK[p["work_id"]]["title"], WK.get(a["work_id"], {}).get("title", "?"),
+                              p["text"], a["text"], a))
+    if paare:
+        arten = sorted({v["beziehung"] for *_, v in paare})
+        wahl = st.multiselect(t("relation"), arten, format_func=lambda k: t("rel_" + k), placeholder=t("all"), key="f_art")
+        paare = [x for x in paare if not wahl or x[5]["beziehung"] in wahl]
+        paare.sort(key=lambda x: -(x[5].get("geaendert") or 1 - x[5].get("wortuebereinstimmung", 0)))
     if paare:
         st.dataframe(pd.DataFrame([{
-            t("poems"): a["title"], "a": WK[a["work_id"]]["title"], "b": WK[b["work_id"]]["title"],
+            t("poems"): titel, "a": wa, "b": wb,
             t("relation"): t("rel_" + v["beziehung"]),
             "": t("decided") if v.get("entschieden") else t("provisional"),
-            t("matching"): prozent(v["wortuebereinstimmung"])} for a, b, v in paare]),
+            t("words_changed"): None if v.get("geaendert") is None else prozent(v["geaendert"], 1),
+            t("matching"): prozent(v.get("wortuebereinstimmung"))} for titel, wa, wb, _, _, v in paare]),
             hide_index=True, use_container_width=True)
         i = st.selectbox(t("line_by_line"), range(len(paare)),
-                         format_func=lambda k: f"{paare[k][0]['title']} \\ {WK[paare[k][0]['work_id']]['title']} \\ "
-                                               f"{WK[paare[k][1]['work_id']]['title']}")
-        a, b, _ = paare[i]
+                         format_func=lambda k: f"{paare[k][0]} \\ {paare[k][1]} \\ {paare[k][2]}")
+        _, wa, wb, ta, tb, _ = paare[i]
         st.markdown(difflib.HtmlDiff(wrapcolumn=60).make_table(
-            [z for z in a["text"].splitlines() if z.strip()], [z for z in b["text"].splitlines() if z.strip()],
-            WK[a["work_id"]]["title"], WK[b["work_id"]]["title"]), unsafe_allow_html=True)
+            [z for z in ta.splitlines() if z.strip()], [z for z in tb.splitlines() if z.strip()],
+            wa, wb), unsafe_allow_html=True)
         st.caption(t("local_note"))

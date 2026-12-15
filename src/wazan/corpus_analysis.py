@@ -107,12 +107,13 @@ def group_poems(corpus: Corpus, by: str, abdrucke: bool = False) -> Dict[str, Li
     'year' or 'draft_status'.
 
     By default every poem counts once, at its first printing: a reprint in a
-    later volume is not a further poem. With abdrucke=True the unit is the
+    later volume is not a further poem (also where the full comparison found
+    the same wording under a record of its own). With abdrucke=True the unit is the
     printing instead, so a poem counts in every work that carries it (and
     more than once in a group that holds several of those works); such groups
     are not samples of independent poems.
     """
-    from wazan.corpus_core import abdrucke as werke_von
+    from wazan.corpus_core import abdrucke as werke_von, frueherer_druck
     works = corpus.data["works"]
     keyfns: Dict[str, Callable[[Dict, Dict], Any]] = {
         "author": lambda p, w: corpus.data["authors"].get(p["author_id"], {}).get("name"),
@@ -126,7 +127,10 @@ def group_poems(corpus: Corpus, by: str, abdrucke: bool = False) -> Dict[str, Li
     if by not in keyfns:
         raise ValueError(f"Unknown grouping '{by}'. Options: {sorted(keyfns)}")
     out: Dict[str, List[Dict]] = defaultdict(list)
+    index = {p["id"]: p for p in corpus.data["poems"]}
     for p in corpus.data["poems"]:
+        if not abdrucke and frueherer_druck(p, corpus.data, index) == "wiederabdruck":
+            continue
         for wid in (werke_von(p) if abdrucke else [p["work_id"]]):
             key = keyfns[by](p, works.get(wid, {}))
             if key is not None:

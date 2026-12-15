@@ -60,7 +60,7 @@ The interface is available in English, German and Tajik.
 | **Start** | Add poems from a `.txt` (UTF-8) or `.pdf` file. Poems are separated at lines of `*****` or `-----` or at two blank lines; the number of poems found is shown before anything is saved. A single text can also be pasted and analysed without saving. |
 | **Library** | All poems with status, source and certainty. Selecting a poem shows its analysis: the scansion of every line, read under the recognised metre, and other versions of the poem in other works. |
 | **Review** | The computed classifications, lowest certainty first. A reading by hand is recorded here and from then on outranks the computation. Specialists can also confirm or correct the scansion of single lines. |
-| **Compare** | Free verse by year, metres, profiles by work, author or decade, two groups against each other (Cohen's *d*), editable word fields, versions of a poem across works. |
+| **Compare** | Free verse by year, metres, profiles by work, author or decade, two groups against each other (Cohen's *d*), editable word fields, versions of a poem across works. Every figure can be counted with each poem once, at its first printing, or by printing; a table of volumes sets first printings, versions and unchanged reprints apart. |
 | **Guide and method** | Instructions, background, and every rule and threshold of the method. |
 | **Data** | Export of the public data, full backup for the research group, restoring a backup. |
 
@@ -79,6 +79,8 @@ The interface is available in English, German and Tajik.
 **Certainty.** How far the deciding quantities lie from the nearest threshold of these rules, in steps of ten percentage points (0 = on a threshold, 1 = clear). The review page presents the least certain poems first.
 
 **Readings.** Every poem records the source of its classification: *counted by hand*, *machine reading* (by a language model, not checked by a person) or *computed*. A reading by hand outranks a machine reading, and both outrank the computation; the computed result is always kept alongside. Each reading belongs by its text hash to a development or a held-out share (hash beginning with e or f, or the Farzona sample drawn with seed 7), and rules are tuned on the development share only; the held-out share is consulted only to reject a change that would worsen it, so it is not an untouched test set. Up to version 2.1.2, rule changes were compared on all readings, the unchecked machine readings included; since 2.2.0 `scripts/pruefung/methode_pruefen.py` uses readings by hand only (`--mit-maschine` restores the old comparison).
+
+**Reprints and versions.** A poem printed again in a later volume is kept once, with every printing as an attestation. Each later printing is compared in full with the first (`src/wazan/abgleich.py`): the texts are aligned word by word, and a differing stretch counts as a reading error of the text recognition if its letters largely agree (70 %), if two words differ in one letter or one is cut off, or if it holds words the lexicon does not know; otherwise it counts as changed wording. Nothing changed gives an unchanged reprint; up to 40 % of the words changed a revision, up to 65 % a heavy revision, more a new version. Poems whose openings differ are found by shared runs of three words. These assignments are computed, err on both sides with OCR texts, and are marked as provisional until read; versions decided by the hand-made concordance take precedence. The status of a version that is kept as an attestation is that of its first printing.
 
 **Vocabulary.** Lexical diversity as MTLD (McCarthy & Jarvis 2010). Word fields are editable lists of words; base and inflected forms are counted, without title and dedication.
 
@@ -136,6 +138,7 @@ External data belong in `data/extern/`, which is git-ignored.
 | `src/wazan/` | the Python package |
 | `src/wazan/analyzer.py`, `src/wazan/persian_meters.py` | scansion, metre inventory, rhyme, free-verse rules |
 | `src/wazan/corpus_core.py` | corpus model (author, work, poem, attestation), readings, certainty |
+| `src/wazan/abgleich.py` | full comparison of two printings of a poem, tolerant of OCR noise |
 | `src/wazan/corpus_analysis.py`, `src/wazan/wortfelder.py` | comparisons, word fields |
 | `src/wazan/knowledge_export.py` | public export, backup, restore |
 | `src/wazan/poem_splitter.py`, `src/wazan/pdf_handler.py`, `src/wazan/ocr_processor.py` | reading poems from text, PDF and scans |
@@ -156,18 +159,19 @@ External data belong in `data/extern/`, which is git-ignored.
 
 | Version | DOI | Note |
 |---|---|---|
-| 2.2.0 (14 Dec 2026) | see [all versions](https://doi.org/10.5281/zenodo.22807228) | current version: installable package, method checked against readings by hand only, export provenance, confirmed update, revised interface |
+| 2.3.0 (15 Dec 2026) | see [all versions](https://doi.org/10.5281/zenodo.22807228) | current version: reprints and versions counted apart, full comparison of printings |
+| 2.2.0 (14 Dec 2026) | see [all versions](https://doi.org/10.5281/zenodo.22807228) | installable package, method checked against readings by hand only, export provenance, confirmed update, revised interface |
 | 2.1.2 (7 Dec 2026) | [10.5281/zenodo.24955910](https://doi.org/10.5281/zenodo.24955910) | safer update on start |
 | 2.1.1 (7 Dec 2026) | [10.5281/zenodo.24955428](https://doi.org/10.5281/zenodo.24955428) | scripts sorted, update on start |
 | 2.1.0 (5 Dec 2026) | [10.5281/zenodo.24865059](https://doi.org/10.5281/zenodo.24865059) | |
 | 1.2.0 (2 Nov 2026) | [10.5281/zenodo.23887774](https://doi.org/10.5281/zenodo.23887774) | stays available |
 | all versions | [10.5281/zenodo.22807228](https://doi.org/10.5281/zenodo.22807228) | cited in *stille stürme* (ANOR 28); always leads to the newest version |
 
-Version 2 removed measures without a stated basis (literary scores, haiku and prose-poetry scores, theme and register detection, several free-verse indices, a quality score), replaced the weighted free-verse score by explicit rules, gave readings by hand precedence, and added word fields and versions of poems across works. Version 2.1 added the source of every classification, the validation, the review page, the external checks and the new interface. Version 2.2 made the core an installable package (`src/wazan`), compares rule changes on readings by hand only, records in every export which version analysed each poem, installs updates only after confirmation, and revised numbers, tables, charts and the mark of the interface; no classification rule changed. Details in the [release notes](https://github.com/moschle/wazan/releases).
+Version 2 removed measures without a stated basis (literary scores, haiku and prose-poetry scores, theme and register detection, several free-verse indices, a quality score), replaced the weighted free-verse score by explicit rules, gave readings by hand precedence, and added word fields and versions of poems across works. Version 2.1 added the source of every classification, the validation, the review page, the external checks and the new interface. Version 2.2 made the core an installable package (`src/wazan`), compares rule changes on readings by hand only, records in every export which version analysed each poem, installs updates only after confirmation, and revised numbers, tables, charts and the mark of the interface; no classification rule changed. Version 2.3 tells first printings, versions and unchanged reprints apart in the statistics and adds the full comparison of printings (`src/wazan/abgleich.py`); no classification rule changed. Details in the [release notes](https://github.com/moschle/wazan/releases).
 
 Please cite the version you used. Metadata are in [`CITATION.cff`](CITATION.cff); GitHub offers them as BibTeX or APA under “Cite this repository”.
 
-> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.2.0, 2026. https://doi.org/10.5281/zenodo.22807228
+> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.3.0, 2026. https://doi.org/10.5281/zenodo.22807228
 
 ## Contributing
 

@@ -48,10 +48,11 @@ def tabelle() -> pd.DataFrame:
 def abdruck_tabelle() -> pd.DataFrame:
     """One row per printing: a poem in three volumes gives three rows.
 
-    first: this is the poem's first printing (one row per poem);
-    revised: a first printing that is a changed version of a poem printed earlier.
+    kind: 'erst' first printing, 'fassung' wording changed against an earlier printing,
+    'wieder' unchanged reprint; first: the row that stands for the poem when each poem
+    is counted once.
     """
-    from wazan.corpus_core import fassung_frueheren_drucks
+    from wazan.corpus_core import abdruck_arten
     d = korpus()
     W_ = d.get("works", {})
     index = {p["id"]: p for p in d.get("poems", [])}
@@ -59,13 +60,12 @@ def abdruck_tabelle() -> pd.DataFrame:
     rows = []
     for p in d.get("poems", []):
         b = basis.loc[p["id"]]
-        revised = fassung_frueheren_drucks(p, d, index)
-        for i, wid in enumerate(abdrucke(p)):
+        for i, (wid, art) in enumerate(abdruck_arten(p, d, index)):
             w = W_.get(wid, {})
             rows.append({"id": p["id"], "author": b["author"], "work": w.get("title", "?"),
                          "year": w.get("composition_year") or w.get("publication_year"),
                          "draft": bool(w.get("is_draft")), "status": b["status"], "meter": b["meter"],
-                         "first": i == 0, "revised": revised and i == 0})
+                         "kind": art, "first": i == 0 and art != "wieder"})
     return pd.DataFrame(rows)
 
 

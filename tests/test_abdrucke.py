@@ -6,7 +6,8 @@ from pathlib import Path
 W = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(W / "src"))
 from wazan.corpus_analysis import compare_groups, group_poems  # noqa: E402
-from wazan.corpus_core import Corpus, abdrucke, fassung_frueheren_drucks  # noqa: E402
+from wazan.abgleich import kandidaten, vergleiche  # noqa: E402
+from wazan.corpus_core import Corpus, abdruck_arten, abdrucke, frueherer_druck  # noqa: E402
 
 TEXT = "якум мисраъ\nдуюм мисраъ\nсеюм мисраъ"
 
@@ -30,7 +31,7 @@ def test_wiederabdruck_ist_kein_neues_gedicht(tmp_path):
     c, _ = korpus(tmp_path)
     assert len(c.data["poems"]) == 6
     assert abdrucke(c.data["poems"][0])[0].endswith("1990")
-    assert c.statistics()["reprints"] == 3
+    assert c.statistics()["reprints"] == 3 and c.statistics()["versions"] == 1
 
 
 def test_zaehlung_nach_erstdruck_und_nach_abdruck(tmp_path):
@@ -50,5 +51,56 @@ def test_kein_test_bei_zaehlung_nach_abdruck(tmp_path):
 
 def test_fassung_eines_frueheren_drucks(tmp_path):
     c, p = korpus(tmp_path)
-    assert fassung_frueheren_drucks(p, c.data)
-    assert not fassung_frueheren_drucks(c.data["poems"][0], c.data)
+    assert frueherer_druck(p, c.data) == "neufassung"
+    assert frueherer_druck(c.data["poems"][0], c.data) is None
+    assert [k for _, k in abdruck_arten(p, c.data)] == ["fassung"]
+
+
+def test_beleg_mit_geaendertem_wortlaut_ist_fassung(tmp_path):
+    c, _ = korpus(tmp_path)
+    p = c.data["poems"][0]
+    assert [k for _, k in abdruck_arten(p, c.data)] == ["erst", "wieder"]
+    p["attestations"][1]["beziehung"] = "ueberarbeitung"
+    assert [k for _, k in abdruck_arten(p, c.data)] == ["erst", "fassung"]
+    assert c.statistics()["versions"] == 2 and c.statistics()["reprints"] == 2
+
+
+def test_gleicher_wortlaut_unter_eigenem_datensatz_zaehlt_nicht_doppelt(tmp_path):
+    c, p = korpus(tmp_path)
+    p["fassungen"][0]["beziehung"] = "wiederabdruck"
+    assert {k: len(v) for k, v in group_poems(c, "work").items()} == {"Аввал": 5}
+    assert len(group_poems(c, "work", abdrucke=True)["Дуюм"]) == 4
+
+
+ERST = "дили ман дар ҳавои ту парвоз мекунад\nҷаҳон бе ту барои ман зиндон аст\nбиё ки рӯзи ман шаб шуд"
+
+
+def alle_bekannt(w):
+    return True
+
+
+def test_lesefehler_sind_keine_aenderung():
+    spaeter = ERST.replace("парвоз", "парвсз").replace("зиндон", "зин дон").replace("биё", "биe")
+    r = vergleiche(ERST, spaeter, alle_bekannt)
+    assert r["beziehung"] == "wiederabdruck" and r["geaendert"] == 0
+
+
+def test_geaenderter_wortlaut_ist_ueberarbeitung():
+    r = vergleiche(ERST, ERST.replace("зиндон аст", "боғи хазон"), alle_bekannt)
+    assert r["beziehung"] == "ueberarbeitung"
+    assert r["stellen"] == [("зиндон аст", "боги хазон")]
+
+
+def test_truemmer_der_texterkennung_zaehlen_nicht():
+    r = vergleiche(ERST, ERST.replace("зиндон аст", "зфьи чабъ"), lambda w: w not in ("зфьи", "чабъ"))
+    assert r["beziehung"] == "wiederabdruck"
+
+
+def test_anderes_gedicht_ist_neufassung():
+    r = vergleiche(ERST, "офтоб аз кӯҳ баромад субҳ шуд\nгулҳо дар боғ шукуфтанд имрӯз\nмурғон суруд хонданд", alle_bekannt)
+    assert r["beziehung"] == "neufassung"
+
+
+def test_kandidaten_ohne_gleichen_anfang():
+    texte = {"a": ERST, "b": "сатри нави аввал\n" + ERST, "c": "офтоб аз кӯҳ баромад субҳ шуд имрӯз боз"}
+    assert [(a, b) for a, b, _ in kandidaten(texte)] == [("a", "b")]
