@@ -543,10 +543,11 @@ UNKLAR = {"?", "ocr"}
 def reading_records(ordner: Path = VALIDIERUNG) -> Dict[str, Tuple[str, str]]:
     """Readings keyed by text hash: (label, source).
 
-    source 'human': hand-scanned samples (farzona_metrum_gold.json) and the hand count in
+    source 'human': the hand count in
     'Stille Stürme', appendix B (dilorom_handzaehlung.json), and review rows marked
     geprueft_von_mensch. source 'llm': review rows read by a language model and not checked
-    by a person. A human reading always outranks an LLM reading; between readings of the same
+    by a person, and the Farzona samples (farzona_metrum_gold.json), also scanned by a language
+    model. A human reading always outranks an LLM reading; between readings of the same
     source a definite label outranks an unclear one ('?', 'ocr'), otherwise the later one wins.
     Label: metre family, 'geb' (bound, family not read) or 'frei'."""
     out: Dict[str, Tuple[str, str]] = {}
@@ -570,7 +571,7 @@ def reading_records(ordner: Path = VALIDIERUNG) -> Dict[str, Tuple[str, str]]:
     if g.exists():
         for stichprobe in json.loads(g.read_text(encoding="utf-8")).get("stichproben", {}).values():
             for d in stichprobe:
-                setze(d["sha256"], d["label"], "human")
+                setze(d["sha256"], d["label"], "llm")
     h = ordner / "dilorom_handzaehlung.json"
     if h.exists():
         for d in json.loads(h.read_text(encoding="utf-8")).get("labels", []):
