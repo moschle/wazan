@@ -1,6 +1,7 @@
 """methode_pruefen.py AUSGABE [START ENDE] [--mit-maschine] -- Automatik (ohne Lesung) für die
 gelesenen Gedichte berechnen und mit der Lesung vergleichen. Schalter über Umgebungsvariablen
-(TPA_OHNE_BAYT, TPA_OHNE_PAARE ...). Teil 'test' = Prüfsumme beginnt mit e/f oder Gold-Stichprobe Seed 7.
+(TPA_OHNE_BAYT, TPA_OHNE_PAARE ...). Teil 'test' = Prüfsumme beginnt mit e/f; bei Maschinenlesungen (--mit-maschine) zusätzlich die
+Farzona-Stichprobe Seed 7. Lesungen von Hand werden wie in validierung.py nur nach der Prüfsumme geteilt.
 
 Standard seit 2.2.0: nur Lesungen von Hand. Mit --mit-maschine auch die ungeprüften Maschinenlesungen
 (so wurden die Regeländerungen bis 2.1.2 verglichen); jede Zeile der Ausgabe trägt ihre Quelle."""
@@ -25,7 +26,8 @@ a, b = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (0, len(ps
 an = EnhancedTajikPoemAnalyzer(enable_corpus=False); out = []
 for p in ps[a:b]:
     f = extract_features(json.loads(json.dumps(asdict(an.analyze_poem(p["text"])), default=str)))
+    quelle = R[p["text_sha256"]][1]
     out.append({"id": p["id"], "frei": L[p["text_sha256"]] == "frei", "auto": f["meter_status"],
-                "quelle": R[p["text_sha256"]][1],
-                "test": p["text_sha256"][0] in "ef" or p["text_sha256"] in gold7})
+                "quelle": quelle,
+                "test": p["text_sha256"][0] in "ef" or (quelle != "human" and p["text_sha256"] in gold7)})
 Path(sys.argv[1]).write_text(json.dumps(out))

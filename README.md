@@ -78,7 +78,7 @@ The interface is available in English, German and Tajik.
 
 **Certainty.** How far the deciding quantities lie from the nearest threshold of these rules, in steps of ten percentage points (0 = on a threshold, 1 = clear). The review page presents the least certain poems first.
 
-**Readings.** Every poem records the source of its classification: *counted by hand*, *machine reading* (by a language model, not checked by a person) or *computed*. A reading by hand outranks a machine reading, and both outrank the computation; the computed result is always kept alongside. Each reading belongs by its text hash to a development or a held-out share (hash beginning with e or f, or the Farzona sample drawn with seed 7), and rules are tuned on the development share only; the held-out share is consulted only to reject a change that would worsen it, so it is not an untouched test set. Up to version 2.1.2, rule changes were compared on all readings, the unchecked machine readings included; since 2.2.0 `scripts/pruefung/methode_pruefen.py` uses readings by hand only (`--mit-maschine` restores the old comparison).
+**Readings.** Every poem records the source of its classification: *counted by hand*, *machine reading* (by a language model, not checked by a person) or *computed*. A reading by hand outranks a machine reading, and both outrank the computation; the computed result is always kept alongside. Each reading belongs by its text hash to a development or a held-out share (hash beginning with e or f), and rules are tuned on the development share only; the held-out share is consulted only to reject a change that would worsen it, so it is not an untouched test set. Up to version 2.1.2, rule changes were compared on all readings, the unchecked machine readings included; since 2.2.0 `scripts/pruefung/methode_pruefen.py` uses readings by hand only (`--mit-maschine` restores the old comparison).
 
 **Reprints and versions.** A poem printed again in a later volume is kept once, with every printing as an attestation; the first printing is the one with the earliest year. A later printing can be compared in full with the first (`src/wazan/abgleich.py`; the comparison needs the text of the later printing, which the corpus does not keep: `beleg_vergleichen` notes the result at the attestation when a corpus is built, `fassungen_suchen` links poems the import took for different ones; a printing not compared counts as an unchanged reprint): the texts are aligned word by word, and a differing stretch counts as a reading error of the text recognition if its letters largely agree (70 %), if two words differ in one letter or one is cut off, or if it holds words the lexicon does not know; otherwise it counts as changed wording. Nothing changed gives an unchanged reprint; up to 40 % of the words changed a revision, up to 65 % a heavy revision, more a new version. Poems whose openings differ are found by shared runs of three words. These assignments are computed, err on both sides with OCR texts, and are marked as provisional until read; versions decided by the hand-made concordance take precedence. The status of a version that is kept as an attestation is that of its first printing.
 
@@ -88,16 +88,15 @@ Every rule that changed since 1.2.0 can be switched back for comparison with an 
 
 ## Validation
 
-Agreement of the computed classification (free vs. bound) with poems counted by hand:
+Agreement of the computed classification (free vs. bound) with readings. Only the Dilorom set was counted by a person; the two Farzona samples were scanned by a language model (Claude) and have not been checked by a person.
 
 | Set | Poems | Agreement | Precision, free verse | Recall, free verse |
 |---|---:|---:|---:|---:|
-| Farzona, development sample | 39 | 97.4 % | 100 % | 80.0 % |
-| Farzona, held-out sample | 36 | 100 % | 100 % | 100 % |
+| Farzona, development sample (read by a language model) | 39 | 97.4 % | 100 % | 80.0 % |
+| Farzona, held-out sample (read by a language model) | 36 | 100 % | 100 % | 100 % |
 | Dilorom Soliboeva, hand count (*stille stürme*, appendix B) | 107 | 98.1 % | 100 % | 96.9 % |
-| **All hand counts** | **182** | **98.4 %** | **100 %** | **96.2 %** |
-| of these: development share | 126 | 97.6 % | 100 % | 95.1 % |
-| of these: held-out share (hash e/f or seed 7) | 56 | 100 % | 100 % | 100 % |
+| of these: development share | 92 | 97.8 % | 100 % | 96.4 % |
+| of these: held-out share (hash e/f) | 15 | 100 % | 100 % | 100 % |
 
 External checks of the metre recognition, on collections whose metre is known:
 
@@ -106,7 +105,7 @@ External checks of the metre recognition, on collections whose metre is known:
 | Tajik Shahnameh (mutaqārib throughout), 2,500 consecutive hemistichs | 84.1 % of hemistichs and all 125 sections of 20 hemistichs recognised as mutaqārib |
 | P3R, 500 passages of classical Persian poetry, transliterated into Tajik Cyrillic with ParsTranslit (Merchant & Tang 2026) | right basic measure for 67.4 % of hemistichs and 88.2 % of passages; transliteration errors included |
 
-Limits: the 899 machine readings overlap with hand counts in two poems only, so their reliability is not established. The scansion of single lines, syllable by syllable, has not been validated; the Shahnameh check measures the metre found per hemistich, not the syllables. It can be measured once specialists have scanned lines by hand in the app (`scripts/pruefung/skansion_pruefen.py`). Known errors: е always counts long, also where it stands for short i (меҳр, шеър), which adds a false overlength; in the Rūdakī example this misreads one line of six (marked as an expected failure in `tests/test_philologie.py`). The figures above are computed from the classifications stored in `features_public.json` (made with version 2.1.0, commit 3fccae9); the rules in use have not changed since. The boundary between free verse on a metrical basis and bound verse set in broken lines remains a matter of reading; the hand counts remain authoritative.
+Limits: the hand count covers one poet (Dilorom Soliboeva); for Farzona all readings come from a language model. The machine readings, 972 statuses in all, do not overlap with the hand count, so their reliability is not established. The scansion of single lines, syllable by syllable, has not been validated; the Shahnameh check measures the metre found per hemistich, not the syllables. It can be measured once specialists have scanned lines by hand in the app (`scripts/pruefung/skansion_pruefen.py`). Known errors: е always counts long, also where it stands for short i (меҳр, шеър), which adds a false overlength; in the Rūdakī example this misreads one line of six (marked as an expected failure in `tests/test_philologie.py`). The figures above are computed from the classifications stored in `features_public.json` (made with version 2.1.0, commit 3fccae9); the rules in use have not changed since. The boundary between free verse on a metrical basis and bound verse set in broken lines remains a matter of reading; the hand counts remain authoritative.
 
 ## Data policy
 

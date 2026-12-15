@@ -1,5 +1,5 @@
 {
- "beschreibung": "Handskandierte Stichproben Farzona (je 40 Gedichte, Zufallsziehung mit Seed). Label = Versmassfamilie oder 'frei' (inkl. Nimaʾi), '?' = unklar. Seed 2026 = Entwicklungsstichprobe, Seed 7 = zurueckgehaltene Teststichprobe. Nur IDs, keine Texte. Seed 7 ohne die Überschneidung mit Seed 2026 (P1032, entfernt 05.12.2026), damit der Testteil zurückgehalten bleibt.",
+ "beschreibung": "Von einem Sprachmodell (Claude) skandierte, von keinem Menschen geprüfte Stichproben Farzona (je 40 Gedichte, Zufallsziehung mit Seed). Label = Versmassfamilie oder 'frei' (inkl. Nimaʾi), '?' = unklar. Seed 2026 = Entwicklungsstichprobe, Seed 7 = zurueckgehaltene Teststichprobe. Nur IDs, keine Texte. Seed 7 ohne die Überschneidung mit Seed 2026 (P1032, entfernt 05.12.2026), damit der Testteil zurückgehalten bleibt.",
  "stichproben": {
   "2026": [
    {
@@ -400,5 +400,6 @@
     "sha256": "b24eb21e9e0899ef049d23edec6e29f225e84b36ac9f96637326e9dee1f740ee"
    }
   ]
- }
+ },
+ "geprueft_von_mensch": false
 }
