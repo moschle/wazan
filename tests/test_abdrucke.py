@@ -6,7 +6,7 @@ from pathlib import Path
 W = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(W / "src"))
 from wazan.corpus_analysis import compare_groups, group_poems  # noqa: E402
-from wazan.abgleich import kandidaten, vergleiche  # noqa: E402
+from wazan.abgleich import beleg_vergleichen, fassungen_suchen, kandidaten, vergleiche  # noqa: E402
 from wazan.corpus_core import Corpus, abdruck_arten, abdrucke, frueherer_druck  # noqa: E402
 
 TEXT = "якум мисраъ\nдуюм мисраъ\nсеюм мисраъ"
@@ -132,3 +132,26 @@ def test_eine_aenderung_in_langem_text_bleibt_aenderung():
 def test_wort_im_wort_ist_kein_lesefehler():
     assert vergleiche(ERST.replace("шаб", "ишабанд"), ERST, alle_bekannt)["woerter_geaendert"] == 1
     assert vergleiche(ERST.replace("парвоз", "парво"), ERST, alle_bekannt)["woerter_geaendert"] == 0
+
+
+LANG = "\n".join(f"сатри {w} дар боғи дили ман мешукуфад" for w in ("якум", "дуюм", "сеюм", "чорум", "панҷум"))
+
+
+def test_beleg_und_fassungen_ohne_handarbeit(tmp_path, monkeypatch):
+    """An OCR variant and a changed version, imported and reloaded: no relation seeded by hand."""
+    from wazan import abgleich
+    monkeypatch.setattr(abgleich, "lexikon", lambda: frozenset())
+    c = Corpus(tmp_path)
+    kw = lambda jahr: {"publication_year": jahr}
+    c.add_poem(title="Шеър", text=LANG, author="А", work_title="Аввал", work_kw=kw(1990))
+    c.add_poem(title="Шеър", text=LANG, author="А", work_title="Дуюм", work_kw=kw(2000))
+    c.add_poem(title="Дигар", text="мисраи нав\n" + LANG.replace("панҷум дар боғи дили ман", "охир аз кӯҳи баланди дур"),
+               author="А", work_title="Сеюм", work_kw=kw(2010))
+    p = c.data["poems"][0]
+    r = beleg_vergleichen(p, p["attestations"][1], LANG.replace("мешукуфад", "мешукуфaд"))
+    assert r["beziehung"] == "wiederabdruck"
+    assert [x[:2] for x in fassungen_suchen(c.data)] == [("P0001", "P0002")]
+    assert fassungen_suchen(c.data) and len(c.data["poems"][1]["fassungen"]) == 1  # repeatable
+    c.save()
+    d = Corpus(tmp_path).data
+    assert [k for q in d["poems"] for _, k in abdruck_arten(q, d)] == ["erst", "wieder", "fassung"]

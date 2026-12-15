@@ -24,7 +24,7 @@ _GLEICH = str.maketrans("ҷҳӯӣғқёў", "чхуигкеу")
 OCR_AEHNLICH = 0.7      # letters agreeing in a differing stretch: still the same words, misread
 KURZ = 6                # words in a differing stretch up to which every word must be known
 RAUSCHEN = 3            # an inserted or dropped stretch of at most this many letters is noise
-# share of changed words: thresholds as for the versions decided by hand (scripts: fassungen)
+# share of changed words: the thresholds used for the versions of the hand-made concordance
 SCHWELLEN = ((0.0, "wiederabdruck"), (0.4, "ueberarbeitung"), (0.65, "starke_ueberarbeitung"))
 
 
@@ -122,3 +122,58 @@ def kandidaten(texte: Dict[str, str], schwelle: float = 0.5, haeufig: int = 20) 
         if kurz >= 6 and n / kurz >= schwelle:
             out.append((a, b, round(n / kurz, 2)))
     return sorted(out, key=lambda x: -x[2])
+
+
+FELDER = ("beziehung", "geaendert", "wortuebereinstimmung", "stellen", "entschieden", "text")
+
+
+def beleg_vergleichen(poem: Dict, beleg: Dict, text: str) -> Dict:
+    """Compare a later printing with the poem's own text and note the result at its attestation.
+
+    The corpus keeps a reprint as an attestation without its wording. Whoever builds a corpus
+    passes the text of the later printing here; the attestation then carries the relation,
+    the share of changed words, up to twelve changed stretches, the text itself (local, never
+    exported) and entschieden: False, since the result is computed and not read.
+    """
+    r = vergleiche(poem.get("text", ""), text)
+    beleg.update({"beziehung": r["beziehung"], "geaendert": r["geaendert"],
+                  "wortuebereinstimmung": r["wortuebereinstimmung"], "stellen": r["stellen"][:12],
+                  "entschieden": False, "text": text})
+    return r
+
+
+def fassungen_suchen(data: Dict, schwelle: float = 0.5) -> List[tuple]:
+    """Link poems of one author in different works that share much of their wording.
+
+    Finds what a comparison of openings misses. Each pair is linked in both poems under
+    'fassungen' with quelle 'vollabgleich' and entschieden: False; the same wording gives the
+    relation 'wiederabdruck', so that the later poem is not counted as a first printing.
+    Earlier links of this function are replaced; poems with links from another source (a
+    hand-made concordance) are left alone. Returns (earlier id, later id, relation).
+    """
+    werke = data.get("works", {})
+    for p in data.get("poems", []):
+        if p.get("fassungen"):
+            p["fassungen"] = [v for v in p["fassungen"] if v.get("quelle") != "vollabgleich"]
+            if not p["fassungen"]:
+                del p["fassungen"]
+    gedichte = {p["id"]: p for p in data.get("poems", [])}
+
+    def jahr(p):
+        w = werke.get(p["work_id"], {})
+        return w.get("publication_year") or w.get("composition_year") or 0
+    out = []
+    frei = {k: p["text"] for k, p in gedichte.items() if not p.get("fassungen")}
+    for ia, ib, _ in kandidaten(frei, schwelle):
+        a, b = sorted((gedichte[ia], gedichte[ib]), key=lambda p: (jahr(p), p["id"]))
+        if a["work_id"] == b["work_id"] or a.get("author_id") != b.get("author_id"):
+            continue
+        r = vergleiche(a["text"], b["text"])
+        for x, y in ((a, b), (b, a)):
+            x.setdefault("fassungen", []).append({
+                "poem_id": y["id"], "werk": werke.get(y["work_id"], {}).get("title", ""),
+                "beziehung": r["beziehung"], "entschieden": False,
+                "wortuebereinstimmung": r["wortuebereinstimmung"], "geaendert": r["geaendert"],
+                "quelle": "vollabgleich"})
+        out.append((a["id"], b["id"], r["beziehung"]))
+    return out
