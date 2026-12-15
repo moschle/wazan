@@ -1,4 +1,5 @@
 import difflib
+import html
 
 
 import altair as alt
@@ -9,7 +10,7 @@ from wazan import wortfelder as wf
 from wazan import WURZEL as W
 from wazan.ansichten.daten import abdruck_tabelle, diagramm, korpus
 from wazan.corpus_analysis import compare_groups, group_poems, profile_groups
-from wazan.corpus_core import GEAENDERT, Corpus, abdrucke
+from wazan.corpus_core import GEAENDERT, Corpus, abdruck_arten
 from wazan.i18n import prozent, t, zahl
 
 st.title(t("nav_compare"))
@@ -71,7 +72,7 @@ with a_ueb:
     def frei(x):
         return (x == "free_verse").mean() if len(x) else None
     baende = []
-    for (au_, wk_, jahr), g in abd.groupby(["author", "work", "year"], dropna=False, sort=False):
+    for (_, au_, wk_, jahr), g in abd.groupby(["wid", "author", "work", "year"], dropna=False, sort=False):
         teil = {k: g[g["kind"] == k] for k in ("erst", "fassung", "wieder")}
         baende.append({"author": au_, "work": wk_ + (f" ({t('draft')})" if g["draft"].any() and t("draft") not in wk_ else ""),
                        "year": jahr, "n": len(g), **{k: len(v) for k, v in teil.items()},
@@ -101,7 +102,7 @@ with a_prof:
 
 with a_vgl:
     by = st.selectbox(t("group_by"), list(GRUPPEN), format_func=GRUPPEN.get, key="v_by")
-    gr = sorted(group_poems(corpus, by))
+    gr = sorted(group_poems(corpus, by, alle))
     if len(gr) >= 2:
         c1, c2 = st.columns(2)
         a = c1.selectbox(t("group_a"), gr, index=0, key="v_a")
@@ -146,7 +147,17 @@ with a_wf:
                 "year": w.get("composition_year") or w.get("publication_year") or "?"}[by]
     if aktiv:
         # counted by printing, a poem counts once in every work that carries it
-        gedichte = [dict(p, work_id=w) for p in d["poems"] for w in abdrucke(p)] if alle else d["poems"]
+        # (a version kept as an attestation with its own wording); else each poem once, at its first printing
+        index = {p["id"]: p for p in d["poems"]}
+        gedichte = []
+        for p in d["poems"]:
+            belege = {a.get("work_id"): a for a in reversed(p.get("attestations") or [])}
+            arten = abdruck_arten(p, d, index)
+            if not alle:
+                arten = [x for x in arten[:1] if x[1] != "wieder"]
+            for i, (w, art) in enumerate(arten):
+                text = belege.get(w, {}).get("text") if i and art == "fassung" else None
+                gedichte.append(dict(p, work_id=w, text=text or p["text"]))
         z = wf.korpus_zaehlung(gedichte, aktiv, gruppe)
         spalten = {f"f{i}": f for i, f in enumerate(aktiv)}  # internal keys: a search may be called like a header
         st.dataframe(pd.DataFrame([{"gruppe": str(g), **{k: z[g][f]["gesamt"] for k, f in spalten.items()}}
@@ -154,7 +165,7 @@ with a_wf:
                      column_config={"gruppe": GRUPPEN.get(by, t("year")), **spalten},
                      hide_index=True, use_container_width=True)
         with st.expander(t("every_hit")):
-            for p in d["poems"]:
+            for p in gedichte:
                 for f, r in wf.treffer(p["text"], aktiv).items():
                     for nr, vers, formen in r["verse"]:
                         st.markdown(f"{p['title']} \\ {WK.get(p['work_id'], {}).get('title', '')} \\ {nr} \\ *{f}*  \n"
@@ -206,5 +217,5 @@ with a_fas:
         _, wa, wb, ta, tb, _ = paare[i]
         st.markdown(difflib.HtmlDiff(wrapcolumn=60).make_table(
             [z for z in ta.splitlines() if z.strip()], [z for z in tb.splitlines() if z.strip()],
-            wa, wb), unsafe_allow_html=True)
+            html.escape(wa), html.escape(wb)), unsafe_allow_html=True)
         st.caption(t("local_note"))

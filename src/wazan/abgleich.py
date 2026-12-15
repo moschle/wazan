@@ -46,6 +46,11 @@ def _ein_buchstabe(x: str, y: str) -> bool:
     return len(x) == len(y) and sum(a != b for a, b in zip(x, y)) == 1
 
 
+def _abgeschnitten(x: str, y: str) -> bool:
+    kurz, lang = sorted((x, y), key=len)
+    return lang.startswith(kurz) or lang.endswith(kurz)
+
+
 def _aehnlich(a: str, b: str) -> float:
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
@@ -76,19 +81,19 @@ def vergleiche(a: str, b: str, bekannt: Optional[Callable[[str], bool]] = None) 
         if op != "replace" and len(x or y) <= RAUSCHEN:
             continue                                   # stray letters
         seg = wa[i1:i2] + wb[j1:j2]
-        if i2 - i1 == 1 and j2 - j1 == 1 and (_ein_buchstabe(x, y) or x in y or y in x):
+        if i2 - i1 == 1 and j2 - j1 == 1 and (_ein_buchstabe(x, y) or _abgeschnitten(x, y)):
             continue                                   # one letter (б/з, о/е) or a cut-off word: not decidable
         if sum(map(bekannt, seg)) < (len(seg) if len(seg) <= KURZ else len(seg) / 2):
             continue                                   # debris of the text recognition
         n += max(i2 - i1, j2 - j1)
         stellen.append((" ".join(wa[i1:i2]), " ".join(wb[j1:j2])))
     laenge = max(len(wa), len(wb))
-    anteil = round(min(1.0, n / laenge), 3) if laenge else 0.0
+    anteil = min(1.0, n / laenge) if laenge else 0.0
     beziehung = "neufassung"
     for grenze, name in reversed(SCHWELLEN):
         if anteil <= grenze:
             beziehung = name
-    return {"geaendert": anteil, "woerter_geaendert": n, "stellen": stellen,
+    return {"geaendert": round(anteil, 3), "woerter_geaendert": n, "stellen": stellen,
             "wortuebereinstimmung": round(sm.ratio(), 2), "beziehung": beziehung}
 
 

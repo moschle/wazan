@@ -104,3 +104,31 @@ def test_anderes_gedicht_ist_neufassung():
 def test_kandidaten_ohne_gleichen_anfang():
     texte = {"a": ERST, "b": "сатри нави аввал\n" + ERST, "c": "офтоб аз кӯҳ баромад субҳ шуд имрӯз боз"}
     assert [(a, b) for a, b, _ in kandidaten(texte)] == [("a", "b")]
+
+
+def test_erstdruck_ist_der_frueheste_nicht_der_zuerst_erfasste(tmp_path):
+    c = Corpus(tmp_path)
+    for titel, jahr in (("Дер", 2000), ("Барвақт", 1990)):
+        c.add_poem(title="Шеър", text=TEXT, author="А", work_title=titel, work_kw={"publication_year": jahr})
+    p = c.data["poems"][0]
+    assert [c.data["works"][w]["title"] for w in abdrucke(p, c.data["works"])] == ["Барвақт", "Дер"]
+    assert [k for _, k in abdruck_arten(p, c.data)] == ["erst", "wieder"]
+    assert list(group_poems(c, "work")) == ["Барвақт"]
+
+
+def test_nur_wiederabdrucke_nur_bei_zaehlung_nach_abdruck(tmp_path):
+    c = Corpus(tmp_path)
+    for titel, jahr in (("Аввал", 1990), ("Мунтахаб", 2000)):
+        c.add_poem(title="Шеър", text=TEXT, author="А", work_title=titel, work_kw={"publication_year": jahr})
+    assert "Мунтахаб" not in group_poems(c, "work") and "Мунтахаб" in group_poems(c, "work", abdrucke=True)
+
+
+def test_eine_aenderung_in_langem_text_bleibt_aenderung():
+    lang = " ".join(["калима"] * 2500)
+    r = vergleiche(lang + " зиндон аст", lang + " боғи хазон", alle_bekannt)
+    assert r["beziehung"] == "ueberarbeitung"
+
+
+def test_wort_im_wort_ist_kein_lesefehler():
+    assert vergleiche(ERST.replace("шаб", "ишабанд"), ERST, alle_bekannt)["woerter_geaendert"] == 1
+    assert vergleiche(ERST.replace("парвоз", "парво"), ERST, alle_bekannt)["woerter_geaendert"] == 0

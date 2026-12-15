@@ -27,7 +27,8 @@ def tabelle() -> pd.DataFrame:
     W_, A = d.get("works", {}), d.get("authors", {})
     rows = []
     for p in d.get("poems", []):
-        w, f = W_.get(p["work_id"], {}), p.get("features", {})
+        alle = abdrucke(p, W_)
+        w, f = W_.get(alle[0], {}), p.get("features", {})
         rows.append({
             "id": p["id"], "title": p.get("title", ""), "incipit": p.get("incipit", ""),
             "author": A.get(p["author_id"], {}).get("name", "?"), "work": w.get("title", "?"),
@@ -38,8 +39,8 @@ def tabelle() -> pd.DataFrame:
             "meter_share": f.get("meter_share"), "radif": f.get("radif_text") or "",
             "mtld": f.get("mtld"),
             "certainty": None if f.get("meter_status_source", "automatic") == "human" else _sicherheit(f),
-            "works": [W_.get(w, {}).get("title", "?") for w in abdrucke(p)],
-            "printings": len(abdrucke(p)),
+            "works": [W_.get(x, {}).get("title", "?") for x in alle],
+            "printings": len(alle),
         })
     return pd.DataFrame(rows)
 
@@ -62,7 +63,7 @@ def abdruck_tabelle() -> pd.DataFrame:
         b = basis.loc[p["id"]]
         for i, (wid, art) in enumerate(abdruck_arten(p, d, index)):
             w = W_.get(wid, {})
-            rows.append({"id": p["id"], "author": b["author"], "work": w.get("title", "?"),
+            rows.append({"id": p["id"], "wid": wid, "author": b["author"], "work": w.get("title", "?"),
                          "year": w.get("composition_year") or w.get("publication_year"),
                          "draft": bool(w.get("is_draft")), "status": b["status"], "meter": b["meter"],
                          "kind": art, "first": i == 0 and art != "wieder"})

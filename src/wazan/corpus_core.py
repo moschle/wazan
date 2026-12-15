@@ -149,16 +149,23 @@ def title_key(title: str) -> str:
     return re.sub(r"[^\w]+", "", s, flags=re.UNICODE)
 
 
-def abdrucke(poem: Dict) -> List[str]:
+def abdrucke(poem: Dict, works: Optional[Dict[str, Dict]] = None) -> List[str]:
     """Works that carry a poem, each once, the first printing first.
 
     A text printed again in a later volume is kept as one poem with several
-    attestations (see Corpus.add_poem); its work_id is the first printing.
+    attestations (see Corpus.add_poem). With `works` the printings are put in
+    the order of their years, so that the first printing is the earliest one
+    and not the one imported first; printings without a year or of the same
+    year keep their order, the poem's own work_id ahead.
     """
     out = [poem["work_id"]]
     for a in poem.get("attestations") or []:
         if a.get("work_id") and a["work_id"] not in out:
             out.append(a["work_id"])
+    if works:
+        bekannt = [j for j in (_jahr(works.get(w, {})) for w in out) if j]
+        spaet = max(bekannt, default=0) + 1
+        out.sort(key=lambda w: _jahr(works.get(w, {})) or spaet)
     return out
 
 
@@ -178,12 +185,12 @@ def frueherer_druck(poem: Dict, data: Dict, index: Optional[Dict[str, Dict]] = N
     neufassung): a version, which stays a poem of its own.
     """
     works = data.get("works", {})
-    jahr = _jahr(works.get(poem.get("work_id"), {}))
+    jahr = _jahr(works.get(abdrucke(poem, works)[0], {}))
     index = index if index is not None else {p["id"]: p for p in data.get("poems", [])}
     gefunden = []
     for v in poem.get("fassungen") or []:
         other = index.get(v.get("poem_id"))
-        w = works.get((other or {}).get("work_id"), {})
+        w = works.get(abdrucke(other, works)[0], {}) if other else {}
         if other and not w.get("is_draft") and jahr and _jahr(w) and _jahr(w) < jahr:
             gefunden.append(v.get("beziehung"))
     for art in ("wiederabdruck",) + GEAENDERT:
@@ -193,15 +200,19 @@ def frueherer_druck(poem: Dict, data: Dict, index: Optional[Dict[str, Dict]] = N
 
 
 def abdruck_arten(poem: Dict, data: Dict, index: Optional[Dict[str, Dict]] = None) -> List[Tuple[str, str]]:
-    """Every printing of a poem as (work_id, kind): 'erst' a first printing,
-    'fassung' a printing whose wording changed against an earlier one,
-    'wieder' an unchanged reprint (or one not compared in full)."""
+    """Every printing of a poem as (work_id, kind), the earliest first: 'erst' a
+    first printing, 'fassung' a printing whose wording changed against an
+    earlier one, 'wieder' an unchanged reprint. A later printing that has not
+    been compared in full (no 'beziehung' at its attestation) counts as 'wieder'."""
     frueher = frueherer_druck(poem, data, index)
-    out = [(poem["work_id"], "erst" if frueher is None else "wieder" if frueher == "wiederabdruck" else "fassung")]
-    for a in poem.get("attestations") or []:
-        wid = a.get("work_id")
-        if wid and wid not in [w for w, _ in out]:
-            out.append((wid, "fassung" if a.get("beziehung") in GEAENDERT else "wieder"))
+    belege = {a.get("work_id"): a for a in reversed(poem.get("attestations") or [])}
+    out = []
+    for i, wid in enumerate(abdrucke(poem, data.get("works", {}))):
+        if i == 0:
+            art = "erst" if frueher is None else "wieder" if frueher == "wiederabdruck" else "fassung"
+        else:
+            art = "fassung" if belege.get(wid, {}).get("beziehung") in GEAENDERT else "wieder"
+        out.append((wid, art))
     return out
 
 
@@ -416,7 +427,7 @@ class Corpus:
             "by_meter_status": self._count(lambda p: p["features"].get("meter_status")),
             "by_author": self._count(lambda p: self.data["authors"][p["author_id"]]["name"]),
             "multiply_attested": sum(1 for p in poems if len(p.get("attestations", [])) > 1),
-            "printings": sum(len(abdrucke(p)) for p in poems),
+            "printings": sum(len(abdruck_arten(p, self.data, index)) for p in poems),
             "reprints": sum(k == "wieder" for p in poems for _, k in abdruck_arten(p, self.data, index)),
             "versions": sum(k == "fassung" for p in poems for _, k in abdruck_arten(p, self.data, index)),
         }

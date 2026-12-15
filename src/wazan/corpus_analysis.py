@@ -131,7 +131,7 @@ def group_poems(corpus: Corpus, by: str, abdrucke: bool = False) -> Dict[str, Li
     for p in corpus.data["poems"]:
         if not abdrucke and frueherer_druck(p, corpus.data, index) == "wiederabdruck":
             continue
-        for wid in (werke_von(p) if abdrucke else [p["work_id"]]):
+        for wid in werke_von(p, works)[:None if abdrucke else 1]:
             key = keyfns[by](p, works.get(wid, {}))
             if key is not None:
                 out[str(key)].append(p)
