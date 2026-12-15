@@ -140,7 +140,7 @@ LANG = "\n".join(f"сатри {w} дар боғи дили ман мешукуф
 def test_beleg_und_fassungen_ohne_handarbeit(tmp_path, monkeypatch):
     """An OCR variant and a changed version, imported and reloaded: no relation seeded by hand."""
     from wazan import abgleich
-    monkeypatch.setattr(abgleich, "lexikon", lambda: frozenset())
+    monkeypatch.setattr(abgleich, "lexikon", frozenset)
     c = Corpus(tmp_path)
     kw = lambda jahr: {"publication_year": jahr}
     c.add_poem(title="Шеър", text=LANG, author="А", work_title="Аввал", work_kw=kw(1990))
