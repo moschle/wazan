@@ -129286,9 +129286,10 @@
     "line_length_max": 20,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic",
+    "meter_status_source": "llm",
     "meter_status_auto": "identified",
     "meter_share": 0.424,
+    "meter_family_read": null,
     "line_deviation": 0.121,
     "short_lines": 0.0
    },

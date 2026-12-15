@@ -9,7 +9,7 @@ and reports agreement on free verse vs. bound verse:
   - all human readings (without the Farzona samples), split into the development and the
     held-out share: held-out = text hash beginning with e or f; rules are tuned on the
     development share only
-  - LLM readings (review.jsonl, not checked by a person) against the human readings where both exist
+  - LLM readings (review.jsonl and the Farzona samples, not checked by a person) against the human readings where both exist
 Unclear labels ('?', 'ocr') are left out. A reading whose hash is missing from the export, or a poem
 without meter_status_auto, stops the script with an error instead of being skipped."""
 import sys
@@ -79,9 +79,10 @@ zeile("development share (all human readings)", dev)
 zeile("held-out share (hash e/f)", test)
 human = {r["sha256"]: r["label"] for name, rows in sets.items() if name not in MASCHINE
          for r in rows if r["label"] not in UNKLAR}
-both = [(llm[k] == "frei", human[k] == "frei") for k in llm if k in human]
+farzona = {r["sha256"]: r["label"] for name in MASCHINE for r in sets[name] if r["label"] not in UNKLAR}
+maschine = {**llm, **farzona}  # as in reading_records: the sample is read after review.jsonl
+both = [(maschine[k] == "frei", human[k] == "frei") for k in maschine if k in human]
 if both:
     zeile("llm reading vs. human reading", both)
-farzona = {r["sha256"] for name in MASCHINE for r in sets[name] if r["label"] not in UNKLAR}
-print(f"\nllm readings in total: {len(llm)} in review.jsonl and {len(farzona - set(llm))} in the Farzona samples "
+print(f"\nllm readings in total: {len(llm)} in review.jsonl and {len(set(farzona) - set(llm))} in the Farzona samples "
       "(not checked by a person)")
