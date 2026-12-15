@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from wazan import WURZEL as W
-from wazan.corpus_core import form_label
+from wazan.corpus_core import abdrucke, form_label
 
 
 @st.cache_data(show_spinner=False)
@@ -27,7 +27,8 @@ def tabelle() -> pd.DataFrame:
     W_, A = d.get("works", {}), d.get("authors", {})
     rows = []
     for p in d.get("poems", []):
-        w, f = W_.get(p["work_id"], {}), p.get("features", {})
+        alle = abdrucke(p, W_)
+        w, f = W_.get(alle[0], {}), p.get("features", {})
         rows.append({
             "id": p["id"], "title": p.get("title", ""), "incipit": p.get("incipit", ""),
             "author": A.get(p["author_id"], {}).get("name", "?"), "work": w.get("title", "?"),
@@ -38,7 +39,34 @@ def tabelle() -> pd.DataFrame:
             "meter_share": f.get("meter_share"), "radif": f.get("radif_text") or "",
             "mtld": f.get("mtld"),
             "certainty": None if f.get("meter_status_source", "automatic") == "human" else _sicherheit(f),
+            "works": [W_.get(x, {}).get("title", "?") for x in alle],
+            "printings": len(alle),
         })
+    return pd.DataFrame(rows)
+
+
+@st.cache_data(show_spinner=False)
+def abdruck_tabelle() -> pd.DataFrame:
+    """One row per printing: a poem in three volumes gives three rows.
+
+    kind: 'erst' first printing, 'fassung' wording changed against an earlier printing,
+    'wieder' unchanged reprint; first: the row that stands for the poem when each poem
+    is counted once.
+    """
+    from wazan.corpus_core import abdruck_arten
+    d = korpus()
+    W_ = d.get("works", {})
+    index = {p["id"]: p for p in d.get("poems", [])}
+    basis = tabelle().set_index("id")
+    rows = []
+    for p in d.get("poems", []):
+        b = basis.loc[p["id"]]
+        for i, (wid, art) in enumerate(abdruck_arten(p, d, index)):
+            w = W_.get(wid, {})
+            rows.append({"id": p["id"], "wid": wid, "author": b["author"], "work": w.get("title", "?"),
+                         "year": w.get("composition_year") or w.get("publication_year"),
+                         "draft": bool(w.get("is_draft")), "status": b["status"], "meter": b["meter"],
+                         "kind": art, "first": i == 0 and art != "wieder"})
     return pd.DataFrame(rows)
 
 

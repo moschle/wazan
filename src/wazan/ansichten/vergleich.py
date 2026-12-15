@@ -1,4 +1,5 @@
 import difflib
+import html
 
 
 import altair as alt
@@ -7,9 +8,9 @@ import streamlit as st
 
 from wazan import wortfelder as wf
 from wazan import WURZEL as W
-from wazan.ansichten.daten import diagramm, korpus, tabelle
+from wazan.ansichten.daten import abdruck_tabelle, diagramm, korpus
 from wazan.corpus_analysis import compare_groups, group_poems, profile_groups
-from wazan.corpus_core import Corpus
+from wazan.corpus_core import GEAENDERT, Corpus, abdruck_arten
 from wazan.i18n import prozent, t, zahl
 
 st.title(t("nav_compare"))
@@ -19,10 +20,15 @@ if not corpus.data["poems"]:
     st.stop()
 
 GRUPPEN = {"work": t("work"), "author": t("author"), "decade": t("year")}
+zaehlung = st.radio(t("counting"), ["first", "all"], format_func=lambda k: t("count_" + k),
+                    horizontal=True, key="v_zaehlung")
+alle = zaehlung == "all"
+st.caption(t("count_txt_" + zaehlung))
 a_ueb, a_prof, a_vgl, a_wf, a_fas = st.tabs([t("overview"), t("profiles"), t("two_groups"), t("word_fields"), t("versions")])
 
 with a_ueb:
-    df = tabelle()
+    abd = abdruck_tabelle()
+    df = abd if alle else abd[abd["first"]]
     st.markdown(f"### {t('timeline')}")
     z = (df.dropna(subset=["year"]).assign(frei=lambda x: x["status"] == "free_verse")
          .groupby(["author", "year"]).agg(n=("id", "size"), frei=("frei", "mean")).reset_index())
@@ -60,11 +66,31 @@ with a_ueb:
         s.columns = ["status", "n"]
         st.altair_chart(balken(s, "status"), use_container_width=True)
 
+    st.markdown(f"### {t('volumes')}")
+    st.caption(t("volumes_txt"))
+
+    def frei(x):
+        return (x == "free_verse").mean() if len(x) else None
+    baende = []
+    for (_, au_, wk_, jahr), g in abd.groupby(["wid", "author", "work", "year"], dropna=False, sort=False):
+        teil = {k: g[g["kind"] == k] for k in ("erst", "fassung", "wieder")}
+        baende.append({"author": au_, "work": wk_ + (f" ({t('draft')})" if g["draft"].any() and t("draft") not in wk_ else ""),
+                       "year": jahr, "n": len(g), **{k: len(v) for k, v in teil.items()},
+                       **{"frei_" + k: frei(v["status"]) for k, v in teil.items()}})
+    baende = pd.DataFrame(baende).sort_values(["author", "year", "work"], kind="stable")
+    anteil = {"frei_" + k: (lambda x: "" if pd.isna(x) else prozent(x)) for k in ("erst", "fassung", "wieder")}
+    st.dataframe(baende.style.format({**anteil, "year": lambda x: "" if pd.isna(x) else str(int(x))}),
+                 column_config={"author": t("author"), "work": t("work"), "year": t("year"),
+                                "n": t("poems_in_volume"), "erst": t("first_prints"), "fassung": t("changed_versions"),
+                                "wieder": t("reprints"), "frei_erst": t("free_first"),
+                                "frei_fassung": t("free_versions"), "frei_wieder": t("free_reprints")},
+                 hide_index=True, use_container_width=True)
+
 
 with a_prof:
     by = st.selectbox(t("group_by"), list(GRUPPEN), format_func=GRUPPEN.get, key="p_by")
     rows = []
-    for name, d in profile_groups(corpus, by).items():
+    for name, d in profile_groups(corpus, by, alle).items():
         n = d["n_poems"]
         rows.append({GRUPPEN[by]: str(name), t("poems"): n,
                      t("free_share"): d["meter_status"].get("free_verse", 0) / n if n else None,
@@ -76,14 +102,16 @@ with a_prof:
 
 with a_vgl:
     by = st.selectbox(t("group_by"), list(GRUPPEN), format_func=GRUPPEN.get, key="v_by")
-    gr = sorted(group_poems(corpus, by))
+    gr = sorted(group_poems(corpus, by, alle))
     if len(gr) >= 2:
         c1, c2 = st.columns(2)
         a = c1.selectbox(t("group_a"), gr, index=0, key="v_a")
         b = c2.selectbox(t("group_b"), gr, index=1, key="v_b")
         if a != b:
-            res = compare_groups(corpus, by, a, b)
-            if res["underpowered"]:
+            res = compare_groups(corpus, by, a, b, alle)
+            if alle:
+                st.caption(t("no_test_all"))
+            elif res["underpowered"]:
                 st.caption(t("few"))
             # fixed internal keys: a group may be called like a header ("d", "Größe")
             werte = pd.DataFrame([{
@@ -118,14 +146,26 @@ with a_wf:
         return {"work": w.get("title", "?"), "author": AU.get(p["author_id"], {}).get("name", "?"),
                 "year": w.get("composition_year") or w.get("publication_year") or "?"}[by]
     if aktiv:
-        z = wf.korpus_zaehlung(d["poems"], aktiv, gruppe)
+        # counted by printing, a poem counts once in every work that carries it
+        # (a version kept as an attestation with its own wording); else each poem once, at its first printing
+        index = {p["id"]: p for p in d["poems"]}
+        gedichte = []
+        for p in d["poems"]:
+            belege = {a.get("work_id"): a for a in reversed(p.get("attestations") or [])}
+            arten = abdruck_arten(p, d, index)
+            if not alle:
+                arten = [x for x in arten[:1] if x[1] != "wieder"]
+            for i, (w, art) in enumerate(arten):
+                text = belege.get(w, {}).get("text") if i and art == "fassung" else None
+                gedichte.append(dict(p, work_id=w, text=text or p["text"]))
+        z = wf.korpus_zaehlung(gedichte, aktiv, gruppe)
         spalten = {f"f{i}": f for i, f in enumerate(aktiv)}  # internal keys: a search may be called like a header
         st.dataframe(pd.DataFrame([{"gruppe": str(g), **{k: z[g][f]["gesamt"] for k, f in spalten.items()}}
                                    for g in sorted(z, key=str)]),
                      column_config={"gruppe": GRUPPEN.get(by, t("year")), **spalten},
                      hide_index=True, use_container_width=True)
         with st.expander(t("every_hit")):
-            for p in d["poems"]:
+            for p in gedichte:
                 for f, r in wf.treffer(p["text"], aktiv).items():
                     for nr, vers, formen in r["verse"]:
                         st.markdown(f"{p['title']} \\ {WK.get(p['work_id'], {}).get('title', '')} \\ {nr} \\ *{f}*  \n"
@@ -146,25 +186,36 @@ with a_fas:
     st.write(t("versions_txt"))
     d = korpus()
     P, WK = {p["id"]: p for p in d["poems"]}, d["works"]
+    # one entry per pair: title, earlier work, later work, both texts, the relation
     paare, gesehen = [], set()
     for p in d["poems"]:
         for v in p.get("fassungen") or []:
             k = tuple(sorted((p["id"], v["poem_id"])))
             if k not in gesehen and v["poem_id"] in P:
                 gesehen.add(k)
-                paare.append((p, P[v["poem_id"]], v))
+                o = P[v["poem_id"]]
+                paare.append((p["title"], WK[p["work_id"]]["title"], WK[o["work_id"]]["title"], p["text"], o["text"], v))
+        for a in p.get("attestations") or []:  # reprints whose wording changed (full comparison)
+            if a.get("beziehung") in GEAENDERT and a.get("text"):
+                paare.append((p["title"], WK[p["work_id"]]["title"], WK.get(a["work_id"], {}).get("title", "?"),
+                              p["text"], a["text"], a))
+    if paare:
+        arten = sorted({v["beziehung"] for *_, v in paare})
+        wahl = st.multiselect(t("relation"), arten, format_func=lambda k: t("rel_" + k), placeholder=t("all"), key="f_art")
+        paare = [x for x in paare if not wahl or x[5]["beziehung"] in wahl]
+        paare.sort(key=lambda x: -(x[5].get("geaendert") or 1 - x[5].get("wortuebereinstimmung", 0)))
     if paare:
         st.dataframe(pd.DataFrame([{
-            t("poems"): a["title"], "a": WK[a["work_id"]]["title"], "b": WK[b["work_id"]]["title"],
+            t("poems"): titel, "a": wa, "b": wb,
             t("relation"): t("rel_" + v["beziehung"]),
             "": t("decided") if v.get("entschieden") else t("provisional"),
-            t("matching"): prozent(v["wortuebereinstimmung"])} for a, b, v in paare]),
+            t("words_changed"): None if v.get("geaendert") is None else prozent(v["geaendert"], 1),
+            t("matching"): prozent(v.get("wortuebereinstimmung"))} for titel, wa, wb, _, _, v in paare]),
             hide_index=True, use_container_width=True)
         i = st.selectbox(t("line_by_line"), range(len(paare)),
-                         format_func=lambda k: f"{paare[k][0]['title']} \\ {WK[paare[k][0]['work_id']]['title']} \\ "
-                                               f"{WK[paare[k][1]['work_id']]['title']}")
-        a, b, _ = paare[i]
+                         format_func=lambda k: f"{paare[k][0]} \\ {paare[k][1]} \\ {paare[k][2]}")
+        _, wa, wb, ta, tb, _ = paare[i]
         st.markdown(difflib.HtmlDiff(wrapcolumn=60).make_table(
-            [z for z in a["text"].splitlines() if z.strip()], [z for z in b["text"].splitlines() if z.strip()],
-            WK[a["work_id"]]["title"], WK[b["work_id"]]["title"]), unsafe_allow_html=True)
+            [z for z in ta.splitlines() if z.strip()], [z for z in tb.splitlines() if z.strip()],
+            html.escape(wa), html.escape(wb)), unsafe_allow_html=True)
         st.caption(t("local_note"))

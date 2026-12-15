@@ -102,25 +102,39 @@ def welch_t(a: List[float], b: List[float]) -> Optional[Dict[str, float]]:
 
 # ------------------------------------------------------------- group logic
 
-def group_poems(corpus: Corpus, by: str) -> Dict[str, List[Dict]]:
+def group_poems(corpus: Corpus, by: str, abdrucke: bool = False) -> Dict[str, List[Dict]]:
     """Group poems by 'author', 'work', 'source_type', 'period', 'decade',
-    'year' or 'draft_status'."""
-    keyfns: Dict[str, Callable[[Dict], Any]] = {
-        "author": lambda p: corpus.data["authors"].get(p["author_id"], {}).get("name"),
-        "work": lambda p: corpus.work_of(p).get("title"),
-        "source_type": lambda p: corpus.work_of(p).get("source_type"),
-        "draft_status": lambda p: "draft" if corpus.work_of(p).get("is_draft") else "final",
-        "year": lambda p: _work_year(corpus.work_of(p)),
-        "decade": lambda p: (lambda y: f"{y // 10 * 10}s" if y else None)(_work_year(corpus.work_of(p))),
-        "period": lambda p: corpus.work_of(p).get("period") or _period_of(corpus.work_of(p)),
+    'year' or 'draft_status'.
+
+    By default every poem counts once, at its first printing: a reprint in a
+    later volume is not a further poem (also where the full comparison found
+    the same wording under a record of its own). With abdrucke=True the unit is the
+    printing instead, so a poem counts in every work that carries it (and
+    more than once in a group that holds several of those works); such groups
+    are not samples of independent poems.
+    """
+    from wazan.corpus_core import abdrucke as werke_von, frueherer_druck
+    works = corpus.data["works"]
+    keyfns: Dict[str, Callable[[Dict, Dict], Any]] = {
+        "author": lambda p, w: corpus.data["authors"].get(p["author_id"], {}).get("name"),
+        "work": lambda p, w: w.get("title"),
+        "source_type": lambda p, w: w.get("source_type"),
+        "draft_status": lambda p, w: "draft" if w.get("is_draft") else "final",
+        "year": lambda p, w: _work_year(w),
+        "decade": lambda p, w: (lambda y: f"{y // 10 * 10}s" if y else None)(_work_year(w)),
+        "period": lambda p, w: w.get("period") or _period_of(w),
     }
     if by not in keyfns:
         raise ValueError(f"Unknown grouping '{by}'. Options: {sorted(keyfns)}")
     out: Dict[str, List[Dict]] = defaultdict(list)
+    index = {p["id"]: p for p in corpus.data["poems"]}
     for p in corpus.data["poems"]:
-        key = keyfns[by](p)
-        if key is not None:
-            out[str(key)].append(p)
+        if not abdrucke and frueherer_druck(p, corpus.data, index) == "wiederabdruck":
+            continue
+        for wid in werke_von(p, works)[:None if abdrucke else 1]:
+            key = keyfns[by](p, works.get(wid, {}))
+            if key is not None:
+                out[str(key)].append(p)
     return dict(out)
 
 
@@ -135,11 +149,11 @@ def _period_of(work: Dict) -> Optional[str]:
 
 # -------------------------------------------------------------- operations
 
-def profile_groups(corpus: Corpus, by: str = "work") -> Dict[str, Dict]:
+def profile_groups(corpus: Corpus, by: str = "work", abdrucke: bool = False) -> Dict[str, Dict]:
     """Descriptive profile of every group: form counts, metre status and the
     numeric features. This is the workhorse — everything else builds on it."""
     result = {}
-    for name, poems in sorted(group_poems(corpus, by).items()):
+    for name, poems in sorted(group_poems(corpus, by, abdrucke).items()):
         feats = [p["features"] for p in poems]
         result[name] = {
             "n_poems": len(poems),
@@ -153,13 +167,15 @@ def profile_groups(corpus: Corpus, by: str = "work") -> Dict[str, Dict]:
     return result
 
 
-def compare_groups(corpus: Corpus, by: str, a: str, b: str) -> Dict[str, Any]:
+def compare_groups(corpus: Corpus, by: str, a: str, b: str, abdrucke: bool = False) -> Dict[str, Any]:
     """Compare two groups feature by feature.
 
     This is the operation the thesis performs by hand between the draft and
     the printed edition, and the one a dissertation needs between authors.
+    Counted by printing (abdrucke=True), a poem can stand in both groups or
+    twice in one; the figures are then descriptive only, without a test.
     """
-    groups = group_poems(corpus, by)
+    groups = group_poems(corpus, by, abdrucke)
     for name in (a, b):
         if name not in groups:
             raise ValueError(f"No group '{name}' for grouping '{by}'. "
@@ -181,7 +197,7 @@ def compare_groups(corpus: Corpus, by: str, a: str, b: str) -> Dict[str, Any]:
         va = [f.get(key) for f in fa]
         vb = [f.get(key) for f in fb]
         entry = {"a": describe(va), "b": describe(vb)}
-        test = welch_t(va, vb)
+        test = None if abdrucke else welch_t(va, vb)
         if test:
             entry["test"] = test
         out["features"][key] = entry
