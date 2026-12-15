@@ -171,7 +171,7 @@ Version 2 removed measures without a stated basis (literary scores, haiku and pr
 
 Please cite the version you used. Metadata are in [`CITATION.cff`](CITATION.cff); GitHub offers them as BibTeX or APA under “Cite this repository”.
 
-> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.3.0, 2026. https://doi.org/10.5281/zenodo.22807228
+> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.3.0, 2026. https://doi.org/10.5281/zenodo.25244414
 
 ## Contributing
 
