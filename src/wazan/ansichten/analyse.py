@@ -153,6 +153,19 @@ def zeige(text: str, p: dict = None, weiter=None):
     if p and zeilen:
         skansion_formular(p, zeilen, errechnet)
 
+    if p and len(p.get("attestations") or []) > 1:
+        from wazan.ansichten.daten import korpus
+        from wazan.corpus_core import abdrucke
+        werke, seiten = korpus().get("works", {}), {a.get("work_id"): a.get("page") for a in p["attestations"]}
+        st.markdown(f"### {t('printings')}")
+        for i, wid in enumerate(abdrucke(p)):
+            w = werke.get(wid, {})
+            jahr = w.get("publication_year") or w.get("composition_year")
+            teile = [w.get("title", wid)] + ([str(jahr)] if jahr else []) + \
+                    ([f"{t('page')} {seiten[wid]}"] if seiten.get(wid) else []) + \
+                    [t("first_print") if i == 0 else t("reprint")]
+            st.markdown(" \\ ".join(html.escape(str(x)) for x in teile))
+
     if p and p.get("fassungen"):
         st.markdown(f"### {t('versions')}")
         for v in p["fassungen"]:

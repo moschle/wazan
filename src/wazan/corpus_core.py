@@ -149,6 +149,40 @@ def title_key(title: str) -> str:
     return re.sub(r"[^\w]+", "", s, flags=re.UNICODE)
 
 
+def abdrucke(poem: Dict) -> List[str]:
+    """Works that carry a poem, each once, the first printing first.
+
+    A text printed again in a later volume is kept as one poem with several
+    attestations (see Corpus.add_poem); its work_id is the first printing.
+    """
+    out = [poem["work_id"]]
+    for a in poem.get("attestations") or []:
+        if a.get("work_id") and a["work_id"] not in out:
+            out.append(a["work_id"])
+    return out
+
+
+def fassung_frueheren_drucks(poem: Dict, data: Dict, index: Optional[Dict[str, Dict]] = None) -> bool:
+    """True if the poem is a changed version of a poem printed earlier.
+
+    Versions stay poems of their own (the wording changed); this only marks
+    the ones whose counterpart appeared in an earlier, printed work.
+    """
+    works = data.get("works", {})
+    eigen = works.get(poem.get("work_id"), {})
+    jahr = eigen.get("publication_year") or eigen.get("composition_year")
+    index = index if index is not None else {p["id"]: p for p in data.get("poems", [])}
+    for v in poem.get("fassungen") or []:
+        other = index.get(v.get("poem_id"))
+        if not other:
+            continue
+        w = works.get(other.get("work_id"), {})
+        j = w.get("publication_year") or w.get("composition_year")
+        if not w.get("is_draft") and j and jahr and j < jahr:
+            return True
+    return False
+
+
 @dataclass
 class Author:
     id: str
@@ -359,6 +393,8 @@ class Corpus:
             "by_meter_status": self._count(lambda p: p["features"].get("meter_status")),
             "by_author": self._count(lambda p: self.data["authors"][p["author_id"]]["name"]),
             "multiply_attested": sum(1 for p in poems if len(p.get("attestations", [])) > 1),
+            "printings": sum(len(abdrucke(p)) for p in poems),
+            "reprints": sum(len(abdrucke(p)) - 1 for p in poems),
         }
 
     def _count(self, key) -> Dict[str, int]:

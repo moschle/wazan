@@ -7,9 +7,9 @@ import streamlit as st
 
 from wazan import wortfelder as wf
 from wazan import WURZEL as W
-from wazan.ansichten.daten import diagramm, korpus, tabelle
+from wazan.ansichten.daten import abdruck_tabelle, diagramm, korpus
 from wazan.corpus_analysis import compare_groups, group_poems, profile_groups
-from wazan.corpus_core import Corpus
+from wazan.corpus_core import Corpus, abdrucke
 from wazan.i18n import prozent, t, zahl
 
 st.title(t("nav_compare"))
@@ -19,10 +19,15 @@ if not corpus.data["poems"]:
     st.stop()
 
 GRUPPEN = {"work": t("work"), "author": t("author"), "decade": t("year")}
+zaehlung = st.radio(t("counting"), ["first", "all"], format_func=lambda k: t("count_" + k),
+                    horizontal=True, key="v_zaehlung")
+alle = zaehlung == "all"
+st.caption(t("count_txt_" + zaehlung))
 a_ueb, a_prof, a_vgl, a_wf, a_fas = st.tabs([t("overview"), t("profiles"), t("two_groups"), t("word_fields"), t("versions")])
 
 with a_ueb:
-    df = tabelle()
+    abd = abdruck_tabelle()
+    df = abd if alle else abd[abd["first"]]
     st.markdown(f"### {t('timeline')}")
     z = (df.dropna(subset=["year"]).assign(frei=lambda x: x["status"] == "free_verse")
          .groupby(["author", "year"]).agg(n=("id", "size"), frei=("frei", "mean")).reset_index())
@@ -60,11 +65,31 @@ with a_ueb:
         s.columns = ["status", "n"]
         st.altair_chart(balken(s, "status"), use_container_width=True)
 
+    st.markdown(f"### {t('volumes')}")
+    st.caption(t("volumes_txt"))
+
+    def frei(x):
+        return (x == "free_verse").mean() if len(x) else None
+    baende = []
+    for (au_, wk_, jahr), g in abd.groupby(["author", "work", "year"], dropna=False, sort=False):
+        neu, wieder = g[g["first"]], g[~g["first"]]
+        baende.append({"author": au_, "work": wk_ + (f" ({t('draft')})" if g["draft"].any() else ""),
+                       "year": jahr, "n": len(g), "neu": len(neu), "fassung": int(neu["revised"].sum()),
+                       "wieder": len(wieder), "frei_neu": frei(neu["status"]), "frei_wieder": frei(wieder["status"])})
+    baende = pd.DataFrame(baende).sort_values(["author", "year", "work"], kind="stable")
+    st.dataframe(baende.style.format({"frei_neu": lambda x: "" if pd.isna(x) else prozent(x),
+                                      "frei_wieder": lambda x: "" if pd.isna(x) else prozent(x),
+                                      "year": lambda x: "" if pd.isna(x) else str(int(x))}),
+                 column_config={"author": t("author"), "work": t("work"), "year": t("year"),
+                                "n": t("poems_in_volume"), "neu": t("first_prints"), "fassung": t("of_which_versions"),
+                                "wieder": t("reprints"), "frei_neu": t("free_first"), "frei_wieder": t("free_reprints")},
+                 hide_index=True, use_container_width=True)
+
 
 with a_prof:
     by = st.selectbox(t("group_by"), list(GRUPPEN), format_func=GRUPPEN.get, key="p_by")
     rows = []
-    for name, d in profile_groups(corpus, by).items():
+    for name, d in profile_groups(corpus, by, alle).items():
         n = d["n_poems"]
         rows.append({GRUPPEN[by]: str(name), t("poems"): n,
                      t("free_share"): d["meter_status"].get("free_verse", 0) / n if n else None,
@@ -82,8 +107,10 @@ with a_vgl:
         a = c1.selectbox(t("group_a"), gr, index=0, key="v_a")
         b = c2.selectbox(t("group_b"), gr, index=1, key="v_b")
         if a != b:
-            res = compare_groups(corpus, by, a, b)
-            if res["underpowered"]:
+            res = compare_groups(corpus, by, a, b, alle)
+            if alle:
+                st.caption(t("no_test_all"))
+            elif res["underpowered"]:
                 st.caption(t("few"))
             # fixed internal keys: a group may be called like a header ("d", "Größe")
             werte = pd.DataFrame([{
@@ -118,7 +145,9 @@ with a_wf:
         return {"work": w.get("title", "?"), "author": AU.get(p["author_id"], {}).get("name", "?"),
                 "year": w.get("composition_year") or w.get("publication_year") or "?"}[by]
     if aktiv:
-        z = wf.korpus_zaehlung(d["poems"], aktiv, gruppe)
+        # counted by printing, a poem counts once in every work that carries it
+        gedichte = [dict(p, work_id=w) for p in d["poems"] for w in abdrucke(p)] if alle else d["poems"]
+        z = wf.korpus_zaehlung(gedichte, aktiv, gruppe)
         spalten = {f"f{i}": f for i, f in enumerate(aktiv)}  # internal keys: a search may be called like a header
         st.dataframe(pd.DataFrame([{"gruppe": str(g), **{k: z[g][f]["gesamt"] for k, f in spalten.items()}}
                                    for g in sorted(z, key=str)]),

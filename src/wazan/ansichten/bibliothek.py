@@ -12,15 +12,16 @@ if df.empty:
 
 c = st.columns([2, 2, 2, 3])
 au = c[0].multiselect(t("author"), sorted(df["author"].unique()), placeholder=t("all"), key="k_au")
-wk = c[1].multiselect(t("work"), sorted(df[df["author"].isin(au)]["work"].unique() if au else df["work"].unique()), placeholder=t("all"), key="k_wk")
+werke = df[df["author"].isin(au)]["works"] if au else df["works"]
+wk = c[1].multiselect(t("work"), sorted({w for ws in werke for w in ws}), placeholder=t("all"), key="k_wk")
 stt = c[2].multiselect(t("status"), ["identified", "free_verse", "detection_failed"],
                        format_func=lambda s: t("status_" + s), placeholder=t("all"), key="k_st")
 such = c[3].text_input(t("search_title"), key="k_q")
 f = df
 if au:
     f = f[f["author"].isin(au)]
-if wk:
-    f = f[f["work"].isin(wk)]
+if wk:  # a volume shows every poem it prints, reprints included
+    f = f[f["works"].map(lambda ws: any(w in wk for w in ws))]
 if stt:
     f = f[f["status"].isin(stt)]
 if such.strip():
@@ -32,8 +33,9 @@ zeige_df = f.assign(
     status=f["status"].map(lambda x: t("status_" + x) if x else ""),
     source=f["source"].map(lambda x: t("src_" + x)),
     year=f["year"].astype(float))[
-    ["id", "title", "author", "work", "year", "status", "source", "meter", "certainty"]].rename(columns={
-        "id": t("nr"), "title": t("title"), "author": t("author"), "work": t("work"), "year": t("year"), "status": t("status"),
+    ["id", "title", "author", "work", "year", "printings", "status", "source", "meter", "certainty"]].rename(columns={
+        "id": t("nr"), "title": t("title"), "author": t("author"), "work": t("first_print"), "year": t("year"),
+        "printings": t("printings"), "status": t("status"),
         "source": t("source"), "meter": t("metre"), "certainty": t("certainty")})
 auswahl = st.dataframe(zeige_df.style.format({t("certainty"): lambda x: "" if fehlt(x) else zahl(x),
                                                 t("year"): lambda x: "" if fehlt(x) else str(int(x))}), hide_index=True, use_container_width=True, height=min(38 + 35 * len(zeige_df), 430),

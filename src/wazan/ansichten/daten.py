@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from wazan import WURZEL as W
-from wazan.corpus_core import form_label
+from wazan.corpus_core import abdrucke, form_label
 
 
 @st.cache_data(show_spinner=False)
@@ -38,7 +38,34 @@ def tabelle() -> pd.DataFrame:
             "meter_share": f.get("meter_share"), "radif": f.get("radif_text") or "",
             "mtld": f.get("mtld"),
             "certainty": None if f.get("meter_status_source", "automatic") == "human" else _sicherheit(f),
+            "works": [W_.get(w, {}).get("title", "?") for w in abdrucke(p)],
+            "printings": len(abdrucke(p)),
         })
+    return pd.DataFrame(rows)
+
+
+@st.cache_data(show_spinner=False)
+def abdruck_tabelle() -> pd.DataFrame:
+    """One row per printing: a poem in three volumes gives three rows.
+
+    first: this is the poem's first printing (one row per poem);
+    revised: a first printing that is a changed version of a poem printed earlier.
+    """
+    from wazan.corpus_core import fassung_frueheren_drucks
+    d = korpus()
+    W_ = d.get("works", {})
+    index = {p["id"]: p for p in d.get("poems", [])}
+    basis = tabelle().set_index("id")
+    rows = []
+    for p in d.get("poems", []):
+        b = basis.loc[p["id"]]
+        revised = fassung_frueheren_drucks(p, d, index)
+        for i, wid in enumerate(abdrucke(p)):
+            w = W_.get(wid, {})
+            rows.append({"id": p["id"], "author": b["author"], "work": w.get("title", "?"),
+                         "year": w.get("composition_year") or w.get("publication_year"),
+                         "draft": bool(w.get("is_draft")), "status": b["status"], "meter": b["meter"],
+                         "first": i == 0, "revised": revised and i == 0})
     return pd.DataFrame(rows)
 
 
