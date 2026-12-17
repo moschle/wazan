@@ -32,7 +32,7 @@ KURZZEILE_TRENNT = {"ФАРЗОНА_НАЙСОН"}
 UEBERSETZUNG_AB = {"ФАРЗОНА_НАЙСОН": 213, "ФАРЗОНА_СЕБАРГА": 236}
 # Baende, deren am Bild abgeschriebenes Verzeichnis (toc_hand) PDF-Seiten nennt: die Ankersuche beginnt fuer jeden
 # Eintrag erst auf seiner Seite, damit ein langes Poem (Doston) davor die Suche nicht ueber das Fenster hinaus traegt
-TOC_SEITE_FEST = {"gulrukhsor-safieva__oinai-ruz", "gulnoz__koinot"}
+TOC_SEITE_FEST = {"gulrukhsor-safieva__oinai-ruz", "gulnoz__koinot", "surush__simobi-makhbus"}
 # Reimwechsel als Gedichtgrenze nur in Ghaselbaenden ohne Titel (in Strophengedichten wechselt der Reim).
 GHASEL_BAENDE = {"ФАРЗОНАИ_ХУҶАНДӢ_ДЕВОН_Панҷсад_ғазали_дилангез", "ФАРЗОНА_САД_БАРГИ_ҒАЗАЛ", "ФАРЗОНА_САДУ_ЯК_ҒАЗАЛ"}
 # Andere Sammlungen (WAZAN_OCR_BASIS): Eigenschaften aus deren baende.csv
