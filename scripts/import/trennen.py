@@ -204,6 +204,10 @@ def anchor(ev, toc, window=600, nur_block=False):
     return hits
 
 # ---------------------------------------------------------------- Phase 3
+def passt(x, z):
+    """Zeile x beginnt mit dem Zeilenanfang z; ohne Buchstaben (Fussnotenzeichen, Seitenzahl) nur die ganze Zeile."""
+    return norm(x).startswith(norm(z)) if norm(z) else x.strip() == z.strip()
+
 def korrektur(korr, p, t, used):
     """Korrektur fuer Zeile t auf Seite p (unscharf ueber die ersten 18 Buchstaben); jede nur einmal."""
     k = norm(t)[:18]
@@ -211,6 +215,11 @@ def korrektur(korr, p, t, used):
         if j in used or c["s"] != p or not c.get("z"):
             continue
         z = norm(c["z"])[:18]
+        if not z:
+            if t.strip() == c["z"].strip():
+                used.add(j)
+                return c
+            continue
         if k.startswith(z) or (len(z) >= 8 and SequenceMatcher(None, z, k[:len(z)]).ratio() >= 0.8):
             used.add(j)
             return c
@@ -277,6 +286,8 @@ def segment(ev, hits, korr, vierzeiler=False):
             if a == "neu":                   # von Hand gesetzter Anfang auf einer Titelzeile
                 anchored = von_hand = True
                 title = c.get("titel") or t
+            elif a == "titel" and c.get("titel"):
+                title = c["titel"]
             continue
         # LINE
         first = next((c for c in t if c.isalpha()), "")
@@ -356,7 +367,7 @@ def datum_nach_gedicht(poems):
 
 def hand_anwenden(poems, hand):
     """Handpruefung am Seitenbild (basis.hand: data/import/<basis>/hand/ plus <basis>/hand_text/):
-    {"titel": {"startseite": "Titel"}, "jahr": {"startseite": 1957},
+    {"titel": {"startseite": "Titel"}, "titel_ersetzen": {"TITEL": "Titel"}, "jahr": {"startseite": 1957},
      "zeilen": [{"s": seite, "z": "Zeilenanfang", "neu": "Text" | null (= streichen), "anhaengen": true}]}
     "anhaengen": die (ggf. ersetzte) Zeile wird an die vorige Verszeile gehaengt (Umbruch einer Langzeile).
     Jede Zeilenkorrektur wirkt genau einmal; nicht gefundene werden gemeldet."""
@@ -368,11 +379,13 @@ def hand_anwenden(poems, hand):
         start = str(min(pm["lpages"]) if pm["lpages"] else pm["page"])
         if start in hand.get("titel", {}):
             pm["title"] = hand["titel"][start]
+        elif pm.get("title") in hand.get("titel_ersetzen", {}):   # Titel in Grossbuchstaben -> Schreibung des
+            pm["title"] = hand["titel_ersetzen"][pm["title"]]      # Inhaltsverzeichnisses
         if start in hand.get("jahr", {}):
             pm["datum"] = hand["jahr"][start]
         lines, pages = [], []
         for x, pg in zip(pm["lines"], pm["lpages"]):
-            hit = next(((j, c) for j, c in offen if c["s"] == pg and x and norm(x).startswith(norm(c["z"]))), None)
+            hit = next(((j, c) for j, c in offen if c["s"] == pg and x and passt(x, c["z"])), None)
             if hit:
                 offen.remove(hit)
                 c = hit[1]
@@ -436,7 +449,7 @@ def bloecke(poems, korr):
     {"s": von, "bis": bis, "a": "block", "titel": T}  alle Stuecke, die auf Seite von..bis beginnen, werden
         ein Gedicht (Poem in Abschnitten, z. B. Doston); die Abschnittstitel entfallen. Mit "abschnitte": jeder
         betitelte Abschnitt bleibt ein Gedicht und traegt "teil_von": T.
-    {"s": seite, "a": "je", "n": 4}  das Gedicht, das auf dieser Seite beginnt, wird in Gruppen zu n Versen
+    {"s": seite, "a": "je", "n": 4}  das (mit "z": so betitelte) Gedicht, das auf dieser Seite beginnt, wird in Gruppen zu n Versen
         geteilt (Dubaitī-Reihe ohne Einzeltitel); jedes Stueck traegt "teil_von" (Titel der Reihe).
         Mit "strophen": true nach Leerzeilen statt nach Verszahl (strophen_stuecke).
     {"s": seite, "z": "Titel", "a": "gedicht_weg"}  ein Gedicht entfaellt (z. B. doppelt gedruckt).
@@ -497,7 +510,8 @@ def bloecke(poems, korr):
         i = poems.index(pm)
         poems = poems[:i] + neu + poems[i + 1:]
     for c in (c for c in korr if c["a"] == "je"):
-        pm = next((pm for pm in poems if pm["page"] == c["s"]), None)
+        pm = next((pm for pm in poems if pm["page"] == c["s"] and not pm.get("teil_von")   # mit "z": das Gedicht
+                   and norm(pm.get("title") or "").startswith(norm(c.get("z") or ""))), None)   # mit diesem Titel
         if not pm:
             print(f"  je: kein Gedicht auf S. {c['s']}", file=sys.stderr)
             continue
