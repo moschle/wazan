@@ -367,6 +367,13 @@ class Corpus:
 
     # ------------------------------------------------------------- poems
 
+    def _next_poem_id(self) -> str:
+        """Next free P-number. Counting the list (len + 1) would hand out an existing id
+        once a poem has been removed or other id schemes (DT01, T01) sit in the corpus."""
+        nums = [int(p["id"][1:]) for p in self.data["poems"]
+                if p["id"][:1] == "P" and p["id"][1:].isdigit()]
+        return f"P{max(nums, default=0) + 1:04d}"
+
     def add_poem(self, *, title: str, text: str, author: str, work_title: str,
                  analysis: Optional[Dict] = None, author_kw: Optional[Dict] = None,
                  work_kw: Optional[Dict] = None, contributor: Optional[Dict] = None,
@@ -388,7 +395,7 @@ class Corpus:
                     })
                     logger.info("Poem '%s' also attested in %s", title, wid)
                 return existing["id"]
-        pid = poem_id or f"P{len(self.data['poems']) + 1:04d}"
+        pid = poem_id or self._next_poem_id()
 
         entry = {
             "id": pid,
