@@ -6,13 +6,13 @@
   "script": "Cyrillic",
   "license_data": "CC-BY-4.0 (derived data only)",
   "description": "Tajik poetry research corpus",
-  "updated": "2026-12-17T19:06:28",
+  "updated": "2026-12-17T19:12:05",
   "export_type": "public_features",
-  "export_date": "2026-12-17T19:09:36",
+  "export_date": "2026-12-17T19:12:13",
   "note": "Derived data only. Poem texts are identified by SHA-256 hash and incipit; full texts are not part of this export.",
   "license": "CC-BY-4.0 (derived data)",
   "software_version": "mixed: see poems[].analysed_with",
-  "exported_with": "2.3.0 (fc589d0)"
+  "exported_with": "2.3.0 (65b6aa0)"
  },
  "statistics": {
   "authors": 4,
@@ -152469,7 +152469,8 @@
     "line_length_min": 14,
     "line_length_max": 16,
     "enjambment_score": null,
-    "line_variation_score": null
+    "line_variation_score": null,
+    "meter_status_source": "automatic"
    },
    "analysis": {
     "structural": {
