@@ -4,7 +4,7 @@
 - Eintrag: Zeile mit Woertern, die auf eine Seitenzahl endet (Punktlinien optional).
 - Versatz PDF-Seite -> Druckseite aus den Seitenzahlen am Seitenfuss.
 Ausgabe: data/ocr_farzona/toc/<ordner>.json  [{titel, druckseite, pdfseite}]"""
-import csv, json, re, statistics, sys
+import csv, json, re, sys
 from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -60,7 +60,6 @@ def main():
                 if head is None and any(HEAD.search(l) and len(l.split()) <= 4 for l in ls):
                     head = p
                 lead = sum(bool(LEAD.search(l)) for l in ls)
-                numend = sum(bool(re.search(r"\d{1,3}\W{0,3}$", l)) for l in ls)
                 if head is not None:
                     if p >= head and lead >= 2:
                         region.append(p)
