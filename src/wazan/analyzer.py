@@ -905,8 +905,8 @@ class AruzMeterAnalyzer:
     def _laenge(self, pos, syl):
         """'L'/'S' for an и/у/е/э nucleus of the syllable at text position pos, from the Persian
         spelling of the word (data/vokallaengen.json, scripts/vokallaengen_bauen.py); None if the word
-        is unknown or undecided. Off with TPA_OHNE_LEXIKON=1."""
-        if os.environ.get("TPA_OHNE_LEXIKON") == "1":
+        is unknown or undecided. Only with TPA_LEXIKON=1."""
+        if os.environ.get("TPA_LEXIKON") != "1":
             return None
         if AruzMeterAnalyzer._LAENGEN is None:
             from wazan import WURZEL
@@ -944,7 +944,7 @@ class AruzMeterAnalyzer:
         dec = [self.phonology._decompose_syllable(unicodedata.normalize('NFC', syl.strip().lower()))
                for _, syl in syllable_tuples]
         regeln = os.environ.get("TPA_OHNE_VASL") != "1"
-        weich = os.environ.get("TPA_LEXIKON_WEICH") == "1"
+        neu = os.environ.get("TPA_LEXIKON") == "1"   # Lexikon und neue Längenregeln (кӣ/чӣ, Auslaut-а)
         quelle = []  # syllable behind every symbol and whether it ends a word (overlength: 2 symbols)
         for i, ((pos, syl), w) in enumerate(zip(syllable_tuples, weights)):
             if i:
@@ -978,11 +978,11 @@ class AruzMeterAnalyzer:
                 # э long by the lexicon (Эрон = Ērān)
                 sym.append("L")
                 if s.coda and s.coda != "н":
-                    sym.append("o" if weich else "S")
-            elif w == SyllableType.HEAVY and os.environ.get("TPA_LANGES_KI") != "1" and s is not None and not s.coda \
+                    sym.append("S")
+            elif w == SyllableType.HEAVY and neu and s is not None and not s.coda \
                     and s.nucleus == "ӣ" and wortende and (i == 0 or syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) != pos):
                 sym.append("u")     # one-syllable кӣ, чӣ: ki, či, short or long by the metre
-            elif w == SyllableType.LIGHT and os.environ.get("TPA_KURZES_AUSLAUT_A") != "1" and s is not None \
+            elif w == SyllableType.LIGHT and neu and s is not None \
                     and not s.coda and s.nucleus == "а" and wortende \
                     and i > 0 and syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) == pos:
                 sym.append("u")     # final -a of a word of two or more syllables (ҳама, тоза): short or long
@@ -1000,7 +1000,7 @@ class AruzMeterAnalyzer:
                     elif (long_nuc and s.coda and s.coda != 'н') or len(s.coda) >= 2:
                         sym.append("S")
                     elif lx == "L" and s.nucleus in ('и', 'у') and len(s.coda) == 1 and s.coda != 'н':
-                        sym.append("o" if weich else "S")   # langes ī/ū vor einer Koda: Überlänge
+                        sym.append("S")             # langes ī/ū vor einer Koda: Überlänge
                     elif regeln and s.nucleus in ('и', 'у') and len(s.coda) == 1 and s.coda != 'н':
                         # i/u kann ungeschriebenes ī/ū sein (pīr, nīz): Ueberlaenge offen
                         sym.append("o")
