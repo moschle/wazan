@@ -2434,13 +2434,17 @@ class EnhancedTajikPoemAnalyzer:
                 and self._fusszahl_wechselt(clean_content):
             # Nimaʾi keeps one foot and frees the number of feet per line: most lines are repetitions
             # of the same foot, but in several different counts.
-            is_free_verse = True
-        if is_free_verse and os.environ.get("TPA_OHNE_KURZZEILENMUSTER") != "1" \
+            is_free_verse = nimai = True
+        else:
+            nimai = False
+        # The two exceptions below presuppose otherwise regular lines; they do not undo a finding
+        # of changing foot counts (Nimaʾi).
+        if is_free_verse and not nimai and os.environ.get("TPA_OHNE_KURZZEILENMUSTER") != "1" \
                 and self._kurzzeilen_im_muster(clean_content):
             # Short lines at fixed intervals and of equal length (mustazād, stanza with a short
             # tail or refrain line) are a bound form, not free verse.
             is_free_verse = False
-        if is_free_verse and structural.aruz_analysis.identified_meter not in ("unknown", "", None) \
+        if is_free_verse and not nimai and structural.aruz_analysis.identified_meter not in ("unknown", "", None) \
                 and os.environ.get("TPA_OHNE_KEHRREIM") != "1" and self._kehrreim_strophen(clean_content):
             # A refrain line repeated after strophes of a fixed metre (Kehrreimstrophe) is a bound
             # form: without the refrain the lines are regular (convention, decided 2026-12-17).
