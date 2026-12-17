@@ -119,3 +119,27 @@ def test_keine_fremde_skansion():
     assert a._letzte_symbole
     a.analyze_meter("...")
     assert a._letzte_symbole == []
+
+
+# written for this test: a mustazād-like form, a long line followed by a short tail, four times
+MUSTAZAD = """Дар субҳи баҳор аз лаби ҷӯ боди сабо омад
+Бо бӯи гулон.
+Аз кӯҳ ба дашт оби равон бо дили шод омад
+Чун оби равон.
+Дар боғ ба ҳар шох гули сурх нишон дод
+Аз меҳри ҷаҳон.
+Ин шеър ба ёди ту ва он рӯзи баҳор аст
+Бо ёди ҷавон."""
+
+
+def test_kurzzeilen_im_muster():
+    """Short lines at a fixed interval and of equal length make a bound form, not free verse."""
+    E = EnhancedTajikPoemAnalyzer
+    assert E._kurzzeilen_im_muster(MUSTAZAD)
+    assert not E._kurzzeilen_im_muster(FREI)
+    assert not E._kurzzeilen_im_muster(RUDAKI)  # no short lines at all
+    # a regular pattern of short lines only (2 + 6 + 6 vowels) is left to the other rules
+    kurzstrophe = "\n".join(["Он бог,", "дар пои он дарахт", "занҷире боз шуда"] * 4)
+    assert not E._kurzzeilen_im_muster(kurzstrophe)
+    an = EnhancedTajikPoemAnalyzer(enable_corpus=False)
+    assert not an.analyze_poem(MUSTAZAD).structural.is_free_verse

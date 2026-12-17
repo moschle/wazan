@@ -2401,6 +2401,11 @@ class EnhancedTajikPoemAnalyzer:
                 (kurz >= 0.15 and anteil < 0.9)
         else:
             is_free_verse = abw >= 0.1
+        if is_free_verse and os.environ.get("TPA_OHNE_KURZZEILENMUSTER") != "1" \
+                and self._kurzzeilen_im_muster(clean_content):
+            # Short lines at fixed intervals and of equal length (mustazād, stanza with a short
+            # tail or refrain line) are a bound form, not free verse.
+            is_free_verse = False
 
         # Enhance structural analysis
         enhanced_structural = self._enhance_structural_analysis(
@@ -2452,6 +2457,36 @@ class EnhancedTajikPoemAnalyzer:
             return 0.0
         med = sorted(n)[len(n) // 2]
         return sum(x < 0.6 * med for x in n) / len(n)
+
+    @staticmethod
+    def _kurzzeilen_im_muster(text: str) -> bool:
+        """Short lines that recur at a fixed interval with an equal length, the other lines also equal.
+
+        Counts vowels per printed line (no re-joining: the short line of a mustazād often starts
+        lowercase). Short = fewer than 65 % of the upper-quartile length. Bound if there are at
+        least 4 short lines, at most half of all lines, the most common gap between them (2-6
+        lines) makes up >= 75 % of the gaps, and both groups vary little (standard deviation
+        <= 1.2 vowels for the short lines, <= 1.7 for the others), the short lines carry at least
+        a foot (mean >= 4 vowels) and the other lines have the length of a full verse (mean >= 10
+        vowels). Free verse with short lines has them at
+        irregular places or of unequal length; a regular pattern of short lines only (e.g.
+        2 + 6 + 6 vowels) is left to the other rules."""
+        vok = set("аеиоуӯӣяюёэ")
+        n = [sum(c in vok for c in l.lower()) for l in text.split("\n") if l.strip()]
+        n = [x for x in n if x]
+        if len(n) < 6:
+            return False
+        ref = sorted(n)[(3 * len(n)) // 4]
+        k = [i for i, x in enumerate(n) if x < 0.65 * ref]
+        if len(k) < 4 or 2 * len(k) > len(n) + 1:
+            return False
+        kurz = [n[i] for i in k]
+        rest = [x for i, x in enumerate(n) if i not in set(k)]
+        abst = [b - a for a, b in zip(k, k[1:])]
+        g = max(set(abst), key=abst.count)
+        return (2 <= g <= 6 and abst.count(g) >= 0.75 * len(abst)
+                and statistics.pstdev(kurz) <= 1.2 and statistics.pstdev(rest) <= 1.7
+                and statistics.mean(kurz) >= 4 and statistics.mean(rest) >= 10)
 
     @staticmethod
     def _laengen_abweichung(text: str) -> float:
