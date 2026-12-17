@@ -625,10 +625,6 @@ def add_scansion_reading(sha: str, zeilen, poem_id: str = "", reviewer: str = ""
     return n
 
 
-def reading_labels(ordner: Path = VALIDIERUNG) -> Dict[str, str]:
-    """Labels only (any source), keyed by text hash."""
-    return {k: v[0] for k, v in reading_records(ordner).items()}
-
 
 def apply_reading_check(data: Dict, records: Optional[Dict[str, Tuple[str, str]]] = None) -> int:
     """A reading outranks the computation.
@@ -715,6 +711,8 @@ def extract_features(analysis: Dict) -> Dict:
         "meter_share": structural.get("meter_share"),
         "line_deviation": structural.get("line_deviation"),
         "short_lines": structural.get("short_lines"),
+        "foot_base": structural.get("foot_base"),
+        "foot_share": structural.get("foot_share"),
         "rhyme_pattern": structural.get("rhyme_pattern"),
         "has_radif": bool(radif.get("radif_present")),
         "radif_text": radif.get("radif_text") or None,

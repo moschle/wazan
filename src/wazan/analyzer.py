@@ -1,18 +1,12 @@
 #!/usr/bin/env python3
 """
-wazan: analysis of metre, form, rhyme and vocabulary
-Scientific Research Grade with Proper ʿArūḍ Analysis
+wazan: analysis of metre, form, rhyme and vocabulary of a Tajik poem.
 
-This implementation combines:
-1. Enhanced ʿArūḍ (Classical Arabic-Persian prosody) analysis with 16 meters and Zihāfāt (metrical variations)
-2. Phonetic-based rhyme detection (Qāfiyeh/Radīf)
-3. Accurate syllable weight calculation
-4. Scientific error handling and validation
-5. Excel report generation
-6. Free verse detection and modern metrics
-7. Corpus contribution capabilities
-
-Merged from analyzer.py and analyzer2.py enhancements.
+Syllables and weights (PersianTajikPhonetics, ClassicalPhonology), metre per line against the Persian
+hemistich patterns of persian_meters.py (AruzMeterAnalyzer), rhyme, radīf and stanza form
+(RhymeRadifAnalyzer, EnhancedRadifDetector, StanzaFormDetector), metre and free verse per poem
+(StructuralAnalyzer, EnhancedTajikPoemAnalyzer), vocabulary and MTLD (ContentAnalyzer).
+The rules are described in README (Method) and on the method page of the app.
 """
 
 import os
@@ -26,7 +20,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Any, Set
 from enum import Enum
-from datetime import datetime
 
 
 # Configure logging
@@ -169,11 +162,6 @@ class PoemPreprocessor:
         
         return False
     
-    def is_metadata_line(self, line: str, position: int) -> bool:
-        """Check if line is any type of metadata (title, dedication, epigraph)"""
-        return (self.is_title_line(line, position) or 
-                self.is_dedication_line(line) or 
-                self.is_epigraph_line(line))
     
     def extract_poem_body(self, text: str) -> dict:
         """
@@ -250,10 +238,6 @@ class PoemPreprocessor:
             'lines_removed': len(metadata_indices)
         }
     
-    def preprocess(self, text: str) -> dict:
-        """Main preprocessing entry point"""
-        return self.extract_poem_body(text)
-
 
 # =============================================================================
 # ENUMS
@@ -280,40 +264,6 @@ class MeterConfidence(Enum):
     LOW = "low"  # 50-70% pattern match
     NONE = "none"  # <50% pattern match
 
-class FootType(Enum):
-    """
-    The fundamental metrical feet in classical ʿArūḍ prosody.
-    
-    Pattern notation: — = Heavy (ثقيل), ∪ = Light (خفيف)
-    
-    The 8 primary feet (الأصل الثمانية):
-    - 2 five-letter feet (الخماسية)
-    - 6 seven-letter feet (السباعية)
-    """
-    # === FIVE-LETTER FEET (الخماسية) ===
-    FAULUN = "fa'ūlun"              # فَعُولُنْ      ∪ — —
-    FAILUN = "fā'ilun"              # فَاعِلُنْ      — ∪ —
-    
-    # === SEVEN-LETTER FEET (السباعية) ===
-    MAFALIYUN = "mafā'īlun"         # مَفَاعِيلُنْ    ∪ — — —
-    FAILATUN = "fā'ilātun"          # فَاعِلَاتُنْ    — ∪ — —
-    MUSTAFILUN = "mustaf'ilun"      # مُسْتَفْعِلُنْ   — — ∪ —
-    MUFAWALATUN = "mufā'alatun"     # مُفَاعَلَتُنْ    ∪ — ∪ —
-    MUTAFALIYUN = "mutafā'ilun"     # مُتَفَاعِلُنْ    ∪ ∪ — —
-    MAFULATU = "maf'ūlātu"          # مَفْعُولَاتُ    — — — ∪
-
-class ZihafType(Enum):
-    """Types of metrical variations (زحافات) in ʿArūḍ"""
-    KHABN = "khabn"          # خَبْن - dropping 2nd letter
-    TAYY = "tayy"            # طَيّ - dropping 4th letter
-    QABD = "qabd"            # قَبْض - dropping 5th letter
-    KAFF = "kaff"            # كَفّ - dropping 7th letter
-    WAQF = "waqf"            # وَقْف - making final letter quiescent
-    QASR = "qasr"            # قَصْر - shortening
-    HADHF = "hadhf"          # حَذْف - elision
-    QATA = "qata"            # قَطْع - cutting
-    BATR = "batr"            # بَتْر - amputation
-    KHABAN_TAYY = "khaban_tayy"  # خَبْن + طَيّ combined
 
 class StanzaForm(Enum):
     """Classical Persian/Tajik poetic forms"""
@@ -381,86 +331,9 @@ class ProsodicSyllable:
     """Represents a syllable with prosodic information"""
     text: str
     weight: SyllableWeight
-    phonetic: Optional[str] = None
     position: int = 0
-    confidence: float = 1.0
-    stress_level: int = 0
 
-@dataclass
-class FootVariant:
-    """Represents a specific realization of a foot type"""
-    name: str                           # e.g., "fa'ūlun (standard)"
-    pattern: List[SyllableType]         # e.g., [LIGHT, HEAVY, HEAVY]
-    foot_type: FootType
-    is_standard: bool = True            # False if it's a zihāf variant
-    zihaf_applied: Optional[ZihafType] = None
-    
-    def pattern_string(self) -> str:
-        """Return pattern as string of symbols"""
-        symbols = {
-            SyllableType.LIGHT: "∪",
-            SyllableType.HEAVY: "—",
-            SyllableType.ANCEPS: "×",
-            SyllableType.UNKNOWN: "?"
-        }
-        return " ".join(symbols.get(s, "?") for s in self.pattern)
-    
-    def __len__(self) -> int:
-        return len(self.pattern)
 
-@dataclass
-class Zihaf:
-    """A permitted metrical variation in ʿArūḍ"""
-    zihaf_type: ZihafType
-    name: str
-    arabic_name: str
-    description: str
-    applicable_feet: List[FootType]
-    transformation: Dict[FootType, List[SyllableType]]  # Original foot -> modified pattern
-    
-    def apply(self, foot_type: FootType) -> Optional[List[SyllableType]]:
-        """Apply this zihāf to get the modified pattern"""
-        return self.transformation.get(foot_type)
-
-@dataclass
-class MeterDefinition:
-    """Defines a classical ʿArūḍ meter (بحر)"""
-    name: str                                       # Arabic/Persian name
-    transliteration: str                            # Latin transliteration
-    description: str                                # Arabic script formula
-    base_feet: Tuple[FootType, ...]                # Sequence of feet in one hemistich
-    full_pattern: List[SyllableType]               # Full syllable pattern
-    circle: str                                     # Which دائرة it belongs to
-    frequency_weight: float = 1.0                   # How common in Tajik poetry
-    
-    def pattern_string(self) -> str:
-        """Return full pattern as string of symbols"""
-        symbols = {
-            SyllableType.LIGHT: "∪",
-            SyllableType.HEAVY: "—",
-            SyllableType.ANCEPS: "×"
-        }
-        return " ".join(symbols.get(s, "?") for s in self.full_pattern)
-
-@dataclass
-class MatchedMeterResult:
-    """Result of matching a parsed pattern to a meter definition"""
-    meter: MeterDefinition
-    confidence: MeterConfidence
-    accuracy_score: float                   # 0.0 to 1.0
-    variations_used: List[str]              # Names of zihāfāt applied
-    matched_feet: List[FootVariant]         # The actual feet that matched
-    alignment: List[Tuple[int, int]]        # (syllable_index, foot_index) pairs
-
-@dataclass
-class PhoneticAnalysis:
-    """Results of phonetic analysis"""
-    phonetic_transcription: str
-    syllable_boundaries: List[int]
-    stress_pattern: List[int]
-    confidence: float
-    phoneme_inventory: Dict[str, int] = field(default_factory=dict)
-    syllable_count: int = 0
 
 @dataclass
 class RhymeAnalysis:
@@ -497,7 +370,7 @@ class AruzAnalysis:
     variations_detected: List[str]              # Zihāfāt used
     line_scansion: List[ProsodicSyllable]       # Detailed syllable breakdown
     caesura_positions: List[int] = field(default_factory=list)
-    feet_breakdown: List[FootVariant] = field(default_factory=list)
+    feet_breakdown: List[Any] = field(default_factory=list)
     alternative_meters: List[Tuple[str, float]] = field(default_factory=list)
 
 @dataclass
@@ -513,8 +386,9 @@ class StructuralAnalysis:
     stanza_structure: StanzaForm
     avg_syllables: float
     syllable_std_dev: float                     # Standard deviation
-    prosodic_consistency: float
     meter_confidence: MeterConfidence
+    foot_base: Optional[str] = None             # foot most printed lines repeat (possible Nimaʾi basis)
+    foot_share: float = 0.0                     # share of lines (>= 4 positions) that fit foot_base
 
 @dataclass
 class ContentAnalysis:
@@ -534,15 +408,12 @@ class ModernVerseMetrics:
     enjambement_count: int = 0
     enjambement_ratio: float = 0.0
     line_length_variation: float = 0.0  # CV of syllables per line
-    caesura_distribution: List[int] = field(default_factory=list)
-    lexical_repetition_score: float = 0.0
 
 @dataclass
 class EnhancedStructuralAnalysis(StructuralAnalysis):
     """Enhanced structural analysis with modern metrics"""
     modern_metrics: Optional[ModernVerseMetrics] = None
     is_free_verse: bool = False
-    modern_features: Dict[str, float] = field(default_factory=dict)
     meter_share: float = 0.0  # share of lines in the identified basic measure (0 without metre)
     line_deviation: float = 0.0  # share of lines > 30 % off the median length (free-verse rule)
     short_lines: float = 0.0  # share of lines < 60 % of the median length (free-verse rule)
@@ -595,35 +466,6 @@ class PersianTajikPhonetics:
         self.diphthongs = {'ай', 'ой', 'уй', 'ей', 'ӯй', 'ав', 'ов', 'Ай', 'Ой', 'Уй', 'Ей', 'Ӯй', 'Ав', 'Ов', 'Ев'}
         self.diphthongs_ipa = {'aj', 'aw', 'oj', 'ej'}
 
-    def analyze_phonetics(self, text: str) -> PhoneticAnalysis:
-        """Complete phonetic analysis"""
-        text = unicodedata.normalize('NFC', text.lower())
-
-        # Generate phonetic transcription
-        phonetic = self._to_ipa(text)
-
-        # Find syllable boundaries
-        syllables = self._syllabify(text)
-        boundaries = [s[0] for s in syllables] + [len(text)] if syllables else []
-
-        # Determine stress pattern
-        stress_pattern = self._determine_stress(syllables)
-
-        # Count phonemes
-        phoneme_inventory = Counter(phonetic)
-
-        return PhoneticAnalysis(
-            phonetic_transcription=phonetic,
-            syllable_boundaries=boundaries,
-            stress_pattern=stress_pattern,
-            phoneme_inventory=dict(phoneme_inventory),
-            confidence=0.85,
-            syllable_count=len(syllables)
-        )
-
-    def to_phonetic(self, text: str) -> PhoneticAnalysis:
-        """Alias for analyze_phonetics for compatibility"""
-        return self.analyze_phonetics(text)
 
     def _to_ipa(self, text: str) -> str:
         """Convert to IPA transcription"""
@@ -796,32 +638,6 @@ class PersianTajikPhonetics:
         # Default: only last consonant goes to next syllable
         return n - 1
 
-    def _determine_stress(self, syllables: List[Tuple[int, str]]) -> List[int]:
-        """Determine stress pattern (Persian typically has final stress)"""
-        if not syllables:
-            return []
-
-        stress = [0] * len(syllables)
-        stress[-1] = 2  # Primary stress on final syllable
-
-        for i, (_, syl) in enumerate(syllables[:-1]):
-            if any(v in syl for v in self.long_vowels):
-                stress[i] = 1
-
-        return stress
-
-    def calculate_syllable_weight(self, syllable: str) -> SyllableWeight:
-        """Calculate syllable weight for prosody"""
-        internal_syl = self._decompose_syllable(syllable)
-        if internal_syl is None:
-            return SyllableWeight.UNKNOWN
-        
-        if internal_syl.weight == SyllableType.HEAVY:
-            return SyllableWeight.HEAVY
-        elif internal_syl.weight == SyllableType.LIGHT:
-            return SyllableWeight.LIGHT
-        else:
-            return SyllableWeight.UNKNOWN
 
     def _decompose_syllable(self, syllable: str) -> Optional[InternalSyllable]:
         """
@@ -902,13 +718,9 @@ class ClassicalPhonology:
         if os.environ.get("TPA_KURZES_O") == "1":
             self.short_vowels = set('аеиоуэ')
             self.long_vowels = set('ӣӯ')
-        elif "e" not in os.environ.get("TPA_VOKALREGELN", ""):
+        else:
             self.short_vowels = set('аиуэ')
             self.long_vowels = set('ӣӯое')
-        else:
-            # э is the spelling of е at the word start and after a vowel (Эрон = Ērān): long like е
-            self.short_vowels = set('аиу')
-            self.long_vowels = set('ӣӯоеэ')
         self.compound_vowels = {'я': 'a', 'ю': 'u', 'ё': 'o'}
         
         # Diphthongs that make syllables heavy
@@ -1013,668 +825,20 @@ class ClassicalPhonology:
         """Decompose syllable into components"""
         return self.phonetics._decompose_syllable(syllable_text)
 
-    def analyze_line(self, line: str) -> List[Tuple[str, SyllableType]]:
-        """
-        Analyze an entire line and return syllables with their weights.
-        
-        Args:
-            line: A single line of poetry
-            
-        Returns:
-            List of (syllable_text, SyllableType) tuples
-        """
-        syllables = self.phonetics._syllabify(line)
-        total = len(syllables)
-        
-        results = []
-        for i, (_, syl_text) in enumerate(syllables):
-            context = {
-                'position_in_line': i,
-                'total_syllables': total,
-                'is_final': (i == total - 1)
-            }
-            weight = self.analyze_syllable(syl_text, context)
-            results.append((syl_text, weight))
-        
-        return results
-
 
 # =============================================================================
 # ZIHĀFĀT (METRICAL VARIATIONS) DEFINITIONS
 # =============================================================================
-
-class ZihafatRegistry:
-    """
-    Registry of all permitted metrical variations (زحافات) in classical ʿArūḍ.
-    
-    Zihāfāt are systematic modifications to the standard feet patterns that
-    are permitted within classical prosody rules.
-    """
-    
-    def __init__(self):
-        self.logger = logging.getLogger(f"{__name__}.ZihafatRegistry")
-        self._zihafat: Dict[ZihafType, Zihaf] = {}
-        self._build_registry()
-    
-    def _build_registry(self):
-        """Build the complete registry of zihāfāt"""
-        
-        # === خَبْن (KHABN): Dropping the 2nd letter of سَبَب خَفِيف ===
-        # مُسْتَفْعِلُنْ → مُتَفْعِلُنْ (— — ∪ — → — ∪ ∪ —)
-        self._zihafat[ZihafType.KHABN] = Zihaf(
-            zihaf_type=ZihafType.KHABN,
-            name="Khabn",
-            arabic_name="خَبْن",
-            description="Dropping the 2nd quiescent letter of sabab khafīf",
-            applicable_feet=[FootType.MUSTAFILUN, FootType.FAILATUN, FootType.MAFULATU],
-            transformation={
-                FootType.MUSTAFILUN: [SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY],
-                FootType.FAILATUN: [SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY],
-            }
-        )
-        
-        # === طَيّ (TAYY): Dropping the 4th letter ===
-        # مُسْتَفْعِلُنْ → مُسْتَعِلُنْ (— — ∪ — → — — ∪)
-        self._zihafat[ZihafType.TAYY] = Zihaf(
-            zihaf_type=ZihafType.TAYY,
-            name="Tayy",
-            arabic_name="طَيّ",
-            description="Dropping the 4th quiescent letter",
-            applicable_feet=[FootType.MUSTAFILUN, FootType.MAFULATU],
-            transformation={
-                FootType.MUSTAFILUN: [SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT],
-            }
-        )
-        
-        # === قَبْض (QABD): Dropping the 5th letter of وَتِد مَجْمُوع ===
-        # فَعُولُنْ → فَعُولُ (∪ — — → ∪ — ∪)
-        self._zihafat[ZihafType.QABD] = Zihaf(
-            zihaf_type=ZihafType.QABD,
-            name="Qabd",
-            arabic_name="قَبْض",
-            description="Dropping the 5th quiescent letter of watid majmū'",
-            applicable_feet=[FootType.FAULUN, FootType.MAFALIYUN],
-            transformation={
-                FootType.FAULUN: [SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT],
-                FootType.MAFALIYUN: [SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT],
-            }
-        )
-        
-        # === كَفّ (KAFF): Dropping the 7th letter ===
-        # مَفَاعِيلُنْ → مَفَاعِيلُ (∪ — — — → ∪ — — ∪)
-        self._zihafat[ZihafType.KAFF] = Zihaf(
-            zihaf_type=ZihafType.KAFF,
-            name="Kaff",
-            arabic_name="كَفّ",
-            description="Dropping the 7th quiescent letter",
-            applicable_feet=[FootType.MAFALIYUN, FootType.FAILATUN],
-            transformation={
-                FootType.MAFALIYUN: [SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT],
-                FootType.FAILATUN: [SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT],
-            }
-        )
-        
-        # === حَذْف (HADHF): Elision of final sabab khafīf ===
-        # فَعُولُنْ → فَعُو (∪ — — → ∪ —)
-        self._zihafat[ZihafType.HADHF] = Zihaf(
-            zihaf_type=ZihafType.HADHF,
-            name="Hadhf",
-            arabic_name="حَذْف",
-            description="Elision of the final sabab khafīf",
-            applicable_feet=[FootType.FAULUN, FootType.MAFALIYUN, FootType.FAILATUN],
-            transformation={
-                FootType.FAULUN: [SyllableType.LIGHT, SyllableType.HEAVY],
-                FootType.MAFALIYUN: [SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY],
-                FootType.FAILATUN: [SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY],
-            }
-        )
-        
-        # === قَصْر (QASR): Shortening ===
-        self._zihafat[ZihafType.QASR] = Zihaf(
-            zihaf_type=ZihafType.QASR,
-            name="Qasr",
-            arabic_name="قَصْر",
-            description="Shortening the long vowel and dropping the following consonant",
-            applicable_feet=[FootType.FAULUN, FootType.FAILATUN],
-            transformation={
-                FootType.FAULUN: [SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY],
-                FootType.FAILATUN: [SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY],
-            }
-        )
-        
-        # === Combined: خَبْن + طَيّ (KHABN + TAYY) ===
-        # مُسْتَفْعِلُنْ → مُتَعِلُنْ (— — ∪ — → — ∪ ∪)
-        self._zihafat[ZihafType.KHABAN_TAYY] = Zihaf(
-            zihaf_type=ZihafType.KHABAN_TAYY,
-            name="Khabn+Tayy",
-            arabic_name="خَبْن و طَيّ",
-            description="Combined khabn and tayy",
-            applicable_feet=[FootType.MUSTAFILUN],
-            transformation={
-                FootType.MUSTAFILUN: [SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.LIGHT],
-            }
-        )
-    
-    def get_zihaf(self, zihaf_type: ZihafType) -> Optional[Zihaf]:
-        """Get a specific zihāf by type"""
-        return self._zihafat.get(zihaf_type)
-    
-    def get_all_variants_for_foot(self, foot_type: FootType) -> List[Tuple[ZihafType, List[SyllableType]]]:
-        """Get all possible zihāf variants for a given foot type"""
-        variants = []
-        for zihaf in self._zihafat.values():
-            if foot_type in zihaf.applicable_feet:
-                pattern = zihaf.apply(foot_type)
-                if pattern:
-                    variants.append((zihaf.zihaf_type, pattern))
-        return variants
-    
-    def find_matching_zihaf(
-        self,
-        foot_type: FootType,
-        actual_pattern: List[SyllableType]
-    ) -> Optional[ZihafType]:
-        """
-        Find which zihāf (if any) would transform the standard foot pattern
-        into the actual observed pattern.
-        """
-        for zihaf in self._zihafat.values():
-            if foot_type in zihaf.applicable_feet:
-                transformed = zihaf.apply(foot_type)
-                if transformed == actual_pattern:
-                    return zihaf.zihaf_type
-        return None
 
 
 # =============================================================================
 # METER DEFINITIONS (16 CLASSICAL METERS)
 # =============================================================================
 
-class MeterRegistry:
-    """
-    Registry of the 16 classical ʿArūḍ meters (بحور العَروض).
-    """
-    
-    def __init__(self):
-        self.logger = logging.getLogger(f"{__name__}.MeterRegistry")
-        self._meters: Dict[str, MeterDefinition] = {}
-        self._build_registry()
-    
-    def _build_registry(self):
-        """Build the complete registry of 16 classical meters"""
-        
-        # ===================================================================
-        # CIRCLE 1: دائرة المُخْتَلِف (Circle of the Different)
-        # ===================================================================
-        
-        # 1. الطَّوِيل (al-Ṭawīl) - "The Long"
-        # فَعُولُنْ مَفَاعِيلُنْ فَعُولُنْ مَفَاعِيلُنْ
-        self._meters["tawil"] = MeterDefinition(
-            name="الطَّوِيل",
-            transliteration="ṭawīl",
-            description="فَعُولُنْ مَفَاعِيلُنْ فَعُولُنْ مَفَاعِيلُنْ",
-            base_feet=(FootType.FAULUN, FootType.MAFALIYUN, FootType.FAULUN, FootType.MAFALIYUN),
-            full_pattern=[
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَعُولُنْ
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY,  # مَفَاعِيلُنْ
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَعُولُنْ
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY,  # مَفَاعِيلُنْ
-            ],
-            circle="المُخْتَلِف",
-            frequency_weight=1.2  # Very common in Persian/Tajik
-        )
-        
-        # 2. المَدِيد (al-Madīd) - "The Extended"
-        # فَاعِلَاتُنْ فَاعِلُنْ فَاعِلَاتُنْ
-        self._meters["madid"] = MeterDefinition(
-            name="المَدِيد",
-            transliteration="madīd",
-            description="فَاعِلَاتُنْ فَاعِلُنْ فَاعِلَاتُنْ",
-            base_feet=(FootType.FAILATUN, FootType.FAILUN, FootType.FAILATUN),
-            full_pattern=[
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَاعِلَاتُنْ
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # فَاعِلُنْ
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَاعِلَاتُنْ
-            ],
-            circle="المُخْتَلِف",
-            frequency_weight=0.6
-        )
-        
-        # 3. البَسِيط (al-Basīṭ) - "The Simple"
-        # مُسْتَفْعِلُنْ فَاعِلُنْ مُسْتَفْعِلُنْ فَاعِلُنْ
-        self._meters["basit"] = MeterDefinition(
-            name="البَسِيط",
-            transliteration="basīṭ",
-            description="مُسْتَفْعِلُنْ فَاعِلُنْ مُسْتَفْعِلُنْ فَاعِلُنْ",
-            base_feet=(FootType.MUSTAFILUN, FootType.FAILUN, FootType.MUSTAFILUN, FootType.FAILUN),
-            full_pattern=[
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُسْتَفْعِلُنْ
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # فَاعِلُنْ
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُسْتَفْعِلُنْ
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # فَاعِلُنْ
-            ],
-            circle="المُخْتَلِف",
-            frequency_weight=1.0
-        )
-        
-        # ===================================================================
-        # CIRCLE 2: دائرة المُؤْتَلِف (Circle of the Harmonious)
-        # ===================================================================
-        
-        # 4. الوَافِر (al-Wāfir) - "The Abundant"
-        # مُفَاعَلَتُنْ مُفَاعَلَتُنْ مُفَاعَلَتُنْ
-        self._meters["wafir"] = MeterDefinition(
-            name="الوَافِر",
-            transliteration="wāfir",
-            description="مُفَاعَلَتُنْ مُفَاعَلَتُنْ مُفَاعَلَتُنْ",
-            base_feet=(FootType.MUFAWALATUN, FootType.MUFAWALATUN, FootType.MUFAWALATUN),
-            full_pattern=[
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُفَاعَلَتُنْ
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُفَاعَلَتُنْ
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُفَاعَلَتُنْ
-            ],
-            circle="المُؤْتَلِف",
-            frequency_weight=0.8
-        )
-        
-        # 5. الكَامِل (al-Kāmil) - "The Complete"
-        # مُتَفَاعِلُنْ مُتَفَاعِلُنْ مُتَفَاعِلُنْ
-        self._meters["kamil"] = MeterDefinition(
-            name="الكَامِل",
-            transliteration="kāmil",
-            description="مُتَفَاعِلُنْ مُتَفَاعِلُنْ مُتَفَاعِلُنْ",
-            base_feet=(FootType.MUTAFALIYUN, FootType.MUTAFALIYUN, FootType.MUTAFALIYUN),
-            full_pattern=[
-                SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # مُتَفَاعِلُنْ
-                SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # مُتَفَاعِلُنْ
-                SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # مُتَفَاعِلُنْ
-            ],
-            circle="المُؤْتَلِف",
-            frequency_weight=0.9
-        )
-        
-        # ===================================================================
-        # CIRCLE 3: دائرة المُجْتَلَب (Circle of the Acquired)
-        # ===================================================================
-        
-        # 6. الهَزَج (al-Hazaj) - "The Trembling"
-        # مَفَاعِيلُنْ مَفَاعِيلُنْ مَفَاعِيلُنْ مَفَاعِيلُنْ
-        self._meters["hazaj"] = MeterDefinition(
-            name="الهَزَج",
-            transliteration="hazaj",
-            description="مَفَاعِيلُنْ مَفَاعِيلُنْ مَفَاعِيلُنْ مَفَاعِيلُنْ",
-            base_feet=(FootType.MAFALIYUN, FootType.MAFALIYUN, FootType.MAFALIYUN, FootType.MAFALIYUN),
-            full_pattern=[
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY,  # مَفَاعِيلُنْ
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY,  # مَفَاعِيلُنْ
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY,  # مَفَاعِيلُنْ
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY,  # مَفَاعِيلُنْ
-            ],
-            circle="المُجْتَلَب",
-            frequency_weight=1.3  # Very common in Persian/Tajik
-        )
-        
-        # 7. الرَّجَز (al-Rajaz) - "The Tremor"
-        # مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ
-        self._meters["rajaz"] = MeterDefinition(
-            name="الرَّجَز",
-            transliteration="rajaz",
-            description="مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ",
-            base_feet=(FootType.MUSTAFILUN, FootType.MUSTAFILUN, FootType.MUSTAFILUN),
-            full_pattern=[
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُسْتَفْعِلُنْ
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُسْتَفْعِلُنْ
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُسْتَفْعِلُنْ
-            ],
-            circle="المُجْتَلَب",
-            frequency_weight=1.1
-        )
-        
-        # 8. الرَّمَل (al-Ramal) - "The Running"
-        # فَاعِلَاتُنْ فَاعِلَاتُنْ فَاعِلَاتُنْ
-        self._meters["ramal"] = MeterDefinition(
-            name="الرَّمَل",
-            transliteration="ramal",
-            description="فَاعِلَاتُنْ فَاعِلَاتُنْ فَاعِلَاتُنْ",
-            base_feet=(FootType.FAILATUN, FootType.FAILATUN, FootType.FAILATUN),
-            full_pattern=[
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَاعِلَاتُنْ
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَاعِلَاتُنْ
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَاعِلَاتُنْ
-            ],
-            circle="المُجْتَلَб",
-            frequency_weight=1.2  # Very common in Persian/Tajik
-        )
-        
-        # ===================================================================
-        # CIRCLE 4: دائرة المُشْتَبِه (Circle of the Similar)
-        # ===================================================================
-        
-        # 9. السَّرِيع (al-Sarīʿ) - "The Swift"
-        # مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ مَفْعُولَاتُ
-        self._meters["sari"] = MeterDefinition(
-            name="السَّرِيع",
-            transliteration="sarīʿ",
-            description="مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ مَفْعُولَاتُ",
-            base_feet=(FootType.MUSTAFILUN, FootType.MUSTAFILUN, FootType.MAFULATU),
-            full_pattern=[
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُسْتَفْعِلُنْ
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُسْتَفْعِلُنْ
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT,  # مَفْعُولَاتُ
-            ],
-            circle="المُشْتَبِه",
-            frequency_weight=0.7
-        )
-        
-        # 10. المُنْسَرِح (al-Munsarih) - "The Flowing"
-        # مُسْتَفْعِلُنْ مَفْعُولَاتُ مُسْتَفْعِلُنْ
-        self._meters["munsarih"] = MeterDefinition(
-            name="المُنْسَرِح",
-            transliteration="munsariḥ",
-            description="مُسْتَفْعِلُنْ مَفْعُولَاتُ مُسْتَفْعِلُنْ",
-            base_feet=(FootType.MUSTAFILUN, FootType.MAFULATU, FootType.MUSTAFILUN),
-            full_pattern=[
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُسْتَفْعِلُنْ
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT,  # مَفْعُولَاتُ
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُسْتَفْعِلُنْ
-            ],
-            circle="المُشْتَبِه",
-            frequency_weight=0.5
-        )
-        
-        # 11. الخَفِيف (al-Khafīf) - "The Light"
-        # فَاعِلَاتُنْ مُسْتَفْعِلُنْ فَاعِلَاتُنْ
-        self._meters["khafif"] = MeterDefinition(
-            name="الخَفِيف",
-            transliteration="khafīf",
-            description="فَاعِلَاتُنْ مُسْتَفْعِلُنْ فَاعِلَاتُنْ",
-            base_feet=(FootType.FAILATUN, FootType.MUSTAFILUN, FootType.FAILATUN),
-            full_pattern=[
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَاعِلَاتُنْ
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُسْتَفْعِلُنْ
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَاعِلَاتُنْ
-            ],
-            circle="المُشْتَبِه",
-            frequency_weight=0.9
-        )
-        
-        # 12. المُضَارِع (al-Muḍāriʿ) - "The Similar"
-        # مَفَاعِيلُنْ فَاعِلَاتُنْ مَفَاعِيلُنْ
-        self._meters["mudari"] = MeterDefinition(
-            name="المُضَارِع",
-            transliteration="muḍāriʿ",
-            description="مَفَاعِيلُنْ فَاعِلَاتُنْ مَفَاعِيلُنْ",
-            base_feet=(FootType.MAFALIYUN, FootType.FAILATUN, FootType.MAFALIYUN),
-            full_pattern=[
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY,  # مَفَاعِילُنْ
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَاعِلَاتُنْ
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY,  # مَفَاعِيلُنْ
-            ],
-            circle="المُشْتَبِه",
-            frequency_weight=0.4
-        )
-        
-        # 13. المُقْتَضَب (al-Muqtaḍab) - "The Cut Short"
-        # مَفْعُولَاتُ مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ
-        self._meters["muqtadab"] = MeterDefinition(
-            name="المُقْتَضَب",
-            transliteration="muqtaḍab",
-            description="مَفْعُولَاتُ مُسْتَفْعِلُنْ مُسْتَفْعِلُنْ",
-            base_feet=(FootType.MAFULATU, FootType.MUSTAFILUN, FootType.MUSTAFILUN),
-            full_pattern=[
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT,  # مَفْعُولَاتُ
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُسْتَفْعِلُنْ
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُسْتَفْعِلُنْ
-            ],
-            circle="المُشْتَبِه",
-            frequency_weight=0.3
-        )
-        
-        # 14. المُجْتَثّ (al-Mujtathth) - "The Cut Off"
-        # مُسْتَفْعِلُنْ فَاعِلَاتُنْ فَاعِلَاتُنْ
-        self._meters["mujtathth"] = MeterDefinition(
-            name="المُجْتَثّ",
-            transliteration="mujtathth",
-            description="مُسْتَفْعِلُنْ فَاعِلَاتُنْ فَاعِلَاتُنْ",
-            base_feet=(FootType.MUSTAFILUN, FootType.FAILATUN, FootType.FAILATUN),
-            full_pattern=[
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُسْتَفْعِلُنْ
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَاعِلَاتُنْ
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَاعِلَاتُنْ
-            ],
-            circle="المُشْتَبِه",
-            frequency_weight=0.4
-        )
-        
-        # ===================================================================
-        # CIRCLE 5: دائرة المُتَّفِق (Circle of the Agreeing)
-        # ===================================================================
-        
-        # 15. المُتَقَارِب (al-Mutaqārib) - "The Approaching"
-        # فَعُولُنْ فَعُولُنْ فَعُولُنْ فَعُولُنْ
-        self._meters["mutaqarib"] = MeterDefinition(
-            name="المُتَقَارِب",
-            transliteration="mutaqārib",
-            description="فَعُولُنْ فَعُولُنْ فَعُولُنْ فَعُولُنْ",
-            base_feet=(FootType.FAULUN, FootType.FAULUN, FootType.FAULUN, FootType.FAULUN),
-            full_pattern=[
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَعُولُنْ
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَعُولُنْ
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَعُولُنْ
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَعُولُنْ
-            ],
-            circle="المُتَّفِق",
-            frequency_weight=1.1
-        )
-        
-        # 16. المُتَدَارِك (al-Mutadārik) - "The Overtaking"
-        # فَاعِلُنْ فَاعِلُنْ فَاعِلُنْ فَاعِلُنْ
-        self._meters["mutadarik"] = MeterDefinition(
-            name="المُتَدَارِك",
-            transliteration="mutadārik",
-            description="فَاعِلُنْ فَاعِلُنْ فَاعِلُنْ فَاعِلُنْ",
-            base_feet=(FootType.FAILUN, FootType.FAILUN, FootType.FAILUN, FootType.FAILUN),
-            full_pattern=[
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # فَاعِلُنْ
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # فَاعِلُنْ
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # فَاعِلُنْ
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # فَاعِلُنْ
-            ],
-            circle="المُتَّفِق",
-            frequency_weight=0.8
-        )
-        
-        # ===================================================================
-        # COMMON PERSIAN/TAJIK VARIANTS (Truncated meters - مجزوء)
-        # ===================================================================
-        
-        # مجزوء الهزج - Truncated Hazaj (very common in Persian/Tajik)
-        # مَفَاعِيلُنْ مَفَاعِيلُنْ
-        self._meters["hazaj_majzu"] = MeterDefinition(
-            name="مجزوء الهَزَج",
-            transliteration="hazaj majzū'",
-            description="مَفَاعِيلُنْ مَفَاعِيلُنْ",
-            base_feet=(FootType.MAFALIYUN, FootType.MAFALIYUN),
-            full_pattern=[
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY,  # مَفَاعِيلُنْ
-                SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY,  # مَفَاعِيلُنْ
-            ],
-            circle="المُجْتَلَب",
-            frequency_weight=1.4  # Very common
-        )
-        
-        # مجزوء الرمل - Truncated Ramal
-        # فَاعِلَاتُنْ فَاعِلَاتُنْ
-        self._meters["ramal_majzu"] = MeterDefinition(
-            name="مجزوء الرَّمَل",
-            transliteration="ramal majzū'",
-            description="فَاعِلَاتُنْ فَاعِلَاتُنْ",
-            base_feet=(FootType.FAILATUN, FootType.FAILATUN),
-            full_pattern=[
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَاعِلَاتُنْ
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَاعِلَاتُنْ
-            ],
-            circle="المُجْتَلَب",
-            frequency_weight=1.3
-        )
-        
-        # مجزوء الخفيف - Truncated Khafif
-        # فَاعِلَاتُنْ مُسْتَفْعِلُنْ
-        self._meters["khafif_majzu"] = MeterDefinition(
-            name="مجزوء الخَفِيف",
-            transliteration="khafīf majzū'",
-            description="فَاعِلَاتُنْ مُسْتَفْعِلُنْ",
-            base_feet=(FootType.FAILATUN, FootType.MUSTAFILUN),
-            full_pattern=[
-                SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY,  # فَاعِلَاتُنْ
-                SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY,  # مُسْتَفْعِلُنْ
-            ],
-            circle="المُشْتَبِه",
-            frequency_weight=1.0
-        )
-
-    def get_meter(self, name: str) -> Optional[MeterDefinition]:
-        """Get a meter by its transliteration name"""
-        return self._meters.get(name.lower())
-    
-    def get_all_meters(self) -> List[MeterDefinition]:
-        """Get all registered meters"""
-        return list(self._meters.values())
-    
-    def get_meters_by_circle(self, circle: str) -> List[MeterDefinition]:
-        """Get all meters belonging to a specific circle"""
-        return [m for m in self._meters.values() if m.circle == circle]
-    
-    def get_meters_sorted_by_frequency(self) -> List[MeterDefinition]:
-        """Get meters sorted by frequency weight (most common first)"""
-        return sorted(self._meters.values(), key=lambda m: -m.frequency_weight)
     
 # =============================================================================
 # FOOT VARIANT BUILDER
 # =============================================================================
-
-class FootVariantBuilder:
-    """
-    Builds all possible foot variants including standard forms and zihāf variations.
-    """
-    
-    def __init__(self):
-        self.logger = logging.getLogger(f"{__name__}.FootVariantBuilder")
-        self.zihafat = ZihafatRegistry()
-        self._variants: Dict[FootType, List[FootVariant]] = {}
-        self._build_all_variants()
-    
-    def _build_all_variants(self):
-        """Build standard and variant forms for all foot types"""
-        
-        # === Standard Foot Patterns ===
-        standard_patterns = {
-            # Five-letter feet (الخماسية)
-            FootType.FAULUN: [SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY],
-            FootType.FAILUN: [SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY],
-            
-            # Seven-letter feet (السباعية)
-            FootType.MAFALIYUN: [SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY],
-            FootType.FAILATUN: [SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY],
-            FootType.MUSTAFILUN: [SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY],
-            FootType.MUFAWALATUN: [SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.LIGHT, SyllableType.HEAVY],
-            FootType.MUTAFALIYUN: [SyllableType.LIGHT, SyllableType.LIGHT, SyllableType.HEAVY, SyllableType.HEAVY],
-            FootType.MAFULATU: [SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.HEAVY, SyllableType.LIGHT],
-        }
-        
-        # Build standard variants
-        for foot_type, pattern in standard_patterns.items():
-            self._variants[foot_type] = [
-                FootVariant(
-                    name=f"{foot_type.value} (standard)",
-                    pattern=pattern,
-                    foot_type=foot_type,
-                    is_standard=True
-                )
-            ]
-        
-        # Add zihāf variants
-        for foot_type in FootType:
-            if foot_type not in self._variants:
-                continue
-                
-            zihaf_variants = self.zihafat.get_all_variants_for_foot(foot_type)
-            for zihaf_type, pattern in zihaf_variants:
-                zihaf = self.zihafat.get_zihaf(zihaf_type)
-                if zihaf:
-                    self._variants[foot_type].append(
-                        FootVariant(
-                            name=f"{foot_type.value} ({zihaf.name})",
-                            pattern=pattern,
-                            foot_type=foot_type,
-                            is_standard=False,
-                            zihaf_applied=zihaf_type
-                        )
-                    )
-    
-    def get_variants(self, foot_type: FootType) -> List[FootVariant]:
-        """Get all variants for a foot type"""
-        return self._variants.get(foot_type, [])
-    
-    def get_standard_variant(self, foot_type: FootType) -> Optional[FootVariant]:
-        """Get the standard (non-zihāf) variant"""
-        variants = self._variants.get(foot_type, [])
-        for v in variants:
-            if v.is_standard:
-                return v
-        return None
-    
-    def get_all_variants(self) -> Dict[FootType, List[FootVariant]]:
-        """Get all variants for all foot types"""
-        return self._variants
-    
-    def find_matching_variant(
-        self,
-        pattern: List[SyllableType],
-        preferred_foot: Optional[FootType] = None
-    ) -> Optional[FootVariant]:
-        """
-        Find a foot variant that matches the given syllable pattern.
-        
-        Args:
-            pattern: The syllable pattern to match
-            preferred_foot: If specified, search this foot type first
-        
-        Returns:
-            Matching FootVariant or None
-        """
-        # Search preferred foot first
-        if preferred_foot:
-            for variant in self._variants.get(preferred_foot, []):
-                if self._patterns_match(variant.pattern, pattern):
-                    return variant
-        
-        # Search all foot types
-        for foot_type, variants in self._variants.items():
-            if foot_type == preferred_foot:
-                continue
-            for variant in variants:
-                if self._patterns_match(variant.pattern, pattern):
-                    return variant
-        
-        return None
-    
-    def _patterns_match(
-        self,
-        variant_pattern: List[SyllableType],
-        actual_pattern: List[SyllableType]
-    ) -> bool:
-        """Check if patterns match, accounting for ANCEPS flexibility"""
-        if len(variant_pattern) != len(actual_pattern):
-            return False
-        
-        for v, a in zip(variant_pattern, actual_pattern):
-            if v == SyllableType.ANCEPS or a == SyllableType.ANCEPS:
-                continue  # Anceps matches anything
-            if v != a:
-                return False
-        
-        return True
 
 
 # =============================================================================
@@ -1690,9 +854,6 @@ class AruzMeterAnalyzer:
         self.config = config or AnalysisConfig()
         self.phonetics = PersianTajikPhonetics()
         self.phonology = ClassicalPhonology()
-        self.foot_builder = FootVariantBuilder()
-        self.meter_registry = MeterRegistry()
-        self.zihafat = ZihafatRegistry()
         self.logger = logging.getLogger(f"{__name__}.AruzMeterAnalyzer")
 
     def analyze_meter(self, line: str) -> AruzAnalysis:
@@ -1705,6 +866,7 @@ class AruzMeterAnalyzer:
                 return self._create_empty_analysis("Empty line after cleaning")
 
             syllable_tuples = self.phonetics._syllabify(clean_line)
+            self._zeile = clean_line
             
             if not syllable_tuples:
                 self.logger.warning("No syllables found in line: %s", _einzeilig(line[:50]))
@@ -1716,58 +878,68 @@ class AruzMeterAnalyzer:
             # Create prosodic syllables for output
             line_scansion = self._create_line_scansion(syllable_tuples, syllable_weights)
             
-            # Persian metres first (derived forms used in Persian/Tajik poetry, see persian_meters.py)
-            if os.environ.get("TPA_NUR_ARABISCH") != "1":
-                pm = self._match_persian(syllable_tuples, syllable_weights)
-                if pm:
-                    name, acc, sym = pm
-                    return AruzAnalysis(
-                        identified_meter=name, meter_arabic="", pattern_match="persisches Halbversmuster",
-                        full_pattern=sym,
-                        confidence=MeterConfidence.HIGH if acc >= 0.95 else MeterConfidence.MEDIUM,
-                        pattern_accuracy=acc, variations_detected=[], line_scansion=line_scansion,
-                        caesura_positions=[], feet_breakdown=[],
-                        alternative_meters=getattr(self, "_letzte_kandidaten", []))
-
-            # Persian overlong syllables (CV̄C, CVCC) count as heavy + light in the metre
-            if os.environ.get("TPA_OHNE_UEBERLANG") != "1":
-                syllable_weights = self._expand_overlong(syllable_tuples, syllable_weights)
-
-            # Try to match against known meters
-            match_result = self._match_meter(syllable_weights)
-            
-            if match_result:
+            # Persian half-verse patterns (persian_meters.py); a line without a fit stays unknown
+            pm = self._match_persian(syllable_tuples, syllable_weights)
+            if pm:
+                name, acc, sym = pm
                 return AruzAnalysis(
-                    identified_meter=match_result.meter.transliteration,
-                    meter_arabic=match_result.meter.name,
-                    pattern_match=match_result.meter.description,
-                    full_pattern=self._weights_to_string(syllable_weights),
-                    confidence=match_result.confidence,
-                    pattern_accuracy=match_result.accuracy_score,
-                    variations_detected=match_result.variations_used,
-                    line_scansion=line_scansion,
-                    caesura_positions=self._find_caesura_positions(syllable_weights, match_result),
-                    feet_breakdown=match_result.matched_feet,
-                    alternative_meters=self._find_alternative_meters(syllable_weights, match_result.meter)
-                )
-            else:
-                return AruzAnalysis(
-                    identified_meter="unknown",
-                    meter_arabic="غير معروف",
-                    pattern_match="",
-                    full_pattern=self._weights_to_string(syllable_weights),
-                    confidence=MeterConfidence.NONE,
-                    pattern_accuracy=0.0,
-                    variations_detected=[],
-                    line_scansion=line_scansion,
-                    caesura_positions=[],
-                    feet_breakdown=[],
-                    alternative_meters=self._find_possible_meters(syllable_weights)
-                )
+                    identified_meter=name, meter_arabic="", pattern_match="persisches Halbversmuster",
+                    full_pattern=sym,
+                    confidence=MeterConfidence.HIGH if acc >= 0.95 else MeterConfidence.MEDIUM,
+                    pattern_accuracy=acc, variations_detected=[], line_scansion=line_scansion,
+                    caesura_positions=[], feet_breakdown=[],
+                    alternative_meters=getattr(self, "_letzte_kandidaten", []))
+            return AruzAnalysis(
+                identified_meter="unknown", meter_arabic="", pattern_match="",
+                full_pattern="".join(self._letzte_symbole), confidence=MeterConfidence.NONE,
+                pattern_accuracy=0.0, variations_detected=[], line_scansion=line_scansion,
+                caesura_positions=[], feet_breakdown=[],
+                alternative_meters=getattr(self, "_letzte_kandidaten", []))
 
         except Exception as e:
             self.logger.error("Meter analysis failed for line %s: %s", _einzeilig(line[:50]), e, exc_info=True)
             return self._create_empty_analysis(f"Analysis error: {str(e)}")
+
+    _LAENGEN = None
+
+    def _laenge(self, pos, syl):
+        """'L'/'S' for an и/у/е/э nucleus of the syllable at text position pos, from the Persian
+        spelling of the word (data/vokallaengen.json, scripts/vokallaengen_bauen.py); None if the word
+        is unknown or undecided. Only with TPA_LEXIKON=1."""
+        if os.environ.get("TPA_LEXIKON") != "1":
+            return None
+        if AruzMeterAnalyzer._LAENGEN is None:
+            from wazan import WURZEL
+            datei = WURZEL / "data" / "vokallaengen.json"
+            if not datei.exists():
+                raise FileNotFoundError(f"TPA_LEXIKON=1, aber {datei} fehlt (scripts/vokallaengen_bauen.py)")
+            woerter = json.loads(datei.read_text(encoding="utf-8"))["woerter"]
+            # the line cleaning drops hyphens (абзор-и): look such words up without them too
+            for k, v in list(woerter.items()):
+                if "-" in k:
+                    woerter.setdefault(k.replace("-", ""), v)
+            AruzMeterAnalyzer._LAENGEN = woerter
+        z = getattr(self, "_zeile", "")
+        low = syl.lower()
+        k = next((i for i, c in enumerate(low) if c in "аеиоуэӣӯяюё"), None)
+        if k is None or low[k] not in "иуеэ":
+            return None
+        p = pos + k
+        a = p
+        while a > 0 and (z[a - 1].isalpha() or z[a - 1] == "-"):
+            a -= 1
+        b = p
+        while b < len(z) and (z[b].isalpha() or z[b] == "-"):
+            b += 1
+        wort = unicodedata.normalize("NFC", z[a:b].lower())
+        e = AruzMeterAnalyzer._LAENGEN.get(wort)
+        if not e:
+            return None
+        if p - a == len(wort) - 1 and wort[-1] in "иу":
+            return None     # word-final и/у: iżāfa, conjunction, ту/чу/ду: length decided by the metre
+        n = sum(1 for c in wort[:p - a] if c in "иуеэ")
+        v = e[n] if n < len(e) else "?"
+        return v if v in "LS" else None
 
     def _match_persian(self, syllable_tuples, weights):
         """Symbols L/S/u/X per prosodic position (overlong = L+S) and best Persian metre (>= 0.85)."""
@@ -1778,6 +950,7 @@ class AruzMeterAnalyzer:
         dec = [self.phonology._decompose_syllable(unicodedata.normalize('NFC', syl.strip().lower()))
                for _, syl in syllable_tuples]
         regeln = os.environ.get("TPA_OHNE_VASL") != "1"
+        neu = os.environ.get("TPA_LEXIKON") == "1"   # Lexikon und neue Längenregeln (кӣ/чӣ, Auslaut-а)
         quelle = []  # syllable behind every symbol and whether it ends a word (overlength: 2 symbols)
         for i, ((pos, syl), w) in enumerate(zip(syllable_tuples, weights)):
             if i:
@@ -1785,15 +958,13 @@ class AruzMeterAnalyzer:
                 quelle.extend([(vorher[1].strip(), vorher[0] + len(vorher[1]) != pos)] * (len(sym) - len(quelle)))
             s = dec[i]
             nxt = dec[i + 1] if i + 1 < n else None
-            vok_regeln = os.environ.get("TPA_VOKALREGELN", "")
-            wortende_i = i + 1 >= n or syllable_tuples[i + 1][0] != pos + len(syl)
-            wortanfang_i = i == 0 or syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) != pos
             # ё/я/ю/е tragen ein j im Anlaut: kein vokalischer Anlaut
             vok_folgt = nxt is not None and not getattr(nxt, "onset", "x") and nxt.nucleus not in "ёяюе"
             if regeln and i < n - 1 and s is not None and s.nucleus == "ё" and not s.coda \
                     and w == SyllableType.LIGHT:
                 w = SyllableType.HEAVY      # ё = jō, lang
             wortende = i + 1 < n and syllable_tuples[i + 1][0] != pos + len(syl)
+            lx = self._laenge(pos, syl) if s is not None else None
             if i == n - 1:
                 sym.append("X")
             elif regeln and vok_folgt and s is not None and s.is_diphthong and not s.coda:
@@ -1803,13 +974,28 @@ class AruzMeterAnalyzer:
                     and (wortende or len(s.coda) == 1):
                 # Vasl: Schlusskonsonant bindet an den vokalischen Anlaut des Folgeworts
                 long_nuc = s.is_long_vowel or s.nucleus in long_v
-                sym.append("L" if (long_nuc or len(s.coda) >= 2) else ("S" if not wortende else "u"))
+                if lx:
+                    long_nuc = lx == "L"
+                sym.append("L" if (long_nuc or len(s.coda) >= 2) else ("S" if (not wortende or lx) else "u"))
             elif regeln and vok_folgt and s is not None and not s.coda and w == SyllableType.LIGHT:
                 # Hiat (verlorenes ʿayn/hamza, Izafa nach -ī): Laenge offen
-                sym.append("u")
-            elif w == SyllableType.HEAVY and "i" in vok_regeln and s is not None and not s.coda and s.nucleus == 'ӣ' \
-                    and wortende_i and wortanfang_i:
-                sym.append("u")             # чӣ, кӣ: einsilbiges -ӣ ist oft kurz
+                sym.append("L" if lx == "L" else "u")
+            elif w == SyllableType.LIGHT and lx == "L" and s.nucleus == "э":
+                # э long by the lexicon (Эрон = Ērān)
+                sym.append("L")
+                if s.coda and s.coda != "н":
+                    sym.append("S")
+            elif w == SyllableType.HEAVY and neu and s is not None and not s.coda \
+                    and syl.strip().lower() in ("кӣ", "чӣ") and wortende and (i == 0 or syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) != pos):
+                sym.append("u")     # one-syllable кӣ, чӣ: ki, či, short or long by the metre
+            elif w == SyllableType.LIGHT and neu and s is not None \
+                    and not s.coda and s.nucleus == "а" and wortende \
+                    and i > 0 and syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) == pos:
+                sym.append("u")     # final -a of a word of two or more syllables (ҳама, тоза): short or long
+            elif w == SyllableType.HEAVY and lx == "S" and s.nucleus == "е" and not s.coda:
+                sym.append("u" if wortende else "S")     # е für kurzes i (меҳр, шеър)
+            elif w == SyllableType.HEAVY and lx == "S" and s.nucleus in "иуе" and len(s.coda) == 1:
+                sym.append("L")                           # kurzer Vokal, eine Koda: keine Überlänge
             elif w == SyllableType.HEAVY:
                 sym.append("L")
                 if s is not None and not s.is_diphthong:
@@ -1819,17 +1005,20 @@ class AruzMeterAnalyzer:
                         sym.append("o")
                     elif (long_nuc and s.coda and s.coda != 'н') or len(s.coda) >= 2:
                         sym.append("S")
+                    elif lx == "L" and s.nucleus in ('и', 'у', 'э') and len(s.coda) == 1 and s.coda != 'н':
+                        sym.append("S")             # langes ī/ū vor einer Koda: Überlänge
                     elif regeln and s.nucleus in ('и', 'у') and len(s.coda) == 1 and s.coda != 'н':
                         # i/u kann ungeschriebenes ī/ū sein (pīr, nīz): Ueberlaenge offen
                         sym.append("o")
             elif w == SyllableType.LIGHT:
-                # open i/u: short or long; word-final open а (тоза, ҳама) may be lengthened
-                # Rules from the Shahnameh check (scripts/pruefung/shahname_pruefen.py), off by default:
-                # TPA_VOKALREGELN=a / e / i. On 05.12.2026 they fixed syllables in the Shahnameh but
-                # made free/bound worse (test 144/155 instead of 147) and P3R passages 85.0 % vs 88.2 %.
-                frei = s is not None and not s.coda and (s.nucleus in ('и', 'у') or (
-                    "a" in vok_regeln and wortende_i and s.nucleus == 'а'))
-                sym.append("u" if frei else "S")
+                # open i/u: short or long
+                frei = s is not None and not s.coda and s.nucleus in ('и', 'у')
+                if frei and lx == "L":
+                    sym.append("L")
+                elif frei and lx == "S" and not wortende:
+                    sym.append("S")
+                else:
+                    sym.append("u" if frei else "S")
             else:
                 sym.append("X")
         if syllable_tuples:
@@ -1839,29 +1028,11 @@ class AruzMeterAnalyzer:
         self._letzte_symbole = list(sym)
 
         from wazan.persian_meters import alle_metren
-        # with TPA_GESAMTWAHL=1 lines also give graded evidence below 85 % (poem-level choice)
-        self._letzte_kandidaten = alle_metren(sym, 0.6 if os.environ.get("TPA_GESAMTWAHL") == "1" else 0.85)
+        self._letzte_kandidaten = alle_metren(sym, 0.85)
         if name and acc >= 0.85:
             return name, acc, "".join(sym)
         return None
 
-    def _expand_overlong(self, syllable_tuples, weights):
-        """Insert a light syllable after each overlong one (not line-final; -ān/-īn/-ūn excepted)."""
-        long_v = self.phonology.long_vowels
-        out = []
-        n = len(syllable_tuples)
-        for i, ((_, syl), w) in enumerate(zip(syllable_tuples, weights)):
-            out.append(w)
-            if i == n - 1 or w != SyllableType.HEAVY:
-                continue
-            s = self.phonology._decompose_syllable(unicodedata.normalize('NFC', syl.strip().lower()))
-            if s is None or s.is_diphthong:
-                continue
-            coda = s.coda
-            long_nuc = s.is_long_vowel or s.nucleus in long_v
-            if (long_nuc and coda and coda != 'н') or len(coda) >= 2:
-                out.append(SyllableType.LIGHT)
-        return out
 
     def _clean_line(self, line: str) -> str:
         """Clean and normalize a line for analysis"""
@@ -1932,267 +1103,10 @@ class AruzMeterAnalyzer:
             else:
                 output_weight = SyllableWeight.UNKNOWN
             
-            # Get phonetic transcription
-            phonetic_analysis = self.phonetics.analyze_phonetics(syl_text)
-            
-            scansion.append(ProsodicSyllable(
-                text=syl_text,
-                weight=output_weight,
-                phonetic=phonetic_analysis.phonetic_transcription,
-                position=i,
-                confidence=phonetic_analysis.confidence,
-                stress_level=phonetic_analysis.stress_pattern[0] if phonetic_analysis.stress_pattern else 0
-            ))
+            scansion.append(ProsodicSyllable(text=syl_text, weight=output_weight, position=i))
         
         return scansion
 
-    def _match_meter(self, weights: List[SyllableType]) -> Optional[MatchedMeterResult]:
-        """
-        Match the syllable weight pattern against all known meters.
-        Uses dynamic programming for flexible matching with zihāfāt.
-        """
-        best_match = None
-        best_score = 0.0
-        
-        # Get meters sorted by frequency (try most common first)
-        meters = self.meter_registry.get_meters_sorted_by_frequency()
-        
-        for meter in meters:
-            result = self._match_against_meter(weights, meter)
-            if result and result.accuracy_score > best_score:
-                best_score = result.accuracy_score
-                best_match = result
-                
-                # Early exit if perfect match
-                if best_score >= 0.98:
-                    break
-        
-        return best_match
-
-    def _match_against_meter(
-        self,
-        weights: List[SyllableType],
-        meter: MeterDefinition
-    ) -> Optional[MatchedMeterResult]:
-        """Match syllable weights against a specific meter definition
-        
-        Includes tolerance for:
-        - Catalexis: missing syllable at line end (common in Persian/Tajik poetry)
-        - Hypercatalexis: extra syllable at line end
-        - Anceps: flexible syllable weight at certain positions
-        """
-        
-        expected_len = len(meter.full_pattern)
-        actual_len = len(weights)
-        
-        # Allow flexibility for catalexis/hypercatalexis (±2 syllables)
-        if abs(expected_len - actual_len) > 2:
-            return None
-        
-        # Try direct matching first
-        match_count = 0
-        mismatches = []
-        variations_used = []
-        
-        min_len = min(expected_len, actual_len)
-        
-        for i in range(min_len):
-            expected = meter.full_pattern[i]
-            actual = weights[i]
-            
-            if expected == actual:
-                match_count += 1
-            elif expected == SyllableType.ANCEPS or actual == SyllableType.ANCEPS:
-                match_count += 1  # Anceps is flexible
-            else:
-                mismatches.append((i, expected, actual))
-        
-        # === Handle catalexis (missing final syllable) ===
-        # If actual is 1 shorter and core pattern matches well, accept it
-        if actual_len == expected_len - 1 and match_count >= min_len * 0.85:
-            variations_used.append("catalexis")
-            # Credit the missing syllable as a partial match
-            match_count += 0.5
-        
-        # === Handle hypercatalexis (extra final syllable) ===
-        # If actual is 1 longer and core pattern matches well, accept it
-        elif actual_len == expected_len + 1 and match_count >= min_len * 0.85:
-            variations_used.append("hypercatalexis")
-            # The extra syllable shouldn't heavily penalize the match
-            match_count += 0.5
-        
-        # === Handle brachycatalexis (missing 2 final syllables) ===
-        elif actual_len == expected_len - 2 and match_count >= min_len * 0.9:
-            variations_used.append("brachycatalexis")
-            match_count += 0.3
-        
-        # Calculate base accuracy
-        # Use expected_len as denominator to not over-penalize short lines
-        if expected_len > 0:
-            accuracy = match_count / expected_len
-        else:
-            accuracy = 0.0
-        
-        # Gentle penalty for length mismatch (reduced from 0.03)
-        if actual_len != expected_len and not variations_used:
-            length_penalty = abs(actual_len - expected_len) * 0.02
-            accuracy = max(0, accuracy - length_penalty)
-        
-        # Try to explain mismatches via zihāfāt
-        if mismatches and accuracy >= 0.5:
-            explained = self._explain_mismatches_via_zihafat(mismatches, meter, weights)
-            if explained:
-                variations_used = explained
-                # Reduce penalty for explained variations
-                accuracy += len(explained) * 0.02
-                accuracy = min(accuracy, 1.0)
-        
-        # Determine confidence level
-        if accuracy >= self.config.high_confidence_threshold:
-            confidence = MeterConfidence.HIGH
-        elif accuracy >= self.config.medium_confidence_threshold:
-            confidence = MeterConfidence.MEDIUM
-        elif accuracy >= self.config.low_confidence_threshold:
-            confidence = MeterConfidence.LOW
-        else:
-            return None  # Too low to report
-        
-        # Build matched feet
-        matched_feet = self._build_matched_feet(weights, meter)
-        
-        return MatchedMeterResult(
-            meter=meter,
-            confidence=confidence,
-            accuracy_score=accuracy,
-            variations_used=variations_used,
-            matched_feet=matched_feet,
-            alignment=[(i, i) for i in range(min_len)]
-        )
-
-    def _explain_mismatches_via_zihafat(
-        self,
-        mismatches: List[Tuple[int, SyllableType, SyllableType]],
-        meter: MeterDefinition,
-        weights: List[SyllableType]
-    ) -> List[str]:
-        """Try to explain mismatches using known zihāfāt"""
-        explained = []
-        
-        # Group mismatches by foot position
-        foot_positions = self._get_foot_positions(meter)
-        
-        for pos, expected, actual in mismatches:
-            # Find which foot this position belongs to
-            for foot_idx, (foot_type, start, end) in enumerate(foot_positions):
-                if start <= pos < end:
-                    # Check if any zihāf can explain this
-                    zihaf_type = self.zihafat.find_matching_zihaf(
-                        foot_type,
-                        weights[start:end]
-                    )
-                    if zihaf_type:
-                        zihaf = self.zihafat.get_zihaf(zihaf_type)
-                        if zihaf and zihaf.name not in explained:
-                            explained.append(zihaf.name)
-                    break
-        
-        return explained
-
-    def _get_foot_positions(
-        self,
-        meter: MeterDefinition
-    ) -> List[Tuple[FootType, int, int]]:
-        """Get the start/end positions of each foot in a meter"""
-        positions = []
-        current_pos = 0
-        
-        for foot_type in meter.base_feet:
-            variant = self.foot_builder.get_standard_variant(foot_type)
-            if variant:
-                foot_len = len(variant.pattern)
-                positions.append((foot_type, current_pos, current_pos + foot_len))
-                current_pos += foot_len
-        
-        return positions
-
-    def _build_matched_feet(
-        self,
-        weights: List[SyllableType],
-        meter: MeterDefinition
-    ) -> List[FootVariant]:
-        """Build the sequence of foot variants that match the weights"""
-        matched = []
-        current_pos = 0
-        
-        for foot_type in meter.base_feet:
-            variants = self.foot_builder.get_variants(foot_type)
-            variant = self.foot_builder.get_standard_variant(foot_type)
-            
-            if variant:
-                foot_len = len(variant.pattern)
-                actual_pattern = weights[current_pos:current_pos + foot_len]
-                
-                # Try to find best matching variant
-                best_variant = None
-                for v in variants:
-                    if self.foot_builder._patterns_match(v.pattern, actual_pattern):
-                        best_variant = v
-                        break
-                
-                matched.append(best_variant or variant)
-                current_pos += foot_len
-        
-        return matched
-
-    def _find_caesura_positions(
-        self,
-        weights: List[SyllableType],
-        match_result: MatchedMeterResult
-    ) -> List[int]:
-        """Find caesura (pause) positions based on foot boundaries"""
-        positions = []
-        current_pos = 0
-        
-        for i, foot in enumerate(match_result.matched_feet[:-1]):  # Exclude last foot
-            current_pos += len(foot.pattern)
-            positions.append(current_pos)
-        
-        return positions
-
-    def _find_alternative_meters(
-        self,
-        weights: List[SyllableType],
-        primary_meter: MeterDefinition
-    ) -> List[Tuple[str, float]]:
-        """Find alternative meter possibilities"""
-        alternatives = []
-        
-        for meter in self.meter_registry.get_all_meters():
-            if meter.transliteration == primary_meter.transliteration:
-                continue
-            
-            result = self._match_against_meter(weights, meter)
-            if result and result.accuracy_score >= 0.5:
-                alternatives.append((meter.transliteration, result.accuracy_score))
-        
-        # Sort by score descending
-        alternatives.sort(key=lambda x: -x[1])
-        return alternatives[:3]  # Top 3 alternatives
-
-    def _find_possible_meters(
-        self,
-        weights: List[SyllableType]
-    ) -> List[Tuple[str, float]]:
-        """Find possible meters when no confident match is found"""
-        possibilities = []
-        
-        for meter in self.meter_registry.get_all_meters():
-            result = self._match_against_meter(weights, meter)
-            if result:
-                possibilities.append((meter.transliteration, result.accuracy_score))
-        
-        possibilities.sort(key=lambda x: -x[1])
-        return possibilities[:5]  # Top 5 possibilities
 
     def _weights_to_string(self, weights: List[SyllableType]) -> str:
         """Convert weights to symbolic string"""
@@ -2273,23 +1187,8 @@ class RhymeRadifAnalyzer:
         # Last word is typically the qafiya (rhyme word)
         last_word = words[-1]
         
-        # Get phonetic representation
-        try:
-            phonetic_result = self.phonetics.to_phonetic(last_word)
-            
-            # Try different access patterns
-            if hasattr(phonetic_result, 'phonetic_transcription'):
-                phonetic = phonetic_result.phonetic_transcription
-            elif hasattr(phonetic_result, 'transcription'):
-                phonetic = phonetic_result.transcription
-            elif isinstance(phonetic_result, str):
-                phonetic = phonetic_result
-            else:
-                phonetic = str(phonetic_result)
-                
-        except Exception as e:
-            self.logger.warning("Phonetic analysis failed for %s: %s", _einzeilig(last_word), e)
-            phonetic = last_word.lower()
+        # rough phonetic form of the rhyme word (Cyrillic -> IPA letters), its last 4 signs compare rhymes
+        phonetic = self.phonetics._to_ipa(unicodedata.normalize('NFC', last_word.lower()))
         
         # Extract rawi (the key consonant of the rhyme - usually last consonant before final vowel)
         vowels = set('аеёиоуыэюяaeiouāīūēōө')
@@ -2326,105 +1225,6 @@ class RhymeRadifAnalyzer:
         )
             
 
-    def analyze_radif(self, lines: List[str]) -> RadifAnalysis:
-        """
-        Detect and analyze the radīf in a poem.
-        """
-        if not lines or len(lines) < 2:
-            return RadifAnalysis(
-                radif_present=False,
-                radif_text="",
-                radif_words=[],
-                radif_frequency=0.0,
-                qafiya_pattern="",
-                lines_with_radif=[],
-                lines_without_radif=list(range(len(lines)))
-            )
-        
-        # Extract line endings for comparison
-        line_endings = [self._get_line_ending(line) for line in lines]
-        
-        # Try to find common ending (radīf)
-        radif_text, radif_words = self._find_common_radif(line_endings)
-        
-        if not radif_text:
-            # No radīf found, analyze only qāfiya
-            qafiya_pattern = self._analyze_qafiya_only(line_endings)
-            return RadifAnalysis(
-                radif_present=False,
-                radif_text="",
-                radif_words=[],
-                radif_frequency=0.0,
-                qafiya_pattern=qafiya_pattern,
-                lines_with_radif=[],
-                lines_without_radif=list(range(len(lines)))
-            )
-        
-        # Count lines with this radīf
-        lines_with_radif = []
-        lines_without_radif = []
-        
-        for i, ending in enumerate(line_endings):
-            if ending.endswith(radif_text) or radif_text in ending:
-                lines_with_radif.append(i)
-            else:
-                lines_without_radif.append(i)
-        
-        radif_frequency = len(lines_with_radif) / len(lines) if lines else 0.0
-        
-        # Analyze qāfiya (what comes before radīf)
-        qafiya_pattern = self._analyze_qafiya_with_radif(line_endings, radif_text)
-        
-        return RadifAnalysis(
-            radif_present=True,
-            radif_text=radif_text,
-            radif_words=radif_words,
-            radif_frequency=radif_frequency,
-            qafiya_pattern=qafiya_pattern,
-            lines_with_radif=lines_with_radif,
-            lines_without_radif=lines_without_radif
-        )
-
-    def analyze_rhyme_scheme(self, lines: List[str]) -> Tuple[str, List[RhymeAnalysis]]:
-        """
-        Analyze the rhyme scheme of a poem.
-        """
-        if not lines:
-            return ("", [])
-        
-        analyses = []
-        rhyme_classes = {}  # Maps rhyme sound to letter
-        current_letter_index = 0
-        scheme_parts = []
-        
-        for i, line in enumerate(lines):
-            ending = self._get_line_ending(line)
-            rhyme_sound = self._extract_rhyme_sound(ending)
-            
-            # Find or assign rhyme class
-            if rhyme_sound not in rhyme_classes:
-                rhyme_classes[rhyme_sound] = chr(ord('A') + current_letter_index)
-                current_letter_index = min(current_letter_index + 1, 25)  # Max 26 classes
-            
-            rhyme_letter = rhyme_classes[rhyme_sound]
-            scheme_parts.append(rhyme_letter)
-            
-            # Create detailed analysis
-            analysis = RhymeAnalysis(
-                qafiya=self._extract_qafiya(ending),
-                radif=self._extract_radif_from_ending(ending),
-                rawi=self._extract_rawi(ending),
-                phonetic_rhyme=self.phonetics._to_ipa(rhyme_sound, is_cyrillic=True),
-                rhyme_type=self._classify_rhyme_type(rhyme_sound),
-                rhyme_position="end",
-                confidence=0.85
-            )
-            analyses.append(analysis)
-        
-        # Format scheme (group by pairs for couplets)
-        formatted_scheme = self._format_rhyme_scheme(scheme_parts)
-        
-        return (formatted_scheme, analyses)
 
     def _get_line_ending(self, line: str, num_words: int = 3) -> str:
         """Get the last N words of a line"""
@@ -2861,12 +1661,6 @@ class ModernVerseAnalyzer:
                     stdev = statistics.stdev(char_counts) if len(char_counts) > 1 else 0
                     metrics.line_length_variation = stdev / mean_val
 
-        # Caesura distribution
-        metrics.caesura_distribution = self._analyze_caesura_distribution(lines)
-
-        # Lexical repetition
-        metrics.lexical_repetition_score = self._calculate_lexical_repetition(lines)
-
         return metrics
 
     def _count_enjambements(self, lines: List[str]) -> int:
@@ -2907,36 +1701,6 @@ class ModernVerseAnalyzer:
             stdev = 0.0
 
         return stdev / mean_val if mean_val != 0 else 0.0
-
-    def _analyze_caesura_distribution(self, lines: List[str]) -> List[int]:
-        """Analyze caesura distribution"""
-        caesura_positions = []
-
-        for i, line in enumerate(lines):
-            if ',' in line or '—' in line or '–' in line or ';' in line:
-                caesura_positions.append(i)
-
-        return caesura_positions
-
-    def _calculate_lexical_repetition(self, lines: List[str]) -> float:
-        """Calculate lexical repetition"""
-        all_words = []
-        for line in lines:
-            words = re.findall(r'[\wӣӯ]+', line.lower())
-            all_words.extend(words)
-
-        if not all_words:
-            return 0
-
-        word_counts = {}
-        for word in all_words:
-            word_counts[word] = word_counts.get(word, 0) + 1
-
-        # Percentage of words that appear more than once
-        repeated_words = sum(1 for count in word_counts.values() if count > 1)
-        total_unique_words = len(word_counts)
-
-        return repeated_words / total_unique_words if total_unique_words > 0 else 0
 
 
 # =============================================================================
@@ -3139,6 +1903,7 @@ class StructuralAnalyzer:
             logger.info(f"Radīf detected: '{radif_text}' - using cleaned lines for meter analysis")
 
         line_analyses = []
+        symbolzeilen = []
         syllable_counts = []
         syllable_patterns = []
         rhyme_analyses = []
@@ -3155,6 +1920,7 @@ class StructuralAnalyzer:
             
             # Analyze meter with cleaned line
             aruz_analysis_for_line = self.aruz_analyzer.analyze_meter(meter_line)
+            symbolzeilen.append(list(self.aruz_analyzer._letzte_symbole))
             
             # Extract syllables and count from the AruzAnalysis result
             syllables = aruz_analysis_for_line.line_scansion
@@ -3197,7 +1963,6 @@ class StructuralAnalyzer:
         
         avg_syllables = sum(syllable_counts) / len(syllable_counts) if syllable_counts else 0
         syllable_std_dev = statistics.stdev(syllable_counts) if len(syllable_counts) > 1 else 0
-        prosodic_consistency = self._calculate_prosodic_consistency(line_analyses)
 
         meters = [la['aruz'] for la in line_analyses]
         if os.environ.get("TPA_OHNE_ZEILENVERBUND") != "1":
@@ -3226,6 +1991,8 @@ class StructuralAnalyzer:
             else:
                 self._meter_anteil = 1.0
 
+        from wazan.persian_meters import fussbasis
+        foot_base, foot_share = fussbasis(symbolzeilen)
         return StructuralAnalysis(
             lines=actual_line_count,  # CORRECTED LINE COUNT
             syllables_per_line=syllable_counts,
@@ -3237,8 +2004,9 @@ class StructuralAnalyzer:
             stanza_structure=stanza_structure,
             avg_syllables=round(avg_syllables, 2),
             syllable_std_dev=syllable_std_dev,
-            prosodic_consistency=prosodic_consistency,
-            meter_confidence=overall_aruz.confidence
+            meter_confidence=overall_aruz.confidence,
+            foot_base=foot_base,
+            foot_share=foot_share
         )
 
 
@@ -3299,24 +2067,6 @@ class StructuralAnalyzer:
         radif_bonus = 0.2 if rhyme1.radif == rhyme2.radif and rhyme1.radif else 0.0
         return min(1.0, (matches / max_len) + radif_bonus)
 
-    def _calculate_prosodic_consistency(self, line_analyses: List[Dict]) -> float:
-        """Calculate prosodic consistency"""
-        if not line_analyses:
-            return 0.0
-
-        meters = [la['aruz'].identified_meter for la in line_analyses]
-        unique_meters = set(meters)
-        meter_consistency = 1.0 / len(unique_meters) if unique_meters else 0.0
-
-        syllable_counts = [len(la['syllables']) for la in line_analyses]
-        if syllable_counts:
-            avg = sum(syllable_counts) / len(syllable_counts)
-            variance = sum((c - avg) ** 2 for c in syllable_counts) / len(syllable_counts)
-            syllable_consistency = 1.0 / (1.0 + variance / max(avg, 1))
-        else:
-            syllable_consistency = 0.0
-
-        return (meter_consistency + syllable_consistency) / 2
 
     def _determine_overall_meter(self, meters: List[AruzAnalysis]) -> AruzAnalysis:
         """Determine overall meter"""
@@ -3342,7 +2092,6 @@ class StructuralAnalyzer:
             if os.environ.get("TPA_OHNE_GRUNDMASS") != "1":
                 from wazan.persian_meters import grundmass
                 zaehl, gewicht = Counter(), Counter()
-                alte_wahl = os.environ.get("TPA_GESAMTWAHL") != "1"  # tested 05.12.2026, not better: off
                 for m in meters:
                     namen = {m.identified_meter: m.pattern_accuracy} if m.identified_meter != "unknown" \
                         and m.pattern_accuracy >= 0.85 else {}
@@ -3356,28 +2105,9 @@ class StructuralAnalyzer:
                         beste[b] = max(beste.get(b, 0.0), acc)
                     for b, acc in beste.items():
                         zaehl[b] += 1
-                        if alte_wahl:
-                            gewicht[b] += acc - 0.8      # sichere Zeilen zaehlen mehr als knappe
-                    if not alte_wahl:
-                        # Versuch (TPA_GESAMTWAHL=1) nach Tiryaki 2026, am 05.12.2026 geprueft: Entwicklung
-                        # 876/923 statt 877/923, Test 147/155 unveraendert -> nicht uebernommen.
-                        # Wahl des Masses fuer das ganze Gedicht: jede Zeile traegt
-                        # ihre Passung zu jedem Grundmass bei, auch unter 85 %; gezaehlt (Anteil) werden
-                        # weiter nur Zeilen ab 85 %.
-                        teil = {}
-                        for a in (m.alternative_meters or []):
-                            if isinstance(a, (list, tuple)) and len(a) == 2 and isinstance(a[1], float):
-                                b = grundmass(a[0])
-                                teil[b] = max(teil.get(b, 0.0), a[1])
-                        if m.identified_meter != "unknown":
-                            b = grundmass(m.identified_meter)
-                            teil[b] = max(teil.get(b, 0.0), m.pattern_accuracy)
-                        for b, acc in teil.items():
-                            gewicht[b] += acc - 0.6
+                        gewicht[b] += acc - 0.8      # sichere Zeilen zaehlen mehr als knappe
                 schwelle = max(2, 0.4 * len(meters))
-                moeglich = [b for b, _ in gewicht.most_common() if zaehl[b] >= schwelle]
-                if alte_wahl:
-                    moeglich = [b for b, _ in gewicht.most_common(1) if zaehl[b] >= schwelle]
+                moeglich = [b for b, _ in gewicht.most_common(1) if zaehl[b] >= schwelle]
                 if moeglich:
                     basis = moeglich[0]
                     # das Rubai-Schema ist dehnbar; passt das feste Dubaiti-Mass (hazaj musaddas)
@@ -3459,6 +2189,9 @@ class ContentAnalyzer:
         """Load lexicon from configured file path"""
         try:
             lexicon_path = Path(self.config.lexicon_path)
+            if not lexicon_path.is_absolute() and not lexicon_path.exists():
+                from wazan import WURZEL
+                lexicon_path = WURZEL / lexicon_path      # started from another folder
             if lexicon_path.exists():
                 with open(lexicon_path, 'r', encoding='utf-8') as f:
                     data = json.load(f)
@@ -3603,39 +2336,6 @@ class ContentAnalyzer:
         
         return arabic_count / len(words) if words else 0.0
 
-    def build_vocabulary_from_corpus(self, corpus_path: str) -> Dict[str, int]:
-        """Build vocabulary dictionary from corpus file"""
-        vocabulary = Counter()
-        
-        try:
-            corpus_file = Path(corpus_path)
-            if not corpus_file.exists():
-                logger.error(f"Corpus file not found: {corpus_path}")
-                return {}
-            
-            logger.info(f"Building vocabulary from {corpus_path}...")
-            
-            with open(corpus_file, 'r', encoding='utf-8') as f:
-                for line in f:
-                    words = re.findall(r'[\wӣӯ]+', line.lower())
-                    vocabulary.update(words)
-            
-            logger.info(f"Built vocabulary with {len(vocabulary)} unique words")
-            return dict(vocabulary)
-            
-        except Exception as e:
-            logger.error(f"Error building vocabulary: {e}")
-            return {}
-
-    def save_vocabulary(self, vocabulary: Dict[str, int], output_path: str):
-        """Save vocabulary to JSON file"""
-        try:
-            with open(output_path, 'w', encoding='utf-8') as f:
-                json.dump(vocabulary, f, ensure_ascii=False, indent=2)
-            logger.info(f"Vocabulary saved to {output_path}")
-        except Exception as e:
-            logger.error(f"Error saving vocabulary: {e}")
-
 
 # =============================================================================
 # LITERARY ASSESSOR
@@ -3732,10 +2432,6 @@ class EnhancedTajikPoemAnalyzer:
 
         return analysis
 
-    @staticmethod
-    def _ist_nimai(text: str) -> bool:
-        """>= 20 % of the (re-joined) lines deviate by more than 30 % from the median length."""
-        return EnhancedTajikPoemAnalyzer._laengen_abweichung(text) >= 0.2
 
     @staticmethod
     def _kurzzeilen(text: str) -> float:
@@ -3791,24 +2487,8 @@ class EnhancedTajikPoemAnalyzer:
             unique_rhymes = len(set(rhyme_pattern))
             rhyme_pattern = f"free_rhyme_{unique_rhymes}unique"
         
-        # Adjust meter for free verse and special forms
-        identified_meter = structural.aruz_analysis.identified_meter
         meter_confidence = structural.meter_confidence
-        
-        if is_free_verse and identified_meter == "ṭawīl":
-            # ṭawīl is often false-positive for free verse
-            identified_meter = "free_verse"
-            meter_confidence = MeterConfidence.LOW
-        elif is_free_verse:
-            identified_meter = "free_verse"
-        
-        # Extract modern features
-        modern_features = {
-            "enjambement_density": modern_metrics.enjambement_ratio,
-            "line_variation": modern_metrics.line_length_variation,
-            "lexical_repetition": modern_metrics.lexical_repetition_score
-        }
-        
+
         return EnhancedStructuralAnalysis(
             lines=structural.lines,
             syllables_per_line=structural.syllables_per_line,
@@ -3820,111 +2500,21 @@ class EnhancedTajikPoemAnalyzer:
             stanza_structure=structural.stanza_structure,
             avg_syllables=structural.avg_syllables,
             syllable_std_dev=structural.syllable_std_dev,
-            prosodic_consistency=structural.prosodic_consistency,
             meter_confidence=meter_confidence,
+            foot_base=structural.foot_base,
+            foot_share=structural.foot_share,
             modern_metrics=modern_metrics,
-            is_free_verse=is_free_verse,
-            modern_features=modern_features
+            is_free_verse=is_free_verse
         )
 
     def _enhance_quality_metrics(self, analysis: ComprehensiveAnalysis,
                                modern_metrics: ModernVerseMetrics) -> Dict[str, Any]:
-        """Enhanced quality validation"""
-        warnings = []
-        recommendations = []
+        """Enjambement and line variation, kept for free verse only (features enjambment_score,
+        line_variation_score)."""
+        if not analysis.structural.is_free_verse:
+            return {}
+        return {"free_verse_analysis": {
+            "enjambement_score": modern_metrics.enjambement_ratio,
+            "line_variation_score": modern_metrics.line_length_variation,
+        }}
 
-        if analysis.structural.meter_confidence == MeterConfidence.NONE:
-            warnings.append("No reliable meter detected")
-            recommendations.append("Manual prosodic verification recommended")
-
-        if analysis.structural.prosodic_consistency < 0.5:
-            warnings.append("Low prosodic consistency")
-            recommendations.append("Check for textual corruption or free verse intention")
-
-        if analysis.structural.lines < 2:
-            warnings.append("Very short poem")
-            recommendations.append("Statistical analysis not reliable for single lines")
-
-        # Free verse specific assessments
-        free_verse_analysis = {}
-        if analysis.structural.is_free_verse:
-            # Remove conflicting warnings
-            if "Low prosodic consistency" in warnings:
-                warnings.remove("Low prosodic consistency")
-                warnings.append("Free verse detected - prosodic analysis limited")
-            
-            free_verse_analysis = {
-                "enjambement_score": modern_metrics.enjambement_ratio,
-                "line_variation_score": modern_metrics.line_length_variation,
-            }
-
-        result = {
-            'warnings': warnings,
-            'recommendations': recommendations,
-            'timestamp': datetime.now().isoformat()
-        }
-        
-        if analysis.structural.is_free_verse:
-            result['free_verse_analysis'] = free_verse_analysis
-            
-        return result
-
-    def analyze_text(self, text: str) -> List[Dict[str, Any]]:
-        """Analyze text containing multiple poems"""
-        poems = self._split_poems(text)
-        logger.info(f"Found {len(poems)} poems to analyze")
-
-        results = []
-        for poem in poems:
-            try:
-                analysis = self.analyze_poem(poem.content)
-
-                results.append({
-                    "poem_id": poem.poem_id,
-                    "title": poem.title,
-                    "content": poem.content,
-                    "analysis": analysis,
-                    "validation": analysis.quality_metrics
-                })
-            except Exception as e:
-                logger.error(f"Error analyzing poem {poem.poem_id}: {e}")
-                continue
-
-        return results
-
-    def _split_poems(self, text: str) -> List[PoemData]:
-        """Split text into individual poems"""
-        text = unicodedata.normalize('NFC', text)
-
-        separators = [
-            r'\*{5,}', r'-{5,}', r'={5,}', r'_{5,}',
-            r'#+\s*\d+\s*#+', r'\n\s*\n\s*\n+'
-        ]
-
-        pattern = '|'.join(separators)
-        blocks = re.split(pattern, text)
-
-        poems = []
-        for i, block in enumerate(blocks, 1):
-            block = block.strip()
-            if len(block) < self.config.min_poem_length:
-                continue
-
-            lines = block.split('\n')
-            if lines:
-                first_line = lines[0].strip()
-                if (self.config.min_title_length <= len(first_line) <= self.config.max_title_length
-                        and not first_line.endswith(('.', '!', '?'))):
-                    title = first_line
-                    content = '\n'.join(lines[1:]).strip()
-                else:
-                    title = f"Poem {i}"
-                    content = block
-
-                poems.append(PoemData(
-                    title=title,
-                    content=content,
-                    poem_id=f"poem_{i:03d}"
-                ))
-
-        return poems
