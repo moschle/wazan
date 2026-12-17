@@ -189,3 +189,15 @@ def test_fussbasis():
     fuss, anteil = fussbasis(["LSLLLSLL", "LSLLLSL", "SLLLSLLL", "LSLLLSLLLSL"])
     assert fuss == "fāʿilātun" and anteil == 0.75
     assert fussbasis([]) == (None, 0.0)
+
+
+def test_kehrreimstrophe():
+    """A short refrain line that closes each strophe of equal long lines is bound; the same line at
+    the opening, or a poem not ending with it, is left to the other rules (test text made up)."""
+    lang = ["Ман ба сӯи дарёи дур мерафтам ҳар саҳар,", "Бодҳо аз кӯҳсори сабз меоварданд хабар,",
+            "Дар канори ҷӯй гулҳо мешукуфтанд бехатар,"]
+    kehr = "Баҳор омад."
+    text = "\n".join(lang + [kehr] + lang + [kehr] + lang + [kehr])
+    assert E()._kehrreim_strophen(text)
+    assert not E()._kehrreim_strophen("\n".join([kehr] + lang + [kehr] + lang + [kehr] + lang))
+    assert not E()._kehrreim_strophen("\n".join(lang[:2] + [kehr] + ["Дар"] + lang + [kehr] + ["Ҷӯй", "Об"]))

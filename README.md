@@ -76,6 +76,7 @@ The interface is available in English, German and Tajik.
 - *Without a metre*: free if at least 10 % of the lines deviate in this way; otherwise the poem counts as bound verse whose metre was not found. Lines are measured after joining lowercase continuation lines; if a short poem would shrink to one line that way, its printed lines are measured.
 - *With a metre, changing number of feet* (Nimāʾī): free if, in a poem of at least 8 verses, at least 70 % of the verses are repetitions of one foot (fāʿilātun, mafāʿīlun, mustafʿilun, mufāʿilun, faʿūlun, fāʿilun, mutafāʿilun; the last foot may be shortened) and at least 20 % of these differ by one foot or more from the most common count, in at least three different counts. Not for poems in which one rhyme ends at least 40 % of the verses (ghazal, qasida).
 - *Exception, a pattern of short lines* (mustazād, stanza with a short tail or refrain line): bound if at least 4 short lines (below 65 % of the upper-quartile length, on average at least 4 vowels) recur at a fixed interval of 2 to 6 lines (at least 75 % of the intervals), short and other lines are each of nearly equal length (standard deviation at most 1.2 and 1.7 vowels) and the other lines have the length of a full verse (on average at least 10 vowels).
+- *Exception, refrain strophe*: bound if a metre was found and one short line (below 65 % of the upper-quartile length) recurs word for word at least three times, makes up at most a third of the lines, closes the poem and does not open it, and the other lines are regular (deviation below 20 %, short lines below 15 %). Refrain strophes in a fixed metre count as bound verse (convention decided 17 Dec 2026). Switch off with `TPA_OHNE_KEHRREIM=1`.
 - Line length is the number of vowel letters. A poem of 2 to 4 lines has too few lines for a median and counts as deviating: without a metre it is free verse, with a metre it stays bound. A single line without a metre counts as not found.
 
 **Foot basis.** Descriptive only, it changes no status: for every line the foot repeated through it (fāʿilātun, mafāʿīlun, mustafʿilun, mufāʿilun, faʿūlun, fāʿilun, mutafāʿilun) is sought without a fixed number of feet, and the poem records the most frequent foot and the share of lines that carry it (`foot_base`, `foot_share`). This is the measure of Nimāʾī verse, which keeps the foot but frees its number. In the hand counts, poems read as free have a median share of 0.29, bound poems 0.75; randomly broken prose reaches 0.5 in 8 % of cases.
@@ -104,6 +105,16 @@ Agreement of the computed classification (free vs. bound) with readings. Only th
 | of these: development share | 92 | 97.8 % | 100 % | 96.4 % |
 | of these: held-out share (hash e/f) | 15 | 100 % | 100 % | 100 % |
 
+With the rules as of 17 Dec 2026 (Nimāʾī foot count, short-line pattern, rubāʿī only above 10 syllables, refrain strophe), measured with `scripts/pruefung/methode_pruefen.py --mit-maschine`:
+
+| Set | Development share | Held-out share |
+|---|---:|---:|
+| Readings by hand (Dilorom Soliboeva) | 92 / 92 | 15 / 15 |
+| Machine readings, as first made | 798 / 831 | 135 / 141 |
+| Machine readings, after 9 changes (see below) | 807 / 831 | 137 / 141 |
+
+Nine machine readings were changed on 17 Dec 2026, after checking the text, by decision of the project owner: five were judged wrong (P0131, P0184, P0319 → bound; P0144, P0872 → free; P0184 and P0319 are in the held-out share), four refrain strophes were set to bound by convention (P0349, P0353, P1792, P1836). All nine changes go in the direction of the computed result, so they raise the agreement without the method having improved; the first row of machine readings is the fairer measure. The earlier labels are kept in `data/validierung/review.jsonl` (field `label_vorher`). The rules of 17 Dec 2026 were designed on the development share; the held-out share was measured once afterwards, but it had been looked at before when single disagreements were examined, so it is no longer untouched.
+
 External checks of the metre recognition, on collections whose metre is known:
 
 | Collection | Result |
@@ -111,7 +122,7 @@ External checks of the metre recognition, on collections whose metre is known:
 | Tajik Shahnameh (mutaqārib throughout), 2,500 consecutive hemistichs | 85.6 % of hemistichs and all 125 sections of 20 hemistichs recognised as mutaqārib |
 | P3R, 500 passages of classical Persian poetry, transliterated into Tajik Cyrillic with ParsTranslit (Merchant & Tang 2026) | right basic measure for 68.3 % of hemistichs and 88.0 % of passages (a tie counts as wrong); transliteration errors included |
 
-Limits: the hand count covers one poet (Dilorom Soliboeva); for Farzona all readings come from a language model. The machine readings, 972 statuses in all, do not overlap with the hand count, so their reliability is not established. The scansion of single lines, syllable by syllable, has not been validated; the Shahnameh check measures the metre found per hemistich, not the syllables. It can be measured once specialists have scanned lines by hand in the app (`scripts/pruefung/skansion_pruefen.py`). е still counts long when open, also where it stands for short i; closed by one consonant (меҳр, деҳ) its overlength is optional (the optional vowel-length lexicon, `TPA_LEXIKON=1`, reads the length from the Persian spelling instead). The figures above are computed from the classifications stored in `features_public.json` (made with version 2.1.0, commit 3fccae9); the rules in use have not changed since. The boundary between free verse on a metrical basis and bound verse set in broken lines remains a matter of reading; the hand counts remain authoritative.
+Limits: the hand count covers one poet (Dilorom Soliboeva); for Farzona all readings come from a language model. The machine readings, 972 statuses in all, do not overlap with the hand count, so their reliability is not established. The scansion of single lines, syllable by syllable, has not been validated; the Shahnameh check measures the metre found per hemistich, not the syllables. It can be measured once specialists have scanned lines by hand in the app (`scripts/pruefung/skansion_pruefen.py`). е still counts long when open, also where it stands for short i; closed by one consonant (меҳр, деҳ) its overlength is optional (the optional vowel-length lexicon, `TPA_LEXIKON=1`, reads the length from the Persian spelling instead). The first table is computed from the classifications stored in `features_public.json` (made with version 2.1.0, commit 3fccae9); the second uses the current rules. The boundary between free verse on a metrical basis and bound verse set in broken lines remains a matter of reading; the hand counts remain authoritative.
 
 ## Data policy
 

@@ -2440,6 +2440,11 @@ class EnhancedTajikPoemAnalyzer:
             # Short lines at fixed intervals and of equal length (mustazād, stanza with a short
             # tail or refrain line) are a bound form, not free verse.
             is_free_verse = False
+        if is_free_verse and structural.aruz_analysis.identified_meter not in ("unknown", "", None) \
+                and os.environ.get("TPA_OHNE_KEHRREIM") != "1" and self._kehrreim_strophen(clean_content):
+            # A refrain line repeated after strophes of a fixed metre (Kehrreimstrophe) is a bound
+            # form: without the refrain the lines are regular (convention, decided 2026-12-17).
+            is_free_verse = False
 
         # Enhance structural analysis
         enhanced_structural = self._enhance_structural_analysis(
@@ -2564,6 +2569,28 @@ class EnhancedTajikPoemAnalyzer:
         return (2 <= g <= 6 and abst.count(g) >= 0.75 * len(abst)
                 and statistics.pstdev(kurz) <= 1.2 and statistics.pstdev(rest) <= 1.7
                 and statistics.mean(kurz) >= 4 and statistics.mean(rest) >= 10)
+
+    def _kehrreim_strophen(self, text: str) -> bool:
+        """Refrain strophes: short lines (< 65 % of the upper-quartile length) that recur word for
+        word (letters only compared, so punctuation and case do not count) at least 3 times in all,
+        are at most a third of the lines, close the poem and do not open it. Bound if the remaining lines are regular by the same
+        measures as the free-verse rule: deviation < 20 % and short lines < 15 %. A free poem with
+        a repeated short line keeps irregular lines around it and stays free."""
+        vok = set("аеиоуӯӣяюёэ")
+        zeilen = [l.strip() for l in text.split("\n") if l.strip()]
+        if len(zeilen) < 6:
+            return False
+        def schluessel(l):
+            return "".join(c for c in l.lower() if c.isalpha())
+        anzahl = Counter(schluessel(l) for l in zeilen)
+        n = [sum(c in vok for c in l.lower()) for l in zeilen]
+        ref = sorted(n)[(3 * len(n)) // 4]
+        kehr = {i for i, l in enumerate(zeilen)
+                if anzahl[schluessel(l)] >= 2 and 0 < n[i] < 0.65 * ref and schluessel(l)}
+        if len(kehr) < 3 or 3 * len(kehr) > len(zeilen) or 0 in kehr or len(zeilen) - 1 not in kehr:
+            return False  # a refrain closes the strophes: the poem ends with it and does not open with it
+        rest = "\n".join(l for i, l in enumerate(zeilen) if i not in kehr)
+        return self._laengen_abweichung(rest) < 0.2 and self._kurzzeilen(rest) < 0.15
 
     @staticmethod
     def _laengen_abweichung(text: str) -> float:
