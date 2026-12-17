@@ -1,0 +1,49 @@
+# Import-Kette: gedruckte Bände ins Korpus
+
+Mit diesen Skripten sind die Bände aus PDF-Scans ins Korpus gekommen: Farzona (data/ocr_farzona) sowie
+Muʾmin Qanoat und Gulnoz aus der Nationalbibliothek Duschanbe (data/dushanbe_neu_2026-12-17).
+Die PDFs, die erkannten Seiten und die Gedichttexte liegen nicht im Repository. Versioniert sind die Skripte
+und die von Hand erarbeiteten Eingaben in `data/import/<basis>/`, damit jede Trennung nachvollziehbar ist.
+
+## Umgebung
+
+- `WAZAN_OCR_BASIS`: Arbeitsordner einer Sammlung, relativ zum Repository oder absolut.
+  Ohne Angabe gilt `data/ocr_farzona`.
+- `WAZAN_PDF_QUELLE`: Ordner mit den PDFs. Nur die Texterkennung braucht ihn.
+- Werkzeuge: `tesseract` mit dem Sprachmodell `tgk`, dazu `pdftoppm`, `pdfinfo` und `pdftotext` (poppler) sowie Pillow.
+
+## Ablauf
+
+| Schritt | Skript | Ergebnis in der Basis |
+|---|---|---|
+| 1. Texterkennung | `ocr_baende.py`. Für Bände mit Zierrahmen `ocr_rahmen.py PDF ORDNER` oder `ocr_zuschnitt.py`, für Doppelseiten `ocr_doppelseite.py`. Bei digital gesetzten PDFs ersetzt `textschicht.py ORDNER` die Erkennung. | `<ordner>/ocr/pNNNN.txt` und `.tsv` |
+| 2. Inhaltsverzeichnis | `inhaltsverzeichnis.py`. Einen Rohentwurf für die Handabschrift liefert `inhaltsverzeichnis_ocr.py`. | `toc/<ordner>.json` |
+| 3. Trennen in Gedichte | `trennen.py [ORDNER ...]` | `gedichte/<ordner>.jsonl` |
+| 4. Prüftabelle | `pruefliste.py ORDNER`: Abgleich mit dem Seitenbild; Korrekturen gehen in `korrekturen.json` | `pruefung/<ordner>.md` |
+| 5. Nachdrucke | `nachdrucke.py`: dasselbe Gedicht in mehreren Bänden desselben Autors | `dubletten.json` |
+| 6. Datierung (nur Farzona-Sammelausgabe) | `datierung.py` | `datierung.json` |
+| 7. Import | `band_importieren.py ORDNER`. Den Farzona-Altbestand importiert `importieren.py`. | `tajik_corpus/corpus/corpus.json` (nicht im Repo) |
+
+Schritt 3 bis 5 lassen sich beliebig oft wiederholen. Nach jeder Korrektur erneut trennen und prüfen.
+
+## Von Hand erarbeitete Eingaben (`data/import/<basis>/`)
+
+Diese Dateien gehen vor gleichnamigen Dateien in der Basis.
+
+- `baende.csv`: eine Zeile je Band mit folgenden Spalten:
+  - `ordner`, `seiten`, `autor`, `autor_varianten` (mit `|` getrennt), `titel`, `jahr`, `ort`, `verlag`, `auflage`
+  - `sammelband`, `ghasel`, `zentrierte_titel`: jeweils 1/0
+  - `uebersetzung_ab`: PDF-Seite, ab der Übersetzungen stehen; leer, wenn es keine gibt
+  - `titel_aus_toc`, `datum_nach_gedicht`, `trennung_nach_toc_seiten`: jeweils 1/0
+  - Für Farzona genügen `datei`, `ordner` und `seiten`; Impressum und Bandliste stehen dort in `importieren.py`.
+- `korrekturen.json`: `{ordner: [{"s": PDF-Seite, "a": Aktion, "z": Zeilenanfang, ...}]}`.
+  - Aktionen: `seite_weg`, `neu` (mit `titel`), `weiter`, `weg`, `ab_weg`, `vers`, `block`, `je`, `gedicht_weg`, `seitenweise`, `neu_seite`.
+  - Eine Korrektur trifft die Zeile, deren erste 18 Buchstaben (normalisiert) mit `z` beginnen.
+- `toc_hand/<ordner>.txt`: am Bild abgeschriebenes Inhaltsverzeichnis, eine Zeile `seite|titel`. Es ersetzt das erkannte Verzeichnis.
+- `hand/<ordner>.json`: Prüfung am Seitenbild, nämlich Titel und Jahr je Anfangsseite, systematische Zeichenverwechslungen (`zeichen`) und gestrichene Zeilen.
+  - Zeilenkorrekturen mit neuem Verstext liegen nur lokal in `<basis>/hand_text/<ordner>.json`.
+  - Das Feld `i` stellt die ursprüngliche Reihenfolge beider Teile wieder her.
+
+Die Zeilenanfänge in den Korrekturen (höchstens 33 Zeichen) und die Titel im Inhaltsverzeichnis entsprechen den
+Anfangszeilen, die ohnehin in `tajik_corpus/exports/features_public.json` stehen. Ganze Gedichttexte enthält das
+Repository nicht.

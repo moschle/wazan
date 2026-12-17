@@ -1,0 +1,43 @@
+#!/usr/bin/python3
+"""Textschicht eines digital gesetzten PDFs statt Texterkennung: schreibt je Seite pNNNN.tsv
+(Format wie tesseract, Wortebene 5, conf 96) und pNNNN.txt in <ordner>/ocr/.
+Die bisherigen OCR-Dateien werden vorher nach <ordner>/ocr_tesseract/ verschoben.
+Aufruf (mit WAZAN_OCR_BASIS wie die übrige Kette):  textschicht.py ORDNER"""
+import html, re, shutil, subprocess, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import basis
+
+DPI = 300 / 72
+ordner = sys.argv[1]
+d = basis.OUT / ordner
+pdf = next(d.glob("*.pdf"))
+ocr = d / "ocr"
+if ocr.exists() and not (d / "ocr_tesseract").exists():
+    shutil.move(str(ocr), str(d / "ocr_tesseract"))
+ocr.mkdir(exist_ok=True)
+x = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
+KOPF = "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
+for pn, seite in enumerate(re.findall(r"<page .*?</page>", x, re.S), 1):
+    rows, txt = [KOPF], []
+    for bn, block in enumerate(re.findall(r"<block .*?</block>", seite, re.S), 1):
+        fussnote = False
+        for ln, line in enumerate(re.findall(r"<line .*?</line>", block, re.S), 1):
+            ws = re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</word>', line)
+            erstes = html.unescape(ws[0][4]) if ws else ""
+            if re.fullmatch(r"_{3,}", erstes) or (re.fullmatch(r"\d{1,2}\.", erstes) and len(ws) > 1):
+                fussnote = True               # Fussnote (Strich oder "1. ...") bis zum Ende des Blocks
+            if fussnote:
+                continue
+            woerter = [w for w in ws if re.search(r"[^\W\d_]", html.unescape(w[4]))]
+            if woerter:                       # hochgestellte Fussnotenziffern im Vers ("Гардуна 2 мегардад")
+                ws = [w for w in ws if not re.fullmatch(r"\d{1,2}", html.unescape(w[4]))]
+            for wn, (x0, y0, x1, y1, w) in enumerate(ws, 1):
+                l, t = round(float(x0) * DPI), round(float(y0) * DPI)
+                rows.append(f"5\t{pn}\t{bn}\t1\t{ln}\t{wn}\t{l}\t{t}\t{round(float(x1) * DPI) - l}\t"
+                            f"{round(float(y1) * DPI) - t}\t96\t{html.unescape(w)}\n")
+            if ws:
+                txt.append(" ".join(html.unescape(w[4]) for w in ws))
+    (ocr / f"p{pn:04d}.tsv").write_text("".join(rows), encoding="utf-8")
+    (ocr / f"p{pn:04d}.txt").write_text("\n".join(txt) + "\n", encoding="utf-8")
+print(ordner, pn, "Seiten aus der Textschicht")

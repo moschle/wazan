@@ -1,0 +1,56 @@
+"""Importiert einen zerlegten Band (gedichte/<ordner>.jsonl) ins Korpus; Nachdrucke werden als Beleg beim Erstdruck
+eingetragen (dubletten.json). Aufruf: WAZAN_OCR_BASIS=<basis> python3 band_importieren.py ORDNER"""
+import json,sys,logging
+from dataclasses import asdict
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).parent))
+import basis
+R=basis.ROOT; V=sys.argv[1]
+sys.path.insert(0,str(R/"src"))
+logging.disable(logging.WARNING)
+from wazan.analyzer import EnhancedTajikPoemAnalyzer
+from wazan.corpus_core import Corpus
+from importieren import ALLE, SAMMELBAENDE, autor
+from trennen import norm
+G=basis.OUT/'gedichte'
+erst=json.load(open(basis.OUT/'dubletten.json'))
+_df=basis.OUT/'datierung.json'
+dat=json.load(open(_df,encoding='utf-8')) if _df.exists() else {}
+def datierung(k,pm):
+    """Zeitraum aus datierung.json, sonst das Jahr der Handkorrektur (pm['datum'], am Seitenbild geprueft)."""
+    if dat.get(k): return dat[k]
+    j=pm.get('datum')
+    if isinstance(j,int): return {"von":j,"bis":j,"vor":None,"nach":None,"seite":pm['page'],"methode":"Jahreszahl beim Gedicht (Handkorrektur am Seitenbild)"}
+    return None
+c=Corpus(R/'tajik_corpus')
+def jl(v): return {f"{v}#{p['nr']}":p for p in (json.loads(l) for l in open(G/f'{v}.jsonl'))}
+cache={}
+def find(k):
+    v=k.split('#')[0]
+    if v not in cache: cache[v]=jl(v)
+    pm=cache[v][k]; head=norm(' '.join(pm['lines'][:2]))[:60]
+    for p in c.data['poems']:
+        cb=p.get('contributor') or {}
+        if cb.get('source_filename')==v and cb.get('page')==pm['page'] and norm(p['text'])[:200].find(head[:30])>=0:
+            return p
+    return None
+title,year,city,pub,run=ALLE[V]
+an=EnhancedTajikPoemAnalyzer(enable_corpus=False)
+new=bel=miss=0
+for k,pm in jl(V).items():
+    if pm.get('uebersetzung'): continue
+    e=erst.get(k)
+    if e and e!=k:
+        rec=find(e)
+        if rec:
+            wid=c.upsert_work(c.upsert_author(autor(V)[0]),title,source_type="printed",publication_year=year,city=city,publisher=pub,notes=f"eigenstaendiger Band; Auflage {run}; OCR tgk")
+            rec['attestations'].append({"work_id":wid,"title_as_given":pm['title'] or pm['lines'][0][:50],"page":pm['page'],"match":"fuzzy_incipit"}); bel+=1; continue
+        miss+=1
+    text="\n".join(pm['lines']).strip()
+    try: analysis=json.loads(json.dumps(asdict(an.analyze_poem(text)),default=str))
+    except Exception as ex: analysis={"error":str(ex)[:200]}
+    c.add_poem(title=pm['title'] or pm['lines'][0][:50],text=text,author=autor(V)[0],author_kw={"name_variants":autor(V)[1]},work_title=title,
+      work_kw={"source_type":"printed","publication_year":year,"city":city,"publisher":pub,"notes":f"eigenstaendiger Band; Auflage {run}; OCR tgk"},
+      analysis=analysis,contributor={"anonymous":True,"source_filename":V,"batch_id":f"ocr_{V}","page":pm['page'],"datierung":datierung(k,pm)})
+    new+=1
+c.save(); print('neu',new,'Belege',bel,'Erstbeleg nicht gefunden (als neu)',miss,'Korpus',len(c.data['poems']))
