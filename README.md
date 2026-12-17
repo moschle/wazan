@@ -8,7 +8,7 @@
 
 *wazan* (Persian/Tajik *vazn*, ‘metre’) is a tool for building and analysing a corpus of Tajik poetry. For every poem it determines whether the poem follows a quantitative ʿarūż metre or is written in free verse, and records the metre, form, rhyme (qāfiya), refrain (radīf) and vocabulary. Readings by hand take precedence over the computation, and every poem records where its classification comes from.
 
-The corpus currently holds the work of Farzona and Dilorom Soliboeva (2,551 poems). wazan was developed for the study [*stille stürme*](https://www.degruyterbrill.com/document/isbn/9783112284926/html) (De Gruyter Brill, ANOR 28, open access, April 2027) and was formerly called *tajikpoemanalyzer*; old links redirect here.
+The corpus currently holds 2,836 poems from 23 works by four poets: Farzona, Dilorom Soliboeva, Muʾmin Qanoat and Gulnoz. wazan was developed for the study [*stille stürme*](https://www.degruyterbrill.com/document/isbn/9783112284926/html) (De Gruyter Brill, ANOR 28, open access, April 2027) and was formerly called *tajikpoemanalyzer*; old links redirect here.
 
 **Public data (no poem texts):** [moschle.github.io/wazan](https://moschle.github.io/wazan/)
 
@@ -119,7 +119,7 @@ External checks of the metre recognition, on collections whose metre is known:
 
 | Collection | Result |
 |---|---|
-| Tajik Shahnameh (mutaqārib throughout), 2,500 consecutive hemistichs | 85.6 % of hemistichs and all 125 sections of 20 hemistichs recognised as mutaqārib |
+| Tajik Shahnameh (mutaqārib throughout), 2,500 consecutive hemistichs | 84.4 % of hemistichs and all 125 sections of 20 hemistichs recognised as mutaqārib |
 | P3R, 500 passages of classical Persian poetry, transliterated into Tajik Cyrillic with ParsTranslit (Merchant & Tang 2026) | right basic measure for 68.3 % of hemistichs and 88.0 % of passages (a tie counts as wrong); transliteration errors included |
 
 Limits: the hand count covers one poet (Dilorom Soliboeva); for Farzona all readings come from a language model. The machine readings, 972 statuses in all, do not overlap with the hand count, so their reliability is not established. The scansion of single lines, syllable by syllable, has not been validated; the Shahnameh check measures the metre found per hemistich, not the syllables. It can be measured once specialists have scanned lines by hand in the app (`scripts/pruefung/skansion_pruefen.py`). е still counts long when open, also where it stands for short i; closed by one consonant (меҳр, деҳ) its overlength is optional (the optional vowel-length lexicon, `TPA_LEXIKON=1`, reads the length from the Persian spelling instead). The first table is computed from the classifications stored in `features_public.json` (made with version 2.1.0, commit 3fccae9); the second uses the current rules. The boundary between free verse on a metrical basis and bound verse set in broken lines remains a matter of reading; the hand counts remain authoritative.
