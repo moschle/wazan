@@ -16,13 +16,15 @@ und die von Hand erarbeiteten Eingaben in `data/import/<basis>/`, damit jede Tre
 
 | Schritt | Skript | Ergebnis in der Basis |
 |---|---|---|
-| 1. Texterkennung | `ocr_baende.py`. Für Bände mit Zierrahmen `ocr_rahmen.py PDF ORDNER` oder `ocr_zuschnitt.py`, für Doppelseiten `ocr_doppelseite.py`. Bei digital gesetzten PDFs ersetzt `textschicht.py ORDNER` die Erkennung. | `<ordner>/ocr/pNNNN.txt` und `.tsv` |
+| 1. Texterkennung | `ocr_baende.py`. Für Bände mit Zierrahmen `ocr_rahmen.py PDF ORDNER` oder `ocr_zuschnitt.py`, für Doppelseiten `ocr_doppelseite.py`, für Scans mit grauem Hintergrund `ocr_schwelle.py ORDNER [VON BIS]`. Bei digital gesetzten PDFs ersetzt `textschicht.py ORDNER` die Erkennung. | `<ordner>/ocr/pNNNN.txt` und `.tsv` |
 | 2. Inhaltsverzeichnis | `inhaltsverzeichnis.py`. Einen Rohentwurf für die Handabschrift liefert `inhaltsverzeichnis_ocr.py`. | `toc/<ordner>.json` |
 | 3. Trennen in Gedichte | `trennen.py [ORDNER ...]` | `gedichte/<ordner>.jsonl` |
 | 4. Prüftabelle | `pruefliste.py ORDNER`: Abgleich mit dem Seitenbild; Korrekturen gehen in `korrekturen.json` | `pruefung/<ordner>.md` |
-| 5. Nachdrucke | `nachdrucke.py`: dasselbe Gedicht in mehreren Bänden desselben Autors | `dubletten.json` |
+| 5. Nachdrucke | `nachdrucke.py`: dasselbe Gedicht in mehreren Bänden desselben Autors (Vergleich der ersten Verse). Überarbeitete Fassungen, die dieser Vergleich nicht findet, stehen von Hand am Bild bestätigt in `fassungen.json` (Nachdruck → Erstdruck). | `dubletten.json` |
 | 6. Datierung (nur Farzona-Sammelausgabe) | `datierung.py` | `datierung.json` |
 | 7. Import | `band_importieren.py ORDNER`. Den Farzona-Altbestand importiert `importieren.py`. | `tajik_corpus/corpus/corpus.json` (nicht im Repo) |
+| 8. Nachdrucke nachziehen | `nachdrucke_nachziehen.py [--ausfuehren]`: wurde ein früherer Band nach einem späteren importiert, stehen dessen Nachdrucke im späteren Band doppelt im Korpus; das Skript macht sie zu Belegen beim Erstdruck. Nach jedem Import laufen lassen, es muss „0 Nachdrucke“ melden. | `corpus.json` |
+| 9. Fehlende Scanseiten | Fehlt eine Seite schon im Scan, kann der Text aus einer anderen Ausgabe nachgetragen werden: `hand/<ordner>.json` → `"ergaenzt"` (Lücke, Quelle, Art `gedicht` oder `fortsetzung`), der Verstext lokal in `hand_text/<ordner>.json` → `"ergaenzt_text"`. `trennen.py` fügt ihn ein; `luecken_nachtragen.py ORDNER [--ausfuehren]` trägt ihn in ein schon importiertes Korpus nach (Nachdruck eines vorhandenen Gedichts → Beleg). Das Korpusfeld `ergaenzt` hält Lücke und Quelle fest. | `corpus.json` |
 
 Schritt 3 bis 5 lassen sich beliebig oft wiederholen. Nach jeder Korrektur erneut trennen und prüfen.
 
@@ -35,14 +37,18 @@ Diese Dateien gehen vor gleichnamigen Dateien in der Basis.
   - `sammelband`, `ghasel`, `zentrierte_titel`: jeweils 1/0
   - `uebersetzung_ab`: PDF-Seite, ab der Übersetzungen stehen; leer, wenn es keine gibt
   - `titel_aus_toc`, `datum_nach_gedicht`, `trennung_nach_toc_seiten`: jeweils 1/0
+  - `trennung_nach_toc_seiten` = `anker`: jedes Gedicht steht im Verzeichnis; ein Stück ohne Anker setzt das vorige Gedicht fort (außer in `block`-Reihen und Übersetzungen).
   - Für Farzona genügen `datei`, `ordner` und `seiten`; Impressum und Bandliste stehen dort in `importieren.py`.
 - `korrekturen.json`: `{ordner: [{"s": PDF-Seite, "a": Aktion, "z": Zeilenanfang, ...}]}`.
-  - Aktionen: `seite_weg`, `neu` (mit `titel`), `weiter`, `weg`, `ab_weg`, `vers`, `block`, `je`, `gedicht_weg`, `seitenweise`, `neu_seite`.
+  - Aktionen: `seite_weg`, `neu` (mit `titel`), `weiter`, `weg`, `ab_weg`, `vers`, `block`, `je`, `gedicht_weg`, `stueck_weg` (nach `je`: ein Stück einer Reihe entfällt, z. B. Bildrauschen), `seitenweise`, `neu_seite`.
   - Eine Korrektur trifft die Zeile, deren erste 18 Buchstaben (normalisiert) mit `z` beginnen.
+  - `je` mit `"strophen": true` teilt eine Reihe (Rubāʿiyāt) nach Leerzeilen statt nach Verszahl; eine über die Seitengrenze getrennte Strophe wird wieder zusammengefügt.
 - `toc_hand/<ordner>.txt`: am Bild abgeschriebenes Inhaltsverzeichnis, eine Zeile `seite|titel`. Es ersetzt das erkannte Verzeichnis.
 - `hand/<ordner>.json`: Prüfung am Seitenbild, nämlich Titel und Jahr je Anfangsseite, systematische Zeichenverwechslungen (`zeichen`) und gestrichene Zeilen.
   - Zeilenkorrekturen mit neuem Verstext liegen nur lokal in `<basis>/hand_text/<ordner>.json`.
   - Das Feld `i` stellt die ursprüngliche Reihenfolge beider Teile wieder her.
+  - Ein `neu` mit Zeilenumbrüchen ersetzt eine Zeile durch mehrere (Abschrift einer unlesbaren Seite); eine leere Zeile darin ist eine Strophengrenze.
+  - `"zeilen_vor_bloecken": true` wendet die Zeilenkorrekturen vor `block`/`je` an, damit eine Strophenteilung schon die berichtigten Zeilen sieht.
 
 Die Zeilenanfänge in den Korrekturen (höchstens 33 Zeichen) und die Titel im Inhaltsverzeichnis entsprechen den
 Anfangszeilen, die ohnehin in `tajik_corpus/exports/features_public.json` stehen. Ganze Gedichttexte enthält das

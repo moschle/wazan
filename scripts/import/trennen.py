@@ -30,6 +30,12 @@ ZENTRIERTE_TITEL = {"ФАРЗОНА_ҲАМА_ГУЛ_ҲАМА_ТАРОНА_Ҷ_1",
 # Vierzeilerbaende, deren Sternzeilen als wechselnde Kurzwoerter erkannt werden ("оса:", "яЭ СОЗ.")
 KURZZEILE_TRENNT = {"ФАРЗОНА_НАЙСОН"}
 UEBERSETZUNG_AB = {"ФАРЗОНА_НАЙСОН": 213, "ФАРЗОНА_СЕБАРГА": 236}
+# Baende, deren am Bild abgeschriebenes Verzeichnis (toc_hand) PDF-Seiten nennt: die Ankersuche beginnt fuer jeden
+# Eintrag erst auf seiner Seite, damit ein langes Poem (Doston) davor die Suche nicht ueber das Fenster hinaus traegt
+TOC_SEITE_FEST = {"gulrukhsor-safieva__oinai-ruz", "gulnoz__koinot", "surush__simobi-makhbus",
+                  "surush__faryodi-silsilai-khomushi", "surush__salibi-safed",
+                  "surush__ishq-az-sui-khudost", "surush__sheri-man-shirin",
+                  "surush__jazirai-tanhoi"}
 # Reimwechsel als Gedichtgrenze nur in Ghaselbaenden ohne Titel (in Strophengedichten wechselt der Reim).
 GHASEL_BAENDE = {"ФАРЗОНАИ_ХУҶАНДӢ_ДЕВОН_Панҷсад_ғазали_дилангез", "ФАРЗОНА_САД_БАРГИ_ҒАЗАЛ", "ФАРЗОНА_САДУ_ЯК_ҒАЗАЛ"}
 # Andere Sammlungen (WAZAN_OCR_BASIS): Eigenschaften aus deren baende.csv
@@ -101,6 +107,11 @@ def headers(cache):
     return {k for k, v in c.items() if v >= max(5, 0.08 * len(cache))}
 
 # ---------------------------------------------------------------- Phase 1
+def grossschrift(t):
+    """Zeile fast nur aus Grossbuchstaben (Titel, Abschnittsueberschrift), keine Fussnote."""
+    b = [c for c in t if c.isalpha()]
+    return len(b) >= 4 and sum(c.isupper() for c in b) >= 0.8 * len(b)
+
 def stream(ordner, pages, toc_pages, versatz=None, weg=()):
     sd = seiten(ordner)
     cache = {p: lines_of(sd / f"p{p:04d}.tsv") for p in range(1, pages + 1)
@@ -143,7 +154,7 @@ def stream(ordner, pages, toc_pages, versatz=None, weg=()):
             if (IMPR.search(t) and re.search(r"\d", t)) or (TOCL.search(t) and l["n"] > 3):
                 continue
             if re.match(rf"^\s*[1-9¹²³*!|]\s*[{CYRL}]", t) and len(W3.findall(t)) >= 2 and prev_top is not None and step and \
-                    l["top"] - prev_top > 2.5 * step:
+                    l["top"] - prev_top > 2.5 * step and not grossschrift(t):   # "1 БӮИ НОН": Abschnittstitel
                 break                                  # Fussnote: Rest der Seite verwerfen
             if re.match(r"^\s*\S?\s*([хХxX*жЖ]\s*){2,3}\W*$", t) or re.match(r"^\s*[«»]\s*[хХxX][еЕe]?\s*$", t) \
                     or (re.fullmatch(r"[\s*жЖхХоОеЕйxX.«»]+", t) and 2 <= len(re.sub(r"[\s.*«»]", "", t)) <= 5):
@@ -177,7 +188,7 @@ def stream(ordner, pages, toc_pages, versatz=None, weg=()):
     return ev
 
 # ---------------------------------------------------------------- Phase 2
-def anchor(ev, toc, window=600, nur_block=False):
+def anchor(ev, toc, window=600, nur_block=False, seite_fest=False):
     # nur_block: Anker nur an Blockanfaengen (Titelzeile oder erste Zeile nach Seiten-/Strophen-/Ornamentgrenze)
     cand = [i for i, e in enumerate(ev) if e[0] == "TITLE" or (e[0] == "LINE" and (
         not nur_block or i == 0 or ev[i - 1][0] != "LINE"))]
@@ -188,7 +199,10 @@ def anchor(ev, toc, window=600, nur_block=False):
         if len(k) < 5:
             continue
         best, bi = 0.0, None
-        start = next((j for j, i in enumerate(cand) if i >= pos), len(cand))
+        ab = pos
+        if seite_fest and str(e.get("seite", "")).isdigit():   # Verzeichnisseite = PDF-Seite (TOC_SEITE_FEST):
+            ab = max(pos, next((i for i in cand if ev[i][2] >= int(e["seite"]) - 1), pos))   # Suche ab dort
+        start = next((j for j, i in enumerate(cand) if i >= ab), len(cand))
         for i in cand[start:start + window]:
             s = keys[i][:len(k) + 4]
             if not s:
@@ -204,6 +218,10 @@ def anchor(ev, toc, window=600, nur_block=False):
     return hits
 
 # ---------------------------------------------------------------- Phase 3
+def passt(x, z):
+    """Zeile x beginnt mit dem Zeilenanfang z; ohne Buchstaben (Fussnotenzeichen, Seitenzahl) nur die ganze Zeile."""
+    return norm(x).startswith(norm(z)) if norm(z) else x.strip() == z.strip()
+
 def korrektur(korr, p, t, used):
     """Korrektur fuer Zeile t auf Seite p (unscharf ueber die ersten 18 Buchstaben); jede nur einmal."""
     k = norm(t)[:18]
@@ -211,6 +229,11 @@ def korrektur(korr, p, t, used):
         if j in used or c["s"] != p or not c.get("z"):
             continue
         z = norm(c["z"])[:18]
+        if not z:
+            if t.strip() == c["z"].strip():
+                used.add(j)
+                return c
+            continue
         if k.startswith(z) or (len(z) >= 8 and SequenceMatcher(None, z, k[:len(z)]).ratio() >= 0.8):
             used.add(j)
             return c
@@ -218,14 +241,14 @@ def korrektur(korr, p, t, used):
 
 def segment(ev, hits, korr, vierzeiler=False):
     poems, cur, title, tpage = [], [], None, None
-    pending, anchored, num = False, False, None
+    pending, anchored, num, von_hand = False, False, None, False
     pend_num, hart = None, False
     used = set()
     neu_seite = {c["s"] for c in korr if c["a"] == "neu_seite"}
     neu_seite_done = set()
     rest_weg = set()
     def flush():
-        nonlocal cur, title, tpage, anchored, num
+        nonlocal cur, title, tpage, anchored, num, von_hand
         body = list(cur)
         while body and body[-1][0] == "":
             body.pop()
@@ -233,8 +256,9 @@ def segment(ev, hits, korr, vierzeiler=False):
         if len(verse) >= 2 or (verse and title):
             avg = sum(len(x[0].split()) for x in verse) / len(verse)
             poems.append({"title": title, "lines": [x[0] for x in body], "lpages": [x[1] for x in body],
-                          "page": tpage or verse[0][1], "prosa": avg > 11, "anker": anchored, "nummer": num})
-        cur, title, tpage, anchored, num = [], None, None, False, None
+                          "page": tpage or verse[0][1], "prosa": avg > 11, "anker": anchored, "nummer": num,
+                          "von_hand": von_hand})
+        cur, title, tpage, anchored, num, von_hand = [], None, None, False, None, False
     for i, (typ, t, p) in enumerate(ev):
         if typ == "PAGE":
             n_v = len([x for x in cur if x[0]])
@@ -269,8 +293,15 @@ def segment(ev, hits, korr, vierzeiler=False):
         elif typ == "TITLE" or a == "titel":
             if cur:
                 flush()
+            elif von_hand and a != "neu":   # weitere Zeile eines von Hand gesetzten (mehrzeiligen) Titels
+                continue
             title, tpage, pending = t, p, False
             anchored = i in hits
+            if a == "neu":                   # von Hand gesetzter Anfang auf einer Titelzeile
+                anchored = von_hand = True
+                title = c.get("titel") or t
+            elif a == "titel" and c.get("titel"):
+                title = c["titel"]
             continue
         # LINE
         first = next((c for c in t if c.isalpha()), "")
@@ -291,8 +322,10 @@ def segment(ev, hits, korr, vierzeiler=False):
         pend_num, hart = None, False
         if c and c.get("titel"):
             title, tpage = c["titel"], p
-        if i in hits:
+        if i in hits or a == "neu":          # Korrektur "neu": von Hand gesetzter Gedichtanfang
             anchored = True
+        if a == "neu":
+            von_hand = True
         pending = False
         if not cur and tpage is None:
             tpage = p
@@ -338,17 +371,28 @@ def titel_aus_toc(poems, entries):
 
 def datum_nach_gedicht(poems):
     """Baende, in denen unter jedem Gedicht das Jahr steht (Spalte datum_nach_gedicht):
-    ein als Nummer erkanntes Jahr gehoert zum vorigen Gedicht, nicht zum folgenden."""
+    ein als Nummer erkanntes Jahr gehoert zum vorigen Gedicht, nicht zum folgenden.
+    Steht davor eine Ortszeile ("Москва.", "Чолпон- Ота.", "Сиэтл. ( Амрико )"), wird sie als
+    Entstehungsort vermerkt (pm["ort"]) und aus dem Verstext genommen."""
     for a, b in zip(poems, poems[1:]):
         n = b.get("nummer")
         if n is not None and 1900 <= n <= 2030:
             a["datum"] = n
             b["nummer"] = None
+            while a["lines"] and not a["lines"][-1]:
+                a["lines"], a["lpages"] = a["lines"][:-1], a["lpages"][:-1]
+            z = a["lines"][-1].strip() if a["lines"] else ""
+            if ORTSZEILE.fullmatch(z) and (z[-1] in ".)" or " " not in z or re.search(r"\w\s*[-–]\s*\w", z)):
+                a["ort"] = a["lines"][-1].strip()
+                a["lines"], a["lpages"] = a["lines"][:-1], a["lpages"][:-1]
     return poems
+
+# Ortszeile unter einem Gedicht: nur grossgeschriebene Namen mit Punkt, Bindestrich, Klammerzusatz
+ORTSZEILE = re.compile(r"(?:[А-ЯЁҲҶҚҒӮӢ][^\s.,!?;:()]*\.?(?:\s*[-–—]\s*|\s+)?){1,3}(?:\(\s*[^()]+\))?\s*")
 
 def hand_anwenden(poems, hand):
     """Handpruefung am Seitenbild (basis.hand: data/import/<basis>/hand/ plus <basis>/hand_text/):
-    {"titel": {"startseite": "Titel"}, "jahr": {"startseite": 1957},
+    {"titel": {"startseite": "Titel"}, "titel_ersetzen": {"TITEL": "Titel"}, "jahr": {"startseite": 1957},
      "zeilen": [{"s": seite, "z": "Zeilenanfang", "neu": "Text" | null (= streichen), "anhaengen": true}]}
     "anhaengen": die (ggf. ersetzte) Zeile wird an die vorige Verszeile gehaengt (Umbruch einer Langzeile).
     Jede Zeilenkorrektur wirkt genau einmal; nicht gefundene werden gemeldet."""
@@ -360,11 +404,13 @@ def hand_anwenden(poems, hand):
         start = str(min(pm["lpages"]) if pm["lpages"] else pm["page"])
         if start in hand.get("titel", {}):
             pm["title"] = hand["titel"][start]
+        elif pm.get("title") in hand.get("titel_ersetzen", {}):   # Titel in Grossbuchstaben -> Schreibung des
+            pm["title"] = hand["titel_ersetzen"][pm["title"]]      # Inhaltsverzeichnisses
         if start in hand.get("jahr", {}):
             pm["datum"] = hand["jahr"][start]
         lines, pages = [], []
         for x, pg in zip(pm["lines"], pm["lpages"]):
-            hit = next(((j, c) for j, c in offen if c["s"] == pg and x and norm(x).startswith(norm(c["z"]))), None)
+            hit = next(((j, c) for j, c in offen if c["s"] == pg and x and passt(x, c["z"])), None)
             if hit:
                 offen.remove(hit)
                 c = hit[1]
@@ -375,21 +421,65 @@ def hand_anwenden(poems, hand):
                     k = max(i for i, y in enumerate(lines) if y) if any(lines) else len(lines) - 1
                     lines[k] = lines[k].rstrip() + " " + x.strip()
                     continue
-            lines.append(x); pages.append(pg)
+            for y in x.split("\n"):                     # Abschrift mehrerer Zeilen, "" = Strophengrenze
+                lines.append(y); pages.append(pg)
         pm["lines"], pm["lpages"] = lines, pages
         pm["hand"] = True
     for _, c in offen:
         print(f"  Handkorrektur nicht gefunden: S. {c['s']} „{c['z']}“", file=sys.stderr)
     return poems
 
+def strophen_stuecke(zeilen, n, s):
+    """Reihe von n-Zeilern (Rubāʿiyāt) nach Leerzeilen teilen: eine über die Seitengrenze getrennte Strophe wird
+    wieder zusammengefügt; in einer zu langen Strophe wird ein klein beginnender (umbrochener) Halbvers an die Zeile
+    davor gehängt; ein Block aus mehreren Strophen ohne Leerzeile (2n, 3n Zeilen) wird geteilt. Strophen mit anderer
+    Zeilenzahl bleiben ganz und werden gemeldet."""
+    gruppen, cur = [], []
+    for x, pg in zeilen:
+        if x.strip():
+            cur.append((x, pg))
+        elif cur:
+            gruppen.append(cur)
+            cur = []
+    if cur:
+        gruppen.append(cur)
+    zus = []
+    for g in gruppen:
+        if zus and len(zus[-1]) < n and len(zus[-1]) + len(g) <= n + 1 and g[0][1] != zus[-1][-1][1]:
+            zus[-1] = zus[-1] + g
+        else:
+            zus.append(g)
+    out = []
+    for g in zus:
+        if len(g) > n and len(g) % n:      # umbrochener Halbvers (eingerueckt, klein beginnend) gehoert zur Zeile davor
+            h = [g[0]]
+            for x, pg in g[1:]:
+                if x[:1].islower():
+                    h[-1] = (h[-1][0].rstrip() + " " + x.strip(), h[-1][1])
+                else:
+                    h.append((x, pg))
+            g = h
+        if len(g) > n and len(g) % n == 0:
+            out += [g[k:k + n] for k in range(0, len(g), n)]
+        else:
+            if len(g) != n:
+                print(f"  je (Reihe S. {s}): Strophe mit {len(g)} Zeilen auf S. {g[0][1]}: {g[0][0][:40]}",
+                      file=sys.stderr)
+            out.append(g)
+    return out
+
+
 def bloecke(poems, korr):
     """Korrekturen fuer ganze Gedichte (nach der Trennung):
     {"s": von, "bis": bis, "a": "block", "titel": T}  alle Stuecke, die auf Seite von..bis beginnen, werden
         ein Gedicht (Poem in Abschnitten, z. B. Doston); die Abschnittstitel entfallen. Mit "abschnitte": jeder
         betitelte Abschnitt bleibt ein Gedicht und traegt "teil_von": T.
-    {"s": seite, "a": "je", "n": 4}  das Gedicht, das auf dieser Seite beginnt, wird in Gruppen zu n Versen
+    {"s": seite, "a": "je", "n": 4}  das (mit "z": so betitelte) Gedicht, das auf dieser Seite beginnt, wird in Gruppen zu n Versen
         geteilt (Dubaitī-Reihe ohne Einzeltitel); jedes Stueck traegt "teil_von" (Titel der Reihe).
-    {"s": seite, "z": "Titel", "a": "gedicht_weg"}  ein Gedicht entfaellt (z. B. doppelt gedruckt)."""
+        Mit "strophen": true nach Leerzeilen statt nach Verszahl (strophen_stuecke).
+    {"s": seite, "z": "Titel", "a": "gedicht_weg"}  ein Gedicht entfaellt (z. B. doppelt gedruckt).
+    {"s": seite, "z": "Zeilenanfang", "a": "stueck_weg"}  nach "je": ein Stueck entfaellt (z. B. Bildrauschen der
+        Texterkennung, das als eigene Strophe gelesen wurde)."""
     for c in (c for c in korr if c["a"] == "gedicht_weg"):
         n = len(poems)
         poems = [pm for pm in poems if not (pm["page"] == c["s"] and norm(pm.get("title") or "").startswith(norm(c["z"])))]
@@ -445,17 +535,28 @@ def bloecke(poems, korr):
         i = poems.index(pm)
         poems = poems[:i] + neu + poems[i + 1:]
     for c in (c for c in korr if c["a"] == "je"):
-        pm = next((pm for pm in poems if pm["page"] == c["s"]), None)
+        pm = next((pm for pm in poems if pm["page"] == c["s"] and not pm.get("teil_von")   # mit "z": das Gedicht
+                   and norm(pm.get("title") or "").startswith(norm(c.get("z") or ""))), None)   # mit diesem Titel
         if not pm:
             print(f"  je: kein Gedicht auf S. {c['s']}", file=sys.stderr)
             continue
-        verse = [(x, pg) for x, pg in zip(pm["lines"], pm.get("lpages") or [pm["page"]] * len(pm["lines"])) if x]
-        stuecke = [verse[k:k + c["n"]] for k in range(0, len(verse), c["n"])]
+        zeilen = list(zip(pm["lines"], pm.get("lpages") or [pm["page"]] * len(pm["lines"])))
+        verse = [(x, pg) for x, pg in zeilen if x]
+        if c.get("strophen"):
+            stuecke = strophen_stuecke(zeilen, c["n"], c["s"])
+        else:
+            stuecke = [verse[k:k + c["n"]] for k in range(0, len(verse), c["n"])]
         reihe = pm.get("title") or c.get("titel") or f"Reihe S. {c['s']}"
         neu = [dict(pm, title=None, lines=[x for x, _ in st], lpages=[pg for _, pg in st], page=st[0][1],
                     teil_von=reihe) for st in stuecke]
         i = poems.index(pm)
         poems = poems[:i] + neu + poems[i + 1:]
+    for c in (c for c in korr if c["a"] == "stueck_weg"):   # nach der Teilung: Stueck einer Reihe entfaellt
+        n = len(poems)
+        poems = [pm for pm in poems if not (pm["page"] == c["s"] and pm["lines"]
+                                            and norm(pm["lines"][0]).startswith(norm(c["z"])))]
+        if len(poems) == n:
+            print(f"  stueck_weg nicht gefunden: S. {c['s']} {c['z']}", file=sys.stderr)
     return poems
 
 def nach_toc_seiten(poems, entries, versatz):
@@ -471,6 +572,8 @@ def nach_toc_seiten(poems, entries, versatz):
     for pm in poems:
         if pm["page"] in start and (not out or out[-1]["page"] != pm["page"]):
             pm["title"] = start[pm["page"]]
+            out.append(pm)
+        elif pm.get("von_hand"):    # Korrektur "neu": zweites Gedicht auf einer Seite, im Verzeichnis nicht gefuehrt
             out.append(pm)
         elif out:
             prev = out[-1]["lines"]
@@ -491,6 +594,57 @@ def nach_toc_seiten(poems, entries, versatz):
         print(f"  Startseite {s} ({start[s]}) ohne Gedichtanfang", file=sys.stderr)
     return out
 
+def nur_anker(poems, korr, ab=None, entries=()):
+    """Baende, in denen jedes Gedicht im Inhaltsverzeichnis steht (baende.csv: trennung_nach_toc_seiten = anker):
+    ein Stueck ohne Anker (Verzeichnistitel oder Korrektur "neu") ist die Fortsetzung des vorigen Gedichts,
+    z. B. nach einem Seitenumbruch oder einer Leerzeile, die die Erkennung fuer eine Gedichtgrenze hielt.
+    Ausgenommen sind Stuecke in einem "block" (Reihen ohne Einzeltitel im Verzeichnis) und Uebersetzungen (ab)."""
+    frei = [(c["s"], c["bis"]) for c in korr if c["a"] == "block"]
+    titel = {norm(e["titel"]) for e in entries}     # Titelzeile, die der Anker verfehlt hat (Titel ueber der Korrektur)
+    out = []
+    for pm in poems:
+        if pm["anker"] or not out or any(s <= pm["page"] <= b for s, b in frei) or (ab and pm["page"] >= ab) \
+                or (pm.get("title") and norm(pm["title"]) in titel):
+            out.append(pm)
+            continue
+        if pm.get("title"):      # Scheintitel (gross gesetztes Versende, Stempel): als Zeile behalten und melden
+            print(f"  S. {pm['page']}: Titel ohne Anker als Zeile angehaengt: {pm['title']}", file=sys.stderr)
+            pm["lines"] = [pm["title"]] + pm["lines"]
+            pm["lpages"] = [pm["page"]] + pm.get("lpages", [])
+        out[-1]["lines"] += [""] + pm["lines"]
+        out[-1]["lpages"] = out[-1].get("lpages", []) + [pm["page"]] + pm.get("lpages", [])
+    return out
+
+def ergaenzen(poems, hand):
+    """Seiten, die im Scan fehlen, aus einer anderen Ausgabe ergaenzen (am Seitenbild und Inhaltsverzeichnis belegt).
+    hand/<ordner>.json: "ergaenzt": [{"id", "art": "gedicht" | "fortsetzung", "s": PDF-Seite, "titel", "z": Zeilenanfang
+    (fortsetzung: erste Zeile des angerissenen Gedichts), "luecke": "Druckseiten ...", "quelle": "Band, Jahr, Seite"}].
+    Der Verstext steht lokal in hand_text/<ordner>.json unter "ergaenzt_text": {id: Text}; fehlt er, bleibt die Luecke
+    (mit Meldung). Jedes ergaenzte Gedicht traegt "ergaenzt" mit Luecke und Quelle bis ins Korpus."""
+    texte = hand.get("ergaenzt_text", {})
+    for e in hand.get("ergaenzt", []):
+        text = texte.get(e["id"])
+        if text is None:
+            print(f"  Ergänzung ohne Text (lokal fehlt hand_text): {e['id']} {e.get('titel', '')}", file=sys.stderr)
+            continue
+        neu = text.strip("\n").split("\n")
+        info = {k: e[k] for k in ("art", "luecke", "quelle") if k in e}
+        if e["art"] == "fortsetzung":
+            pm = next((pm for pm in poems if pm["page"] == e["s"] and pm["lines"]
+                       and passt(next(x for x in pm["lines"] if x), e["z"])), None)
+            if pm is None:
+                print(f"  Ergänzung: angerissenes Gedicht nicht gefunden: S. {e['s']} „{e['z']}“", file=sys.stderr)
+                continue
+            pm["lines"] += [""] + neu
+            pm["lpages"] += [pm["lpages"][-1]] * (len(neu) + 1)
+            pm["ergaenzt"] = info
+        else:
+            pm = {"title": e.get("titel"), "lines": neu, "lpages": [e["s"]] * len(neu), "page": e["s"], "prosa": False,
+                  "anker": False, "nummer": None, "von_hand": True, "hand": True, "ergaenzt": info}
+            k = max((i + 1 for i, q in enumerate(poems) if q["page"] <= e["s"]), default=0)
+            poems.insert(k, pm)
+    return poems
+
 def load_korr():
     return json.load(open(KORR, encoding="utf-8")) if KORR.exists() else {}
 
@@ -507,24 +661,32 @@ def split_band(r, korr_all=None):
     korr = korr_all.get(r["ordner"], [])
     weg = {c["s"] for c in korr if c["a"] == "seite_weg"}
     ev = stream(r["ordner"], int(r["seiten"]), toc_pages, toc.get("versatz"), weg)
-    hits = anchor(ev, entries, nur_block=hand.exists())
+    hits = anchor(ev, entries, nur_block=hand.exists(), seite_fest=r["ordner"] in TOC_SEITE_FEST)
     poems = [pm for pm in segment(ev, hits, korr) if not pm["prosa"]]
     med = statistics.median(len([x for x in pm["lines"] if x]) for pm in poems) if poems else 0
     if med == 4:
         poems = [pm for pm in segment(ev, hits, korr, vierzeiler=True) if not pm["prosa"]]
     if r["ordner"] in GHASEL_BAENDE:
         poems = epigraphe(poems)
+    if r.get("trennung_nach_toc_seiten") == "anker":
+        poems = nur_anker(poems, korr, UEBERSETZUNG_AB.get(r["ordner"]), entries)
     if r.get("trennung_nach_toc_seiten") == "1":
         poems = nach_toc_seiten(poems, entries, toc.get("versatz"))
     if r.get("titel_aus_toc") == "1":
         poems = titel_aus_toc(poems, entries)
     if r.get("datum_nach_gedicht") == "1":
         poems = datum_nach_gedicht(poems)
-    if any(c["a"] in ("block", "je", "gedicht_weg", "seitenweise") for c in korr):
-        poems = bloecke(poems, korr)
     hd = hand_laden(r["ordner"])                       # am Seitenbild geprueft: Titel, Jahr, Zeilen
+    if hd is not None and hd.get("zeilen_vor_bloecken"):
+        # Zeilen zuerst berichtigen, wenn eine Reihe nach Strophen geteilt wird ("je" mit "strophen"):
+        # sonst zerlegen unlesbare Zeilen die Strophen, bevor die Abschrift vom Seitenbild greift
+        poems = hand_anwenden(poems, {"zeilen": hd.get("zeilen", []), "zeichen": hd.get("zeichen", {})})
+        hd = {k: v for k, v in hd.items() if k not in ("zeilen", "zeichen")}
+    if any(c["a"] in ("block", "je", "gedicht_weg", "seitenweise", "stueck_weg") for c in korr):
+        poems = bloecke(poems, korr)
     if hd is not None:
         poems = hand_anwenden(poems, hd)
+        poems = ergaenzen(poems, hd)
     ab = UEBERSETZUNG_AB.get(r["ordner"])
     for i, pm in enumerate(poems, 1):
         pm["nr"] = i

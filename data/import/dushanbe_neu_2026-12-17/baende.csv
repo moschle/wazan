@@ -1,32 +1,36 @@
 ordner,seiten,autor,autor_varianten,titel,jahr,ort,verlag,auflage,sammelband,ghasel,zentrierte_titel,uebersetzung_ab,titel_aus_toc,datum_nach_gedicht,trennung_nach_toc_seiten
-askar-hakim__ba-salomi-shukufaho,440,Askar Hakim,Аскар Ҳаким,Ба саломи шукуфаҳо (маҷмӯаи ашъор),2012,,"Адиб ,  Илм",,0,0,,,,,
-bozor-sobir__az-guli-khor-to-simkhor,52,Bozor Sobir,Бозор Собир,"Аз ""Гули хор"" то ""Симхор"" (гулчини шеър)",2003,Душанбе,,,0,0,,,,,
-bozor-sobir__lolai-siyoh,88,Bozor Sobir,Бозор Собир,Лолаи сиёҳ (маҷмӯаи шеърҳо),2013,,Адиб,,0,0,,,,,
-bozor-sobir__simkhor,80,Bozor Sobir,Бозор Собир,Симхор,1999,,,,0,0,,,,,
-bozor-sobir__zamini-modari,326,Bozor Sobir,Бозор Собир,Замини модарӣ,2018,Хуҷанд,,,0,0,,,,,
+askar-hakim__ba-salomi-shukufaho,440,Askar Hakim,Аскар Ҳаким,Ба саломи шукуфаҳо (маҷмӯаи ашъор),2012,Душанбе,Адиб,,0,0,,,,,
+bozor-sobir__az-guli-khor-to-simkhor,52,Bozor Sobir,Бозор Собир,"Аз ""Гули хор"" то ""Симхор"" (гулчини шеър)",2003,Душанбе,,,0,0,,,,,anker
+bozor-sobir__lolai-siyoh,88,Bozor Sobir,Бозор Собир,Лолаи сиёҳ (маҷмӯаи шеърҳо),2013,Душанбе,Адиб,2000,0,0,,,,,anker
+bozor-sobir__simkhor,80,Bozor Sobir,Бозор Собир,Симхор,1999,Москва,Трансдорнаука,5000,0,0,,,,,anker
+bozor-sobir__zamini-modari,326,Bozor Sobir,Бозор Собир,"Замини модарӣ (маҷмӯаи шеър, мақола ва тарҷумаҳо)",2018,Хуҷанд,,,0,0,,,,,
 gulnazar-keldi__tuvu-khubivu-ranoi,417,Gulnazar Keldi,Гулназар Келдӣ|Гулназар,Туву хубиву раъноӣ (гулчини ашъор),2010,Душанбе,Адиб,,0,0,,,,,
-gulrukhsor-safieva__devoni-ishku-ashku-khanda,171,Gulruxsor Safieva,Гулрухсор Сафиева|Гулрухсор,Девон (Девони Ишқу Ашку Ханда),2004,,Пайванд,,0,0,,,,,
-loik-sherali__dasti-duoi-modar,112,Loiq Sherali,Лоиқ Шералӣ|Лоиқ,Дасти дуои модар,1991,,Адиб,,0,0,,,,,
-loik-sherali__oftobboron,528,Loiq Sherali,Лоиқ Шералӣ|Лоиқ,Офтобборон. Шеърҳо ва тарҷумаҳо,1988,,Адиб,,0,0,,,,,
-loik-sherali__varaki-sang,291,Loiq Sherali,Лоиқ Шералӣ|Лоиқ,Варақи санг,1980,,Ирфон,,0,0,,,,,
+gulrukhsor-safieva__devoni-ishku-ashku-khanda,171,Gulruxsor Safieva,Гулрухсор Сафиева|Гулрухсор,Девон (Девони Ишқу Ашку Ханда),2004,Душанбе,Пайванд,1000,0,0,,,,1,
+loik-sherali__dasti-duoi-modar,112,Loiq Sherali,Лоиқ Шералӣ|Лоиқ,Дасти дуои модар,1990,Душанбе,Адиб,,0,0,,,,,1
+loik-sherali__oftobboron,528,Loiq Sherali,Лоиқ Шералӣ|Лоиқ,Офтобборон. Шеърҳо ва тарҷумаҳо,1988,Душанбе,Адиб,14000,0,0,,393,,,anker
+loik-sherali__varaki-sang,291,Loiq Sherali,Лоиқ Шералӣ|Лоиқ,Варақи санг,1980,Душанбе,Ирфон,25000,0,0,,,,,
 mumin-kanoat__oinai-beghubori-man,248,Mu'min Qanoat,Муъмин Қаноат|Мумин Каноат,Оинаи беғубори ман,2002,Душанбе,Хазинаи адабиёти Ҷумҳурии Тоҷикистон,1000,0,0,,,,,
 mumin-kanoat__otashi-ishq,84,Mu'min Qanoat,Муъмин Қаноат|Мумин Каноат,Оташи ишқ (маҷмӯи шеърҳо),1985,Душанбе,Ирфон,,0,0,,,,,1
 mumin-kanoat__sharora,104,Mu'min Qanoat,Муъмин Қаноат|Мумин Каноат,Шарора,1960,Сталинобод,Нашриёти давлатии Тоҷикистон,3000,0,0,1,77,1,1,
-zulfiya-atoi__devoni-zulf,508,Zulfiya Atoi,Зулфия Атоӣ,Девони зулф,2009,,Адиб,,0,0,,,,,
-zulfiya-atoi__soyai-zulf,256,Zulfiya Atoi,Зулфия Атоӣ,Сояи зулф (Шеърҳо),2005,,Адиб,,0,0,,,,,
+zulfiya-atoi__devoni-zulf,508,Zulfiya Atoi,Зулфия Атоӣ,Девони зулф,2009,Душанбе,Адиб,,0,0,,,,,
+zulfiya-atoi__soyai-zulf,256,Zulfiya Atoi,Зулфия Атоӣ,Сояи зулф (Шеърҳо),2005,Душанбе,Адиб,500,0,0,,,,,
 gulnoz__az-nigoh-to-sher,84,Gulnoz,Гулноз,Аз нигоҳ то шеър,2005,Хуҷанд,,500,0,0,,,,,1
 gulnoz__parvozi-dunyo,226,Gulnoz,Гулноз,Парвози дунё,2008,Хуҷанд,,200,0,0,,,,,
-gulnoz__shab-dar-pasi-man-bud,96,Gulnoz,Гулноз,Шаб дар паси ман буд,,,,,0,0,,,,,
-gulnoz__koinot,118,Gulnoz,Гулноз,Коинот,,,,,0,0,,,,,
-surush__bishnay-az-nay,50,Surush,Суруш|Сурӯш,Бишнай аз най,,,,,0,0,,,,,
+gulnoz__shab-dar-pasi-man-bud,96,Gulnoz,Гулноз,Шаб дар паси ман буд,2011,Душанбе,Адиб,,0,0,,,,,
+gulnoz__koinot,118,Gulnoz,Гулноз,Коинот,2022,Хуҷанд,Ношир,200,0,0,,,,,anker
+surush__bishnay-az-nay,50,Surush,Суруш|Сурӯш,Бишнав аз най...,2012,Хуҷанд,Ношир,500,0,0,,,,,anker
 surush__darakht-sapeda-va-oina,499,Surush,Суруш|Сурӯш,"Дарахт,сапеда ва оина",,,,,0,0,,,,,
-surush__ishq-az-sui-khudost,179,Surush,Суруш|Сурӯш,Ишқ аз сӯи худост,,,,,0,0,,,,,
-surush__korvon-rah-marghzor-ohu,336,Surush,Суруш|Сурӯш,"Корвон, раҳ, марғзор, оҳу",,,,,0,0,,,,,
-surush__muhri-mehr,96,Surush,Суруш|Сурӯш,Муҳри меҳр,,,,,0,0,,,,,
-surush__simobi-makhbus,62,Surush,Суруш|Сурӯш,Симоби махбус,,,,,0,0,,,,,
-surush__faryodi-yodho,154,Surush,Суруш|Сурӯш,Фарёди ёдҳо,,,,,0,0,,,,,
-surush__shabnami-nafas,126,Surush,Суруш|Сурӯш,Шабнами нафас,,,,,0,0,,,,,
-surush__sheri-man-shirin,194,Surush,Суруш|Сурӯш,Шеъри ман - ширин,2021,,,,0,0,,,,,
-surush__jazirai-tanhoi,264,Surush,Суруш|Сурӯш,Ҷазираи танҳоӣ,,,,,0,0,,,,,
-surush__salibi-safed,152,Surush,Суруш|Сурӯш,Салиби сафед,,,,,0,0,,,,,
-surush__faryodi-silsilai-khomushi,115,Surush,Суруш|Сурӯш,Фарёди силсилаи хомӯшӣ,,,,,0,0,,,,,
+surush__ishq-az-sui-khudost,179,Surush,Суруш|Сурӯш,Ишқ аз сӯи Худост,2019,Хуҷанд,Нури маърифат,100,0,0,,,,,anker
+surush__korvon-rah-marghzor-ohu,336,Surush,Суруш|Сурӯш,Корвон... Раҳ... Марғзор... Оҳу...,2020,Хуҷанд,Ношир,100,0,0,,,,,
+surush__muhri-mehr,96,Surush,Суруш|Сурӯш,Муҳри меҳр,2017,Хуҷанд,Меъроҷ,50,0,0,,,,,anker
+surush__simobi-makhbus,62,Surush,Суруш|Сурӯш,Симоби маҳбус,1998,Хуҷанд,Нашриёти давлатии ба номи Раҳим Ҷалил,200,0,0,,,,,anker
+surush__faryodi-yodho,154,Surush,Суруш|Сурӯш,Фарёди ёдҳо,2018,Хуҷанд,Нури маърифат,100,0,0,,,,,
+surush__shabnami-nafas,126,Surush,Суруш|Сурӯш,Шабнами нафас,2017,Хуҷанд,Ношир,70,0,0,,,,,anker
+surush__sheri-man-shirin,194,Surush,Суруш|Сурӯш,Шеъри ман – ширин,2021,Душанбе,Адиб,500,0,0,,,,,anker
+surush__jazirai-tanhoi,264,Surush,Суруш|Сурӯш,Ҷазираи танҳоӣ,2009,Душанбе,Адиб,1000,0,0,,,,,anker
+surush__salibi-safed,152,Surush,Суруш|Сурӯш,Салиби сафед,1999,Хуҷанд,Наргис,500,0,0,,,,1,anker
+surush__faryodi-silsilai-khomushi,115,Surush,Суруш|Сурӯш,Фарёди силсилаи хомӯшӣ,1997,Хуҷанд,Хуросон,200,0,0,,,,,anker
+gulrukhsor-safieva__shabdarav,68,Gulruxsor Safieva,Гулрухсор Сафиева|Гулрухсор,Шабдарав,1975,Душанбе,Ирфон,6000,0,0,,,,,anker
+gulrukhsor-safieva__dunyoi-dil,182,Gulruxsor Safieva,Гулрухсор Сафиева|Гулрухсор,Дуньёи дил,1977,Душанбе,Ирфон,7000,0,0,,,,,anker
+gulrukhsor-safieva__otashi-sughd,172,Gulruxsor Safieva,Гулрухсор Сафиева|Гулрухсор,Оташи Суғд,1981,Душанбе,Ирфон,7000,0,0,,,,,anker
+gulrukhsor-safieva__oinai-ruz,180,Gulruxsor Safieva,Гулрухсор Сафиева|Гулрухсор,Оинаи рӯз,1985,Душанбе,Ирфон,10000,0,0,,,,1,anker

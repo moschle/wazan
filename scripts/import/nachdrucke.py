@@ -9,6 +9,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from trennen import norm, OUT
+import basis
 from importieren import ALLE, SAMMELBAENDE, rang, autor
 
 def keys(pm):
@@ -66,6 +67,16 @@ def main():
                     ri, rj = find(i), find(j)
                     if ri != rj:
                         parent[max(ri, rj)] = min(ri, rj)   # frueherer Index = frueheres Jahr
+    fassungen = basis.eingabe("fassungen.json")      # von Hand am Bild bestaetigte Fassungen: Nachdruck -> Erstdruck
+    if fassungen.exists():
+        idx = {f"{o}#{n}": i for i, (_, _, o, n, _) in enumerate(poems)}
+        for k, v in json.load(open(fassungen, encoding="utf-8")).items():
+            if k in idx and v in idx:
+                ri, rj = find(idx[k]), find(idx[v])
+                if ri != rj:
+                    parent[max(ri, rj)] = min(ri, rj)
+            elif not k.startswith("_"):
+                print(f"  Fassung nicht gefunden: {k} -> {v}", file=sys.stderr)
     erst = {}
     for i, (j, _, o, n, _) in enumerate(poems):
         r = find(i)

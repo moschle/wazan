@@ -1,0 +1,308 @@
+{
+ "_hinweis": "Am Seitenbild geprueft (PDF-Seiten 1-291), 17.12.2026. Gestrichen: Motto (S. 87), Fussnote (S. 172), Untertitel. Doppelt gescannte Seiten und Bildtafeln in korrekturen.json (seite_weg). Rubāʿiyāt ab S. 254 je Strophe ein Gedicht (korrekturen.json: block + je/strophen); die Zeilen werden dafuer vor der Teilung berichtigt. Im Scan fehlen die Druckseiten 146-147: der Schluss von „Биҳишти гумшуда“ und der Anfang von „Ишқи аввал гӯраи сармозада“; der Rest dieses Gedichts (S. 148) hing bis 17.12.2026 irrtümlich an „Биҳишти гумшуда“. Beide sind ergänzt, siehe \"ergaenzt\".",
+ "zeilen_vor_bloecken": true,
+ "titel": {
+  "251": "Фирдавсӣ ва Темур (Ривоят)",
+  "107": "Ҳамсолони паровари ман",
+  "120": "Агар бераҳбаланд бошӣ (Барои Маҳмуди Воҳид)"
+ },
+ "zeilen": [
+  {
+   "i": 0,
+   "s": 87,
+   "z": "«Агар ҷаҳон битаркад",
+   "neu": null
+  },
+  {
+   "i": 1,
+   "s": 87,
+   "z": "валқадам аз дили шоир",
+   "neu": null
+  },
+  {
+   "i": 2,
+   "s": 87,
+   "z": "Ҳейнс",
+   "neu": null
+  },
+  {
+   "i": 9,
+   "s": 172,
+   "z": "“ Гермес",
+   "neu": null
+  },
+  {
+   "i": 10,
+   "s": 172,
+   "z": "ех мараи боре",
+   "neu": null
+  },
+  {
+   "i": 12,
+   "s": 223,
+   "z": "форад тї",
+   "neu": null
+  },
+  {
+   "i": 13,
+   "s": 223,
+   "z": "воми» эебо",
+   "neu": null
+  },
+  {
+   "i": 14,
+   "s": 223,
+   "z": "вз) сафро",
+   "neu": null
+  },
+  {
+   "i": 15,
+   "s": 223,
+   "z": "зуфрон вешанё",
+   "neu": null
+  },
+  {
+   "i": 17,
+   "s": 251,
+   "z": "(Ривоят)",
+   "neu": null
+  },
+  {
+   "i": 21,
+   "s": 254,
+   "z": "(Рубоиёт)",
+   "neu": null
+  },
+  {
+   "i": 25,
+   "s": 283,
+   "z": "Аз коғази нонавиштаи",
+   "neu": null
+  },
+  {
+   "i": 26,
+   "s": 283,
+   "z": "Оинаи хештаншиносӣ",
+   "neu": null
+  },
+  {
+   "i": 32,
+   "s": 283,
+   "z": "Як",
+   "neu": null
+  },
+  {
+   "i": 33,
+   "s": 283,
+   "z": "Ами» боял",
+   "neu": null
+  },
+  {
+   "i": 34,
+   "s": 283,
+   "z": "ХЕ Сухзикс",
+   "neu": null
+  },
+  {
+   "s": 277,
+   "z": "Чашми ман акси",
+   "neu": null,
+   "i": 37
+  },
+  {
+   "s": 277,
+   "z": "Шӯрида дилам",
+   "neu": null,
+   "i": 38
+  },
+  {
+   "s": 277,
+   "z": "Пои ҳунарам",
+   "neu": null,
+   "i": 39
+  },
+  {
+   "s": 277,
+   "z": "ам гули хуршед",
+   "neu": null,
+   "i": 40
+  },
+  {
+   "s": 277,
+   "z": "рвонан ман",
+   "neu": null,
+   "i": 41
+  },
+  {
+   "s": 277,
+   "z": "Он, к-ӯ шикам",
+   "neu": null,
+   "i": 42
+  },
+  {
+   "s": 277,
+   "z": "гуфтани шеъри",
+   "neu": null,
+   "i": 43
+  },
+  {
+   "s": 277,
+   "z": "Аз баъди қарори",
+   "neu": null,
+   "i": 44
+  },
+  {
+   "s": 277,
+   "z": "Пайваста ду-се",
+   "neu": null,
+   "i": 45
+  },
+  {
+   "s": 277,
+   "z": "Кӯрӣ ту ба айби",
+   "neu": null,
+   "i": 46
+  },
+  {
+   "s": 277,
+   "z": "Гул баҳри худӣ",
+   "neu": null,
+   "i": 47
+  },
+  {
+   "s": 277,
+   "z": "З-одам шуданву",
+   "neu": null,
+   "i": 48
+  },
+  {
+   "s": 277,
+   "z": "З-одам шулзиву",
+   "neu": null,
+   "i": 49
+  },
+  {
+   "s": 277,
+   "z": "Эй ёр, биёву",
+   "neu": null,
+   "i": 50
+  },
+  {
+   "s": 277,
+   "z": "мисран шеъри",
+   "neu": null,
+   "i": 51
+  },
+  {
+   "s": 277,
+   "z": "зи баски охирин",
+   "neu": null,
+   "i": 52
+  },
+  {
+   "s": 277,
+   "z": "ба дахр пасли",
+   "neu": null,
+   "i": 53
+  },
+  {
+   "s": 277,
+   "z": "Як мушт эй хоки",
+   "neu": null,
+   "i": 54
+  },
+  {
+   "s": 277,
+   "z": "уро дигаре",
+   "neu": null,
+   "i": 55
+  },
+  {
+   "s": 277,
+   "z": "ум ҳадьљяи",
+   "neu": null,
+   "i": 56
+  },
+  {
+   "s": 277,
+   "z": "Равад ба сӯри",
+   "neu": null,
+   "i": 57
+  },
+  {
+   "s": 277,
+   "z": "кас, ки наѓфт",
+   "neu": null,
+   "i": 58
+  },
+  {
+   "s": 277,
+   "z": "АҲОЛӢ ^а",
+   "neu": null,
+   "i": 59
+  },
+  {
+   "s": 277,
+   "z": "Ҳар кас, ки забони",
+   "neu": null,
+   "i": 60
+  },
+  {
+   "s": 277,
+   "z": "Кӣ гум шавад",
+   "neu": null,
+   "i": 61
+  },
+  {
+   "s": 277,
+   "z": "Ман мисли китоби",
+   "neu": null,
+   "i": 62
+  },
+  {
+   "s": 277,
+   "z": "хамӯшу будаи",
+   "neu": null,
+   "i": 63
+  },
+  {
+   "s": 277,
+   "z": "кас, ки бихонд",
+   "neu": null,
+   "i": 64
+  },
+  {
+   "s": 277,
+   "z": "ЕС, ки кахонд",
+   "neu": null,
+   "i": 65
+  },
+  {
+   "i": 66,
+   "s": 120,
+   "z": "Барои Маҳмули Воҳид",
+   "neu": null
+  }
+ ],
+ "zeichen": {
+  "ў": "ӯ"
+ },
+ "ergaenzt": [
+  {
+   "id": "vs1",
+   "art": "fortsetzung",
+   "s": 162,
+   "z": "Маро ҷустӣ, ки ёбӣ",
+   "luecke": "Druckseite 146 fehlt im Scan (Schluss des Gedichts)",
+   "quelle": "Лоиқ Шералӣ, Куллиёт, ҷ. 1: Ашъор (Душанбе 2008, kitobkhon.net), S. 47–48. Die Fassung 2008 weicht im erhaltenen Teil von 1980 in drei Versen ab; der Schluss folgt 2008."
+  },
+  {
+   "id": "vs2",
+   "art": "gedicht",
+   "s": 163,
+   "titel": "Ишқи аввал гӯраи сармозада",
+   "luecke": "Druckseite 147 fehlt im Scan (Anfang des Gedichts); S. 148 ist erhalten und stimmt mit dem Nachdruck überein",
+   "quelle": "Лоиқ Шералӣ, Офтобборон (Душанбе 1988), S. 276 (Nachdruck im selben Korpus)"
+  }
+ ]
+}

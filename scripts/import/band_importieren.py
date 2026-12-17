@@ -14,6 +14,8 @@ from importieren import ALLE, autor
 from trennen import norm
 G=basis.OUT/'gedichte'
 erst=json.load(open(basis.OUT/'dubletten.json'))
+_fs=basis.eingabe('fassungen.json')
+fassungen=json.load(open(_fs,encoding='utf-8')) if _fs.exists() else {}   # am Bild bestaetigte ueberarbeitete Fassungen
 _df=basis.OUT/'datierung.json'
 dat=json.load(open(_df,encoding='utf-8')) if _df.exists() else {}
 def datierung(k,pm):
@@ -44,7 +46,7 @@ for k,pm in jl(V).items():
         rec=find(e)
         if rec:
             wid=c.upsert_work(c.upsert_author(autor(V)[0]),title,source_type="printed",publication_year=year,city=city,publisher=pub,notes=f"eigenstaendiger Band; Auflage {run}; OCR tgk")
-            rec['attestations'].append({"work_id":wid,"title_as_given":pm['title'] or pm['lines'][0][:50],"page":pm['page'],"match":"fuzzy_incipit"}); bel+=1; continue
+            rec['attestations'].append({"work_id":wid,"title_as_given":pm['title'] or pm['lines'][0][:50],"page":pm['page'],"match":"fassung_hand" if k in fassungen else "fuzzy_incipit"}); bel+=1; continue
         miss+=1
     text="\n".join(pm['lines']).strip()
     try: analysis=json.loads(json.dumps(asdict(an.analyze_poem(text)),default=str))
@@ -52,6 +54,8 @@ for k,pm in jl(V).items():
     pid=c.add_poem(title=pm['title'] or pm['lines'][0][:50],text=text,author=autor(V)[0],author_kw={"name_variants":autor(V)[1]},work_title=title,
       work_kw={"source_type":"printed","publication_year":year,"city":city,"publisher":pub,"notes":f"eigenstaendiger Band; Auflage {run}; OCR tgk"},
       analysis=analysis,contributor={"anonymous":True,"source_filename":V,"batch_id":f"ocr_{V}","page":pm['page'],"datierung":datierung(k,pm)})
+    if pm.get('ergaenzt'):   # Seite fehlt im Scan; Text aus anderer Ausgabe (Quelle und Luecke vermerkt)
+        next(p for p in c.data['poems'] if p['id']==pid)['ergaenzt']=pm['ergaenzt']
     if pm.get('teil_von'):   # Doston-Abschnitt oder Stueck einer Reihe: zaehlt einzeln, gehoert zum Ganzen
         next(p for p in c.data['poems'] if p['id']==pid)['teil_von']=pm['teil_von']
     new+=1

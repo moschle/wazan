@@ -1,0 +1,97 @@
+{
+ "_hinweis": "Am Seitenbild geprueft, 17.12.2026. S. 77-78 doppelt gescannt (= 79-80), ebenso 491-492. Im Scan fehlt eine Seite des Inhaltsverzeichnisses (Uebersetzungen). Ab S. 393 Uebersetzungen (Gamzatov, Swetlow, Mieželaitis, Jewtuschenko, Kulijew u. a.) und ein Versdrama nach Nizami, nicht im Korpus. Im Scan fehlen die Druckseiten 60-61 („Гулрухсор аз Яхч“, „Рӯз аз рӯз умр мегузарад“), 184-185 und 282 (je ein Ghasel; das Inhaltsverzeichnis zählt in diesem Teil 2 Seiten weiter). Alle fünf sind aus Куллиёт, ҷ. 1 (2008) ergänzt, siehe \"ergaenzt\". Die Seiten haben einen grauen Hintergrund; neu erkannt mit ocr_schwelle.py.",
+ "zeilen_vor_bloecken": true,
+ "zeichen": {
+  "ў": "ӯ"
+ },
+ "titel": {
+  "28": "Аъмо",
+  "67": "Заиф"
+ },
+ "zeilen": [
+  {
+   "i": 0,
+   "s": 18,
+   "z": "БИБЛИОТЕКА",
+   "neu": null
+  },
+  {
+   "i": 1,
+   "s": 44,
+   "z": "хт",
+   "neu": null
+  },
+  {
+   "i": 2,
+   "s": 140,
+   "z": "зз »",
+   "neu": null
+  },
+  {
+   "i": 3,
+   "s": 194,
+   "z": "ях",
+   "neu": null
+  },
+  {
+   "i": 4,
+   "s": 197,
+   "z": "хх ќ",
+   "neu": null
+  },
+  {
+   "i": 5,
+   "s": 233,
+   "z": "хд \"и",
+   "neu": null
+  },
+  {
+   "i": 6,
+   "s": 390,
+   "z": "чаз",
+   "neu": null
+  }
+ ],
+ "ergaenzt": [
+  {
+   "id": "of1",
+   "art": "gedicht",
+   "s": 60,
+   "titel": "Гулрухсор аз Яхч",
+   "luecke": "Druckseite 60 fehlt im Scan",
+   "quelle": "Лоиқ Шералӣ, Куллиёт, ҷ. 1: Ашъор (Душанбе 2008, kitobkhon.net), S. 540 („Гулрухсор ва Яхч“); Wortlaut von 1988 nicht prüfbar"
+  },
+  {
+   "id": "of2",
+   "art": "gedicht",
+   "s": 60,
+   "titel": null,
+   "luecke": "Druckseite 61 fehlt im Scan",
+   "quelle": "Лоиқ Шералӣ, Куллиёт, ҷ. 1: Ашъор (Душанбе 2008, kitobkhon.net), S. 168 (datiert 1981); Wortlaut von 1988 nicht prüfbar"
+  },
+  {
+   "id": "of3",
+   "art": "gedicht",
+   "s": 184,
+   "titel": null,
+   "luecke": "Druckseite 184 fehlt im Scan",
+   "quelle": "Лоиқ Шералӣ, Куллиёт, ҷ. 1: Ашъор (Душанбе 2008, kitobkhon.net), S. 392; Wortlaut von 1988 nicht prüfbar"
+  },
+  {
+   "id": "of4",
+   "art": "gedicht",
+   "s": 184,
+   "titel": null,
+   "luecke": "Druckseite 185 fehlt im Scan",
+   "quelle": "Лоиқ Шералӣ, Куллиёт, ҷ. 1: Ашъор (Душанбе 2008, kitobkhon.net), S. 367 (datiert 15.10.1981); Wortlaut von 1988 nicht prüfbar"
+  },
+  {
+   "id": "of5",
+   "art": "gedicht",
+   "s": 280,
+   "titel": null,
+   "luecke": "Druckseite 282 fehlt im Scan",
+   "quelle": "Лоиқ Шералӣ, Куллиёт, ҷ. 1: Ашъор (Душанбе 2008, kitobkhon.net), S. 171 (datiert 1981); Wortlaut von 1988 nicht prüfbar"
+  }
+ ]
+}
