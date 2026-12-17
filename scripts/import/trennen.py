@@ -375,12 +375,44 @@ def hand_anwenden(poems, hand):
                     k = max(i for i, y in enumerate(lines) if y) if any(lines) else len(lines) - 1
                     lines[k] = lines[k].rstrip() + " " + x.strip()
                     continue
-            lines.append(x); pages.append(pg)
+            for y in x.split("\n"):                     # Abschrift mehrerer Zeilen, "" = Strophengrenze
+                lines.append(y); pages.append(pg)
         pm["lines"], pm["lpages"] = lines, pages
         pm["hand"] = True
     for _, c in offen:
         print(f"  Handkorrektur nicht gefunden: S. {c['s']} „{c['z']}“", file=sys.stderr)
     return poems
+
+def strophen_stuecke(zeilen, n, s):
+    """Reihe von n-Zeilern (Rubāʿiyāt) nach Leerzeilen teilen: eine über die Seitengrenze getrennte Strophe wird
+    wieder zusammengefügt, ein Block aus mehreren Strophen ohne Leerzeile (2n, 3n Zeilen) wird geteilt. Strophen
+    mit anderer Zeilenzahl (umbrochene Halbverse) bleiben ganz und werden gemeldet."""
+    gruppen, cur = [], []
+    for x, pg in zeilen:
+        if x.strip():
+            cur.append((x, pg))
+        elif cur:
+            gruppen.append(cur)
+            cur = []
+    if cur:
+        gruppen.append(cur)
+    zus = []
+    for g in gruppen:
+        if zus and len(zus[-1]) < n and len(zus[-1]) + len(g) <= n + 1 and g[0][1] != zus[-1][-1][1]:
+            zus[-1] = zus[-1] + g
+        else:
+            zus.append(g)
+    out = []
+    for g in zus:
+        if len(g) > n and len(g) % n == 0:
+            out += [g[k:k + n] for k in range(0, len(g), n)]
+        else:
+            if len(g) != n:
+                print(f"  je (Reihe S. {s}): Strophe mit {len(g)} Zeilen auf S. {g[0][1]}: {g[0][0][:40]}",
+                      file=sys.stderr)
+            out.append(g)
+    return out
+
 
 def bloecke(poems, korr):
     """Korrekturen fuer ganze Gedichte (nach der Trennung):
@@ -389,6 +421,7 @@ def bloecke(poems, korr):
         betitelte Abschnitt bleibt ein Gedicht und traegt "teil_von": T.
     {"s": seite, "a": "je", "n": 4}  das Gedicht, das auf dieser Seite beginnt, wird in Gruppen zu n Versen
         geteilt (Dubaitī-Reihe ohne Einzeltitel); jedes Stueck traegt "teil_von" (Titel der Reihe).
+        Mit "strophen": true nach Leerzeilen statt nach Verszahl (strophen_stuecke).
     {"s": seite, "z": "Titel", "a": "gedicht_weg"}  ein Gedicht entfaellt (z. B. doppelt gedruckt)."""
     for c in (c for c in korr if c["a"] == "gedicht_weg"):
         n = len(poems)
@@ -449,8 +482,12 @@ def bloecke(poems, korr):
         if not pm:
             print(f"  je: kein Gedicht auf S. {c['s']}", file=sys.stderr)
             continue
-        verse = [(x, pg) for x, pg in zip(pm["lines"], pm.get("lpages") or [pm["page"]] * len(pm["lines"])) if x]
-        stuecke = [verse[k:k + c["n"]] for k in range(0, len(verse), c["n"])]
+        zeilen = list(zip(pm["lines"], pm.get("lpages") or [pm["page"]] * len(pm["lines"])))
+        verse = [(x, pg) for x, pg in zeilen if x]
+        if c.get("strophen"):
+            stuecke = strophen_stuecke(zeilen, c["n"], c["s"])
+        else:
+            stuecke = [verse[k:k + c["n"]] for k in range(0, len(verse), c["n"])]
         reihe = pm.get("title") or c.get("titel") or f"Reihe S. {c['s']}"
         neu = [dict(pm, title=None, lines=[x for x, _ in st], lpages=[pg for _, pg in st], page=st[0][1],
                     teil_von=reihe) for st in stuecke]
@@ -520,9 +557,14 @@ def split_band(r, korr_all=None):
         poems = titel_aus_toc(poems, entries)
     if r.get("datum_nach_gedicht") == "1":
         poems = datum_nach_gedicht(poems)
+    hd = hand_laden(r["ordner"])                       # am Seitenbild geprueft: Titel, Jahr, Zeilen
+    if hd is not None and hd.get("zeilen_vor_bloecken"):
+        # Zeilen zuerst berichtigen, wenn eine Reihe nach Strophen geteilt wird ("je" mit "strophen"):
+        # sonst zerlegen unlesbare Zeilen die Strophen, bevor die Abschrift vom Seitenbild greift
+        poems = hand_anwenden(poems, {"zeilen": hd.get("zeilen", []), "zeichen": hd.get("zeichen", {})})
+        hd = {k: v for k, v in hd.items() if k not in ("zeilen", "zeichen")}
     if any(c["a"] in ("block", "je", "gedicht_weg", "seitenweise") for c in korr):
         poems = bloecke(poems, korr)
-    hd = hand_laden(r["ordner"])                       # am Seitenbild geprueft: Titel, Jahr, Zeilen
     if hd is not None:
         poems = hand_anwenden(poems, hd)
     ab = UEBERSETZUNG_AB.get(r["ordner"])

@@ -39,10 +39,13 @@ Diese Dateien gehen vor gleichnamigen Dateien in der Basis.
 - `korrekturen.json`: `{ordner: [{"s": PDF-Seite, "a": Aktion, "z": Zeilenanfang, ...}]}`.
   - Aktionen: `seite_weg`, `neu` (mit `titel`), `weiter`, `weg`, `ab_weg`, `vers`, `block`, `je`, `gedicht_weg`, `seitenweise`, `neu_seite`.
   - Eine Korrektur trifft die Zeile, deren erste 18 Buchstaben (normalisiert) mit `z` beginnen.
+  - `je` mit `"strophen": true` teilt eine Reihe (Rubāʿiyāt) nach Leerzeilen statt nach Verszahl; eine über die Seitengrenze getrennte Strophe wird wieder zusammengefügt.
 - `toc_hand/<ordner>.txt`: am Bild abgeschriebenes Inhaltsverzeichnis, eine Zeile `seite|titel`. Es ersetzt das erkannte Verzeichnis.
 - `hand/<ordner>.json`: Prüfung am Seitenbild, nämlich Titel und Jahr je Anfangsseite, systematische Zeichenverwechslungen (`zeichen`) und gestrichene Zeilen.
   - Zeilenkorrekturen mit neuem Verstext liegen nur lokal in `<basis>/hand_text/<ordner>.json`.
   - Das Feld `i` stellt die ursprüngliche Reihenfolge beider Teile wieder her.
+  - Ein `neu` mit Zeilenumbrüchen ersetzt eine Zeile durch mehrere (Abschrift einer unlesbaren Seite); eine leere Zeile darin ist eine Strophengrenze.
+  - `"zeilen_vor_bloecken": true` wendet die Zeilenkorrekturen vor `block`/`je` an, damit eine Strophenteilung schon die berichtigten Zeilen sieht.
 
 Die Zeilenanfänge in den Korrekturen (höchstens 33 Zeichen) und die Titel im Inhaltsverzeichnis entsprechen den
 Anfangszeilen, die ohnehin in `tajik_corpus/exports/features_public.json` stehen. Ganze Gedichttexte enthält das
