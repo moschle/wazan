@@ -70,7 +70,7 @@ def main():
             if r.identified_meter != "unknown" and r.pattern_accuracy >= 0.85:
                 irgendein += 1
                 richtig += grundmass(r.identified_meter) == soll
-        return richtig / len(ls), irgendein / len(ls)
+        return (richtig / len(ls), irgendein / len(ls)) if ls else (0.0, 0.0)
 
     an = EnhancedTajikPoemAnalyzer(enable_corpus=False)
 
@@ -78,11 +78,11 @@ def main():
         text = "\n".join(z[:1].upper() + z[1:] for z in ls)
         return extract_features(json.loads(json.dumps(asdict(an.analyze_poem(text)), default=str)))["meter_status"]
 
-    print("| Prüfmenge | richtiges Grundmaß | irgendein Maß | 60 Gedichte zu 8 Zeilen |\n|---|---|---|---|")
+    print("| Prüfmenge | richtiges Grundmaß | irgendein Maß | Gedichte zu 8 Zeilen (bis 60) |\n|---|---|---|---|")
     for name, ls, soll in (("Schāhnāme", sh, "mutaqārib musamman"), ("Masnavī", ma, "ramal musaddas"),
                            ("Prosa", pr, None)):
         r, i = anteile(ls, soll)
-        g = Counter(status(ls[k:k + 8]) for k in range(0, 480, 8))
+        g = Counter(status(ls[k:k + 8]) for k in range(0, min(480, len(ls) - 7), 8))
         print(f"| {name} (n = {len(ls)}) | {f'{r:.1%}' if soll else '-'} | {i:.1%} | "
               + ", ".join(f"{k} {v}" for k, v in sorted(g.items())) + " |")
 

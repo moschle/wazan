@@ -1,11 +1,9 @@
-"""Gebraeuchliche Metren der persischen (und tadschikischen) klassischen Lyrik als Halbversmuster.
+"""Gebräuchliche Metren der persischen (und tadschikischen) klassischen Lyrik als Halbversmuster.
 
-Das Metrenverzeichnis in analyzer.py kennt nur die 16 Grundmetren in ihrer arabischen Vollform
-(Kamil, Wafir usw.). Persische Dichtung verwendet fast nur abgeleitete Formen (makhbun, akhrab,
-mahdhuf ...); ohne sie landet der Abgleich bei arabischen Metren. Die Muster folgen der
-ueblichen Darstellung (Elwell-Sutton, The Persian Metres, 1976; Thiesen, A Manual of Classical
-Persian Prosody, 1982): L = lang, S = kurz; die letzte Silbe ist frei (anceps).
-Varianten mit SS statt L am Versanfang (Ramal/Khafif/Mujtathth makhbun) sind eigene Eintraege.
+Die Muster folgen der üblichen Darstellung (Elwell-Sutton, The Persian Metres, 1976; Thiesen,
+A Manual of Classical Persian Prosody, 1982): L = lang, S = kurz; die letzte Silbe ist frei
+(anceps). Varianten mit SS statt L am Versanfang (Ramal/Khafif/Mujtathth makhbun) sind eigene
+Einträge.
 """
 
 # name, Muster je Halbvers (Fuesse durch Leerzeichen getrennt, nur zur Lesbarkeit)
@@ -99,6 +97,23 @@ import os as _os
 BAYT = _os.environ.get("TPA_OHNE_BAYT") != "1"
 
 
+def _wert(s, soll, letzte):
+    """Score of symbol s at a position where the metre asks for soll. 'k'/'g': short/long by the
+    vowel-length lexicon, the other value possible at a cost (TPA_LEXIKON_KOSTEN)."""
+    if letzte or s == "X" or s == soll:
+        return 1.0
+    if s == "u":
+        return 0.9
+    if s == "k":
+        return 1.0 if soll == "S" else 1.0 - LEXIKON_KOSTEN
+    if s == "g":
+        return 1.0 if soll == "L" else 1.0 - LEXIKON_KOSTEN
+    return 0.0
+
+
+LEXIKON_KOSTEN = float(_os.environ.get("TPA_LEXIKON_KOSTEN", "1"))
+
+
 def _passung(silben, m):
     """Beste Summe der Positionstreffer; 'o' = optionale Kurzsilbe (fehlt oder S)."""
     from functools import lru_cache
@@ -116,7 +131,7 @@ def _passung(silben, m):
             r = f(i + 1, j)
             best = r
             s = "S"
-        sc = 1.0 if (j == k - 1 or s == "X" or s == m[j]) else (0.9 if s == "u" else 0.0)
+        sc = _wert(s, m[j], j == k - 1)
         r = f(i + 1, j + 1)
         if r is not None and (best is None or r + sc > best):
             best = r + sc
@@ -143,10 +158,10 @@ def aufloesen(silben, m, mit_soll=False):
             if r is not None:
                 best = (r[0], (("", ""),) + r[1])
             s = "S"
-        sc = 1.0 if (j == k - 1 or s == "X" or s == m[j]) else (0.9 if s == "u" else 0.0)
+        sc = _wert(s, m[j], j == k - 1)
         r = f(i + 1, j + 1)
         if r is not None and (best is None or r[0] + sc > best[0]):
-            wert = "X" if j == k - 1 else (m[j] if s in ("u", "X") else s)
+            wert = "X" if j == k - 1 else (m[j] if s in ("u", "X", "k", "g") else s)
             best = (r[0] + sc, ((wert, m[j]),) + r[1])
         return best
     r = f(0, 0)

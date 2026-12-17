@@ -39,7 +39,7 @@ def skansion(zeile: str):
         if gelesen:
             z = [{"L": "—", "S": "∪", "X": "×"}[x] for x in gelesen if x]
         else:
-            z = [{"L": "—", "S": "∪", "X": "×", "u": "⏓", "o": "(∪)"}.get(x, "·") for x in sym]
+            z = [{"L": "—", "S": "∪", "X": "×", "u": "⏓", "o": "(∪)", "k": "∪", "g": "—"}.get(x, "·") for x in sym]
         return " ".join(z), m, r.pattern_accuracy
     z = []
     for s in r.line_scansion or []:
