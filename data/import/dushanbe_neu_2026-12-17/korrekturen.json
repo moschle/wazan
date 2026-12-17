@@ -5900,5 +5900,117 @@
    "z": "ДАФТАРИ ВАЗЪИ САҲАР",
    "a": "gedicht_weg"
   }
+ ],
+ "surush__muhri-mehr": [
+  {
+   "s": 1,
+   "a": "seite_weg"
+  },
+  {
+   "s": 2,
+   "a": "seite_weg"
+  },
+  {
+   "s": 3,
+   "a": "seite_weg"
+  },
+  {
+   "s": 4,
+   "a": "seite_weg"
+  },
+  {
+   "s": 5,
+   "a": "seite_weg"
+  },
+  {
+   "s": 6,
+   "a": "seite_weg"
+  },
+  {
+   "s": 7,
+   "a": "seite_weg"
+  },
+  {
+   "s": 8,
+   "a": "seite_weg"
+  },
+  {
+   "s": 9,
+   "a": "seite_weg"
+  },
+  {
+   "s": 10,
+   "a": "seite_weg"
+  },
+  {
+   "s": 11,
+   "a": "seite_weg"
+  },
+  {
+   "s": 12,
+   "a": "seite_weg"
+  },
+  {
+   "s": 13,
+   "a": "seite_weg"
+  },
+  {
+   "s": 14,
+   "a": "seite_weg"
+  },
+  {
+   "s": 15,
+   "a": "seite_weg"
+  },
+  {
+   "s": 16,
+   "a": "seite_weg"
+  },
+  {
+   "s": 17,
+   "a": "seite_weg"
+  },
+  {
+   "s": 18,
+   "a": "seite_weg"
+  },
+  {
+   "s": 19,
+   "a": "seite_weg"
+  },
+  {
+   "s": 20,
+   "a": "seite_weg"
+  },
+  {
+   "s": 95,
+   "a": "seite_weg"
+  },
+  {
+   "s": 96,
+   "a": "seite_weg"
+  },
+  {
+   "s": 21,
+   "bis": 94,
+   "a": "block",
+   "titel": "Рубоиёт"
+  },
+  {
+   "s": 21,
+   "a": "je",
+   "n": 4,
+   "strophen": true
+  },
+  {
+   "s": 42,
+   "z": "2? Сар дар Машҳад",
+   "a": "stueck_weg"
+  },
+  {
+   "s": 56,
+   "z": "? Меҳроби Искодар ёдгоре",
+   "a": "stueck_weg"
+  }
  ]
 }
