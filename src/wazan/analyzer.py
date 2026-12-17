@@ -976,7 +976,11 @@ class AruzMeterAnalyzer:
                 return None
             stand = (self._letzte_silben, self._letzte_symbole, self._letzte_kandidaten)
             self._lexikon_jetzt = True
-            r2 = self._match_persian_einmal(syllable_tuples, weights)
+            try:
+                r2 = self._match_persian_einmal(syllable_tuples, weights)
+            except Exception as e:   # lexicon missing or broken: keep the reading without it
+                self.logger.warning("TPA_LEXIKON=auto: Lexikon nicht nutzbar (%s)", e)
+                r2 = None
             if r2 is not None:
                 return r2
             self._letzte_silben, self._letzte_symbole, self._letzte_kandidaten = stand

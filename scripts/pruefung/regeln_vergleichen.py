@@ -36,10 +36,26 @@ def rechnen(aus):
     if lexdatei.exists():
         lex = json.loads(lexdatei.read_text(encoding="utf-8"))["woerter"]
     an = EnhancedTajikPoemAnalyzer(enable_corpus=False)
-    out = {"schalter": {k: v for k, v in sorted(os.environ.items()) if k.startswith("TPA_")}, "gedichte": {}}
+    import subprocess
+    import wazan
+    quelle = Path(wazan.__file__).resolve().parent.parent
+    try:
+        stand = subprocess.run(["git", "-C", str(quelle), "rev-parse", "--short", "HEAD"], capture_output=True,
+                               text=True, check=False).stdout.strip()
+    except OSError:
+        stand = ""
+    out = {"schalter": {k: v for k, v in sorted(os.environ.items()) if k.startswith("TPA_")},
+           "regeln": {"src": str(quelle), "commit": stand,
+                      "testanteil": os.environ.get("WAZAN_MIT_TESTANTEIL") == "1"}, "gedichte": {}}
     # the sealed test share (data/validierung/testanteil_2026_12) is not computed until it is read by hand
     zu = W / "data" / "validierung" / "testanteil_2026_12" / "schluessel.json"
-    verschlossen = set(json.loads(zu.read_text(encoding="utf-8"))["ids"]) if zu.exists() else set()
+    # WAZAN_MIT_TESTANTEIL=1 includes it once it has been read
+    verschlossen = set()
+    if os.environ.get("WAZAN_MIT_TESTANTEIL") != "1":
+        if not zu.exists():
+            sys.exit(f"{zu} fehlt: ohne Schlüssel würde der verschlossene Testanteil mitgerechnet "
+                     "(WAZAN_MIT_TESTANTEIL=1 rechnet ihn bewusst mit).")
+        verschlossen = set(json.loads(zu.read_text(encoding="utf-8"))["ids"])
     for p in json.loads(korpus.read_text(encoding="utf-8"))["poems"]:
         if p.get("id") in verschlossen:
             continue
@@ -95,6 +111,8 @@ def vergleichen(dateien):
     for name, d in zip(dateien, daten):
         g = d["gedichte"]
         sch = " ".join(f"{k}={v}" for k, v in d["schalter"].items()) or "-"
+        if d.get("regeln", {}).get("commit"):
+            sch += f" @{d['regeln']['commit']}" + (" +Testanteil" if d["regeln"].get("testanteil") else "")
         for quelle in ("hand", "maschine"):
             for teil in ("entwicklung", "test", "alle"):
                 teil_shas = [s for s, (_, q, t) in L.items() if q == quelle and teil in (t, "alle") and s in g]
@@ -109,7 +127,8 @@ def vergleichen(dateien):
                 richtig = {s for s in teil_shas if g[s]["status"] != "too_short" and (g[s]["status"] == "free_verse") == L[s][0]}
                 richtig0 = {s for s in teil_shas if s in g0 and g0[s]["status"] != "too_short"
                             and (g0[s]["status"] == "free_verse") == L[s][0]}
-                gemeinsam = [s for s in teil_shas if s in g0]
+                gemeinsam = [s for s in teil_shas if s in g0 and g0[s]["status"] != "too_short"
+                             and g[s]["status"] != "too_short"]
                 b = sum(1 for s in gemeinsam if s in richtig and s not in richtig0)
                 c = sum(1 for s in gemeinsam if s in richtig0 and s not in richtig)
                 lo, hi = wilson(ok, n)
