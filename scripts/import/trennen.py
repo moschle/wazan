@@ -291,7 +291,7 @@ def segment(ev, hits, korr, vierzeiler=False):
         pend_num, hart = None, False
         if c and c.get("titel"):
             title, tpage = c["titel"], p
-        if i in hits:
+        if i in hits or a == "neu":          # Korrektur "neu": von Hand gesetzter Gedichtanfang
             anchored = True
         pending = False
         if not cur and tpage is None:
