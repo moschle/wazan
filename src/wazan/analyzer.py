@@ -387,6 +387,8 @@ class StructuralAnalysis:
     avg_syllables: float
     syllable_std_dev: float                     # Standard deviation
     meter_confidence: MeterConfidence
+    foot_base: Optional[str] = None             # foot most printed lines repeat (possible Nimaʾi basis)
+    foot_share: float = 0.0                     # share of lines (>= 4 positions) that fit foot_base
 
 @dataclass
 class ContentAnalysis:
@@ -1894,6 +1896,7 @@ class StructuralAnalyzer:
             logger.info(f"Radīf detected: '{radif_text}' - using cleaned lines for meter analysis")
 
         line_analyses = []
+        symbolzeilen = []
         syllable_counts = []
         syllable_patterns = []
         rhyme_analyses = []
@@ -1910,6 +1913,7 @@ class StructuralAnalyzer:
             
             # Analyze meter with cleaned line
             aruz_analysis_for_line = self.aruz_analyzer.analyze_meter(meter_line)
+            symbolzeilen.append(list(self.aruz_analyzer._letzte_symbole))
             
             # Extract syllables and count from the AruzAnalysis result
             syllables = aruz_analysis_for_line.line_scansion
@@ -1980,6 +1984,8 @@ class StructuralAnalyzer:
             else:
                 self._meter_anteil = 1.0
 
+        from wazan.persian_meters import fussbasis
+        foot_base, foot_share = fussbasis(symbolzeilen)
         return StructuralAnalysis(
             lines=actual_line_count,  # CORRECTED LINE COUNT
             syllables_per_line=syllable_counts,
@@ -1991,7 +1997,9 @@ class StructuralAnalyzer:
             stanza_structure=stanza_structure,
             avg_syllables=round(avg_syllables, 2),
             syllable_std_dev=syllable_std_dev,
-            meter_confidence=overall_aruz.confidence
+            meter_confidence=overall_aruz.confidence,
+            foot_base=foot_base,
+            foot_share=foot_share
         )
 
 
@@ -2486,6 +2494,8 @@ class EnhancedTajikPoemAnalyzer:
             avg_syllables=structural.avg_syllables,
             syllable_std_dev=structural.syllable_std_dev,
             meter_confidence=meter_confidence,
+            foot_base=structural.foot_base,
+            foot_share=structural.foot_share,
             modern_metrics=modern_metrics,
             is_free_verse=is_free_verse
         )

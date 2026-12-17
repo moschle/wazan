@@ -243,3 +243,56 @@ def grundmass(name):
         if k in w:
             basis += " " + k
     return basis
+
+
+# Nimāʾī verse keeps a foot and frees the number of feet per line (Nīmā Yūšīj; Akhavan-Sales). A printed
+# line fits a foot if it is n repetitions of it (n >= 1) with a shortened last foot, the first foot
+# may take its usual variant (faʿilātun for fāʿilātun, mafʿūlu for mafāʿīlun is not allowed here).
+FUESSE = {
+    "fāʿilātun": ("LSLL", ("SSLL",)),
+    "mafāʿīlun": ("SLLL", ()),
+    "mustafʿilun": ("LLSL", ("SLSL",)),
+    "mufāʿilun": ("SLSL", ()),
+    "faʿūlun": ("SLL", ()),
+    "fāʿilun": ("LSL", ("SSL",)),
+    "mutafāʿilun": ("SSLSL", ()),
+}
+
+
+def fuss_der_zeile(silben, schwelle=0.85):
+    """Best foot for one line as (name, accuracy, number of feet) or None. Lines under 4 positions: None."""
+    silben = tuple(silben)
+    fest = sum(1 for x in silben if x != "o")
+    opt = len(silben) - fest
+    if fest < 4:
+        return None
+    best = None
+    for name, (fuss, varianten) in FUESSE.items():
+        for anfang in (fuss, *varianten):
+            for k in range(1, 9):
+                for rest in range(len(fuss)):
+                    m = anfang + fuss * (k - 1) + fuss[:rest]
+                    if not fest <= len(m) <= fest + opt:
+                        continue
+                    r = _passung(silben, m)
+                    if r is not None and (best is None or r / len(m) > best[1]):
+                        best = (name, r / len(m), k + (rest > 0) * 0.5)
+    return best if best and best[1] >= schwelle else None
+
+
+def fussbasis(zeilen):
+    """Foot shared by most lines of a poem and the share of lines (of 4 positions and more) that fit it.
+    (None, 0.0) without such a foot. Describes a possible Nimāʾī basis; it does not decide the status."""
+    from collections import Counter
+    treffer, n = Counter(), 0
+    for z in zeilen:
+        if sum(1 for x in z if x != "o") < 4:
+            continue
+        n += 1
+        f = fuss_der_zeile(z)
+        if f:
+            treffer[f[0]] += 1
+    if not treffer:
+        return None, 0.0
+    name, k = treffer.most_common(1)[0]
+    return name, round(k / n, 3)

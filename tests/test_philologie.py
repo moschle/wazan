@@ -170,3 +170,14 @@ def test_metrum_mindestens_vierzig_prozent():
     assert status("\n".join(ramal[:1] + prosa))["meter"] == "unknown"
     assert status("\n".join(ramal + prosa))["meter"] == "unknown"
     assert status("\n".join([ramal[0], prosa[0]]))["meter"] == "unknown"
+
+
+def test_fussbasis():
+    from wazan.persian_meters import fussbasis, fuss_der_zeile
+    # ramal: fāʿilātun fāʿilātun fāʿilun
+    assert fuss_der_zeile("LSLLLSLLLSL")[0] == "fāʿilātun"
+    # hazaj: mafāʿīlun mafāʿīlun
+    assert fuss_der_zeile("SLLLSLLL")[0] == "mafāʿīlun"
+    fuss, anteil = fussbasis(["LSLLLSLL", "LSLLLSL", "SLLLSLLL", "LSLLLSLLLSL"])
+    assert fuss == "fāʿilātun" and anteil == 0.75
+    assert fussbasis([]) == (None, 0.0)

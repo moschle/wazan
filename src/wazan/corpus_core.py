@@ -711,6 +711,8 @@ def extract_features(analysis: Dict) -> Dict:
         "meter_share": structural.get("meter_share"),
         "line_deviation": structural.get("line_deviation"),
         "short_lines": structural.get("short_lines"),
+        "foot_base": structural.get("foot_base"),
+        "foot_share": structural.get("foot_share"),
         "rhyme_pattern": structural.get("rhyme_pattern"),
         "has_radif": bool(radif.get("radif_present")),
         "radif_text": radif.get("radif_text") or None,
