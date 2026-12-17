@@ -2418,6 +2418,12 @@ class EnhancedTajikPoemAnalyzer:
                 (kurz >= 0.15 and anteil < 0.9)
         else:
             is_free_verse = abw >= 0.1
+        if not is_free_verse and structural.aruz_analysis.identified_meter not in ("unknown", "", None) \
+                and os.environ.get("TPA_OHNE_FUSSZAHL") != "1" and not self._einreimig(structural.rhyme_pattern) \
+                and self._fusszahl_wechselt(clean_content):
+            # Nimaʾi keeps one foot and frees the number of feet per line: most lines are repetitions
+            # of the same foot, but in several different counts.
+            is_free_verse = True
         if is_free_verse and os.environ.get("TPA_OHNE_KURZZEILENMUSTER") != "1" \
                 and self._kurzzeilen_im_muster(clean_content):
             # Short lines at fixed intervals and of equal length (mustazād, stanza with a short
@@ -2474,6 +2480,49 @@ class EnhancedTajikPoemAnalyzer:
             return 0.0
         med = sorted(n)[len(n) // 2]
         return sum(x < 0.6 * med for x in n) / len(n)
+
+    @staticmethod
+    def _einreimig(muster) -> bool:
+        """One rhyme on >= 40 % of the lines (ghazal, qasida): a classical form, whose broken
+        printed lines must not be read as Nimaʾi."""
+        from collections import Counter
+        buchstaben = [c for c in (muster or "") if c.isalpha() and c.isupper()]
+        if len(buchstaben) < 4 or not (muster or "").isupper():
+            return False
+        return Counter(buchstaben).most_common(1)[0][1] / len(buchstaben) >= 0.4
+
+    def _fusszahl_wechselt(self, text):
+        """Nimaʾi by foot count: at least 8 verses (printed lines, a line starting in lower case joined
+        to the one before), >= 70 % of them are repetitions of one foot (persian_meters.fuss_der_zeile),
+        and among those >= 20 % differ by at least one foot from the most common count, in at least
+        three different counts. Classical hemistichs keep one count; a mixed metre fits no single foot."""
+        from collections import Counter
+        from wazan.persian_meters import fuss_der_zeile
+        verse = []
+        for z in (z.strip() for z in text.split("\n")):
+            if not z:
+                continue
+            if verse and z[:1].islower():
+                verse[-1] += " " + z
+            else:
+                verse.append(z)
+        if len(verse) < 8:
+            return False
+        ar = self.structural_analyzer.aruz_analyzer
+        fuesse = []
+        for v in verse:
+            ar.analyze_meter(v)
+            sym = list(getattr(ar, "_letzte_symbole", None) or [])
+            fuesse.append(fuss_der_zeile(sym) if sym else None)
+        treffer = [f for f in fuesse if f]
+        if not treffer:
+            return False
+        name, n = Counter(f[0] for f in treffer).most_common(1)[0]
+        if n / len(verse) < 0.7:
+            return False
+        zahlen = [int(f[2]) for f in treffer if f[0] == name]
+        haeufig = Counter(zahlen).most_common(1)[0][0]
+        return sum(abs(k - haeufig) >= 1 for k in zahlen) / len(zahlen) >= 0.2 and len(set(zahlen)) >= 3
 
     @staticmethod
     def _kurzzeilen_im_muster(text: str) -> bool:

@@ -143,3 +143,19 @@ def test_kurzzeilen_im_muster():
     assert not E._kurzzeilen_im_muster(kurzstrophe)
     an = EnhancedTajikPoemAnalyzer(enable_corpus=False)
     assert not an.analyze_poem(MUSTAZAD).structural.is_free_verse
+
+
+def test_fusszahl_nimai():
+    """Nimaʾi by foot count: one foot, a changing number of feet per line."""
+    from wazan.persian_meters import fuss_der_zeile
+    assert fuss_der_zeile(list("LSLL" * 3 + "LSL"))[0] == "fāʿilātun"
+    assert fuss_der_zeile(list("LSLL" * 3 + "LSL"))[2] == 3.5
+    assert fuss_der_zeile(list("LSLLLSL"))[2] == 1.5
+    assert fuss_der_zeile(list("LSL")) is None            # under 4 positions
+    E = EnhancedTajikPoemAnalyzer
+    assert E._einreimig("ABCBDBEBFB")                     # ghazal: one rhyme on half the lines
+    assert not E._einreimig("ABCDEFGHIJ")
+    assert not E._einreimig("free_rhyme_13unique")
+    an = E(enable_corpus=False)
+    assert not an._fusszahl_wechselt(RUDAKI)               # classical hemistichs keep one count
+    assert not an._fusszahl_wechselt("\n".join(RUDAKI.split("\n")[:4]))   # fewer than 8 verses
