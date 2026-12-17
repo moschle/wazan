@@ -2157,6 +2157,11 @@ class StructuralAnalyzer:
                         gewicht[b] += acc - 0.8      # sichere Zeilen zaehlen mehr als knappe
                 schwelle = max(2, 0.4 * len(meters))
                 moeglich = [b for b, _ in gewicht.most_common(1) if zaehl[b] >= schwelle]
+                rubai_anteil = float(os.environ.get("TPA_RUBAI_ANTEIL", "0") or 0)
+                if moeglich and moeglich[0] == "rubāʿī" and zaehl["rubāʿī"] < rubai_anteil * len(meters):
+                    # Versuch: das Rubai-Schema hat 24 Varianten und passt auf zufaellige Zeilen
+                    # am haeufigsten; als Grundmass nur mit hoeherem Anteil
+                    moeglich = [b for b, _ in gewicht.most_common() if b != "rubāʿī" and zaehl[b] >= schwelle][:1]
                 if moeglich:
                     basis = moeglich[0]
                     # das Rubai-Schema ist dehnbar; passt das feste Dubaiti-Mass (hazaj musaddas)
