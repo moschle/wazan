@@ -2137,6 +2137,17 @@ class StructuralAnalyzer:
                                 and zaehl[b] >= max(2, 0.4 * len(meters))]
                         basis = "hazaj musaddas" if zaehl.get("hazaj musaddas", 0) >= max(2, 0.4 * len(meters)) \
                             else (rest[0] if rest else basis)
+                        if basis == "rubāʿī" and median <= 10 and len(meters) > 4 and os.environ.get("TPA_RUBAI_ALT") != "1":
+                            # Zeilen um 10 Silben sind keine Rubai-Halbverse. Ohne anderes Mass mit genug
+                            # Zeilen gilt das verwandte Masnawi-Mass mafʿūlu mafāʿilun faʿūlun (hazaj
+                            # musaddas akhrab), wenn es mit den Rubai-Zeilen zusammen die Schwelle erreicht;
+                            # sonst hat das Gedicht kein Mass (freie Kurzzeilen, z. B. Gulnoz „Пиразанӣ“).
+                            # Vierzeiler bleiben unberuehrt (Rubai/Dubaiti, Silbenzahl dort unsicher).
+                            ha = zaehl.get("hazaj musaddas akhrab", 0)
+                            if ha >= 2 and ha + zaehl[basis] >= max(2, 0.4 * len(meters)) and gewicht.get("hazaj musaddas akhrab", 0) > 0:
+                                basis = "hazaj musaddas akhrab"
+                            else:
+                                return self._determine_overall_meter([])
                     k = zaehl[basis]
                     self._meter_anteil = k / len(meters)
                     treffer = [m for m in meters if m.identified_meter != "unknown"
