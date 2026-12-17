@@ -112,10 +112,12 @@ With the rules as of 17 Dec 2026 (Nimāʾī foot count, short-line pattern, rub�
 | Set | Development share | Held-out share |
 |---|---:|---:|
 | Readings by hand (Dilorom Soliboeva) | 92 / 92 | 15 / 15 |
-| Machine readings, as first made | 798 / 831 | 135 / 141 |
-| Machine readings, after 9 changes (see below) | 807 / 831 | 137 / 141 |
+| Machine readings, as first made | 800 / 832 | 134 / 140 |
+| Machine readings, after 9 changes (see below) | 809 / 832 | 136 / 140 |
 
 Nine machine readings were changed on 17 Dec 2026, after checking the text, by decision of the project owner: five were judged wrong (P0131, P0184, P0319 → bound; P0144, P0872 → free; P0184 and P0319 are in the held-out share), four refrain strophes were set to bound by convention (P0349, P0353, P1792, P1836). All nine changes go in the direction of the computed result, so they raise the agreement without the method having improved; the first row of machine readings is the fairer measure. The earlier labels are kept in `data/validierung/review.jsonl` (field `label_vorher`). The rules of 17 Dec 2026 were designed on the development share; the held-out share was measured once afterwards, but it had been looked at before when single disagreements were examined, so it is no longer untouched.
+
+On 17 Dec 2026 nine Farzona poems were found to carry, at their end, an untitled ghazal that stands in the corpus as a poem of its own (from the Devon of 2014); the comparison with the two-script Devon showed it. The splitter had joined the ghazal to the poem on the page before (P0561, P0919, P0930, P1278, P1279, P1291, P1300, P1306, P1349). The ghazals were cut off, the page is kept as an attestation of the ghazal, and the readings of the eight read poems were carried over to the shorter text, since they had judged the poem, not the ghazal. A shorter text has a new checksum, so P0561 and P1279 moved from the held-out to the development share and P1306 the other way; P1278 is now classified correctly. The motto of P0282 (two lines by Rudaki with the poet's name) was taken out of the verse; the ghazal is now recognised as ramal. Before these corrections the counts were 798 → 807 of 831 and 135 → 137 of 141.
 
 External checks of the metre recognition, on collections whose metre is known:
 
