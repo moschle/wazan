@@ -1,0 +1,1194 @@
+{
+ "mumin-kanoat__sharora": [
+  {
+   "s": 1,
+   "a": "seite_weg"
+  },
+  {
+   "s": 2,
+   "a": "seite_weg"
+  },
+  {
+   "s": 101,
+   "a": "seite_weg"
+  },
+  {
+   "s": 102,
+   "a": "seite_weg"
+  },
+  {
+   "s": 103,
+   "a": "seite_weg"
+  },
+  {
+   "s": 104,
+   "a": "seite_weg"
+  },
+  {
+   "s": 16,
+   "z": "Масал",
+   "a": "weg",
+   "grund": "Untertitel ersetzte den Titel Дар роҳи вафо"
+  },
+  {
+   "s": 71,
+   "z": "Донед, ки ишқ",
+   "a": "neu",
+   "titel": "Оташи ишқ",
+   "grund": "Titelzeile als Ornament verworfen"
+  },
+  {
+   "s": 20,
+   "z": "Вовайло",
+   "a": "vers",
+   "grund": "Zwischenueberschrift in Шоир ва шоҳ"
+  },
+  {
+   "s": 15,
+   "z": "Гуҳар ояд ба каф",
+   "a": "weiter",
+   "grund": "Fortsetzung nach Seiten- oder Strophenumbruch"
+  },
+  {
+   "s": 20,
+   "z": "Сарбуриҳои тӯдаи",
+   "a": "weiter",
+   "grund": "Fortsetzung nach Seiten- oder Strophenumbruch"
+  },
+  {
+   "s": 21,
+   "z": "Вақти сармастии",
+   "a": "weiter",
+   "grund": "Fortsetzung nach Seiten- oder Strophenumbruch"
+  },
+  {
+   "s": 23,
+   "z": "Шоҳи золям",
+   "a": "weiter",
+   "grund": "Fortsetzung nach Seiten- oder Strophenumbruch"
+  },
+  {
+   "s": 37,
+   "z": "Боз ояд маркабат",
+   "a": "weiter",
+   "grund": "Fortsetzung nach Seiten- oder Strophenumbruch"
+  },
+  {
+   "s": 37,
+   "z": "Мисли он марди",
+   "a": "weiter",
+   "grund": "Fortsetzung nach Seiten- oder Strophenumbruch"
+  },
+  {
+   "s": 39,
+   "z": "Бахту иқболи",
+   "a": "weiter",
+   "grund": "Fortsetzung nach Seiten- oder Strophenumbruch"
+  },
+  {
+   "s": 41,
+   "z": "Зи бало дур",
+   "a": "weiter",
+   "grund": "Fortsetzung nach Seiten- oder Strophenumbruch"
+  },
+  {
+   "s": 41,
+   "z": "Бо салобат",
+   "a": "weiter",
+   "grund": "Fortsetzung nach Seiten- oder Strophenumbruch"
+  },
+  {
+   "s": 55,
+   "z": "Писарон",
+   "a": "weiter",
+   "grund": "Fortsetzung nach Seiten- oder Strophenumbruch"
+  },
+  {
+   "s": 56,
+   "z": "Он рақам",
+   "a": "weiter",
+   "grund": "Fortsetzung nach Seiten- oder Strophenumbruch"
+  },
+  {
+   "s": 59,
+   "z": "Духтари тоҷик",
+   "a": "weiter",
+   "grund": "Fortsetzung nach Seiten- oder Strophenumbruch"
+  },
+  {
+   "s": 62,
+   "z": "З-он пас",
+   "a": "weiter",
+   "grund": "Fortsetzung nach Seiten- oder Strophenumbruch"
+  },
+  {
+   "s": 16,
+   "z": "ар мурғ ба бешуурию",
+   "a": "weiter",
+   "grund": "Lehre der Fabel Дар роҳи вафо"
+  }
+ ],
+ "mumin-kanoat__otashi-ishq": [
+  {
+   "s": 1,
+   "a": "seite_weg"
+  },
+  {
+   "s": 2,
+   "a": "seite_weg"
+  },
+  {
+   "s": 3,
+   "a": "seite_weg"
+  },
+  {
+   "s": 4,
+   "a": "seite_weg"
+  },
+  {
+   "s": 5,
+   "a": "seite_weg"
+  },
+  {
+   "s": 6,
+   "a": "seite_weg"
+  },
+  {
+   "s": 80,
+   "a": "seite_weg"
+  },
+  {
+   "s": 81,
+   "a": "seite_weg"
+  },
+  {
+   "s": 82,
+   "a": "seite_weg"
+  },
+  {
+   "s": 83,
+   "a": "seite_weg"
+  },
+  {
+   "s": 84,
+   "a": "seite_weg"
+  }
+ ],
+ "mumin-kanoat__oinai-beghubori-man": [
+  {
+   "s": 1,
+   "a": "seite_weg"
+  },
+  {
+   "s": 2,
+   "a": "seite_weg"
+  },
+  {
+   "s": 3,
+   "a": "seite_weg"
+  },
+  {
+   "s": 4,
+   "a": "seite_weg"
+  },
+  {
+   "s": 5,
+   "a": "seite_weg"
+  },
+  {
+   "s": 6,
+   "a": "seite_weg"
+  },
+  {
+   "s": 7,
+   "a": "seite_weg"
+  },
+  {
+   "s": 8,
+   "a": "seite_weg"
+  },
+  {
+   "s": 9,
+   "a": "seite_weg"
+  },
+  {
+   "s": 10,
+   "a": "seite_weg"
+  },
+  {
+   "s": 11,
+   "a": "seite_weg"
+  },
+  {
+   "s": 247,
+   "a": "seite_weg"
+  },
+  {
+   "s": 248,
+   "a": "seite_weg"
+  },
+  {
+   "s": 21,
+   "z": "Пушаймон нестам",
+   "a": "weiter",
+   "grund": "Fortsetzung Тахти Ҷамшед"
+  },
+  {
+   "s": 23,
+   "z": "Овози ӯ ба гӯш",
+   "a": "weiter",
+   "grund": "Fortsetzung Зоиндарӯд"
+  },
+  {
+   "s": 35,
+   "z": "Пири тариқати",
+   "a": "weiter",
+   "grund": "Fortsetzung Намерасад"
+  },
+  {
+   "s": 66,
+   "z": "ЧАШМАИ САБОҲӢ",
+   "a": "gedicht_weg",
+   "grund": "im Band doppelt gedruckt (S. 46 und 66, kleine Abweichung)"
+  },
+  {
+   "s": 81,
+   "a": "je",
+   "n": 4,
+   "grund": "Dubaitī-Reihe"
+  },
+  {
+   "s": 83,
+   "bis": 95,
+   "a": "block",
+   "titel": "Мавҷҳои Днепр",
+   "grund": "Doston; jeder betitelte Abschnitt ein eigenes Gedicht (Versmass wechselt)",
+   "abschnitte": true
+  },
+  {
+   "s": 96,
+   "bis": 121,
+   "a": "block",
+   "titel": "Сурӯши Сталинград",
+   "grund": "Doston; jeder betitelte Abschnitt ein eigenes Gedicht (Versmass wechselt)",
+   "abschnitte": true
+  },
+  {
+   "s": 122,
+   "bis": 137,
+   "a": "block",
+   "titel": "Падар",
+   "grund": "Doston; jeder betitelte Abschnitt ein eigenes Gedicht (Versmass wechselt)",
+   "abschnitte": true
+  },
+  {
+   "s": 138,
+   "bis": 182,
+   "a": "block",
+   "titel": "Гаҳвораи Сино",
+   "grund": "Doston; jeder betitelte Abschnitt ein eigenes Gedicht (Versmass wechselt)",
+   "abschnitte": true
+  },
+  {
+   "s": 183,
+   "bis": 192,
+   "a": "block",
+   "titel": "Китобҳои захмин",
+   "grund": "Doston; jeder betitelte Abschnitt ein eigenes Gedicht (Versmass wechselt)",
+   "abschnitte": true
+  },
+  {
+   "s": 193,
+   "bis": 223,
+   "a": "block",
+   "titel": "Ситораи Исмат",
+   "grund": "Doston; jeder betitelte Abschnitt ein eigenes Gedicht (Versmass wechselt)",
+   "abschnitte": true
+  },
+  {
+   "s": 224,
+   "bis": 246,
+   "a": "block",
+   "titel": "Ҳамосаи дод",
+   "grund": "Doston; jeder betitelte Abschnitt ein eigenes Gedicht (Versmass wechselt)",
+   "abschnitte": true
+  }
+ ],
+ "gulnoz__az-nigoh-to-sher": [
+  {
+   "s": 9,
+   "z": "Шаб.",
+   "a": "neu",
+   "grund": "Gedichtanfang (Titel in Zierschrift nicht erkannt)"
+  },
+  {
+   "s": 16,
+   "z": "Садои охирин",
+   "a": "neu",
+   "grund": "Gedichtanfang (Titel in Zierschrift nicht erkannt)"
+  },
+  {
+   "s": 21,
+   "z": "То хаёли ман",
+   "a": "neu",
+   "grund": "Gedichtanfang (Titel in Zierschrift nicht erkannt)"
+  },
+  {
+   "s": 45,
+   "z": "Ман дар сари ғурури",
+   "a": "neu",
+   "grund": "Gedichtanfang (Titel in Zierschrift nicht erkannt)"
+  },
+  {
+   "s": 27,
+   "z": "Як нафас пеш",
+   "a": "neu",
+   "grund": "Gedichtanfang (Titel in Zierschrift nicht erkannt)"
+  },
+  {
+   "s": 48,
+   "a": "seitenweise",
+   "grund": "Ghaselen S. 48-82: je Seite ein Ghasal (Reimwechsel am Seitenanfang, am Bild geprueft)"
+  },
+  {
+   "s": 1,
+   "a": "seite_weg"
+  },
+  {
+   "s": 2,
+   "a": "seite_weg"
+  },
+  {
+   "s": 3,
+   "a": "seite_weg"
+  },
+  {
+   "s": 83,
+   "a": "seite_weg"
+  },
+  {
+   "s": 84,
+   "a": "seite_weg"
+  },
+  {
+   "s": 63,
+   "a": "seite_weg",
+   "grund": "Seite im Scan doppelt (= S. 61, gleicher Text)"
+  },
+  {
+   "s": 64,
+   "a": "seite_weg",
+   "grund": "Seite im Scan doppelt (= S. 62, gleicher Text)"
+  },
+  {
+   "s": 22,
+   "z": "Баҳори кўчакеро",
+   "a": "neu",
+   "grund": "Gedichtanfang (Titel in Zierschrift nicht erkannt)"
+  }
+ ],
+ "gulnoz__parvozi-dunyo": [
+  {
+   "s": 1,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 2,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 3,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 4,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 5,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 6,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 7,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 10,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 11,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 12,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 14,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 15,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 18,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 19,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 22,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 23,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 24,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 26,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 29,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 30,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 32,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 34,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 37,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 38,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 40,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 44,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 45,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 48,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 49,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 50,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 53,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 54,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 56,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 57,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 59,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 60,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 63,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 64,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 66,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 67,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 70,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 71,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 76,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 77,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 78,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 79,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 80,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 84,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 85,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 87,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 90,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 91,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 93,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 96,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 97,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 99,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 101,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 102,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 105,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 106,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 108,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 110,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 112,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 114,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 116,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 118,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 121,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 122,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 124,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 127,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 128,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 130,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 131,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 133,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 135,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 137,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 139,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 141,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 144,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 145,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 147,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 148,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 150,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 153,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 154,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 158,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 159,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 162,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 163,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 165,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 166,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 169,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 171,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 173,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 176,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 177,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 179,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 181,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 183,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 185,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 187,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 189,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 191,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 193,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 195,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 197,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 199,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 201,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 203,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 205,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 206,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 207,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 208,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 209,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 210,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 211,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 212,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 213,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 214,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 215,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 216,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 217,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 218,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 219,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 220,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 221,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 222,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 223,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 224,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 225,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 226,
+   "a": "seite_weg",
+   "grund": "persische Fassung / Vorspann / Nachwort / Verzeichnis"
+  },
+  {
+   "s": 17,
+   "z": "Замони н-омада",
+   "a": "weiter"
+  },
+  {
+   "s": 21,
+   "z": "Баҳру Кўҳу",
+   "a": "weiter"
+  },
+  {
+   "s": 28,
+   "z": "Лек ин парвоз",
+   "a": "weiter"
+  },
+  {
+   "s": 31,
+   "z": "Мурғобии сапеди",
+   "a": "neu",
+   "titel": "ПАРВОЗИ ДУНЁ",
+   "grund": "Titel als Kolumnentitel verloren"
+  },
+  {
+   "s": 36,
+   "z": "Само торик",
+   "a": "weiter"
+  },
+  {
+   "s": 43,
+   "z": "Қатраҳо ниҳоят",
+   "a": "weiter"
+  },
+  {
+   "s": 47,
+   "z": "мехўрад дони",
+   "a": "weiter"
+  },
+  {
+   "s": 52,
+   "z": "баъди огоҳӣ",
+   "a": "weiter"
+  },
+  {
+   "s": 62,
+   "z": "Баъд аз ин пайванд",
+   "a": "weiter"
+  },
+  {
+   "s": 69,
+   "z": "чӣ гуна бишнид",
+   "a": "weiter"
+  },
+  {
+   "s": 73,
+   "z": "Фурсати азми",
+   "a": "weiter"
+  },
+  {
+   "s": 74,
+   "z": "рўҳи беморе",
+   "a": "weiter"
+  },
+  {
+   "s": 75,
+   "z": "Васли дилҳоро",
+   "a": "weiter"
+  },
+  {
+   "s": 83,
+   "z": "Зумрае",
+   "a": "weiter"
+  },
+  {
+   "s": 89,
+   "z": "Тарсидӣ",
+   "a": "weiter"
+  },
+  {
+   "s": 95,
+   "z": "зи хаёли",
+   "a": "weiter"
+  },
+  {
+   "s": 98,
+   "z": "Ҳанўз дар батни",
+   "a": "weiter"
+  },
+  {
+   "s": 160,
+   "z": "Хобам рўиши",
+   "a": "weiter"
+  },
+  {
+   "s": 182,
+   "z": "Ту биё ба сўи",
+   "a": "weiter"
+  },
+  {
+   "s": 190,
+   "z": "Хумор мешаканиву",
+   "a": "weiter"
+  },
+  {
+   "s": 180,
+   "a": "seitenweise"
+  },
+  {
+   "s": 41,
+   "a": "seite_weg",
+   "grund": "persisch"
+  },
+  {
+   "s": 167,
+   "z": "РЙ",
+   "a": "ab_weg",
+   "grund": "persische Fassung unten auf der Seite"
+  },
+  {
+   "s": 178,
+   "z": "«ад» Э",
+   "a": "ab_weg",
+   "grund": "persische Fassung unten auf der Seite"
+  },
+  {
+   "s": 81,
+   "z": "«шуо,» Ӯ",
+   "a": "weg",
+   "grund": "Rest der persischen Fassung"
+  },
+  {
+   "s": 155,
+   "z": "«Эрёха оа) дур р ра",
+   "a": "weg",
+   "grund": "Rest der persischen Fassung"
+  },
+  {
+   "s": 155,
+   "z": "«|» «451, сад» мэ»",
+   "a": "weg",
+   "grund": "Rest der persischen Fassung"
+  },
+  {
+   "s": 88,
+   "z": "Фурсати кўчидани",
+   "a": "neu",
+   "titel": "БОЗ МЕБОЯД, КИ БАРГАРДОНАМ ОЛАМРО ЗИ ЧАШМОНАМ"
+  }
+ ]
+}

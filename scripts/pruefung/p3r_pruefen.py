@@ -51,7 +51,11 @@ def main():
             zeile["kand"] += gold in kand
             for k in kand:
                 stimmen[k] += 1
-        if stimmen and stimmen.most_common(1)[0][0] == gold and stimmen[gold] >= max(2, 0.4 * len(zz)):
+        # strikt: das Gold-Maß muss allein vorn liegen; ein Gleichstand zählt als falsch (vorher entschied
+        # dort die Hash-Reihenfolge der Kandidatenmenge, und das Ergebnis schwankte von Lauf zu Lauf)
+        vorn = stimmen.most_common(2)
+        if vorn and vorn[0][0] == gold and (len(vorn) == 1 or vorn[1][1] < vorn[0][1]) \
+                and stimmen[gold] >= max(2, 0.4 * len(zz)):
             ab_ok += 1
     n = zeile["n"]
     print(f"hemistichs: {n}; recognised measure right: {zeile['top'] / n:.1%}; right measure among candidates: {zeile['kand'] / n:.1%}")

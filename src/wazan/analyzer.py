@@ -163,6 +163,20 @@ class PoemPreprocessor:
         return False
     
     
+    # OCR noise from the page margin at the start of a line: only non-letters (| ) ; ] digits), one
+    # or two letters closed by ) ; ] (б) Ё; Ба]), a letter with digits (Б5) or a lone lowercase
+    # consonant (no Tajik word); the line must go on
+    # with a capital letter. The poem text itself (and its hash) stays unchanged.
+    _RAND = re.compile(r"^[ \t]*(?:[|;:)\]\[(0-9]+|[^\W\d_]{1,2}[);\]]|[^\W\d_][0-9]+|[бвгдҷзйклмнпрстфхцчшщҳқғ])[ \t]+(?=[^\W\d_])")
+
+    @classmethod
+    def randzeichen_weg(cls, text: str) -> str:
+        out = []
+        for l in text.split("\n"):
+            m = cls._RAND.match(l)
+            out.append(l[m.end():] if m and l[m.end()].isupper() else l)
+        return "\n".join(out)
+
     def extract_poem_body(self, text: str) -> dict:
         """
         Extract the actual poem body, separating metadata.
@@ -170,6 +184,8 @@ class PoemPreprocessor:
         Returns:
             dict with title, dedication, epigraph, body_lines, etc.
         """
+        if os.environ.get("TPA_MIT_RANDZEICHEN") != "1":
+            text = self.randzeichen_weg(text)
         all_lines = [l for l in text.split('\n')]  # Keep empty lines for structure
         non_empty_lines = [(i, l.strip()) for i, l in enumerate(all_lines) if l.strip()]
         
@@ -1000,8 +1016,9 @@ class AruzMeterAnalyzer:
                 sym.append("L")
                 if s is not None and not s.is_diphthong:
                     long_nuc = s.is_long_vowel or s.nucleus in long_v
-                    if regeln and s.nucleus == 'ӯ' and len(s.coda) == 1 and s.coda != 'н':
-                        # ӯ steht auch fuer kurzes o (шӯҳрат): Ueberlaenge offen
+                    if regeln and (s.nucleus == 'ӯ' or (s.nucleus == 'е' and os.environ.get("TPA_OHNE_E_OFFEN") != "1")) \
+                            and len(s.coda) == 1 and s.coda != 'н':
+                        # ӯ steht auch fuer kurzes o (шӯҳрат), е fuer kurzes i (деҳ, меҳр): Ueberlaenge offen
                         sym.append("o")
                     elif (long_nuc and s.coda and s.coda != 'н') or len(s.coda) >= 2:
                         sym.append("S")
@@ -2120,6 +2137,17 @@ class StructuralAnalyzer:
                                 and zaehl[b] >= max(2, 0.4 * len(meters))]
                         basis = "hazaj musaddas" if zaehl.get("hazaj musaddas", 0) >= max(2, 0.4 * len(meters)) \
                             else (rest[0] if rest else basis)
+                        if basis == "rubāʿī" and median <= 10 and len(meters) > 4 and os.environ.get("TPA_RUBAI_ALT") != "1":
+                            # Zeilen um 10 Silben sind keine Rubai-Halbverse. Ohne anderes Mass mit genug
+                            # Zeilen gilt das verwandte Masnawi-Mass mafʿūlu mafāʿilun faʿūlun (hazaj
+                            # musaddas akhrab), wenn es mit den Rubai-Zeilen zusammen die Schwelle erreicht;
+                            # sonst hat das Gedicht kein Mass (freie Kurzzeilen, z. B. Gulnoz „Пиразанӣ“).
+                            # Vierzeiler bleiben unberuehrt (Rubai/Dubaiti, Silbenzahl dort unsicher).
+                            ha = zaehl.get("hazaj musaddas akhrab", 0)
+                            if ha >= 2 and ha + zaehl[basis] >= max(2, 0.4 * len(meters)) and gewicht.get("hazaj musaddas akhrab", 0) > 0:
+                                basis = "hazaj musaddas akhrab"
+                            else:
+                                return self._determine_overall_meter([])
                     k = zaehl[basis]
                     self._meter_anteil = k / len(meters)
                     treffer = [m for m in meters if m.identified_meter != "unknown"
@@ -2401,6 +2429,26 @@ class EnhancedTajikPoemAnalyzer:
                 (kurz >= 0.15 and anteil < 0.9)
         else:
             is_free_verse = abw >= 0.1
+        if not is_free_verse and structural.aruz_analysis.identified_meter not in ("unknown", "", None) \
+                and os.environ.get("TPA_OHNE_FUSSZAHL") != "1" and not self._einreimig(structural.rhyme_pattern) \
+                and self._fusszahl_wechselt(clean_content):
+            # Nimaʾi keeps one foot and frees the number of feet per line: most lines are repetitions
+            # of the same foot, but in several different counts.
+            is_free_verse = nimai = True
+        else:
+            nimai = False
+        # The two exceptions below presuppose otherwise regular lines; they do not undo a finding
+        # of changing foot counts (Nimaʾi).
+        if is_free_verse and not nimai and os.environ.get("TPA_OHNE_KURZZEILENMUSTER") != "1" \
+                and self._kurzzeilen_im_muster(clean_content):
+            # Short lines at fixed intervals and of equal length (mustazād, stanza with a short
+            # tail or refrain line) are a bound form, not free verse.
+            is_free_verse = False
+        if is_free_verse and not nimai and structural.aruz_analysis.identified_meter not in ("unknown", "", None) \
+                and os.environ.get("TPA_OHNE_KEHRREIM") != "1" and self._kehrreim_strophen(clean_content):
+            # A refrain line repeated after strophes of a fixed metre (Kehrreimstrophe) is a bound
+            # form: without the refrain the lines are regular (convention, decided 2026-12-17).
+            is_free_verse = False
 
         # Enhance structural analysis
         enhanced_structural = self._enhance_structural_analysis(
@@ -2454,6 +2502,101 @@ class EnhancedTajikPoemAnalyzer:
         return sum(x < 0.6 * med for x in n) / len(n)
 
     @staticmethod
+    def _einreimig(muster) -> bool:
+        """One rhyme on >= 40 % of the lines (ghazal, qasida): a classical form, whose broken
+        printed lines must not be read as Nimaʾi."""
+        from collections import Counter
+        buchstaben = [c for c in (muster or "") if c.isalpha() and c.isupper()]
+        if len(buchstaben) < 4 or not (muster or "").isupper():
+            return False
+        return Counter(buchstaben).most_common(1)[0][1] / len(buchstaben) >= 0.4
+
+    def _fusszahl_wechselt(self, text):
+        """Nimaʾi by foot count: at least 8 verses (printed lines, a line starting in lower case joined
+        to the one before), >= 70 % of them are repetitions of one foot (persian_meters.fuss_der_zeile),
+        and among those >= 20 % differ by at least one foot from the most common count, in at least
+        three different counts. Classical hemistichs keep one count; a mixed metre fits no single foot."""
+        from collections import Counter
+        from wazan.persian_meters import fuss_der_zeile
+        verse = []
+        for z in (z.strip() for z in text.split("\n")):
+            if not z:
+                continue
+            if verse and z[:1].islower():
+                verse[-1] += " " + z
+            else:
+                verse.append(z)
+        if len(verse) < 8:
+            return False
+        ar = self.structural_analyzer.aruz_analyzer
+        fuesse = []
+        for v in verse:
+            ar.analyze_meter(v)
+            sym = list(getattr(ar, "_letzte_symbole", None) or [])
+            fuesse.append(fuss_der_zeile(sym) if sym else None)
+        treffer = [f for f in fuesse if f]
+        if not treffer:
+            return False
+        name, n = Counter(f[0] for f in treffer).most_common(1)[0]
+        if n / len(verse) < 0.7:
+            return False
+        zahlen = [int(f[2]) for f in treffer if f[0] == name]
+        haeufig = Counter(zahlen).most_common(1)[0][0]
+        return sum(abs(k - haeufig) >= 1 for k in zahlen) / len(zahlen) >= 0.2 and len(set(zahlen)) >= 3
+
+    @staticmethod
+    def _kurzzeilen_im_muster(text: str) -> bool:
+        """Short lines that recur at a fixed interval with an equal length, the other lines also equal.
+
+        Counts vowels per printed line (no re-joining: the short line of a mustazād often starts
+        lowercase). Short = fewer than 65 % of the upper-quartile length. Bound if there are at
+        least 4 short lines, at most half of all lines, the most common gap between them (2-6
+        lines) makes up >= 75 % of the gaps, and both groups vary little (standard deviation
+        <= 1.2 vowels for the short lines, <= 1.7 for the others), the short lines carry at least
+        a foot (mean >= 4 vowels) and the other lines have the length of a full verse (mean >= 10
+        vowels). Free verse with short lines has them at
+        irregular places or of unequal length; a regular pattern of short lines only (e.g.
+        2 + 6 + 6 vowels) is left to the other rules."""
+        vok = set("аеиоуӯӣяюёэ")
+        n = [sum(c in vok for c in l.lower()) for l in text.split("\n") if l.strip()]
+        n = [x for x in n if x]
+        if len(n) < 6:
+            return False
+        ref = sorted(n)[(3 * len(n)) // 4]
+        k = [i for i, x in enumerate(n) if x < 0.65 * ref]
+        if len(k) < 4 or 2 * len(k) > len(n) + 1:
+            return False
+        kurz = [n[i] for i in k]
+        rest = [x for i, x in enumerate(n) if i not in set(k)]
+        abst = [b - a for a, b in zip(k, k[1:])]
+        g = max(set(abst), key=abst.count)
+        return (2 <= g <= 6 and abst.count(g) >= 0.75 * len(abst)
+                and statistics.pstdev(kurz) <= 1.2 and statistics.pstdev(rest) <= 1.7
+                and statistics.mean(kurz) >= 4 and statistics.mean(rest) >= 10)
+
+    def _kehrreim_strophen(self, text: str) -> bool:
+        """Refrain strophes: short lines (< 65 % of the upper-quartile length) that recur word for
+        word (letters only compared, so punctuation and case do not count) at least 3 times in all,
+        are at most a third of the lines, close the poem and do not open it. Bound if the remaining lines are regular by the same
+        measures as the free-verse rule: deviation < 20 % and short lines < 15 %. A free poem with
+        a repeated short line keeps irregular lines around it and stays free."""
+        vok = set("аеиоуӯӣяюёэ")
+        zeilen = [l.strip() for l in text.split("\n") if l.strip()]
+        if len(zeilen) < 6:
+            return False
+        def schluessel(l):
+            return "".join(c for c in l.lower() if c.isalpha())
+        anzahl = Counter(schluessel(l) for l in zeilen)
+        n = [sum(c in vok for c in l.lower()) for l in zeilen]
+        ref = sorted(n)[(3 * len(n)) // 4]
+        kehr = {i for i, l in enumerate(zeilen)
+                if anzahl[schluessel(l)] >= 2 and 0 < n[i] < 0.65 * ref and schluessel(l)}
+        if len(kehr) < 3 or 3 * len(kehr) > len(zeilen) or 0 in kehr or len(zeilen) - 1 not in kehr:
+            return False  # a refrain closes the strophes: the poem ends with it and does not open with it
+        rest = "\n".join(l for i, l in enumerate(zeilen) if i not in kehr)
+        return self._laengen_abweichung(rest) < 0.2 and self._kurzzeilen(rest) < 0.15
+
+    @staticmethod
     def _laengen_abweichung(text: str) -> float:
         """Share of (re-joined) lines whose vowel count deviates > 30 % from the median."""
         vok = set("аеиоуӯӣяюёэ")
@@ -2466,6 +2609,9 @@ class EnhancedTajikPoemAnalyzer:
                 joined[-1] += " " + l
             else:
                 joined.append(l)
+        roh = [l.strip() for l in text.split("\n") if l.strip()]
+        if len(joined) < 2 <= len(roh) and os.environ.get("TPA_OHNE_ROHZEILEN") != "1":
+            joined = roh  # a short poem in lowercase continuation lines is not one line
         n = [sum(c in vok for c in l.lower()) for l in joined]
         n = [x for x in n if x]
         if len(n) < 5:

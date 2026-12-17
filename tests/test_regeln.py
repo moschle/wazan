@@ -119,3 +119,43 @@ def test_keine_fremde_skansion():
     assert a._letzte_symbole
     a.analyze_meter("...")
     assert a._letzte_symbole == []
+
+
+# written for this test: a mustazād-like form, a long line followed by a short tail, four times
+MUSTAZAD = """Дар субҳи баҳор аз лаби ҷӯ боди сабо омад
+Бо бӯи гулон.
+Аз кӯҳ ба дашт оби равон бо дили шод омад
+Чун оби равон.
+Дар боғ ба ҳар шох гули сурх нишон дод
+Аз меҳри ҷаҳон.
+Ин шеър ба ёди ту ва он рӯзи баҳор аст
+Бо ёди ҷавон."""
+
+
+def test_kurzzeilen_im_muster():
+    """Short lines at a fixed interval and of equal length make a bound form, not free verse."""
+    E = EnhancedTajikPoemAnalyzer
+    assert E._kurzzeilen_im_muster(MUSTAZAD)
+    assert not E._kurzzeilen_im_muster(FREI)
+    assert not E._kurzzeilen_im_muster(RUDAKI)  # no short lines at all
+    # a regular pattern of short lines only (2 + 6 + 6 vowels) is left to the other rules
+    kurzstrophe = "\n".join(["Он бог,", "дар пои он дарахт", "занҷире боз шуда"] * 4)
+    assert not E._kurzzeilen_im_muster(kurzstrophe)
+    an = EnhancedTajikPoemAnalyzer(enable_corpus=False)
+    assert not an.analyze_poem(MUSTAZAD).structural.is_free_verse
+
+
+def test_fusszahl_nimai():
+    """Nimaʾi by foot count: one foot, a changing number of feet per line."""
+    from wazan.persian_meters import fuss_der_zeile
+    assert fuss_der_zeile(list("LSLL" * 3 + "LSL"))[0] == "fāʿilātun"
+    assert fuss_der_zeile(list("LSLL" * 3 + "LSL"))[2] == 3.5
+    assert fuss_der_zeile(list("LSLLLSL"))[2] == 1.5
+    assert fuss_der_zeile(list("LSL")) is None            # under 4 positions
+    E = EnhancedTajikPoemAnalyzer
+    assert E._einreimig("ABCBDBEBFB")                     # ghazal: one rhyme on half the lines
+    assert not E._einreimig("ABCDEFGHIJ")
+    assert not E._einreimig("free_rhyme_13unique")
+    an = E(enable_corpus=False)
+    assert not an._fusszahl_wechselt(RUDAKI)               # classical hemistichs keep one count
+    assert not an._fusszahl_wechselt("\n".join(RUDAKI.split("\n")[:4]))   # fewer than 8 verses
