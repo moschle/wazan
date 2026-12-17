@@ -45,7 +45,7 @@ def rechnen(aus):
         w = [x for x in re.findall(r"[а-яёӣӯҳқғҷъ]+", p["text"].lower()) if any(c in "иуеэ" for c in x)]
         out["gedichte"][p["text_sha256"]] = {
             "status": f["meter_status"], "mass": grundmass(f["meter"]) if f.get("meter") not in (None, "unknown") else "",
-            "anteil": f.get("meter_share"), "lexikon": round(sum(x in lex for x in w) / len(w), 3) if w else None}
+            "anteil": f.get("meter_share"), "fuss": f.get("foot_base"), "fussanteil": f.get("foot_share"), "lexikon": round(sum(x in lex for x in w) / len(w), 3) if w else None}
     Path(aus).write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     print(len(out["gedichte"]), "Gedichte gerechnet")
 
