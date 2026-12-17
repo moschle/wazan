@@ -1,5 +1,5 @@
 {
- "_hinweis": "Titel nach dem Inhaltsverzeichnis (S. 188–191). Im Scan fehlen die Druckseiten 3–6, 27–30, 45–46, 51–52 und 109–110; die dort stehenden Gedichte fehlen, angerissene Gedichte (S. 7, 31) sind gestrichen. Widmungen stehen im Titel; Prosa-Vorbemerkungen (S. 52, 62, 73, 149) und Fußnoten sind gestrichen.",
+ "_hinweis": "Titel nach dem Inhaltsverzeichnis (S. 188–191). Im Scan fehlen die Druckseiten 3–6, 27–30, 45–46, 51–52 und 109–110 (die PDF der Bibliothek ist so). 8 der 11 betroffenen Gedichte sind aus „Ихлос“ (1991) ergänzt, siehe \"ergaenzt\"; dort stimmen Reihenfolge und erhaltene Strophen mit 1977 überein. Nicht ergänzt: „Вақт андар кисаву дар дастҳо“ (S. 6–7), „Ба мунаҷҷим“ (S. 28), „Ба ту“ (S. 51–52). Angerissene Reste (S. 7, 31) sind gestrichen. Widmungen stehen im Titel; Prosa-Vorbemerkungen (S. 52, 62, 73, 149) und Fußnoten sind gestrichen.",
  "titel": {
   "6": "Дарси берун аз синф",
   "9": "Умри ман, эй дафтари шодию ғам",
@@ -243,5 +243,71 @@
    "neu": null
   }
  ],
- "zeilen_vor_bloecken": true
+ "zeilen_vor_bloecken": true,
+ "ergaenzt": [
+  {
+   "id": "dd3",
+   "art": "gedicht",
+   "s": 4,
+   "titel": "Дар дилам байтҳои ногуфта",
+   "luecke": "Druckseiten 3–4 fehlen im Scan",
+   "quelle": "Гулрухсор, Ихлос: Шеърҳо (Душанбе 1991; lokale PDF, am Seitenbild gelesen), S. 7–8; Wortlaut von 1977 nicht prüfbar"
+  },
+  {
+   "id": "dd5",
+   "art": "gedicht",
+   "s": 4,
+   "titel": "Ленин",
+   "luecke": "Druckseite 5 fehlt im Scan",
+   "quelle": "Гулрухсор, Ихлос: Шеърҳо (Душанбе 1991; lokale PDF, am Seitenbild gelesen), S. 7; Wortlaut von 1977 nicht prüfbar"
+  },
+  {
+   "id": "dd27",
+   "art": "gedicht",
+   "s": 24,
+   "titel": "Қайҳони дил",
+   "luecke": "Druckseiten 27–28 fehlen im Scan",
+   "quelle": "Гулрухсор, Ихлос: Шеърҳо (Душанбе 1991; lokale PDF, am Seitenbild gelesen), S. 17 (Widmung „Ба Чингиз Айтматов“); Wortlaut von 1977 nicht prüfbar"
+  },
+  {
+   "id": "dd29",
+   "art": "gedicht",
+   "s": 24,
+   "titel": "Диле дорам, ки аз фӯлоду аз чиннист бунёдаш",
+   "luecke": "Druckseite 29 fehlt im Scan",
+   "quelle": "Гулрухсор, Ихлос: Шеърҳо (Душанбе 1991; lokale PDF, am Seitenbild gelesen), S. 17; Wortlaut von 1977 nicht prüfbar"
+  },
+  {
+   "id": "dd30",
+   "art": "gedicht",
+   "s": 24,
+   "titel": "Баҳор асту ба тоқи хонаи ман",
+   "luecke": "Druckseite 30 fehlt im Scan; die erhaltene Schlussseite 31 (zwei Strophen) stimmt wörtlich mit 1991 überein",
+   "quelle": "Гулрухсор, Ихлос: Шеърҳо (Душанбе 1991; lokale PDF, am Seitenbild gelesen), S. 18; gekürzt auch in „Шӯъла дар санг“ (2011), S. 241"
+  },
+  {
+   "id": "dd45",
+   "art": "gedicht",
+   "s": 38,
+   "titel": "Он кӯчае, ки солҳо будем ҳамқадам",
+   "luecke": "Druckseite 45 fehlt im Scan",
+   "quelle": "Гулрухсор, Ихлос: Шеърҳо (Душанбе 1991; lokale PDF, am Seitenbild gelesen), S. 23–24; Wortlaut von 1977 nicht prüfbar"
+  },
+  {
+   "id": "dd46",
+   "art": "gedicht",
+   "s": 38,
+   "titel": "Шамоли сард меояд зи кӯҳистон",
+   "luecke": "Druckseite 46 fehlt im Scan",
+   "quelle": "Гулрухсор, Ихлос: Шеърҳо (Душанбе 1991; lokale PDF, am Seitenbild gelesen), S. 24; erste Strophe auch in „Шӯъла дар санг“ (2011), S. 231"
+  },
+  {
+   "id": "dd109",
+   "art": "gedicht",
+   "s": 98,
+   "titel": "Ман барои ту ба дунё омадам",
+   "luecke": "Druckseiten 109–110 fehlen im Scan",
+   "quelle": "Гулрухсор, Ихлос: Шеърҳо (Душанбе 1991; lokale PDF, am Seitenbild gelesen), S. 50–51; auch in „Шӯъла дар санг“ (2011), S. 250, datiert 1973"
+  }
+ ]
 }

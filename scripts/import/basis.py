@@ -53,6 +53,7 @@ def hand(ordner):
     d = json.load(open(h, encoding="utf-8")) if h.exists() else {}
     zeilen = d.get("zeilen", []) + (json.load(open(t, encoding="utf-8")).get("zeilen", []) if t.exists() else [])
     d["zeilen"] = [{k: v for k, v in z.items() if k != "i"} for z in sorted(zeilen, key=lambda z: z.get("i", 0))]
+    d["ergaenzt_text"] = json.load(open(t, encoding="utf-8")).get("ergaenzt_text", {}) if t.exists() else {}
     return d
 
 

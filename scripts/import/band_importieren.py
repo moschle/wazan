@@ -54,6 +54,8 @@ for k,pm in jl(V).items():
     pid=c.add_poem(title=pm['title'] or pm['lines'][0][:50],text=text,author=autor(V)[0],author_kw={"name_variants":autor(V)[1]},work_title=title,
       work_kw={"source_type":"printed","publication_year":year,"city":city,"publisher":pub,"notes":f"eigenstaendiger Band; Auflage {run}; OCR tgk"},
       analysis=analysis,contributor={"anonymous":True,"source_filename":V,"batch_id":f"ocr_{V}","page":pm['page'],"datierung":datierung(k,pm)})
+    if pm.get('ergaenzt'):   # Seite fehlt im Scan; Text aus anderer Ausgabe (Quelle und Luecke vermerkt)
+        next(p for p in c.data['poems'] if p['id']==pid)['ergaenzt']=pm['ergaenzt']
     if pm.get('teil_von'):   # Doston-Abschnitt oder Stueck einer Reihe: zaehlt einzeln, gehoert zum Ganzen
         next(p for p in c.data['poems'] if p['id']==pid)['teil_von']=pm['teil_von']
     new+=1

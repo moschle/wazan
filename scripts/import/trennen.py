@@ -615,6 +615,36 @@ def nur_anker(poems, korr, ab=None, entries=()):
         out[-1]["lpages"] = out[-1].get("lpages", []) + [pm["page"]] + pm.get("lpages", [])
     return out
 
+def ergaenzen(poems, hand):
+    """Seiten, die im Scan fehlen, aus einer anderen Ausgabe ergaenzen (am Seitenbild und Inhaltsverzeichnis belegt).
+    hand/<ordner>.json: "ergaenzt": [{"id", "art": "gedicht" | "fortsetzung", "s": PDF-Seite, "titel", "z": Zeilenanfang
+    (fortsetzung: erste Zeile des angerissenen Gedichts), "luecke": "Druckseiten ...", "quelle": "Band, Jahr, Seite"}].
+    Der Verstext steht lokal in hand_text/<ordner>.json unter "ergaenzt_text": {id: Text}; fehlt er, bleibt die Luecke
+    (mit Meldung). Jedes ergaenzte Gedicht traegt "ergaenzt" mit Luecke und Quelle bis ins Korpus."""
+    texte = hand.get("ergaenzt_text", {})
+    for e in hand.get("ergaenzt", []):
+        text = texte.get(e["id"])
+        if text is None:
+            print(f"  Ergänzung ohne Text (lokal fehlt hand_text): {e['id']} {e.get('titel', '')}", file=sys.stderr)
+            continue
+        neu = text.strip("\n").split("\n")
+        info = {k: e[k] for k in ("art", "luecke", "quelle") if k in e}
+        if e["art"] == "fortsetzung":
+            pm = next((pm for pm in poems if pm["page"] == e["s"] and pm["lines"]
+                       and passt(next(x for x in pm["lines"] if x), e["z"])), None)
+            if pm is None:
+                print(f"  Ergänzung: angerissenes Gedicht nicht gefunden: S. {e['s']} „{e['z']}“", file=sys.stderr)
+                continue
+            pm["lines"] += [""] + neu
+            pm["lpages"] += [pm["lpages"][-1]] * (len(neu) + 1)
+            pm["ergaenzt"] = info
+        else:
+            pm = {"title": e.get("titel"), "lines": neu, "lpages": [e["s"]] * len(neu), "page": e["s"], "prosa": False,
+                  "anker": False, "nummer": None, "von_hand": True, "hand": True, "ergaenzt": info}
+            k = max((i + 1 for i, q in enumerate(poems) if q["page"] <= e["s"]), default=0)
+            poems.insert(k, pm)
+    return poems
+
 def load_korr():
     return json.load(open(KORR, encoding="utf-8")) if KORR.exists() else {}
 
@@ -656,6 +686,7 @@ def split_band(r, korr_all=None):
         poems = bloecke(poems, korr)
     if hd is not None:
         poems = hand_anwenden(poems, hd)
+        poems = ergaenzen(poems, hd)
     ab = UEBERSETZUNG_AB.get(r["ordner"])
     for i, pm in enumerate(poems, 1):
         pm["nr"] = i

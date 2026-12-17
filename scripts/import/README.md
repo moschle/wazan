@@ -24,6 +24,7 @@ und die von Hand erarbeiteten Eingaben in `data/import/<basis>/`, damit jede Tre
 | 6. Datierung (nur Farzona-Sammelausgabe) | `datierung.py` | `datierung.json` |
 | 7. Import | `band_importieren.py ORDNER`. Den Farzona-Altbestand importiert `importieren.py`. | `tajik_corpus/corpus/corpus.json` (nicht im Repo) |
 | 8. Nachdrucke nachziehen | `nachdrucke_nachziehen.py [--ausfuehren]`: wurde ein früherer Band nach einem späteren importiert, stehen dessen Nachdrucke im späteren Band doppelt im Korpus; das Skript macht sie zu Belegen beim Erstdruck. Nach jedem Import laufen lassen, es muss „0 Nachdrucke“ melden. | `corpus.json` |
+| 9. Fehlende Scanseiten | Fehlt eine Seite schon im Scan, kann der Text aus einer anderen Ausgabe nachgetragen werden: `hand/<ordner>.json` → `"ergaenzt"` (Lücke, Quelle, Art `gedicht` oder `fortsetzung`), der Verstext lokal in `hand_text/<ordner>.json` → `"ergaenzt_text"`. `trennen.py` fügt ihn ein; `luecken_nachtragen.py ORDNER [--ausfuehren]` trägt ihn in ein schon importiertes Korpus nach (Nachdruck eines vorhandenen Gedichts → Beleg). Das Korpusfeld `ergaenzt` hält Lücke und Quelle fest. | `corpus.json` |
 
 Schritt 3 bis 5 lassen sich beliebig oft wiederholen. Nach jeder Korrektur erneut trennen und prüfen.
 

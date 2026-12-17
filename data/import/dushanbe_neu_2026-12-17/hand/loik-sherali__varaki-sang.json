@@ -1,5 +1,5 @@
 {
- "_hinweis": "Am Seitenbild geprueft (PDF-Seiten 1-291), 17.12.2026. Gestrichen: Motto (S. 87), Fussnote (S. 172), Untertitel. Doppelt gescannte Seiten und Bildtafeln in korrekturen.json (seite_weg). Rubāʿiyāt ab S. 254 je Strophe ein Gedicht (korrekturen.json: block + je/strophen); die Zeilen werden dafuer vor der Teilung berichtigt. Im Scan fehlen die Druckseiten 147-148 (Gedicht „Ишқи аввал гӯраи сармозада“ laut Inhaltsverzeichnis).",
+ "_hinweis": "Am Seitenbild geprueft (PDF-Seiten 1-291), 17.12.2026. Gestrichen: Motto (S. 87), Fussnote (S. 172), Untertitel. Doppelt gescannte Seiten und Bildtafeln in korrekturen.json (seite_weg). Rubāʿiyāt ab S. 254 je Strophe ein Gedicht (korrekturen.json: block + je/strophen); die Zeilen werden dafuer vor der Teilung berichtigt. Im Scan fehlen die Druckseiten 146-147: der Schluss von „Биҳишти гумшуда“ und der Anfang von „Ишқи аввал гӯраи сармозада“; der Rest dieses Gedichts (S. 148) hing bis 17.12.2026 irrtümlich an „Биҳишти гумшуда“. Beide sind ergänzt, siehe \"ergaenzt\".",
  "zeilen_vor_bloecken": true,
  "titel": {
   "251": "Фирдавсӣ ва Темур (Ривоят)",
@@ -286,5 +286,23 @@
  ],
  "zeichen": {
   "ў": "ӯ"
- }
+ },
+ "ergaenzt": [
+  {
+   "id": "vs1",
+   "art": "fortsetzung",
+   "s": 162,
+   "z": "Маро ҷустӣ, ки ёбӣ",
+   "luecke": "Druckseite 146 fehlt im Scan (Schluss des Gedichts)",
+   "quelle": "Лоиқ Шералӣ, Куллиёт, ҷ. 1: Ашъор (Душанбе 2008, kitobkhon.net), S. 47–48. Die Fassung 2008 weicht im erhaltenen Teil von 1980 in drei Versen ab; der Schluss folgt 2008."
+  },
+  {
+   "id": "vs2",
+   "art": "gedicht",
+   "s": 163,
+   "titel": "Ишқи аввал гӯраи сармозада",
+   "luecke": "Druckseite 147 fehlt im Scan (Anfang des Gedichts); S. 148 ist erhalten und stimmt mit dem Nachdruck überein",
+   "quelle": "Лоиқ Шералӣ, Офтобборон (Душанбе 1988), S. 276 (Nachdruck im selben Korpus)"
+  }
+ ]
 }
