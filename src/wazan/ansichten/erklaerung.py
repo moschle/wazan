@@ -36,4 +36,4 @@ with a_met:
                 "tg": "Тағйирёбандаҳои муҳит барои хомӯш кардани қоидаҳо; танҳо барои муқоиса."}.get(sprache(), ""))
     st.markdown("""`TPA_OHNE_BAYT` `TPA_OHNE_PAARE` `TPA_OHNE_ZEILENVERBUND` `TPA_OHNE_GRUNDMASS` `TPA_ALTE_GESAMTWERTUNG`
 `TPA_OHNE_VASL` `TPA_KURZES_O` `TPA_METER_OHNE_RADIF` `TPA_ALTER_STATUS`
-`TPA_ALTE_MTLD` `TPA_ALTE_WIDMUNG` `TPA_LEXIKON`""")
+`TPA_ALTE_MTLD` `TPA_ALTE_WIDMUNG` `TPA_LEXIKON` (1 oder auto)""")
