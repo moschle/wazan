@@ -10,7 +10,7 @@ sys.path.insert(0,str(R/"src"))
 logging.disable(logging.WARNING)
 from wazan.analyzer import EnhancedTajikPoemAnalyzer
 from wazan.corpus_core import Corpus
-from importieren import ALLE, SAMMELBAENDE, autor
+from importieren import ALLE, autor
 from trennen import norm
 G=basis.OUT/'gedichte'
 erst=json.load(open(basis.OUT/'dubletten.json'))

@@ -27,7 +27,6 @@ def innen(im):
             if a in idx or b in idx:
                 if max(d[a:b + 1]) > 0.30:
                     yield a, b
-    n = len(dc)
     links = [b for a, b in rahmen(dc, range(0, int(w * 0.2)))]
     rechts = [a for a, b in rahmen(dc, range(int(w * 0.8), w))]
     oben = [b for a, b in rahmen(dr, range(0, int(h * 0.15)))]

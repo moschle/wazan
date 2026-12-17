@@ -5,7 +5,7 @@ Lokal, ohne KI-Tokens. Pro Seite: Text (.txt) und Wortkonfidenzen (.tsv).
 Bereits erkannte Seiten werden übersprungen, der Lauf kann also jederzeit neu gestartet werden.
 Am Ende: quality.csv mit mittlerer Konfidenz pro Seite.
 """
-import csv, os, subprocess, sys, tempfile, unicodedata, re
+import csv, os, subprocess, tempfile, unicodedata, re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
