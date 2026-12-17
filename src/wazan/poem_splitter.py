@@ -30,7 +30,7 @@ Design Principles:
 import re
 import unicodedata
 from dataclasses import dataclass, field
-from typing import List, Optional, Any, Tuple
+from typing import List, Optional, Tuple
 from pathlib import Path
 import logging
 
@@ -329,32 +329,6 @@ class EnhancedPoemSplitter:
 
 
 # === INTEGRATION HELPER ===
-
-def analyze_poem_safely(analyzer, poem: PoemData) -> Any:
-    """
-    Safely analyze a poem, respecting metadata flags.
-    
-    This is the integration point that ensures titles aren't
-    double-counted in syllable statistics.
-    
-    Args:
-        analyzer: A TajikPoemAnalyzer or EnhancedTajikPoemAnalyzer instance
-        poem: PoemData with metadata
-        
-    Returns:
-        Analysis result
-    """
-    # Use the analysis text (title excluded)
-    text_to_analyze = poem.get_analysis_text()
-    
-    # Log what we're doing
-    if poem.metadata.title_extracted:
-        logger.debug(f"Analyzing '{poem.title}' (title excluded from content)")
-    else:
-        logger.debug(f"Analyzing '{poem.title}' (no title extracted)")
-    
-    # Call the analyzer
-    return analyzer.analyze_poem(text_to_analyze)
 
 
 # === DEMONSTRATION ===

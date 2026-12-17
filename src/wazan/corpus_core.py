@@ -625,10 +625,6 @@ def add_scansion_reading(sha: str, zeilen, poem_id: str = "", reviewer: str = ""
     return n
 
 
-def reading_labels(ordner: Path = VALIDIERUNG) -> Dict[str, str]:
-    """Labels only (any source), keyed by text hash."""
-    return {k: v[0] for k, v in reading_records(ordner).items()}
-
 
 def apply_reading_check(data: Dict, records: Optional[Dict[str, Tuple[str, str]]] = None) -> int:
     """A reading outranks the computation.
