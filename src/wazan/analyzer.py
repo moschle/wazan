@@ -163,6 +163,20 @@ class PoemPreprocessor:
         return False
     
     
+    # OCR noise from the page margin at the start of a line: only non-letters (| ) ; ] digits), one
+    # or two letters closed by ) ; ] (б) Ё; Ба]), a letter with digits (Б5) or a lone lowercase
+    # consonant (no Tajik word); the line must go on
+    # with a capital letter. The poem text itself (and its hash) stays unchanged.
+    _RAND = re.compile(r"^[ \t]*(?:[|;:)\]\[(0-9]+|[^\W\d_]{1,2}[);\]]|[^\W\d_][0-9]+|[бвгдҷзйклмнпрстфхцчшщҳқғ])[ \t]+(?=[^\W\d_])")
+
+    @classmethod
+    def randzeichen_weg(cls, text: str) -> str:
+        out = []
+        for l in text.split("\n"):
+            m = cls._RAND.match(l)
+            out.append(l[m.end():] if m and l[m.end()].isupper() else l)
+        return "\n".join(out)
+
     def extract_poem_body(self, text: str) -> dict:
         """
         Extract the actual poem body, separating metadata.
@@ -170,6 +184,8 @@ class PoemPreprocessor:
         Returns:
             dict with title, dedication, epigraph, body_lines, etc.
         """
+        if os.environ.get("TPA_MIT_RANDZEICHEN") != "1":
+            text = self.randzeichen_weg(text)
         all_lines = [l for l in text.split('\n')]  # Keep empty lines for structure
         non_empty_lines = [(i, l.strip()) for i, l in enumerate(all_lines) if l.strip()]
         
@@ -1000,8 +1016,9 @@ class AruzMeterAnalyzer:
                 sym.append("L")
                 if s is not None and not s.is_diphthong:
                     long_nuc = s.is_long_vowel or s.nucleus in long_v
-                    if regeln and s.nucleus == 'ӯ' and len(s.coda) == 1 and s.coda != 'н':
-                        # ӯ steht auch fuer kurzes o (шӯҳрат): Ueberlaenge offen
+                    if regeln and (s.nucleus == 'ӯ' or (s.nucleus == 'е' and os.environ.get("TPA_OHNE_E_OFFEN") != "1")) \
+                            and len(s.coda) == 1 and s.coda != 'н':
+                        # ӯ steht auch fuer kurzes o (шӯҳрат), е fuer kurzes i (деҳ, меҳр): Ueberlaenge offen
                         sym.append("o")
                     elif (long_nuc and s.coda and s.coda != 'н') or len(s.coda) >= 2:
                         sym.append("S")
@@ -2501,6 +2518,9 @@ class EnhancedTajikPoemAnalyzer:
                 joined[-1] += " " + l
             else:
                 joined.append(l)
+        roh = [l.strip() for l in text.split("\n") if l.strip()]
+        if len(joined) < 2 <= len(roh) and os.environ.get("TPA_OHNE_ROHZEILEN") != "1":
+            joined = roh  # a short poem in lowercase continuation lines is not one line
         n = [sum(c in vok for c in l.lower()) for l in joined]
         n = [x for x in n if x]
         if len(n) < 5:

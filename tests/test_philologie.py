@@ -44,12 +44,24 @@ def test_rudaki_zeile_ramal(nr):
     assert r.identified_meter == RAMAL and r.pattern_accuracy >= 0.85
 
 
-def test_rudaki_zeile_2_ramal(monkeypatch):
-    """меҳр (mihr) has a short i written е; the lexicon (TPA_LEXIKON=1) knows it, without it the
-    line goes to rubāʿī."""
-    assert AruzMeterAnalyzer().analyze_meter(RUDAKI[1]).identified_meter != RAMAL
+def test_rudaki_zeile_2_ramal():
+    """е closed by one consonant may stand for short i (меҳр = mihr): overlength stays open."""
+    assert AruzMeterAnalyzer().analyze_meter(RUDAKI[1]).identified_meter == RAMAL
+
+
+def test_rudaki_zeile_2_ramal_mit_lexikon(monkeypatch):
+    """The optional vowel-length lexicon (TPA_LEXIKON=1) reads the line the same way."""
     monkeypatch.setenv("TPA_LEXIKON", "1")
     assert AruzMeterAnalyzer().analyze_meter(RUDAKI[1]).identified_meter == RAMAL
+
+
+def test_randzeichen():
+    """OCR noise from the page margin before a line is left out; the text itself is untouched."""
+    from wazan.analyzer import PoemPreprocessor
+    weg = PoemPreprocessor.randzeichen_weg
+    assert weg("Б5 Ҳамин як туӣ\n| Дил, дило\nб) Ёдат\nб Эй маърифат") == \
+        "Ҳамин як туӣ\nДил, дило\nЁдат\nЭй маърифат"
+    assert weg("(Ба Валентин Распутин)\nва Ман\n[ар гоҳ") == "(Ба Валентин Распутин)\nва Ман\n[ар гоҳ"
 
 
 # --- syllable rules ---------------------------------------------------------------------------
