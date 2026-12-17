@@ -922,7 +922,7 @@ class AruzMeterAnalyzer:
         """'L'/'S' for an и/у/е/э nucleus of the syllable at text position pos, from the Persian
         spelling of the word (data/vokallaengen.json, scripts/vokallaengen_bauen.py); None if the word
         is unknown or undecided. Only with TPA_LEXIKON=1."""
-        if os.environ.get("TPA_LEXIKON") != "1":
+        if not self._mit_lexikon():
             return None
         if AruzMeterAnalyzer._LAENGEN is None:
             from wazan import WURZEL
@@ -957,7 +957,39 @@ class AruzMeterAnalyzer:
         v = e[n] if n < len(e) else "?"
         return v if v in "LS" else None
 
+    def _mit_lexikon(self):
+        modus = getattr(self, "_lexikon_jetzt", None)
+        return modus if modus is not None else os.environ.get("TPA_LEXIKON") == "1"
+
     def _match_persian(self, syllable_tuples, weights):
+        """Reading with or without the vowel-length lexicon. TPA_LEXIKON=1: always with it.
+        TPA_LEXIKON=auto: the lexicon only chooses between metres. A line is scanned without it
+        first; only if that reading has a metre is the lexicon reading tried, and it replaces the
+        first only if it has a metre too. So the lexicon never takes a metre away from a line and
+        never gives one to a line that has none. TPA_LEXIKON=vorrang: the lexicon reading first,
+        the plain one if it finds no metre (the lexicon can add metres, never take one away)."""
+        modus = os.environ.get("TPA_LEXIKON")
+        if modus not in ("auto", "vorrang"):
+            return self._match_persian_einmal(syllable_tuples, weights)
+        erst, dann = (False, True) if modus == "auto" else (True, False)
+        try:
+            self._lexikon_jetzt = erst
+            r1 = self._match_persian_einmal(syllable_tuples, weights)
+            if modus == "auto" and r1 is None:
+                return None
+            if modus == "vorrang" and r1 is not None:
+                return r1
+            stand = (self._letzte_silben, self._letzte_symbole, self._letzte_kandidaten)
+            self._lexikon_jetzt = dann
+            r2 = self._match_persian_einmal(syllable_tuples, weights)
+            if r2 is not None:
+                return r2
+            self._letzte_silben, self._letzte_symbole, self._letzte_kandidaten = stand
+            return r1
+        finally:
+            self._lexikon_jetzt = None
+
+    def _match_persian_einmal(self, syllable_tuples, weights):
         """Symbols L/S/u/X per prosodic position (overlong = L+S) and best Persian metre (>= 0.85)."""
         from wazan.persian_meters import bestes_metrum
         long_v = self.phonology.long_vowels
@@ -966,7 +998,7 @@ class AruzMeterAnalyzer:
         dec = [self.phonology._decompose_syllable(unicodedata.normalize('NFC', syl.strip().lower()))
                for _, syl in syllable_tuples]
         regeln = os.environ.get("TPA_OHNE_VASL") != "1"
-        neu = os.environ.get("TPA_LEXIKON") == "1"   # Lexikon und neue Längenregeln (кӣ/чӣ, Auslaut-а)
+        neu = self._mit_lexikon()   # Lexikon und neue Längenregeln (кӣ/чӣ, Auslaut-а)
         quelle = []  # syllable behind every symbol and whether it ends a word (overlength: 2 symbols)
         for i, ((pos, syl), w) in enumerate(zip(syllable_tuples, weights)):
             if i:

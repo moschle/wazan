@@ -19,7 +19,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 W = Path(__file__).resolve().parent.parent.parent
-sys.path.insert(0, str(W / "src"))
+sys.path.insert(0, os.environ.get("WAZAN_SRC") or str(W / "src"))  # WAZAN_SRC: rules of another checkout
 logging.disable(logging.WARNING)
 V = W / "data" / "validierung"
 
@@ -37,7 +37,12 @@ def rechnen(aus):
         lex = json.loads(lexdatei.read_text(encoding="utf-8"))["woerter"]
     an = EnhancedTajikPoemAnalyzer(enable_corpus=False)
     out = {"schalter": {k: v for k, v in sorted(os.environ.items()) if k.startswith("TPA_")}, "gedichte": {}}
+    # the sealed test share (data/validierung/testanteil_2026_12) is not computed until it is read by hand
+    zu = W / "data" / "validierung" / "testanteil_2026_12" / "schluessel.json"
+    verschlossen = set(json.loads(zu.read_text(encoding="utf-8"))["ids"]) if zu.exists() else set()
     for p in json.loads(korpus.read_text(encoding="utf-8"))["poems"]:
+        if p.get("id") in verschlossen:
+            continue
         try:
             f = extract_features(json.loads(json.dumps(asdict(an.analyze_poem(p["text"])), default=str)))
         except ValueError:
@@ -63,17 +68,36 @@ def lesungen():
     return out
 
 
+def wilson(k, n, z=1.96):
+    if not n:
+        return 0.0, 0.0
+    p, d = k / n, 1 + z * z / n
+    m, h = (p + z * z / (2 * n)) / d, z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5 / d
+    return m - h, m + h
+
+
+def mcnemar(b, c):
+    """Exact two-sided McNemar p for b improvements and c deteriorations."""
+    from math import comb
+    n = b + c
+    if not n:
+        return 1.0
+    return min(1.0, 2 * sum(comb(n, i) for i in range(min(b, c) + 1)) / 2 ** n)
+
+
 def vergleichen(dateien):
     L = lesungen()
     daten = [json.loads(Path(d).read_text(encoding="utf-8")) for d in dateien]
-    print("| Datei | Schalter | Teil | n | Übereinstimmung | frei: Präzision | frei: Trefferquote | frei gesamt | nicht analysierbar |")
-    print("|---|---|---|---|---|---|---|---|---|")
+    print("| Datei | Schalter | Teil | n | Übereinstimmung (95 %-KI) | frei: Präzision | frei: Trefferquote | "
+          "besser / schlechter als erste Datei (McNemar p) | frei gesamt | nicht analysierbar |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
+    g0 = daten[0]["gedichte"]
     for name, d in zip(dateien, daten):
         g = d["gedichte"]
         sch = " ".join(f"{k}={v}" for k, v in d["schalter"].items()) or "-"
         for quelle in ("hand", "maschine"):
-            for teil in ("entwicklung", "test"):
-                teil_shas = [s for s, (_, q, t) in L.items() if q == quelle and t == teil and s in g]
+            for teil in ("entwicklung", "test", "alle"):
+                teil_shas = [s for s, (_, q, t) in L.items() if q == quelle and teil in (t, "alle") and s in g]
                 ohne = sum(1 for s in teil_shas if g[s]["status"] == "too_short")
                 paare = [(g[s]["status"] == "free_verse", L[s][0]) for s in teil_shas if g[s]["status"] != "too_short"]
                 n = len(paare)
@@ -82,9 +106,16 @@ def vergleichen(dateien):
                 ok = sum(a == b for a, b in paare)
                 pr = f"{tp / (tp + fp):.1%}" if tp + fp else "-"
                 rc = f"{tp / (tp + fn):.1%}" if tp + fn else "-"
-                print(f"| {Path(name).name} | {sch} | {quelle} {teil} | {n} | {ok} ({ok / n:.1%}) | {pr} | {rc} | "
-                      f"{sum(1 for x in g.values() if x['status'] == 'free_verse')} | {ohne} |" if n else
-                      f"| {Path(name).name} | {sch} | {quelle} {teil} | 0 | - | - | - | - | {ohne} |")
+                richtig = {s for s in teil_shas if g[s]["status"] != "too_short" and (g[s]["status"] == "free_verse") == L[s][0]}
+                richtig0 = {s for s in teil_shas if s in g0 and g0[s]["status"] != "too_short"
+                            and (g0[s]["status"] == "free_verse") == L[s][0]}
+                gemeinsam = [s for s in teil_shas if s in g0]
+                b = sum(1 for s in gemeinsam if s in richtig and s not in richtig0)
+                c = sum(1 for s in gemeinsam if s in richtig0 and s not in richtig)
+                lo, hi = wilson(ok, n)
+                print(f"| {Path(name).name} | {sch} | {quelle} {teil} | {n} | {ok} ({ok / n:.1%}; {lo:.1%}–{hi:.1%}) | {pr} | {rc} | "
+                      f"{b} / {c} ({mcnemar(b, c):.2f}) | {sum(1 for x in g.values() if x['status'] == 'free_verse')} | {ohne} |" if n else
+                      f"| {Path(name).name} | {sch} | {quelle} {teil} | 0 | - | - | - | - | - | {ohne} |")
     basis = daten[0]["gedichte"]
     for name, d in zip(dateien[1:], daten[1:]):
         g = d["gedichte"]
