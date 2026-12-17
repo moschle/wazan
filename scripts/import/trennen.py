@@ -357,13 +357,24 @@ def titel_aus_toc(poems, entries):
 
 def datum_nach_gedicht(poems):
     """Baende, in denen unter jedem Gedicht das Jahr steht (Spalte datum_nach_gedicht):
-    ein als Nummer erkanntes Jahr gehoert zum vorigen Gedicht, nicht zum folgenden."""
+    ein als Nummer erkanntes Jahr gehoert zum vorigen Gedicht, nicht zum folgenden.
+    Steht davor eine Ortszeile ("Москва.", "Чолпон- Ота.", "Сиэтл. ( Амрико )"), wird sie als
+    Entstehungsort vermerkt (pm["ort"]) und aus dem Verstext genommen."""
     for a, b in zip(poems, poems[1:]):
         n = b.get("nummer")
         if n is not None and 1900 <= n <= 2030:
             a["datum"] = n
             b["nummer"] = None
+            while a["lines"] and not a["lines"][-1]:
+                a["lines"], a["lpages"] = a["lines"][:-1], a["lpages"][:-1]
+            z = a["lines"][-1].strip() if a["lines"] else ""
+            if ORTSZEILE.fullmatch(z) and (z[-1] in ".)" or " " not in z or re.search(r"\w\s*[-–]\s*\w", z)):
+                a["ort"] = a["lines"][-1].strip()
+                a["lines"], a["lpages"] = a["lines"][:-1], a["lpages"][:-1]
     return poems
+
+# Ortszeile unter einem Gedicht: nur grossgeschriebene Namen mit Punkt, Bindestrich, Klammerzusatz
+ORTSZEILE = re.compile(r"(?:[А-ЯЁҲҶҚҒӮӢ][^\s.,!?;:()]*\.?(?:\s*[-–—]\s*|\s+)?){1,3}(?:\(\s*[^()]+\))?\s*")
 
 def hand_anwenden(poems, hand):
     """Handpruefung am Seitenbild (basis.hand: data/import/<basis>/hand/ plus <basis>/hand_text/):
