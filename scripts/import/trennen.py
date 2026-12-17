@@ -30,6 +30,9 @@ ZENTRIERTE_TITEL = {"ФАРЗОНА_ҲАМА_ГУЛ_ҲАМА_ТАРОНА_Ҷ_1",
 # Vierzeilerbaende, deren Sternzeilen als wechselnde Kurzwoerter erkannt werden ("оса:", "яЭ СОЗ.")
 KURZZEILE_TRENNT = {"ФАРЗОНА_НАЙСОН"}
 UEBERSETZUNG_AB = {"ФАРЗОНА_НАЙСОН": 213, "ФАРЗОНА_СЕБАРГА": 236}
+# Baende, deren am Bild abgeschriebenes Verzeichnis (toc_hand) PDF-Seiten nennt: die Ankersuche beginnt fuer jeden
+# Eintrag erst auf seiner Seite, damit ein langes Poem (Doston) davor die Suche nicht ueber das Fenster hinaus traegt
+TOC_SEITE_FEST = {"gulrukhsor-safieva__oinai-ruz"}
 # Reimwechsel als Gedichtgrenze nur in Ghaselbaenden ohne Titel (in Strophengedichten wechselt der Reim).
 GHASEL_BAENDE = {"ФАРЗОНАИ_ХУҶАНДӢ_ДЕВОН_Панҷсад_ғазали_дилангез", "ФАРЗОНА_САД_БАРГИ_ҒАЗАЛ", "ФАРЗОНА_САДУ_ЯК_ҒАЗАЛ"}
 # Andere Sammlungen (WAZAN_OCR_BASIS): Eigenschaften aus deren baende.csv
@@ -101,6 +104,11 @@ def headers(cache):
     return {k for k, v in c.items() if v >= max(5, 0.08 * len(cache))}
 
 # ---------------------------------------------------------------- Phase 1
+def grossschrift(t):
+    """Zeile fast nur aus Grossbuchstaben (Titel, Abschnittsueberschrift), keine Fussnote."""
+    b = [c for c in t if c.isalpha()]
+    return len(b) >= 4 and sum(c.isupper() for c in b) >= 0.8 * len(b)
+
 def stream(ordner, pages, toc_pages, versatz=None, weg=()):
     sd = seiten(ordner)
     cache = {p: lines_of(sd / f"p{p:04d}.tsv") for p in range(1, pages + 1)
@@ -143,7 +151,7 @@ def stream(ordner, pages, toc_pages, versatz=None, weg=()):
             if (IMPR.search(t) and re.search(r"\d", t)) or (TOCL.search(t) and l["n"] > 3):
                 continue
             if re.match(rf"^\s*[1-9¹²³*!|]\s*[{CYRL}]", t) and len(W3.findall(t)) >= 2 and prev_top is not None and step and \
-                    l["top"] - prev_top > 2.5 * step:
+                    l["top"] - prev_top > 2.5 * step and not grossschrift(t):   # "1 БӮИ НОН": Abschnittstitel
                 break                                  # Fussnote: Rest der Seite verwerfen
             if re.match(r"^\s*\S?\s*([хХxX*жЖ]\s*){2,3}\W*$", t) or re.match(r"^\s*[«»]\s*[хХxX][еЕe]?\s*$", t) \
                     or (re.fullmatch(r"[\s*жЖхХоОеЕйxX.«»]+", t) and 2 <= len(re.sub(r"[\s.*«»]", "", t)) <= 5):
@@ -177,7 +185,7 @@ def stream(ordner, pages, toc_pages, versatz=None, weg=()):
     return ev
 
 # ---------------------------------------------------------------- Phase 2
-def anchor(ev, toc, window=600, nur_block=False):
+def anchor(ev, toc, window=600, nur_block=False, seite_fest=False):
     # nur_block: Anker nur an Blockanfaengen (Titelzeile oder erste Zeile nach Seiten-/Strophen-/Ornamentgrenze)
     cand = [i for i, e in enumerate(ev) if e[0] == "TITLE" or (e[0] == "LINE" and (
         not nur_block or i == 0 or ev[i - 1][0] != "LINE"))]
@@ -188,7 +196,10 @@ def anchor(ev, toc, window=600, nur_block=False):
         if len(k) < 5:
             continue
         best, bi = 0.0, None
-        start = next((j for j, i in enumerate(cand) if i >= pos), len(cand))
+        ab = pos
+        if seite_fest and str(e.get("seite", "")).isdigit():   # Verzeichnisseite = PDF-Seite (TOC_SEITE_FEST):
+            ab = max(pos, next((i for i in cand if ev[i][2] >= int(e["seite"]) - 1), pos))   # Suche ab dort
+        start = next((j for j, i in enumerate(cand) if i >= ab), len(cand))
         for i in cand[start:start + window]:
             s = keys[i][:len(k) + 4]
             if not s:
@@ -617,7 +628,7 @@ def split_band(r, korr_all=None):
     korr = korr_all.get(r["ordner"], [])
     weg = {c["s"] for c in korr if c["a"] == "seite_weg"}
     ev = stream(r["ordner"], int(r["seiten"]), toc_pages, toc.get("versatz"), weg)
-    hits = anchor(ev, entries, nur_block=hand.exists())
+    hits = anchor(ev, entries, nur_block=hand.exists(), seite_fest=r["ordner"] in TOC_SEITE_FEST)
     poems = [pm for pm in segment(ev, hits, korr) if not pm["prosa"]]
     med = statistics.median(len([x for x in pm["lines"] if x]) for pm in poems) if poems else 0
     if med == 4:
