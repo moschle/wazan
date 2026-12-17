@@ -218,14 +218,14 @@ def korrektur(korr, p, t, used):
 
 def segment(ev, hits, korr, vierzeiler=False):
     poems, cur, title, tpage = [], [], None, None
-    pending, anchored, num = False, False, None
+    pending, anchored, num, von_hand = False, False, None, False
     pend_num, hart = None, False
     used = set()
     neu_seite = {c["s"] for c in korr if c["a"] == "neu_seite"}
     neu_seite_done = set()
     rest_weg = set()
     def flush():
-        nonlocal cur, title, tpage, anchored, num
+        nonlocal cur, title, tpage, anchored, num, von_hand
         body = list(cur)
         while body and body[-1][0] == "":
             body.pop()
@@ -233,8 +233,9 @@ def segment(ev, hits, korr, vierzeiler=False):
         if len(verse) >= 2 or (verse and title):
             avg = sum(len(x[0].split()) for x in verse) / len(verse)
             poems.append({"title": title, "lines": [x[0] for x in body], "lpages": [x[1] for x in body],
-                          "page": tpage or verse[0][1], "prosa": avg > 11, "anker": anchored, "nummer": num})
-        cur, title, tpage, anchored, num = [], None, None, False, None
+                          "page": tpage or verse[0][1], "prosa": avg > 11, "anker": anchored, "nummer": num,
+                          "von_hand": von_hand})
+        cur, title, tpage, anchored, num, von_hand = [], None, None, False, None, False
     for i, (typ, t, p) in enumerate(ev):
         if typ == "PAGE":
             n_v = len([x for x in cur if x[0]])
@@ -293,6 +294,8 @@ def segment(ev, hits, korr, vierzeiler=False):
             title, tpage = c["titel"], p
         if i in hits or a == "neu":          # Korrektur "neu": von Hand gesetzter Gedichtanfang
             anchored = True
+        if a == "neu":
+            von_hand = True
         pending = False
         if not cur and tpage is None:
             tpage = p
@@ -431,7 +434,9 @@ def bloecke(poems, korr):
     {"s": seite, "a": "je", "n": 4}  das Gedicht, das auf dieser Seite beginnt, wird in Gruppen zu n Versen
         geteilt (Dubaitī-Reihe ohne Einzeltitel); jedes Stueck traegt "teil_von" (Titel der Reihe).
         Mit "strophen": true nach Leerzeilen statt nach Verszahl (strophen_stuecke).
-    {"s": seite, "z": "Titel", "a": "gedicht_weg"}  ein Gedicht entfaellt (z. B. doppelt gedruckt)."""
+    {"s": seite, "z": "Titel", "a": "gedicht_weg"}  ein Gedicht entfaellt (z. B. doppelt gedruckt).
+    {"s": seite, "z": "Zeilenanfang", "a": "stueck_weg"}  nach "je": ein Stueck entfaellt (z. B. Bildrauschen der
+        Texterkennung, das als eigene Strophe gelesen wurde)."""
     for c in (c for c in korr if c["a"] == "gedicht_weg"):
         n = len(poems)
         poems = [pm for pm in poems if not (pm["page"] == c["s"] and norm(pm.get("title") or "").startswith(norm(c["z"])))]
@@ -502,6 +507,12 @@ def bloecke(poems, korr):
                     teil_von=reihe) for st in stuecke]
         i = poems.index(pm)
         poems = poems[:i] + neu + poems[i + 1:]
+    for c in (c for c in korr if c["a"] == "stueck_weg"):   # nach der Teilung: Stueck einer Reihe entfaellt
+        n = len(poems)
+        poems = [pm for pm in poems if not (pm["page"] == c["s"] and pm["lines"]
+                                            and norm(pm["lines"][0]).startswith(norm(c["z"])))]
+        if len(poems) == n:
+            print(f"  stueck_weg nicht gefunden: S. {c['s']} {c['z']}", file=sys.stderr)
     return poems
 
 def nach_toc_seiten(poems, entries, versatz):
@@ -517,6 +528,8 @@ def nach_toc_seiten(poems, entries, versatz):
     for pm in poems:
         if pm["page"] in start and (not out or out[-1]["page"] != pm["page"]):
             pm["title"] = start[pm["page"]]
+            out.append(pm)
+        elif pm.get("von_hand"):    # Korrektur "neu": zweites Gedicht auf einer Seite, im Verzeichnis nicht gefuehrt
             out.append(pm)
         elif out:
             prev = out[-1]["lines"]
@@ -595,7 +608,7 @@ def split_band(r, korr_all=None):
         # sonst zerlegen unlesbare Zeilen die Strophen, bevor die Abschrift vom Seitenbild greift
         poems = hand_anwenden(poems, {"zeilen": hd.get("zeilen", []), "zeichen": hd.get("zeichen", {})})
         hd = {k: v for k, v in hd.items() if k not in ("zeilen", "zeichen")}
-    if any(c["a"] in ("block", "je", "gedicht_weg", "seitenweise") for c in korr):
+    if any(c["a"] in ("block", "je", "gedicht_weg", "seitenweise", "stueck_weg") for c in korr):
         poems = bloecke(poems, korr)
     if hd is not None:
         poems = hand_anwenden(poems, hd)
