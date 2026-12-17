@@ -864,6 +864,7 @@ class AruzMeterAnalyzer:
                 return self._create_empty_analysis("Empty line after cleaning")
 
             syllable_tuples = self.phonetics._syllabify(clean_line)
+            self._zeile = clean_line
             
             if not syllable_tuples:
                 self.logger.warning("No syllables found in line: %s", _einzeilig(line[:50]))
@@ -897,6 +898,41 @@ class AruzMeterAnalyzer:
             self.logger.error("Meter analysis failed for line %s: %s", _einzeilig(line[:50]), e, exc_info=True)
             return self._create_empty_analysis(f"Analysis error: {str(e)}")
 
+    _LAENGEN = None
+
+    def _laenge(self, pos, syl):
+        """'L'/'S' for an и/у/е/э nucleus of the syllable at text position pos, from the Persian
+        spelling of the word (data/vokallaengen.json, scripts/vokallaengen_bauen.py); None if the word
+        is unknown or undecided. Off with TPA_OHNE_LEXIKON=1."""
+        if os.environ.get("TPA_OHNE_LEXIKON") == "1":
+            return None
+        if AruzMeterAnalyzer._LAENGEN is None:
+            from wazan import WURZEL
+            datei = WURZEL / "data" / "vokallaengen.json"
+            AruzMeterAnalyzer._LAENGEN = json.loads(datei.read_text(encoding="utf-8"))["woerter"] \
+                if datei.exists() else {}
+        z = getattr(self, "_zeile", "")
+        low = syl.lower()
+        k = next((i for i, c in enumerate(low) if c in "аеиоуэӣӯяюё"), None)
+        if k is None or low[k] not in "иуеэ":
+            return None
+        p = pos + k
+        a = p
+        while a > 0 and (z[a - 1].isalpha() or z[a - 1] == "-"):
+            a -= 1
+        b = p
+        while b < len(z) and (z[b].isalpha() or z[b] == "-"):
+            b += 1
+        wort = unicodedata.normalize("NFC", z[a:b].lower())
+        e = AruzMeterAnalyzer._LAENGEN.get(wort)
+        if not e:
+            return None
+        if p - a == len(wort) - 1 and wort[-1] in "иу":
+            return None     # word-final и/у: iżāfa, conjunction, ту/чу/ду: length decided by the metre
+        n = sum(1 for c in wort[:p - a] if c in "иуеэ")
+        v = e[n] if n < len(e) else "?"
+        return v if v in "LS" else None
+
     def _match_persian(self, syllable_tuples, weights):
         """Symbols L/S/u/X per prosodic position (overlong = L+S) and best Persian metre (>= 0.85)."""
         from wazan.persian_meters import bestes_metrum
@@ -919,6 +955,7 @@ class AruzMeterAnalyzer:
                     and w == SyllableType.LIGHT:
                 w = SyllableType.HEAVY      # ё = jō, lang
             wortende = i + 1 < n and syllable_tuples[i + 1][0] != pos + len(syl)
+            lx = self._laenge(pos, syl) if s is not None else None
             if i == n - 1:
                 sym.append("X")
             elif regeln and vok_folgt and s is not None and s.is_diphthong and not s.coda:
@@ -928,10 +965,28 @@ class AruzMeterAnalyzer:
                     and (wortende or len(s.coda) == 1):
                 # Vasl: Schlusskonsonant bindet an den vokalischen Anlaut des Folgeworts
                 long_nuc = s.is_long_vowel or s.nucleus in long_v
-                sym.append("L" if (long_nuc or len(s.coda) >= 2) else ("S" if not wortende else "u"))
+                if lx:
+                    long_nuc = lx == "L"
+                sym.append("L" if (long_nuc or len(s.coda) >= 2) else ("S" if (not wortende or lx) else "u"))
             elif regeln and vok_folgt and s is not None and not s.coda and w == SyllableType.LIGHT:
                 # Hiat (verlorenes ʿayn/hamza, Izafa nach -ī): Laenge offen
-                sym.append("u")
+                sym.append("L" if lx == "L" else "u")
+            elif w == SyllableType.LIGHT and lx == "L" and s.nucleus == "э":
+                # э long by the lexicon (Эрон = Ērān)
+                sym.append("L")
+                if s.coda and s.coda != "н":
+                    sym.append("S")
+            elif w == SyllableType.HEAVY and os.environ.get("TPA_LANGES_KI") != "1" and s is not None and not s.coda \
+                    and s.nucleus == "ӣ" and wortende and (i == 0 or syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) != pos):
+                sym.append("u")     # one-syllable кӣ, чӣ: ki, či, short or long by the metre
+            elif w == SyllableType.LIGHT and os.environ.get("TPA_KURZES_AUSLAUT_A") != "1" and s is not None \
+                    and not s.coda and s.nucleus == "а" and wortende \
+                    and i > 0 and syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) == pos:
+                sym.append("u")     # final -a of a word of two or more syllables (ҳама, тоза): short or long
+            elif w == SyllableType.HEAVY and lx == "S" and s.nucleus == "е" and not s.coda:
+                sym.append("u" if wortende else "S")     # е für kurzes i (меҳр, шеър)
+            elif w == SyllableType.HEAVY and lx == "S" and s.nucleus in "иуе" and len(s.coda) == 1:
+                sym.append("L")                           # kurzer Vokal, eine Koda: keine Überlänge
             elif w == SyllableType.HEAVY:
                 sym.append("L")
                 if s is not None and not s.is_diphthong:
@@ -941,13 +996,20 @@ class AruzMeterAnalyzer:
                         sym.append("o")
                     elif (long_nuc and s.coda and s.coda != 'н') or len(s.coda) >= 2:
                         sym.append("S")
+                    elif lx == "L" and s.nucleus in ('и', 'у') and len(s.coda) == 1 and s.coda != 'н':
+                        sym.append("S")             # langes ī/ū vor einer Koda: Überlänge
                     elif regeln and s.nucleus in ('и', 'у') and len(s.coda) == 1 and s.coda != 'н':
                         # i/u kann ungeschriebenes ī/ū sein (pīr, nīz): Ueberlaenge offen
                         sym.append("o")
             elif w == SyllableType.LIGHT:
                 # open i/u: short or long
                 frei = s is not None and not s.coda and s.nucleus in ('и', 'у')
-                sym.append("u" if frei else "S")
+                if frei and lx == "L":
+                    sym.append("L")
+                elif frei and lx == "S" and not wortende:
+                    sym.append("S")
+                else:
+                    sym.append("u" if frei else "S")
             else:
                 sym.append("X")
         if syllable_tuples:
@@ -2112,6 +2174,9 @@ class ContentAnalyzer:
         """Load lexicon from configured file path"""
         try:
             lexicon_path = Path(self.config.lexicon_path)
+            if not lexicon_path.is_absolute() and not lexicon_path.exists():
+                from wazan import WURZEL
+                lexicon_path = WURZEL / lexicon_path      # started from another folder
             if lexicon_path.exists():
                 with open(lexicon_path, 'r', encoding='utf-8') as f:
                     data = json.load(f)

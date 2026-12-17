@@ -44,13 +44,21 @@ def test_rudaki_zeile_ramal(nr):
     assert r.identified_meter == RAMAL and r.pattern_accuracy >= 0.85
 
 
-@pytest.mark.xfail(strict=True, reason="е counts as long: 'меҳ' (mihr, short i) is read as overlong, "
-                                       "so the line is matched as rubāʿī; see README, Limits")
-def test_rudaki_zeile_2_ramal():
+def test_rudaki_zeile_2_ramal(monkeypatch):
+    """меҳ (mihr) has a short i written е; the lexicon knows it, without it the line goes to rubāʿī."""
     assert AruzMeterAnalyzer().analyze_meter(RUDAKI[1]).identified_meter == RAMAL
+    monkeypatch.setenv("TPA_OHNE_LEXIKON", "1")
+    assert AruzMeterAnalyzer().analyze_meter(RUDAKI[1]).identified_meter != RAMAL
 
 
 # --- syllable rules ---------------------------------------------------------------------------
+# The rules are tested without the vowel-length lexicon, which would decide и/у/е for known words.
+
+@pytest.fixture(autouse=True)
+def ohne_lexikon(request, monkeypatch):
+    if "lexikon" not in request.node.name and "rudaki" not in request.node.name:
+        monkeypatch.setenv("TPA_OHNE_LEXIKON", "1")
+
 
 def test_vasl():
     """A final consonant binds to the vowel of the next word: дил андар = di-lan-dar."""
@@ -75,13 +83,41 @@ def test_hiat(monkeypatch):
     """Open short syllable before a vowel (lost ʿayn/hamza, izafat): its length stays open."""
     assert symbole("ҳама ӯ") == "SuX"
     monkeypatch.setenv("TPA_OHNE_VASL", "1")
+    monkeypatch.setenv("TPA_KURZES_AUSLAUT_A", "1")
     assert symbole("ҳама ӯ") == "SSX"
+
+
+def test_auslaut_a(monkeypatch):
+    """Final -a of a word of two or more syllables is short or long (ҳама, тоза); ба, на stay short."""
+    assert symbole("ҳама бод") == "SuX"
+    assert symbole("ба бод") == "SX"
+    monkeypatch.setenv("TPA_KURZES_AUSLAUT_A", "1")
+    assert symbole("ҳама бод") == "SSX"
+
+
+def test_ki_chi(monkeypatch):
+    """One-syllable кӣ, чӣ (ki, či) are short or long; longer words keep a long ӣ."""
+    assert symbole("кӣ бод") == "uX"
+    assert symbole("шодӣ бод") == "LLX"
+    monkeypatch.setenv("TPA_LANGES_KI", "1")
+    assert symbole("кӣ бод") == "LX"
+
+
+def test_lexikon_laenge():
+    """The lexicon decides и/у/е/э by the Persian spelling: шир (šīr) long, дил short, меҳр short i,
+    Эрон long ē; word-final и/у stay open (iżāfa)."""
+    assert symbole("ширин бод") == "LLX"          # šī-rīn: rīn closed by н, no overlength
+    assert symbole("пир бод") == "LSX"             # pīr: long ī + consonant, overlong
+    assert symbole("дил дар ғам") == "LLX"         # dil: short, no overlength
+    assert symbole("меҳр бод") == "LSX"            # mihr: short i, overlong only by the two consonants
+    assert symbole("Эрон бод") == "LLX"
+    assert symbole("гули сурх") == "SuX"
 
 
 def test_offenes_i_u_und_geschlossen():
     """Open и/у is ambiguous (u); closed и/у may hide ī/ū, so the overlength is optional (o)."""
     assert symbole("дил дар ғам") == "LoLX"
-    assert symbole("ҳама бод") == "SSX"           # open а is short
+    assert symbole("бад бод") == "LX"             # closed а: long, no overlength
 
 
 def test_ueberlaenge():
