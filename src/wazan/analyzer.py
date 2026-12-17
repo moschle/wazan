@@ -34,6 +34,21 @@ logger = logging.getLogger(__name__)
 # =============================================================================
 
 
+# Soviet typesetting, typewriters and early computer fonts often lacked the Tajik ӯ and set the
+# Belarusian/Uzbek ў instead. ў is read as ӯ for the analysis only; the stored text stays as printed.
+# Letters of the old 8-bit encodings (њ ќ љ ї ѓ) are not mapped: in the OCR texts of the corpus they are
+# mostly recognition noise, not encoded letters. й is a letter of its own in Tajik and is left alone.
+# TPA_OHNE_U_ANGLEICH=1 switches this off (earlier behaviour).
+_ERSATZZEICHEN = str.maketrans("ўЎ", "ӯӮ")
+
+
+def angleichen(text: str) -> str:
+    """Read the substitute letter ў as the Tajik ӯ."""
+    if os.environ.get("TPA_OHNE_U_ANGLEICH") == "1" or not isinstance(text, str):
+        return text
+    return text.translate(_ERSATZZEICHEN)
+
+
 def _einzeilig(text) -> str:
     """Poem text for a log line: line breaks removed, so a text cannot forge log entries."""
     return str(text).replace("\r", " ").replace("\n", " ")
@@ -877,7 +892,7 @@ class AruzMeterAnalyzer:
         # weights of this call only: a line without Persian weights must not show the previous line's
         self._letzte_symbole, self._letzte_silben = [], []
         try:
-            clean_line = self._clean_line(line)
+            clean_line = self._clean_line(angleichen(line))
             if not clean_line:
                 return self._create_empty_analysis("Empty line after cleaning")
 
@@ -1927,6 +1942,7 @@ class StructuralAnalyzer:
 
     def analyze(self, poem_content: str) -> StructuralAnalysis:
         """Comprehensive structural analysis with proper preprocessing"""
+        poem_content = angleichen(poem_content)
     
         # PREPROCESSING STEP - Remove titles/dedications
         preprocessor = PoemPreprocessor()
@@ -2429,6 +2445,8 @@ class EnhancedTajikPoemAnalyzer:
         
         if not poem_content or len(poem_content.strip()) < self.config.min_poem_length:
             raise ValueError(f"Poem content is too short. Minimum length is {self.config.min_poem_length} characters.")
+
+        poem_content = angleichen(poem_content)  # ў for ӯ etc.; the stored text is not changed
 
         # PREPROCESSING STEP - Remove titles/dedications BEFORE analysis
         preprocessor = PoemPreprocessor()

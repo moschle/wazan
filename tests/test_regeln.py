@@ -49,6 +49,16 @@ def test_freier_vers(an):
     assert f["meter_status"] == "free_verse"
 
 
+def test_ersatzzeichen_angleichen(an, monkeypatch):
+    """ў is read as ӯ; й and the letters of old encodings stay; TPA_OHNE_U_ANGLEICH=1 turns it off."""
+    from wazan.analyzer import angleichen
+    alt = RUDAKI.replace("ӯ", "ў")
+    assert angleichen(alt) == RUDAKI and angleichen("й ѓ ї") == "й ѓ ї"
+    assert merkmale(an, alt) == merkmale(an, RUDAKI)
+    monkeypatch.setenv("TPA_OHNE_U_ANGLEICH", "1")
+    assert angleichen(alt) == alt
+
+
 def test_zeile_skansion():
     r = AruzMeterAnalyzer().analyze_meter("Бӯи ҷӯи Мӯлиён ояд ҳаме,")
     assert r.line_scansion and r.pattern_accuracy >= 0.85
