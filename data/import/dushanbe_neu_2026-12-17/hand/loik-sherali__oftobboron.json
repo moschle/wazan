@@ -1,0 +1,55 @@
+{
+ "_hinweis": "Am Seitenbild geprueft, 17.12.2026. S. 77-78 doppelt gescannt (= 79-80), ebenso 491-492. Im Scan fehlt eine Seite des Inhaltsverzeichnisses (Uebersetzungen). Ab S. 393 Uebersetzungen (Gamzatov, Swetlow, Mieželaitis, Jewtuschenko, Kulijew u. a.) und ein Versdrama nach Nizami, nicht im Korpus. Im Scan fehlen die Druckseiten 60-61 („Гулрухсор аз Яхч“, „Рӯз аз рӯз умр мегузарад“), 184-185 und 284 (je ein Ghasel). Die Seiten haben einen grauen Hintergrund; neu erkannt mit ocr_schwelle.py.",
+ "zeilen_vor_bloecken": true,
+ "zeichen": {
+  "ў": "ӯ"
+ },
+ "titel": {
+  "28": "Аъмо",
+  "67": "Заиф"
+ },
+ "zeilen": [
+  {
+   "i": 0,
+   "s": 18,
+   "z": "БИБЛИОТЕКА",
+   "neu": null
+  },
+  {
+   "i": 1,
+   "s": 44,
+   "z": "хт",
+   "neu": null
+  },
+  {
+   "i": 2,
+   "s": 140,
+   "z": "зз »",
+   "neu": null
+  },
+  {
+   "i": 3,
+   "s": 194,
+   "z": "ях",
+   "neu": null
+  },
+  {
+   "i": 4,
+   "s": 197,
+   "z": "хх ќ",
+   "neu": null
+  },
+  {
+   "i": 5,
+   "s": 233,
+   "z": "хд \"и",
+   "neu": null
+  },
+  {
+   "i": 6,
+   "s": 390,
+   "z": "чаз",
+   "neu": null
+  }
+ ]
+}

@@ -385,8 +385,9 @@ def hand_anwenden(poems, hand):
 
 def strophen_stuecke(zeilen, n, s):
     """Reihe von n-Zeilern (Rubāʿiyāt) nach Leerzeilen teilen: eine über die Seitengrenze getrennte Strophe wird
-    wieder zusammengefügt, ein Block aus mehreren Strophen ohne Leerzeile (2n, 3n Zeilen) wird geteilt. Strophen
-    mit anderer Zeilenzahl (umbrochene Halbverse) bleiben ganz und werden gemeldet."""
+    wieder zusammengefügt; in einer zu langen Strophe wird ein klein beginnender (umbrochener) Halbvers an die Zeile
+    davor gehängt; ein Block aus mehreren Strophen ohne Leerzeile (2n, 3n Zeilen) wird geteilt. Strophen mit anderer
+    Zeilenzahl bleiben ganz und werden gemeldet."""
     gruppen, cur = [], []
     for x, pg in zeilen:
         if x.strip():
@@ -404,6 +405,14 @@ def strophen_stuecke(zeilen, n, s):
             zus.append(g)
     out = []
     for g in zus:
+        if len(g) > n and len(g) % n:      # umbrochener Halbvers (eingerueckt, klein beginnend) gehoert zur Zeile davor
+            h = [g[0]]
+            for x, pg in g[1:]:
+                if x[:1].islower():
+                    h[-1] = (h[-1][0].rstrip() + " " + x.strip(), h[-1][1])
+                else:
+                    h.append((x, pg))
+            g = h
         if len(g) > n and len(g) % n == 0:
             out += [g[k:k + n] for k in range(0, len(g), n)]
         else:
@@ -528,6 +537,27 @@ def nach_toc_seiten(poems, entries, versatz):
         print(f"  Startseite {s} ({start[s]}) ohne Gedichtanfang", file=sys.stderr)
     return out
 
+def nur_anker(poems, korr, ab=None, entries=()):
+    """Baende, in denen jedes Gedicht im Inhaltsverzeichnis steht (baende.csv: trennung_nach_toc_seiten = anker):
+    ein Stueck ohne Anker (Verzeichnistitel oder Korrektur "neu") ist die Fortsetzung des vorigen Gedichts,
+    z. B. nach einem Seitenumbruch oder einer Leerzeile, die die Erkennung fuer eine Gedichtgrenze hielt.
+    Ausgenommen sind Stuecke in einem "block" (Reihen ohne Einzeltitel im Verzeichnis) und Uebersetzungen (ab)."""
+    frei = [(c["s"], c["bis"]) for c in korr if c["a"] == "block"]
+    titel = {norm(e["titel"]) for e in entries}     # Titelzeile, die der Anker verfehlt hat (Titel ueber der Korrektur)
+    out = []
+    for pm in poems:
+        if pm["anker"] or not out or any(s <= pm["page"] <= b for s, b in frei) or (ab and pm["page"] >= ab) \
+                or (pm.get("title") and norm(pm["title"]) in titel):
+            out.append(pm)
+            continue
+        if pm.get("title"):      # Scheintitel (gross gesetztes Versende, Stempel): als Zeile behalten und melden
+            print(f"  S. {pm['page']}: Titel ohne Anker als Zeile angehaengt: {pm['title']}", file=sys.stderr)
+            pm["lines"] = [pm["title"]] + pm["lines"]
+            pm["lpages"] = [pm["page"]] + pm.get("lpages", [])
+        out[-1]["lines"] += [""] + pm["lines"]
+        out[-1]["lpages"] = out[-1].get("lpages", []) + [pm["page"]] + pm.get("lpages", [])
+    return out
+
 def load_korr():
     return json.load(open(KORR, encoding="utf-8")) if KORR.exists() else {}
 
@@ -551,6 +581,8 @@ def split_band(r, korr_all=None):
         poems = [pm for pm in segment(ev, hits, korr, vierzeiler=True) if not pm["prosa"]]
     if r["ordner"] in GHASEL_BAENDE:
         poems = epigraphe(poems)
+    if r.get("trennung_nach_toc_seiten") == "anker":
+        poems = nur_anker(poems, korr, UEBERSETZUNG_AB.get(r["ordner"]), entries)
     if r.get("trennung_nach_toc_seiten") == "1":
         poems = nach_toc_seiten(poems, entries, toc.get("versatz"))
     if r.get("titel_aus_toc") == "1":

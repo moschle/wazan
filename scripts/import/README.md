@@ -16,7 +16,7 @@ und die von Hand erarbeiteten Eingaben in `data/import/<basis>/`, damit jede Tre
 
 | Schritt | Skript | Ergebnis in der Basis |
 |---|---|---|
-| 1. Texterkennung | `ocr_baende.py`. Für Bände mit Zierrahmen `ocr_rahmen.py PDF ORDNER` oder `ocr_zuschnitt.py`, für Doppelseiten `ocr_doppelseite.py`. Bei digital gesetzten PDFs ersetzt `textschicht.py ORDNER` die Erkennung. | `<ordner>/ocr/pNNNN.txt` und `.tsv` |
+| 1. Texterkennung | `ocr_baende.py`. Für Bände mit Zierrahmen `ocr_rahmen.py PDF ORDNER` oder `ocr_zuschnitt.py`, für Doppelseiten `ocr_doppelseite.py`, für Scans mit grauem Hintergrund `ocr_schwelle.py ORDNER [VON BIS]`. Bei digital gesetzten PDFs ersetzt `textschicht.py ORDNER` die Erkennung. | `<ordner>/ocr/pNNNN.txt` und `.tsv` |
 | 2. Inhaltsverzeichnis | `inhaltsverzeichnis.py`. Einen Rohentwurf für die Handabschrift liefert `inhaltsverzeichnis_ocr.py`. | `toc/<ordner>.json` |
 | 3. Trennen in Gedichte | `trennen.py [ORDNER ...]` | `gedichte/<ordner>.jsonl` |
 | 4. Prüftabelle | `pruefliste.py ORDNER`: Abgleich mit dem Seitenbild; Korrekturen gehen in `korrekturen.json` | `pruefung/<ordner>.md` |
@@ -35,6 +35,7 @@ Diese Dateien gehen vor gleichnamigen Dateien in der Basis.
   - `sammelband`, `ghasel`, `zentrierte_titel`: jeweils 1/0
   - `uebersetzung_ab`: PDF-Seite, ab der Übersetzungen stehen; leer, wenn es keine gibt
   - `titel_aus_toc`, `datum_nach_gedicht`, `trennung_nach_toc_seiten`: jeweils 1/0
+  - `trennung_nach_toc_seiten` = `anker`: jedes Gedicht steht im Verzeichnis; ein Stück ohne Anker setzt das vorige Gedicht fort (außer in `block`-Reihen und Übersetzungen).
   - Für Farzona genügen `datei`, `ordner` und `seiten`; Impressum und Bandliste stehen dort in `importieren.py`.
 - `korrekturen.json`: `{ordner: [{"s": PDF-Seite, "a": Aktion, "z": Zeilenanfang, ...}]}`.
   - Aktionen: `seite_weg`, `neu` (mit `titel`), `weiter`, `weg`, `ab_weg`, `vers`, `block`, `je`, `gedicht_weg`, `seitenweise`, `neu_seite`.

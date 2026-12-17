@@ -1472,5 +1472,147 @@
    "n": 4,
    "strophen": true
   }
+ ],
+ "loik-sherali__oftobboron": [
+  {
+   "s": 1,
+   "a": "seite_weg"
+  },
+  {
+   "s": 2,
+   "a": "seite_weg"
+  },
+  {
+   "s": 3,
+   "a": "seite_weg"
+  },
+  {
+   "s": 4,
+   "a": "seite_weg"
+  },
+  {
+   "s": 77,
+   "a": "seite_weg"
+  },
+  {
+   "s": 78,
+   "a": "seite_weg"
+  },
+  {
+   "s": 192,
+   "a": "seite_weg"
+  },
+  {
+   "s": 236,
+   "a": "seite_weg"
+  },
+  {
+   "s": 317,
+   "a": "seite_weg"
+  },
+  {
+   "s": 377,
+   "a": "seite_weg"
+  },
+  {
+   "s": 393,
+   "a": "seite_weg"
+  },
+  {
+   "s": 491,
+   "a": "seite_weg"
+  },
+  {
+   "s": 492,
+   "a": "seite_weg"
+  },
+  {
+   "s": 516,
+   "a": "seite_weg"
+  },
+  {
+   "s": 517,
+   "a": "seite_weg"
+  },
+  {
+   "s": 518,
+   "a": "seite_weg"
+  },
+  {
+   "s": 519,
+   "a": "seite_weg"
+  },
+  {
+   "s": 520,
+   "a": "seite_weg"
+  },
+  {
+   "s": 521,
+   "a": "seite_weg"
+  },
+  {
+   "s": 522,
+   "a": "seite_weg"
+  },
+  {
+   "s": 523,
+   "a": "seite_weg"
+  },
+  {
+   "s": 524,
+   "a": "seite_weg"
+  },
+  {
+   "s": 525,
+   "a": "seite_weg"
+  },
+  {
+   "s": 526,
+   "a": "seite_weg"
+  },
+  {
+   "s": 527,
+   "a": "seite_weg"
+  },
+  {
+   "s": 528,
+   "a": "seite_weg"
+  },
+  {
+   "s": 193,
+   "bis": 235,
+   "a": "block",
+   "titel": "Суханреза"
+  },
+  {
+   "s": 193,
+   "a": "je",
+   "n": 4,
+   "strophen": true
+  },
+  {
+   "s": 318,
+   "bis": 376,
+   "a": "block",
+   "titel": "Резаборон. Китоби дубайтиҳо"
+  },
+  {
+   "s": 318,
+   "a": "je",
+   "n": 4,
+   "strophen": true
+  },
+  {
+   "s": 378,
+   "bis": 392,
+   "a": "block",
+   "titel": "Китобаҳо",
+   "abschnitte": true
+  },
+  {
+   "s": 140,
+   "a": "neu",
+   "z": "Ҷамоли ғунча надидӣ"
+  }
  ]
 }
