@@ -385,9 +385,10 @@ def hand_anwenden(poems, hand):
 def bloecke(poems, korr):
     """Korrekturen fuer ganze Gedichte (nach der Trennung):
     {"s": von, "bis": bis, "a": "block", "titel": T}  alle Stuecke, die auf Seite von..bis beginnen, werden
-        ein Gedicht (Poem in Abschnitten, z. B. Doston); die Abschnittstitel entfallen.
+        ein Gedicht (Poem in Abschnitten, z. B. Doston); die Abschnittstitel entfallen. Mit "abschnitte": jeder
+        betitelte Abschnitt bleibt ein Gedicht und traegt "teil_von": T.
     {"s": seite, "a": "je", "n": 4}  das Gedicht, das auf dieser Seite beginnt, wird in Gruppen zu n Versen
-        geteilt (Dubaitī-Reihe ohne Einzeltitel).
+        geteilt (Dubaitī-Reihe ohne Einzeltitel); jedes Stueck traegt "teil_von" (Titel der Reihe).
     {"s": seite, "z": "Titel", "a": "gedicht_weg"}  ein Gedicht entfaellt (z. B. doppelt gedruckt)."""
     for c in (c for c in korr if c["a"] == "gedicht_weg"):
         n = len(poems)
@@ -415,6 +416,8 @@ def bloecke(poems, korr):
             ti = c["titel"] if (g is gruppen[0] and not (c.get("abschnitte") and len(gruppen) > 1)) \
                 or not ab or norm(ab) == norm(c["titel"]) else f"{c['titel']}: {ab}"
             neu = dict(g[0], title=ti, lines=[], lpages=[])
+            if c.get("abschnitte") and len(gruppen) > 1:
+                neu["teil_von"] = c["titel"]          # Abschnitt eines Dostons: zaehlt einzeln, gehoert zum Ganzen
             for pm in g:
                 if neu["lines"]:
                     neu["lines"].append(""); neu["lpages"].append(pm["page"])
@@ -448,7 +451,9 @@ def bloecke(poems, korr):
             continue
         verse = [(x, pg) for x, pg in zip(pm["lines"], pm.get("lpages") or [pm["page"]] * len(pm["lines"])) if x]
         stuecke = [verse[k:k + c["n"]] for k in range(0, len(verse), c["n"])]
-        neu = [dict(pm, title=None, lines=[x for x, _ in st], lpages=[pg for _, pg in st], page=st[0][1]) for st in stuecke]
+        reihe = pm.get("title") or c.get("titel") or f"Reihe S. {c['s']}"
+        neu = [dict(pm, title=None, lines=[x for x, _ in st], lpages=[pg for _, pg in st], page=st[0][1],
+                    teil_von=reihe) for st in stuecke]
         i = poems.index(pm)
         poems = poems[:i] + neu + poems[i + 1:]
     return poems

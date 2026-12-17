@@ -94,9 +94,13 @@ with a_prof:
         n = d["n_poems"]
         rows.append({GRUPPEN[by]: str(name), t("poems"): n,
                      t("free_share"): d["meter_status"].get("free_verse", 0) / n if n else None,
+                     t("free_share_lines"): d["free_lines_share"],
+                     t("verse_lines"): d["lines_total"], t("parts"): d["parts"],
                      t("radif"): d["radif_share"],
                      "MTLD (Median)": d["numeric"]["mtld"]["median"]})
+    st.caption(t("parts_txt"))
     st.dataframe(pd.DataFrame(rows).style.format({t("free_share"): prozent, t("radif"): prozent,
+                                                  t("free_share_lines"): lambda x: "" if x is None or pd.isna(x) else prozent(x),
                                                   "MTLD (Median)": lambda x: zahl(x, 1)}),
                  hide_index=True, use_container_width=True)
 

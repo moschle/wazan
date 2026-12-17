@@ -49,8 +49,10 @@ for k,pm in jl(V).items():
     text="\n".join(pm['lines']).strip()
     try: analysis=json.loads(json.dumps(asdict(an.analyze_poem(text)),default=str))
     except Exception as ex: analysis={"error":str(ex)[:200]}
-    c.add_poem(title=pm['title'] or pm['lines'][0][:50],text=text,author=autor(V)[0],author_kw={"name_variants":autor(V)[1]},work_title=title,
+    pid=c.add_poem(title=pm['title'] or pm['lines'][0][:50],text=text,author=autor(V)[0],author_kw={"name_variants":autor(V)[1]},work_title=title,
       work_kw={"source_type":"printed","publication_year":year,"city":city,"publisher":pub,"notes":f"eigenstaendiger Band; Auflage {run}; OCR tgk"},
       analysis=analysis,contributor={"anonymous":True,"source_filename":V,"batch_id":f"ocr_{V}","page":pm['page'],"datierung":datierung(k,pm)})
+    if pm.get('teil_von'):   # Doston-Abschnitt oder Stueck einer Reihe: zaehlt einzeln, gehoert zum Ganzen
+        next(p for p in c.data['poems'] if p['id']==pid)['teil_von']=pm['teil_von']
     new+=1
 c.save(); print('neu',new,'Belege',bel,'Erstbeleg nicht gefunden (als neu)',miss,'Korpus',len(c.data['poems']))

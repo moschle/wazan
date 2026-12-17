@@ -162,6 +162,11 @@ def profile_groups(corpus: Corpus, by: str = "work", abdrucke: bool = False) -> 
             "meters": dict(Counter(f.get("meter") for f in feats
                                    if f.get("meter") and f["meter"] != "unknown")),
             "radif_share": round(sum(1 for f in feats if f.get("has_radif")) / len(feats), 3),
+            "lines_total": sum(f.get("lines") or 0 for f in feats),
+            "free_lines_share": (round(sum(f.get("lines") or 0 for f in feats if f.get("meter_status") == "free_verse")
+                                       / sum(f.get("lines") or 0 for f in feats), 3)
+                                 if sum(f.get("lines") or 0 for f in feats) else None),
+            "parts": sum(1 for p in poems if p.get("teil_von")),
             "numeric": {k: describe([f.get(k) for f in feats]) for k in NUMERIC_FEATURES},
         }
     return result

@@ -263,6 +263,17 @@ class Work:
         return f"W_{author_id[2:]}_{slugify(title)}_{year or 'nd'}"
 
 
+
+def free_verse_shares(poems: List[Dict]) -> Dict:
+    """Share of free verse counted by poems and by verse lines. A long doston section weighs more by lines
+    than a quatrain; both counts are given because neither unit is neutral."""
+    status = [(p["features"].get("meter_status"), p["features"].get("lines") or 0) for p in poems]
+    n, zeilen = len(status), sum(z for _, z in status)
+    frei = [z for s, z in status if s == "free_verse"]
+    return {"poems": n, "lines": zeilen,
+            "by_poems": round(len(frei) / n, 4) if n else None,
+            "by_lines": round(sum(frei) / zeilen, 4) if zeilen else None}
+
 class Corpus:
     """Single entry point for reading and writing the corpus."""
 
@@ -430,6 +441,12 @@ class Corpus:
             "printings": sum(len(abdruck_arten(p, self.data, index)) for p in poems),
             "reprints": sum(k == "wieder" for p in poems for _, k in abdruck_arten(p, self.data, index)),
             "versions": sum(k == "fassung" for p in poems for _, k in abdruck_arten(p, self.data, index)),
+            # sections of a doston and pieces of a quatrain series count as poems; teil_von names the whole
+            "parts_of_larger_works": sum(1 for p in poems if p.get("teil_von")),
+            "free_verse_share": free_verse_shares(poems),
+            "free_verse_share_by_author": {
+                self.data["authors"][aid]["name"]: free_verse_shares([p for p in poems if p["author_id"] == aid])
+                for aid in sorted({p["author_id"] for p in poems})},
         }
 
     def _count(self, key) -> Dict[str, int]:
