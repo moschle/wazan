@@ -1,0 +1,77 @@
+{
+ "_hinweis": "Am Seitenbild geprueft, 17.12.2026. S. 106 ist ein verirrter Teilscan von S. 108 (seite_weg). Gestrichen: Schmucklinien, die die Texterkennung als Zeichen las, und zwei Fussnoten (S. 54, 85).",
+ "zeichen": {
+  "ў": "ӯ"
+ },
+ "titel": {
+  "104": "Катибае дар пушти вопасин акси модарам, ки Муҳиддин Олимпур бардоштааст"
+ },
+ "zeilen": [
+  {
+   "i": 0,
+   "s": 20,
+   "z": "БаР ” АЪР",
+   "neu": null
+  },
+  {
+   "i": 1,
+   "s": 20,
+   "z": "«тарона зииаи",
+   "neu": null
+  },
+  {
+   "i": 2,
+   "s": 24,
+   "z": "ПИ ѓ мириини",
+   "neu": null
+  },
+  {
+   "i": 3,
+   "s": 24,
+   "z": "РУТ Э-асрчороо",
+   "neu": null
+  },
+  {
+   "i": 4,
+   "s": 47,
+   "z": "фӣ",
+   "neu": null
+  },
+  {
+   "i": 5,
+   "s": 54,
+   "z": "Ишора ба мақоли",
+   "neu": null
+  },
+  {
+   "i": 6,
+   "s": 61,
+   "z": "та",
+   "neu": null
+  },
+  {
+   "i": 7,
+   "s": 75,
+   "z": "уу) С”",
+   "neu": null
+  },
+  {
+   "i": 8,
+   "s": 85,
+   "z": "|? -- номи",
+   "neu": null
+  },
+  {
+   "i": 9,
+   "s": 97,
+   "z": "«ета»",
+   "neu": null
+  },
+  {
+   "i": 10,
+   "s": 100,
+   "z": "«шиттгтг",
+   "neu": null
+  }
+ ]
+}
