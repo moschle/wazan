@@ -966,21 +966,16 @@ class AruzMeterAnalyzer:
         TPA_LEXIKON=auto: the lexicon only chooses between metres. A line is scanned without it
         first; only if that reading has a metre is the lexicon reading tried, and it replaces the
         first only if it has a metre too. So the lexicon never takes a metre away from a line and
-        never gives one to a line that has none. TPA_LEXIKON=vorrang: the lexicon reading first,
-        the plain one if it finds no metre (the lexicon can add metres, never take one away)."""
-        modus = os.environ.get("TPA_LEXIKON")
-        if modus not in ("auto", "vorrang"):
+        never gives one to a line that has none."""
+        if os.environ.get("TPA_LEXIKON") != "auto":
             return self._match_persian_einmal(syllable_tuples, weights)
-        erst, dann = (False, True) if modus == "auto" else (True, False)
         try:
-            self._lexikon_jetzt = erst
+            self._lexikon_jetzt = False
             r1 = self._match_persian_einmal(syllable_tuples, weights)
-            if modus == "auto" and r1 is None:
+            if r1 is None:
                 return None
-            if modus == "vorrang" and r1 is not None:
-                return r1
             stand = (self._letzte_silben, self._letzte_symbole, self._letzte_kandidaten)
-            self._lexikon_jetzt = dann
+            self._lexikon_jetzt = True
             r2 = self._match_persian_einmal(syllable_tuples, weights)
             if r2 is not None:
                 return r2
@@ -2157,11 +2152,6 @@ class StructuralAnalyzer:
                         gewicht[b] += acc - 0.8      # sichere Zeilen zaehlen mehr als knappe
                 schwelle = max(2, 0.4 * len(meters))
                 moeglich = [b for b, _ in gewicht.most_common(1) if zaehl[b] >= schwelle]
-                rubai_anteil = float(os.environ.get("TPA_RUBAI_ANTEIL", "0") or 0)
-                if moeglich and moeglich[0] == "rubāʿī" and zaehl["rubāʿī"] < rubai_anteil * len(meters):
-                    # Versuch: das Rubai-Schema hat 24 Varianten und passt auf zufaellige Zeilen
-                    # am haeufigsten; als Grundmass nur mit hoeherem Anteil
-                    moeglich = [b for b, _ in gewicht.most_common() if b != "rubāʿī" and zaehl[b] >= schwelle][:1]
                 if moeglich:
                     basis = moeglich[0]
                     # das Rubai-Schema ist dehnbar; passt das feste Dubaiti-Mass (hazaj musaddas)
