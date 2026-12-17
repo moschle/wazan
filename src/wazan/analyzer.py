@@ -944,6 +944,7 @@ class AruzMeterAnalyzer:
         dec = [self.phonology._decompose_syllable(unicodedata.normalize('NFC', syl.strip().lower()))
                for _, syl in syllable_tuples]
         regeln = os.environ.get("TPA_OHNE_VASL") != "1"
+        weich = os.environ.get("TPA_LEXIKON_WEICH") == "1"
         quelle = []  # syllable behind every symbol and whether it ends a word (overlength: 2 symbols)
         for i, ((pos, syl), w) in enumerate(zip(syllable_tuples, weights)):
             if i:
@@ -977,7 +978,7 @@ class AruzMeterAnalyzer:
                 # э long by the lexicon (Эрон = Ērān)
                 sym.append("L")
                 if s.coda and s.coda != "н":
-                    sym.append("S")
+                    sym.append("o" if weich else "S")
             elif w == SyllableType.HEAVY and os.environ.get("TPA_LANGES_KI") != "1" and s is not None and not s.coda \
                     and s.nucleus == "ӣ" and wortende and (i == 0 or syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) != pos):
                 sym.append("u")     # one-syllable кӣ, чӣ: ki, či, short or long by the metre
@@ -999,7 +1000,7 @@ class AruzMeterAnalyzer:
                     elif (long_nuc and s.coda and s.coda != 'н') or len(s.coda) >= 2:
                         sym.append("S")
                     elif lx == "L" and s.nucleus in ('и', 'у') and len(s.coda) == 1 and s.coda != 'н':
-                        sym.append("S")             # langes ī/ū vor einer Koda: Überlänge
+                        sym.append("o" if weich else "S")   # langes ī/ū vor einer Koda: Überlänge
                     elif regeln and s.nucleus in ('и', 'у') and len(s.coda) == 1 and s.coda != 'н':
                         # i/u kann ungeschriebenes ī/ū sein (pīr, nīz): Ueberlaenge offen
                         sym.append("o")
