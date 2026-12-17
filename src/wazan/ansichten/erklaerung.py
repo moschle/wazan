@@ -35,5 +35,5 @@ with a_met:
                 "en": "Environment variables that switch off single rules or restore earlier behaviour; for comparisons only.",
                 "tg": "Тағйирёбандаҳои муҳит барои хомӯш кардани қоидаҳо; танҳо барои муқоиса."}.get(sprache(), ""))
     st.markdown("""`TPA_OHNE_BAYT` `TPA_OHNE_PAARE` `TPA_OHNE_ZEILENVERBUND` `TPA_OHNE_GRUNDMASS` `TPA_ALTE_GESAMTWERTUNG`
-`TPA_OHNE_VASL` `TPA_OHNE_UEBERLANG` `TPA_KURZES_O` `TPA_NUR_ARABISCH` `TPA_METER_OHNE_RADIF` `TPA_ALTER_STATUS`
-`TPA_ALTE_MTLD` `TPA_ALTE_WIDMUNG` `TPA_GESAMTWAHL` `TPA_VOKALREGELN`""")
+`TPA_OHNE_VASL` `TPA_KURZES_O` `TPA_METER_OHNE_RADIF` `TPA_ALTER_STATUS`
+`TPA_ALTE_MTLD` `TPA_ALTE_WIDMUNG`""")
