@@ -6073,5 +6073,118 @@
    "z": "ниЁиш",
    "titel": "Ниёиш"
   }
+ ],
+ "surush__shabnami-nafas": [
+  {
+   "s": 1,
+   "a": "seite_weg"
+  },
+  {
+   "s": 2,
+   "a": "seite_weg"
+  },
+  {
+   "s": 3,
+   "a": "seite_weg"
+  },
+  {
+   "s": 4,
+   "a": "seite_weg"
+  },
+  {
+   "s": 5,
+   "a": "seite_weg"
+  },
+  {
+   "s": 6,
+   "a": "seite_weg"
+  },
+  {
+   "s": 7,
+   "a": "seite_weg"
+  },
+  {
+   "s": 8,
+   "a": "seite_weg"
+  },
+  {
+   "s": 9,
+   "a": "seite_weg"
+  },
+  {
+   "s": 10,
+   "a": "seite_weg"
+  },
+  {
+   "s": 11,
+   "a": "seite_weg"
+  },
+  {
+   "s": 12,
+   "a": "seite_weg"
+  },
+  {
+   "s": 13,
+   "a": "seite_weg"
+  },
+  {
+   "s": 14,
+   "a": "seite_weg"
+  },
+  {
+   "s": 15,
+   "a": "seite_weg"
+  },
+  {
+   "s": 16,
+   "a": "seite_weg"
+  },
+  {
+   "s": 17,
+   "a": "seite_weg"
+  },
+  {
+   "s": 18,
+   "a": "seite_weg"
+  },
+  {
+   "s": 19,
+   "a": "seite_weg"
+  },
+  {
+   "s": 20,
+   "a": "seite_weg"
+  },
+  {
+   "s": 21,
+   "a": "seite_weg"
+  },
+  {
+   "s": 22,
+   "a": "seite_weg"
+  },
+  {
+   "s": 124,
+   "a": "seite_weg"
+  },
+  {
+   "s": 125,
+   "a": "seite_weg"
+  },
+  {
+   "s": 126,
+   "a": "seite_weg"
+  },
+  {
+   "s": 23,
+   "bis": 123,
+   "a": "block",
+   "titel": "Ғазалиёт"
+  },
+  {
+   "s": 23,
+   "a": "seitenweise",
+   "grund": "je Seite ein Ghasal (Sternchen über jedem Gedicht, am Bild geprüft)"
+  }
  ]
 }
