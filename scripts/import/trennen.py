@@ -270,8 +270,13 @@ def segment(ev, hits, korr, vierzeiler=False):
         elif typ == "TITLE" or a == "titel":
             if cur:
                 flush()
+            elif von_hand and a != "neu":   # weitere Zeile eines von Hand gesetzten (mehrzeiligen) Titels
+                continue
             title, tpage, pending = t, p, False
             anchored = i in hits
+            if a == "neu":                   # von Hand gesetzter Anfang auf einer Titelzeile
+                anchored = von_hand = True
+                title = c.get("titel") or t
             continue
         # LINE
         first = next((c for c in t if c.isalpha()), "")
