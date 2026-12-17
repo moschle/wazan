@@ -34,7 +34,8 @@ UEBERSETZUNG_AB = {"ФАРЗОНА_НАЙСОН": 213, "ФАРЗОНА_СЕБА�
 # Eintrag erst auf seiner Seite, damit ein langes Poem (Doston) davor die Suche nicht ueber das Fenster hinaus traegt
 TOC_SEITE_FEST = {"gulrukhsor-safieva__oinai-ruz", "gulnoz__koinot", "surush__simobi-makhbus",
                   "surush__faryodi-silsilai-khomushi", "surush__salibi-safed",
-                  "surush__ishq-az-sui-khudost", "surush__sheri-man-shirin"}
+                  "surush__ishq-az-sui-khudost", "surush__sheri-man-shirin",
+                  "surush__jazirai-tanhoi"}
 # Reimwechsel als Gedichtgrenze nur in Ghaselbaenden ohne Titel (in Strophengedichten wechselt der Reim).
 GHASEL_BAENDE = {"ФАРЗОНАИ_ХУҶАНДӢ_ДЕВОН_Панҷсад_ғазали_дилангез", "ФАРЗОНА_САД_БАРГИ_ҒАЗАЛ", "ФАРЗОНА_САДУ_ЯК_ҒАЗАЛ"}
 # Andere Sammlungen (WAZAN_OCR_BASIS): Eigenschaften aus deren baende.csv
