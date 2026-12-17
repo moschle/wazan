@@ -911,8 +911,14 @@ class AruzMeterAnalyzer:
         if AruzMeterAnalyzer._LAENGEN is None:
             from wazan import WURZEL
             datei = WURZEL / "data" / "vokallaengen.json"
-            AruzMeterAnalyzer._LAENGEN = json.loads(datei.read_text(encoding="utf-8"))["woerter"] \
-                if datei.exists() else {}
+            if not datei.exists():
+                raise FileNotFoundError(f"TPA_LEXIKON=1, aber {datei} fehlt (scripts/vokallaengen_bauen.py)")
+            woerter = json.loads(datei.read_text(encoding="utf-8"))["woerter"]
+            # the line cleaning drops hyphens (абзор-и): look such words up without them too
+            for k, v in list(woerter.items()):
+                if "-" in k:
+                    woerter.setdefault(k.replace("-", ""), v)
+            AruzMeterAnalyzer._LAENGEN = woerter
         z = getattr(self, "_zeile", "")
         low = syl.lower()
         k = next((i for i, c in enumerate(low) if c in "аеиоуэӣӯяюё"), None)

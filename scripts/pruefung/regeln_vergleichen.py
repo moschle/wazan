@@ -66,15 +66,16 @@ def lesungen():
 def vergleichen(dateien):
     L = lesungen()
     daten = [json.loads(Path(d).read_text(encoding="utf-8")) for d in dateien]
-    print("| Datei | Schalter | Teil | n | Übereinstimmung | frei: Präzision | frei: Trefferquote | frei gesamt |")
-    print("|---|---|---|---|---|---|---|---|")
+    print("| Datei | Schalter | Teil | n | Übereinstimmung | frei: Präzision | frei: Trefferquote | frei gesamt | nicht analysierbar |")
+    print("|---|---|---|---|---|---|---|---|---|")
     for name, d in zip(dateien, daten):
         g = d["gedichte"]
         sch = " ".join(f"{k}={v}" for k, v in d["schalter"].items()) or "-"
         for quelle in ("hand", "maschine"):
             for teil in ("entwicklung", "test"):
-                paare = [(g[s]["status"] == "free_verse", frei) for s, (frei, q, t) in L.items()
-                         if q == quelle and t == teil and s in g]
+                teil_shas = [s for s, (_, q, t) in L.items() if q == quelle and t == teil and s in g]
+                ohne = sum(1 for s in teil_shas if g[s]["status"] == "too_short")
+                paare = [(g[s]["status"] == "free_verse", L[s][0]) for s in teil_shas if g[s]["status"] != "too_short"]
                 n = len(paare)
                 tp = sum(a and b for a, b in paare); fp = sum(a and not b for a, b in paare)
                 fn = sum(b and not a for a, b in paare)
@@ -82,8 +83,8 @@ def vergleichen(dateien):
                 pr = f"{tp / (tp + fp):.1%}" if tp + fp else "-"
                 rc = f"{tp / (tp + fn):.1%}" if tp + fn else "-"
                 print(f"| {Path(name).name} | {sch} | {quelle} {teil} | {n} | {ok} ({ok / n:.1%}) | {pr} | {rc} | "
-                      f"{sum(1 for x in g.values() if x['status'] == 'free_verse')} |" if n else
-                      f"| {Path(name).name} | {sch} | {quelle} {teil} | 0 | - | - | - | - |")
+                      f"{sum(1 for x in g.values() if x['status'] == 'free_verse')} | {ohne} |" if n else
+                      f"| {Path(name).name} | {sch} | {quelle} {teil} | 0 | - | - | - | - | {ohne} |")
     basis = daten[0]["gedichte"]
     for name, d in zip(dateien[1:], daten[1:]):
         g = d["gedichte"]
