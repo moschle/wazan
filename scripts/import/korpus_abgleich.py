@@ -16,7 +16,7 @@ import basis
 from importieren import ALLE, autor
 from nachdrucke import keys
 
-d = json.load(open(basis.ROOT / "tajik_corpus" / "corpus" / "corpus.json", encoding="utf-8"))
+d = json.loads((basis.ROOT / "tajik_corpus" / "corpus" / "corpus.json").read_text(encoding="utf-8"))
 namen = {i: {a["name"], *(a.get("name_variants") or [])} for i, a in d["authors"].items()}
 
 def sim(a, b):
@@ -36,7 +36,7 @@ for p in d["poems"]:
     for b in bloecke(ks):
         idx[p["author_id"]][b].append(p["id"])
 
-erst = json.load(open(basis.OUT / "dubletten.json", encoding="utf-8"))
+erst = json.loads((basis.OUT / "dubletten.json").read_text(encoding="utf-8"))
 treffer, tab = {}, defaultdict(lambda: [0, 0])
 for ordner in ALLE:
     f = basis.OUT / "gedichte" / f"{ordner}.jsonl"
@@ -44,7 +44,7 @@ for ordner in ALLE:
         continue
     name = autor(ordner)[0]
     aids = [a for a, n in namen.items() if name in n]
-    for pm in map(json.loads, open(f, encoding="utf-8")):
+    for pm in map(json.loads, Path(f).read_text(encoding="utf-8").splitlines()):
         k = f"{ordner}#{pm['nr']}"
         if pm.get("uebersetzung") or erst.get(k, k) != k:
             continue
@@ -57,7 +57,7 @@ for ordner in ALLE:
         if best[0] >= 0.85:
             treffer[k] = best[1]
             tab[ordner][1] += 1
-json.dump(treffer, open(basis.OUT / "korpus_treffer.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+(basis.OUT / "korpus_treffer.json").write_text(json.dumps(treffer, ensure_ascii=False, indent=0), encoding="utf-8")
 print("| Band | Erstbelege der Basis | davon schon im Korpus |")
 print("|---|---|---|")
 for o, (n, t) in tab.items():

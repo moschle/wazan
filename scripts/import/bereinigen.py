@@ -21,7 +21,7 @@ WORT = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
 
 def wortschatz(ohne):
     """Wortzählung des Korpus ohne die Gedichte aus den Ordnern `ohne`."""
-    d = json.load(open(basis.ROOT / "tajik_corpus" / "corpus" / "corpus.json", encoding="utf-8"))
+    d = json.loads((basis.ROOT / "tajik_corpus" / "corpus" / "corpus.json").read_text(encoding="utf-8"))
     voc = collections.Counter()
     for p in d["poems"]:
         if (p.get("contributor") or {}).get("source_filename") not in ohne:
@@ -51,7 +51,7 @@ def main():
     weg, gefuegt = [], {}
     for f in sorted((basis.OUT / "gedichte").glob("*.jsonl")):
         neu = []
-        for pm in map(json.loads, open(f, encoding="utf-8")):
+        for pm in map(json.loads, Path(f).read_text(encoding="utf-8").splitlines()):
             pm["lines"] = [re.sub(r"\s+([,.!?;:])", r"\1", z) for z in pm["lines"]]
             if f.stem in luecken:
                 zs = []
@@ -70,9 +70,9 @@ def main():
                 continue
             neu.append(pm)
         f.write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in neu), encoding="utf-8")
-    json.dump(weg, open(basis.OUT / "bereinigt_weg.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    (basis.OUT / "bereinigt_weg.json").write_text(json.dumps(weg, ensure_ascii=False, indent=1), encoding="utf-8")
     if luecken:
-        json.dump(gefuegt, open(basis.OUT / "wortluecken.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        (basis.OUT / "wortluecken.json").write_text(json.dumps(gefuegt, ensure_ascii=False, indent=1), encoding="utf-8")
     print("Impressum-Stücke entfernt:", len(weg), "| Wortlücken geschlossen:", sum(map(len, gefuegt.values())))
 
 

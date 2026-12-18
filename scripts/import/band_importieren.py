@@ -16,7 +16,7 @@ from trennen import norm
 G=basis.OUT/'gedichte'
 erst=json.load(open(basis.OUT/'dubletten.json'))
 _kt=basis.OUT/'korpus_treffer.json'
-im_korpus=json.load(open(_kt,encoding='utf-8')) if _kt.exists() else {}   # Erstbeleg der Basis -> Gedicht-ID im Korpus
+im_korpus=json.loads(_kt.read_text(encoding='utf-8')) if _kt.exists() else {}   # Erstbeleg der Basis -> Gedicht-ID im Korpus
 _fs=basis.eingabe('fassungen.json')
 fassungen=json.load(open(_fs,encoding='utf-8')) if _fs.exists() else {}   # am Bild bestaetigte ueberarbeitete Fassungen
 _df=basis.OUT/'datierung.json'
