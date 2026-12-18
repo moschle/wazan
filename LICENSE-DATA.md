@@ -7,7 +7,7 @@ not cover the poetry corpus or any poem texts.
 holders, are stored locally, and are excluded from this repository by
 .gitignore and .dockerignore.
 
-**Public-domain texts.** `data/gemeinfrei/` holds the full texts of 1,722 poems
+**Public-domain texts.** `data/gemeinfrei/` holds the full texts of 1,560 poems
 by poets whose death before 1976 is documented: Sadriddin Ayni (d. 1954),
 Abulqosim Lohuti (d. 1957), Payrav Sulaymoni (d. 1933) and the poets of Ayni's
 anthology *Намунаи адабиёти тоҷик* (1926). Tajik law protects a work for 50

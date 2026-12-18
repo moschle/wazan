@@ -21,7 +21,11 @@ def main():
     rf = basis.eingabe("rechte.json")
     r = json.load(open(rf, encoding="utf-8"))
     erst = json.load(open(basis.OUT / "dubletten.json", encoding="utf-8"))
-    baende = {b["ordner"]: b for b in basis.baende_csv()}
+    zf = basis.eingabe("zurueckgestellt.json")
+    zurueck = json.load(open(zf, encoding="utf-8")) if zf.exists() else {}
+    baende = {b["ordner"]: b for b in basis.baende_csv() if b["ordner"] not in zurueck}
+    for ordner in zurueck:
+        (ZIEL / f"{ordner}.jsonl").unlink(missing_ok=True)
     summe = 0
     for ordner, b in baende.items():
         n = 0

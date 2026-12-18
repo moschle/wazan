@@ -1,0 +1,6 @@
+{
+ "_hinweis": "Bände, die vorerst nicht ins Korpus und nicht nach data/gemeinfrei/ gehen (Entscheidung Moritz 18.12.2026: bei zu schlechter Scanqualität erst auslassen). Eingaben und Trennung bleiben, damit ein besserer Scan nur neu erkannt werden muss.",
+ "sadriddin-ayni__ashori-muntakhab": "Scan ohne Textschicht, Seitenbilder etwa 96 ppi; nach Nachkorrektur noch etwa ein Lesefehler auf drei Verse (Stichprobe S. 40)",
+ "payrav-sulaymoni__majmuai-sherho": "Scan ohne Textschicht, Seitenbilder etwa 96 ppi; nach Nachkorrektur noch mindestens 5 Lesefehler in 30 zufälligen Versen (Schwelle: 1 auf 20)",
+ "payrav-sulaymoni__majmuai-sherho-anhang": "derselbe Scan wie Payravs Маҷмӯаи шеърҳо"
+}

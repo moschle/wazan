@@ -144,7 +144,7 @@ Limits: the hand count covers one poet (Dilorom Soliboeva); for Farzona all read
 Poem texts stay on the computer on which they were entered. They are excluded from the repository and are never exported; the only exception are public-domain poems (below).
 
 - **Public:** a derived layer per poem (text hash, first line, work, year, metre, form, rhyme, counts) in `tajik_corpus/exports/features_public.json`, published on the [public page](https://moschle.github.io/wazan/). Licence CC BY 4.0.
-- **Public domain:** the full texts of 1,722 poems by poets whose death before 1976 is documented (Ayni, Lohuti, Payrav Sulaymoni and the poets of Ayni's anthology of 1926) in `data/gemeinfrei/`, with the reason and its source for each poem; editors' texts and translations are left out.
+- **Public domain:** the full texts of 1,560 poems by poets whose death before 1976 is documented (Ayni, Lohuti, Payrav Sulaymoni and the poets of Ayni's anthology of 1926) in `data/gemeinfrei/`, with the reason and its source for each poem; editors' texts and translations are left out.
 - **Research group only:** the full backup including the texts (`PYTHONPATH=src python -m wazan.knowledge_export snapshot`, or the Data page of the app), cf. § 60d UrhG.
 - **Readings** are stored by text hash only (`data/validierung/`).
 
