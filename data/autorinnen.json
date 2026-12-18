@@ -1,7 +1,8 @@
 {
- "_hinweis": "Lebensdaten und Vorstellungen der Autor:innen im Korpus. Jede Angabe ist belegt; die Kurztitel unter quellen stehen ausgeschrieben unter literatur. Daten als JJJJ oder JJJJ-MM-TT. Texte in de und en; tg fällt auf en zurück.",
+ "_hinweis": "Lebensdaten und Vorstellungen der Autor:innen im Korpus. Jede Angabe ist belegt; die Kurztitel unter quellen stehen ausgeschrieben unter literatur. Daten als JJJJ oder JJJJ-MM-TT. Schlenstedt 2027 wird nach Kapiteln der Druckfassung zitiert. Texte in de und en; tg fällt auf en zurück.",
  "literatur": {
-  "Schlenstedt 2026": "Schlenstedt, Moritz: stille stürme. freier vers in der lyrik diloroms – eine übersetzende annäherung. Masterarbeit, Martin-Luther-Universität Halle-Wittenberg, 2026.",
+  "Schlenstedt 2027": "Schlenstedt, Moritz: stille stürme: Freier Vers in der zeitgenössischen Lyrik Tadschikistans. Eine übersetzende Annäherung. Berlin/Boston: De Gruyter 2027 (ANOR 28). https://www.degruyterbrill.com/document/isbn/9783112284926/html",
+  "Hakim 1996": "Hakim, Askar: „The River Was Once a Drop of Water: Tajik Poetry in the Past Six Years“. In: World Literature Today 70/3 (1996), S. 577–580.",
   "Hitchins 2014": "Hitchins, Keith: „Lāyeq Šēr-ʿAli“. In: Encyclopaedia Iranica, online edition, 2014. https://www.iranicaonline.org/?p=10929",
   "Bashiri 2024": "Bashiri, Iraj: „The Life and Poetry of Gulrukhsor Safieva: A Quest for Tajik Identity“. In: Women Poets Iranica. Encyclopaedia Iranica Foundation, 2024. https://doi.org/10.70501/wpi7h85-e4zv",
   "Bashiri 2000a": "Bashiri, Iraj: „Mu'min Qanoat's Life“. 2000. https://irajbashiri.com/Poets/Qanoat.html",
@@ -13,77 +14,107 @@
  "autorinnen": {
   "A_dilorom-soliboeva": {
    "geboren": "1980",
-   "geburtsort": "Bobojon Gafurov, Sughd",
-   "auch": "Dilorom Isosoda",
-   "de": "Dilorom studierte tadschikische Philologie mit Schwerpunkt Sprachwissenschaft an der Staatlichen Universität Chudschand (Abschluss 2002) und arbeitet seit 2004 in der Redaktion der Zeitschrift Payom-i Suġd. Vor ihrem Debüt erschienen Gedichte in Ṣadoi Šarq (2003), Bārgoh-i suxan (2007) und Adabiyyat va sanʿat. Für den Band Tūfonhoi sokit (Nošir, Chudschand 2008) erhielt sie im selben Jahr in Moskau das Diplom „Sodružestvo debjutov“ für Erstlingswerke; 2019 folgte Bo anore ḥamxun… (Adib, Duschanbe) unter dem Namen Dilorom Isosoda. Sie schreibt vor allem im freien Vers und setzt sich damit vom Gros ihrer Kolleg:innen ab. Als Geburtsort nennt der Band von 2008 die Gemeinde Qistaqūz, der von 2019 das Dorf Ḥistevarzi.",
-   "en": "Dilorom studied Tajik philology, with a focus on linguistics, at Khujand State University (graduating in 2002) and has worked for the journal Payom-i Sughd since 2004. Before her debut, poems of hers appeared in Sadoi Sharq (2003), Borgohi sukhan (2007) and Adabiyot va san'at. For Tufonhoi sokit (Noshir, Khujand 2008) she received the Moscow diploma “Sodruzhestvo debyutov” for first books in the same year; Bo anore hamkhun… (Adib, Dushanbe) followed in 2019 under the name Dilorom Isosoda. She writes mostly in free verse, which sets her apart from most of her colleagues. The 2008 volume gives the community of Qistaquz as her birthplace, the 2019 volume the village of Histevarzi.",
-   "quellen": ["Schlenstedt 2026, Kap. 1 und 5"]
+   "geburtsort": "Qistaqūz (heute Xistevarz), Bobojon Gafurov, Sughd",
+   "auch": "Dilorom Isosoda; früher Dilorom Soliboeva",
+   "de": "Dilorom studierte tadschikische Philologie mit Schwerpunkt Sprachwissenschaft an der Staatlichen Universität Chudschand (Abschluss 2002) und arbeitet seit 2004 in der Redaktion der Zeitschrift Payomi Suġd. Vor ihrem Debüt erschienen Gedichte in Sadoi Šarq (2003), Bargohi suxan (2007) und Adabiyot va sanʿat. Für den Band Tūfonhoi sokit (Nošir, Chudschand 2008) erhielt sie im selben Jahr in Moskau das Diplom „Sodružestvo debjutov“ für Erstlingswerke; 2019 folgte Bo anore hamxun (Adib, Duschanbe), erschienen unter dem Namen Dilorom Isosoda. Ihre Texte überschreibt sie mit Dilorom. Sie schreibt vor allem im freien Vers und setzt sich damit vom Gros ihrer Kolleg:innen ab.",
+   "en": "Dilorom studied Tajik philology, with a focus on linguistics, at Khujand State University (graduating in 2002) and has worked for the journal Payomi Sughd since 2004. Before her debut, poems of hers appeared in Sadoi Sharq (2003), Bargohi sukhan (2007) and Adabiyot va san'at. For Tufonhoi sokit (Noshir, Khujand 2008) she received the Moscow diploma “Sodruzhestvo debyutov” for first books in the same year; Bo anore hamkhun (Adib, Dushanbe) followed in 2019, published under the name Dilorom Isosoda. She signs her texts Dilorom. She writes mostly in free verse, which sets her apart from most of her colleagues.",
+   "quellen": [
+    "Schlenstedt 2027, Kap. 1, 5 und 5.2"
+   ]
   },
   "A_farzona": {
+   "geboren": "1964-11-03",
    "geburtsort": "Chudschand",
-   "auch": "Inoyat Hojieva (Иноят Ҳоҷиева)",
-   "de": "Farzona gilt als eine der bedeutendsten zeitgenössischen Lyrikerinnen Tadschikistans. Ihr erster Gedichtband erschien 1984; bis 2003 zählt van den Berg etwa zehn Sammlungen, darunter Tulūʿi xandarez (1987), Šaboxuni barq (1991), Oyati išq (1994) und Miroji šabnam (2000). In Chudschand wird sie auch die „tadschikische Furūġ Farruxzād“ genannt; Bečka hebt ihre Rolle bei der Vermittlung iranischer Modernisten wie Malek oš-Šoʿarā Bahār hervor. Ihre Bücher erscheinen auch in Iran. Sie gehört dem Beratungsgremium der Zeitschrift Payom-i Suġd an und zählt mit Gulnoz und Dilorom zu den bekanntesten Dichterinnen, die im freien Vers schreiben.",
-   "en": "Farzona is regarded as one of the most important contemporary poets of Tajikistan. Her first collection appeared in 1984; by 2003 van den Berg counts some ten collections, among them Tului khandarez (1987), Shabokhuni barq (1991), Oyati ishq (1994) and Miroji shabnam (2000). In Khujand she is also called the “Tajik Forugh Farrokhzad”; Bečka stresses her part in bringing Iranian modernists such as Malek al-Sho'ara Bahar into Tajik poetry. Her books also appear in Iran. She sits on the advisory board of the journal Payom-i Sughd and, with Gulnoz and Dilorom, is among the best-known poets writing in free verse.",
-   "quellen": ["Schlenstedt 2026, Anm. 133 (nach van den Berg 2003, S. 55 f.; Bečka 2003, S. 34)", "Schlenstedt 2026, Kap. 3.2.1 und 4.1.2"]
+   "auch": "Inoyat Hoǧieva (Иноят Ҳоҷиева); in Iran Farzāne-ye Ḫoǧandī",
+   "de": "Farzona ist die international sichtbarste lebende Dichterin Tadschikistans. Van den Berg nennt sechs Sammlungen bis 2000, darunter Tūluʿi xandarez (1987), Šaboxuni barq (1991), Oyati išq (1994) und Miroji šabnam (2000); Bečka hebt ihre Rolle bei der Vermittlung iranischer Modernisten wie Malek oš-Šoʿarā Bahār hervor. Ihre Bücher erscheinen auch in Iran, 1990 in Moskau auf Russisch und 2008 in London auf Englisch (übersetzt von Narguess Farzad und Jo Shapcott); 2019 erhielt sie in Iran einen Preis für ihr Lebenswerk. Askar Hakim zählt sie zur šeʿr-i safed. Sie gehört dem Beratungsgremium der Zeitschrift Payomi Suġd in Chudschand an. Unter den Erstdrucken ihrer Bände von 1994 bis 2000 liegt der Anteil freier Verse bei 28 bis 38 Prozent, 2019 noch bei 8 Prozent.",
+   "en": "Farzona is the internationally most visible living poet of Tajikistan. Van den Berg names six collections up to 2000, among them Tului khandarez (1987), Shabokhuni barq (1991), Oyati ishq (1994) and Miroji shabnam (2000); Bečka stresses her part in bringing Iranian modernists such as Malek al-Sho'ara Bahar into Tajik poetry. Her books also appear in Iran, in Russian in Moscow in 1990 and in English in London in 2008 (translated by Narguess Farzad and Jo Shapcott); in 2019 she received a lifetime achievement award in Iran. Askar Hakim counts her among the poets of she'r-e safid (white poetry). She sits on the advisory board of the journal Payomi Sughd in Khujand. Among the first printings in her volumes of 1994 to 2000 the share of free verse lies between 28 and 38 per cent, in 2019 at 8 per cent.",
+   "quellen": [
+    "Schlenstedt 2027, Kap. 3.2.1, 3.2.2 mit Anm. zu Farzona, 4.1.2 und 4.4"
+   ]
   },
   "A_askar-hakim": {
    "geboren": "1946",
    "geburtsort": "Leninabad (Chudschand)",
-   "de": "Askar Hakim steht für die erste vollständig in der Sowjetrepublik sozialisierte Generation von Schriftsteller:innen. Er ist Journalist und Lyriker, wurde in Moskau promoviert und 1991 erster Vorsitzender des Schriftstellerverbandes der unabhängigen Republik Tadschikistan. In seinen Schriften hebt er die Lyrik der 1990er Jahre (Gulnazar, Farzona, Kamol Nasrullo, Siyovush) hervor und hält die Beherrschung des ʿarūż auch für jene für unerlässlich, die im freien Vers schreiben: nicht als Zwang, sondern als Fundament.",
-   "en": "Askar Hakim stands for the first generation of writers raised entirely in the Soviet republic. A journalist and poet with a doctorate from Moscow, he became in 1991 the first chairman of the Writers' Union of independent Tajikistan. In his essays he singles out the poetry of the 1990s (Gulnazar, Farzona, Kamol Nasrullo, Siyovush) and holds that mastery of ʿaruz remains indispensable even for those who write free verse: not as a constraint but as a foundation.",
-   "quellen": ["Schlenstedt 2026, Kap. 3.2 (nach Hakim 1996, S. 577–579)"]
+   "de": "Askar Hakim steht für eine neue, vollständig in der Sowjetrepublik sozialisierte Generation von Schriftsteller:innen. Er ist Journalist und Lyriker, wurde in Moskau promoviert und 1991 erster Vorsitzender des Schriftstellerverbandes der jungen Republik Tadschikistan. In seinem Aufsatz von 1996 hebt er die Lyrik der 1990er Jahre (Gulnazar, Farzona, Kamol Nasrullo, Siyovush) als šeʿr-i safed hervor, eine Dichtung der Bilder und Synästhesien, und hält zugleich die Beherrschung des ʿarūż auch für jene für unerlässlich, die im freien Vers schreiben.",
+   "en": "Askar Hakim stands for a new generation of writers raised entirely in the Soviet republic. A journalist and poet with a doctorate from Moscow, he became in 1991 the first chairman of the Writers' Union of the young Republic of Tajikistan. In his essay of 1996 he singles out the poetry of the 1990s (Gulnazar, Farzona, Kamol Nasrullo, Siyovush) as she'r-e safid, a poetry of images and synaesthesia, while holding that mastery of ʿaruz remains indispensable even for those who write free verse.",
+   "quellen": [
+    "Schlenstedt 2027, Kap. 3.2",
+    "Hakim 1996, S. 577–580"
+   ]
   },
   "A_loiq-sherali": {
    "geboren": "1941-05-20",
    "geburtsort": "Mazor-i Sharif bei Panjakent",
    "gestorben": "2000-06-30",
    "sterbeort": "Duschanbe",
-   "de": "Loiq Sherali gehört zur „vierten Generation“ tadschikischer Dichter, auf die sich die Forschung bis heute konzentriert. Mit Bozor Sobir und Gulrukhsor öffnete er die Lyrik ab den 1960er Jahren für eine neue Dichtung abseits gewohnter Metren; zugleich gewinnen bei ihm mystische Themen an Gewicht, meist in traditionellen Formen. In Duschanbe gilt er manchen bis heute als der Dichter, mit dem die „gute“ Literatur aufgehört habe. Eine Auswahl seiner Gedichte erschien 1993 im iranischen Verlag al-Hodā.",
-   "en": "Loiq Sherali belongs to the “fourth generation” of Tajik poets on which research still concentrates. With Bozor Sobir and Gulrukhsor he opened poetry from the 1960s to new writing beyond the customary metres; at the same time mystical themes gain weight in his work, mostly in traditional forms. In Dushanbe some still regard him as the poet with whom “good” literature ended. A selection of his poems appeared in 1993 with the Iranian publisher al-Hoda.",
-   "quellen": ["Hitchins 2014", "Schlenstedt 2026, Kap. 3.2, 3.2.3, 4.1.1 und Anm. 126"]
+   "de": "Mit Bozor Sobir und Gulruxsor öffnete Loiq Šeralī die tadschikische Lyrik ab den 1960er Jahren für neue Formen abseits gewohnter Metren; zugleich gewinnen bei ihm mystische Themen an Gewicht, meist in traditionellen Formen. Mit diesen Dichter:innen der 1960er Jahre befasst sich die iranische Forschung bis heute fast ausschließlich; in den 1990er Jahren erschien eine Auswahl seiner Gedichte im iranischen Verlag al-Hodā. In Duschanbe gilt er manchen als der letzte gute Lyriker der Moderne, nach dem keine zeitgenössische Lyrik mehr erschienen sei.",
+   "en": "With Bozor Sobir and Gulruxsor, Loiq Sherali opened Tajik poetry from the 1960s to new forms beyond the customary metres; at the same time mystical themes gain weight in his work, mostly in traditional forms. Iranian research still deals almost only with these poets of the 1960s; in the 1990s a selection of his poems appeared with the Iranian publisher al-Hoda. In Dushanbe some regard him as the last good poet of modernity, after whom no contemporary poetry appeared.",
+   "quellen": [
+    "Hitchins 2014",
+    "Schlenstedt 2027, Kap. 3.2, 3.2.3 und 4.1.1"
+   ]
   },
   "A_mumin-qanoat": {
    "geboren": "1932-05-20",
    "geburtsort": "Kurgovad, Darvoz (Berg-Badachschan)",
    "gestorben": "2018-05-18",
    "sterbeort": "Duschanbe",
-   "de": "Mu'min Qanoat studierte Philologie und Geschichte an der Staatlichen Universität Tadschikistans (Abschluss 1956), leitete 1961–1966 die Lyrikabteilung der Zeitschrift Ṣadoi Šarq und war 1977–1991 Erster Sekretär des Schriftstellerverbandes. Zu seinen Werken gehört Šarora (1960). Er zählt zur „vierten Generation“; eine Auswahl erschien 1994 im iranischen Verlag al-Hodā.",
-   "en": "Mu'min Qanoat studied philology and history at Tajik State University (graduating in 1956), headed the poetry section of the journal Sadoi Sharq in 1961–1966 and was First Secretary of the Writers' Union in 1977–1991. His works include Sharora (1960). He belongs to the “fourth generation”; a selection appeared in 1994 with the Iranian publisher al-Hoda.",
-   "quellen": ["Asia-Plus 2018", "Bashiri 2000a", "Schlenstedt 2026, Kap. 3.2.3 und Anm. 126"]
+   "de": "Mūʿmin Qanoat studierte Philologie und Geschichte an der Staatlichen Universität Tadschikistans (Abschluss 1956), leitete 1961–1966 die Lyrikabteilung der Zeitschrift Sadoi Šarq und war 1977–1991 Erster Sekretär des Schriftstellerverbandes. Zu seinen Werken gehört Šarora (1960). Khodayar und Hooman fassen ihn mit Loiq Šeralī, Bozor Sobir und Gulruxsor als Strömung einer sozialen Romantik; auch von ihm erschien in den 1990er Jahren eine Auswahl im iranischen Verlag al-Hodā.",
+   "en": "Mu'min Qanoat studied philology and history at Tajik State University (graduating in 1956), headed the poetry section of the journal Sadoi Sharq in 1961–1966 and was First Secretary of the Writers' Union in 1977–1991. His works include Sharora (1960). Khodayar and Hooman group him with Loiq Sherali, Bozor Sobir and Gulruxsor as a current of social romanticism; a selection of his poems too appeared in the 1990s with the Iranian publisher al-Hoda.",
+   "quellen": [
+    "Asia-Plus 2018",
+    "Bashiri 2000a",
+    "Schlenstedt 2027, Kap. 3.2.2 und 3.2.3"
+   ]
   },
   "A_bozor-sobir": {
    "geboren": "1938-11-20",
    "geburtsort": "Faizobod",
    "gestorben": "2018-05-01",
    "sterbeort": "Seattle",
-   "de": "Bozor Sobir studierte tadschikische Sprache und Literatur an der Staatlichen Universität Tadschikistans (Abschluss 1962) und gab 1975–1979 Zeitschriften heraus, darunter Ṣadoi Šarq. Mit Loiq Sherali und Gulrukhsor öffnete er die Lyrik ab den 1960er Jahren für Formen abseits gewohnter Metren; die iranische šeʿr-i now deutete er als Fortschreibung traditioneller persischer Lyrik. Er zählt zur „vierten Generation“; eine Auswahl erschien 1994 im iranischen Verlag al-Hodā. Er starb im Exil in Seattle.",
-   "en": "Bozor Sobir studied Tajik language and literature at Tajik State University (graduating in 1962) and edited journals in 1975–1979, among them Sadoi Sharq. With Loiq Sherali and Gulrukhsor he opened poetry from the 1960s to forms beyond the customary metres; he read the Iranian she'r-e now as a continuation of traditional Persian poetry. He belongs to the “fourth generation”; a selection appeared in 1994 with the Iranian publisher al-Hoda. He died in exile in Seattle.",
-   "quellen": ["Bashiri 2000b", "RFE/RL 2018", "Schlenstedt 2026, Kap. 3.2 und Anm. 126"]
+   "de": "Bozor Sobir studierte tadschikische Sprache und Literatur an der Staatlichen Universität Tadschikistans (Abschluss 1962) und gab 1975–1979 Zeitschriften heraus, darunter Sadoi Šarq. Er beanspruchte, als erster tadschikischer Dichter šeʿr-i now geschrieben zu haben, nachdem er in Herat Nīmā Yūšīǧ, Forūġ Farroḫzād und andere kennengelernt hatte; zugleich nannte er die šeʿr-i now einen „traditionellen persischen Stil“ und setzte sie von der russisch beeinflussten sowjettadschikischen Lyrik ab. Mit Loiq Šeralī und Gulruxsor öffnete er die Lyrik ab den 1960er Jahren für neue Formen. Er starb im Exil in Seattle.",
+   "en": "Bozor Sobir studied Tajik language and literature at Tajik State University (graduating in 1962) and edited journals in 1975–1979, among them Sadoi Sharq. He claimed to have been the first Tajik poet to write she'r-e now, after getting to know Nima Yushij, Forugh Farrokhzad and others in Herat; at the same time he called she'r-e now a “traditional Persian style” and set it apart from the Russian-influenced Soviet Tajik poetry. With Loiq Sherali and Gulruxsor he opened poetry from the 1960s to new forms. He died in exile in Seattle.",
+   "quellen": [
+    "Bashiri 2000b",
+    "RFE/RL 2018",
+    "Schlenstedt 2027, Kap. 3.2 (nach van den Berg 2003, S. 41 f.)"
+   ]
   },
   "A_gulruxsor-safieva": {
    "geboren": "1947-12-17",
    "geburtsort": "Yakhch, Komsomolobod",
-   "de": "Gulrukhsor veröffentlichte ihr erstes Gedicht mit zwölf Jahren, zog 1963 nach Duschanbe und schloss 1968 ein Studium der persischen Sprache und Literatur an der Staatlichen Universität Tadschikistans ab. Nach Jahren in Bischkek und Moskau kehrte sie 1997 nach Tadschikistan zurück; 2022 wurde sie ständiges Mitglied der Akademie für persische Sprache und Literatur in Teheran. Mit Loiq Sherali und Bozor Sobir öffnete sie die Lyrik ab den 1960er Jahren für neue Formen. Unter den Dichter:innen der „vierten Generation“ ist sie die in Iran am meisten erforschte: Allein zu ihr gibt es mindestens drei iranische Masterarbeiten.",
-   "en": "Gulrukhsor published her first poem at twelve, moved to Dushanbe in 1963 and graduated in Persian language and literature from Tajik State University in 1968. After years in Bishkek and Moscow she returned to Tajikistan in 1997; in 2022 she became a permanent member of the Academy of Persian Language and Literature in Tehran. With Loiq Sherali and Bozor Sobir she opened poetry from the 1960s to new forms. Of the poets of the “fourth generation” she is the one most studied in Iran: there are at least three Iranian master's theses on her alone.",
-   "quellen": ["Bashiri 2024", "Schlenstedt 2026, Kap. 3.2, 3.2.3 und Anm. 127"]
+   "de": "Gulruxsor veröffentlichte ihr erstes Gedicht mit zwölf Jahren, zog 1963 nach Duschanbe und schloss 1968 ein Studium der persischen Sprache und Literatur an der Staatlichen Universität Tadschikistans ab. Nach Jahren in Bischkek und Moskau kehrte sie 1997 nach Tadschikistan zurück; 2022 wurde sie ständiges Mitglied der Akademie für persische Sprache und Literatur in Teheran. Mit Loiq Šeralī und Bozor Sobir öffnete sie die Lyrik ab den 1960er Jahren für neue Formen. Sie ist die in Iran am meisten erforschte tadschikische Dichterin: Allein zu ihr gibt es mindestens drei iranische Masterarbeiten.",
+   "en": "Gulruxsor published her first poem at twelve, moved to Dushanbe in 1963 and graduated in Persian language and literature from Tajik State University in 1968. After years in Bishkek and Moscow she returned to Tajikistan in 1997; in 2022 she became a permanent member of the Academy of Persian Language and Literature in Tehran. With Loiq Sherali and Bozor Sobir she opened poetry from the 1960s to new forms. She is the Tajik poet most studied in Iran: there are at least three Iranian master's theses on her alone.",
+   "quellen": [
+    "Bashiri 2024",
+    "Schlenstedt 2027, Kap. 3.2 und 3.2.3"
+   ]
   },
   "A_gulnazar-keldi": {
    "gestorben": "2020",
    "de": "Gulnazar schrieb den Text der Nationalhymne Tadschikistans. In der Darstellung Askar Hakims steht er mit Farzona, Kamol Nasrullo und Siyovush für die Lyrik der 1990er Jahre. Ende 2005 lobte er auf einer Konferenz junger Schriftsteller in Duschanbe die Gedichte Diloroms, aus denen ihr Debüt hervorging.",
    "en": "Gulnazar wrote the words of the national anthem of Tajikistan. In Askar Hakim's account he stands, with Farzona, Kamol Nasrullo and Siyovush, for the poetry of the 1990s. In late 2005, at a conference of young writers in Dushanbe, he praised the poems of Dilorom from which her first book grew.",
-   "quellen": ["Asia-Plus 2025", "Schlenstedt 2026, Kap. 3.2 und 5.7"]
+   "quellen": [
+    "Asia-Plus 2025",
+    "Schlenstedt 2027, Kap. 3.2, 3.2.1 und 5.4"
+   ]
   },
   "A_gulnoz": {
+   "geboren": "1973",
    "auch": "Gulnoz Tohiriyon",
-   "de": "Gulnoz ist stellvertretende Chefredakteurin der Zeitschrift Payom-i Suġd in Chudschand. Ihr Debüt Aškhoi širin erschien im Selbstverlag. Sprachlich kreist sie um mystische Themen; nach eigener Auskunft hat sie sich in späteren Bänden aus stilistischen Gründen vom freien Vers entfernt. Mit Farzona und Dilorom zählt sie zu den bekanntesten Dichterinnen des freien Verses in Tadschikistan.",
-   "en": "Gulnoz is deputy editor-in-chief of the journal Payom-i Sughd in Khujand. Her debut Ashkhoi shirin was self-published. Her language circles around mystical themes; by her own account she has, in later books, moved away from free verse for reasons of style. With Farzona and Dilorom she is among the best-known poets of free verse in Tajikistan.",
-   "quellen": ["Schlenstedt 2026, Anm. 135 und Kap. 3.2.1, 7.1"]
+   "de": "Gulnoz ist Mitglied des Schriftstellerverbandes Tadschikistans, stellvertretende Chefredakteurin und wissenschaftliche Beraterin der Zeitschrift Payomi Suġd in Chudschand. Zu ihren Gedichtbänden gehören Aški širin (2003), Ġavġoi sukut, Az nigoh to šeʿr, Parvozi dunyo, Šab dar pasi man bud, Perohane dar bod und Parandahoi maxmalī. Mit Farzona und Dilorom zählt sie zu den Dichterinnen der Gegenwart, die im freien Vers geschrieben haben; seit Perohane dar bod hat sie sich davon entfernt und schreibt mittlerweile ausschließlich gebunden.",
+   "en": "Gulnoz is a member of the Writers' Union of Tajikistan and deputy editor-in-chief and academic adviser of the journal Payomi Sughd in Khujand. Her collections include Ashki shirin (2003), Ghavghoi sukut, Az nigoh to she'r, Parvozi dunyo, Shab dar pasi man bud, Perohane dar bod and Parandahoi makhmali. With Farzona and Dilorom she is among the present-day poets who have written free verse; since Perohane dar bod she has moved away from it and now writes only bound verse.",
+   "quellen": [
+    "Schlenstedt 2027, Kap. 3.2.1 und 4.1.2"
+   ]
   },
   "A_surush": {
-   "auch": "Abdujabbori Surush",
-   "de": "Surush gehört der Redaktion der Zeitschrift Payom-i Suġd in Chudschand an. Das Vorwort zu Diloroms Debüt nennt ihn mit Ozarakhsh und Nurali Nurzod unter den „fähigen Erneuerern“ des Dichterkreises von Chudschand, des fortschrittlichsten Kreises der zeitgenössischen Dichtung Tadschikistans.",
-   "en": "Surush is a member of the editorial board of the journal Payom-i Sughd in Khujand. The preface to Dilorom's first book names him, with Ozarakhsh and Nurali Nurzod, among the “able renewers” of the Khujand circle of poets, the most progressive circle of contemporary Tajik poetry.",
-   "quellen": ["Schlenstedt 2026, Kap. 4.1.2 und 5.7 (nach Dilorom 2008, S. 10)"]
+   "auch": "Abduǧabbori Surūš",
+   "de": "Surūš gehört der Redaktion der Zeitschrift Payomi Suġd in Chudschand an und hat früher viel im freien Vers geschrieben; wie bei Farzona tritt der freie Vers in seinem Werk später zurück. Das Vorwort zu Diloroms Debüt nennt ihn mit Ozaraxš und Nuralii Nurzod unter den „fähigen Erneuerern“ des Dichterkreises von Chudschand, des fortschrittlichsten Kreises der zeitgenössischen Dichtung Tadschikistans.",
+   "en": "Surush is a member of the editorial board of the journal Payomi Sughd in Khujand and used to write much free verse; as with Farzona, free verse later recedes in his work. The preface to Dilorom's first book names him, with Ozarakhsh and Nuralii Nurzod, among the “able renewers” of the Khujand circle of poets, the most progressive circle of contemporary Tajik poetry.",
+   "quellen": [
+    "Schlenstedt 2027, Kap. 4.1.2, 4.4 und 5.4"
+   ]
   }
  }
 }
