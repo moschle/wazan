@@ -11,11 +11,11 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from wazan import WURZEL
 from wazan.ansichten import fassungsbaum as fb
 from wazan.ansichten import verweise as v
 from wazan.ansichten.analyse import zeige
 from wazan.ansichten.daten import baende, diagramm, korpus, tabelle
-from wazan import WURZEL
 from wazan.i18n import fehlt, prozent, sprache, t, zahl
 
 df = tabelle()
@@ -72,6 +72,14 @@ def lebensdaten(a) -> str:
     return f"* {g}" if g else (f"† {s_}" if s_ else "")
 
 
+def jahreszahl(s):
+    """A year column that sorts as numbers and shows without a thousands separator."""
+    return pd.to_numeric(s, errors="coerce").astype("Int64")
+
+
+JAHR_SPALTE = st.column_config.NumberColumn(t("year"), format="%d")
+
+
 def jahr(x) -> str:
     return "" if fehlt(x) or pd.isna(x) else str(int(x))
 
@@ -101,12 +109,12 @@ def anteil(x):
 def band_liste(b, key, mit_autor=True):
     """Volumes as a table; a click on the title opens the volume, on the author the author."""
     spalten = (["author"] if mit_autor else []) + ["work", "year", "publisher", "city", "n", "frei", "metrisch", "hand"]
-    zeige_b = b[spalten].assign(year=b["year"].map(jahr), frei=b["frei"].map(anteil),
+    zeige_b = b[spalten].assign(year=jahreszahl(b["year"]), frei=b["frei"].map(anteil),
                                 metrisch=b["metrisch"].map(anteil), hand=b["hand"].map(anteil))
     v.tabelle(zeige_b, {"author": lambda i: ("autor", b.iloc[i]["aid"]), None: lambda i: ("band", b.iloc[i]["wid"])},
               key=key, hide_index=True, use_container_width=True,
               height=min(38 + 35 * len(zeige_b), 600),
-              column_config={"author": t("author"), "work": t("work"), "year": t("year"),
+              column_config={"author": t("author"), "work": t("work"), "year": JAHR_SPALTE,
                              "publisher": t("publisher"), "city": t("city"), "n": t("poems_cap"),
                              "frei": t("status_free_verse"), "metrisch": t("status_identified"),
                              "hand": t("hand_share")})
@@ -116,13 +124,13 @@ def gedicht_liste(f, key, spalten, umbenennen):
     """Poems as a table; a click on a title opens the poem, on an author or a volume that one."""
     zeige_f = f.assign(status=f["status"].map(status_text),
                        source=f["source"].map(lambda x: t("src_" + x)),
-                       year=f["year"].map(jahr),
+                       year=jahreszahl(f["year"]),
                        certainty=f["certainty"].map(lambda x: "" if fehlt(x) else zahl(x)))[spalten]
     v.tabelle(zeige_f, {"author": lambda i: ("autor", f.iloc[i]["aid"]),
                         "work": lambda i: ("band", f.iloc[i]["wid"]),
                         None: lambda i: ("gedicht", f.iloc[i]["id"])},
               key=key, hide_index=True, use_container_width=True,
-              height=min(38 + 35 * len(zeige_f), 600), column_config=umbenennen)
+              height=min(38 + 35 * len(zeige_f), 600), column_config={**umbenennen, **({"year": JAHR_SPALTE} if "year" in spalten else {})})
 
 
 GEDICHT_SPALTEN = {"id": t("nr"), "title": t("title"), "author": t("author"), "work": t("first_print"),

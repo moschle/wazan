@@ -1,13 +1,13 @@
 import difflib
 import html
-
+from collections import Counter
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-from wazan import wortfelder as wf
 from wazan import WURZEL as W
+from wazan import wortfelder as wf
 from wazan.ansichten import verweise
 from wazan.ansichten.daten import SCHRIFT, abdruck_tabelle, diagramm, korpus
 from wazan.corpus_analysis import compare_groups, group_poems, profile_groups
@@ -201,8 +201,11 @@ with a_prof:
                      "MTLD (Median)": d["numeric"]["mtld"]["median"]})
     st.caption(t("parts_txt") + (" " + t("click_opens") if by != "decade" else ""))
     dd = korpus()
-    ids = ({w.get("title"): k for k, w in reversed(list(dd["works"].items()))} if by == "work" else
-           {a.get("name"): k for k, a in dd["authors"].items()} if by == "author" else {})
+    # a name links only if it names one volume or author: the profile pools volumes of the same title
+    namen = ([(w.get("title"), k) for k, w in dd["works"].items()] if by == "work" else
+             [(a.get("name"), k) for k, a in dd["authors"].items()] if by == "author" else [])
+    zahl_namen = Counter(n for n, _ in namen)
+    ids = {n: k for n, k in namen if zahl_namen[n] == 1}
     verweise.tabelle(pd.DataFrame(rows).style.format({t("free_share"): prozent, t("radif"): prozent,
                                                   t("free_share_lines"): lambda x: "" if x is None or pd.isna(x) else prozent(x),
                                                   "MTLD (Median)": lambda x: zahl(x, 1)}),

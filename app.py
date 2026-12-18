@@ -77,7 +77,7 @@ hr { border-color: #000; }
   animation: none !important; border: 0 !important; border-radius: 0 !important; }
 [data-testid^="stStatusWidgetRunning"] > *, [data-testid="stStatusWidgetNewYearsIcon"] > * { display: none !important; }
 .wortmarke { display: flex; align-items: center; gap: .9rem; font-size: 2.1rem; margin: 0 0 3rem; line-height: 1.2; }
-.personen { display: grid; grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr)); column-gap: 3rem; row-gap: 1.5rem; margin-top: 1rem; }
+.personen { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)); column-gap: 3rem; row-gap: 1.5rem; margin-top: 1rem; }
 .person h3 { margin: 0 0 .2rem; padding: 0; }
 .person p { margin: 0 0 .35rem; }
 .person .klein { color: #666; }

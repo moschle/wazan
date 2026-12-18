@@ -9,7 +9,7 @@ BIBLIOTHEK = "src/wazan/ansichten/bibliothek.py"
 
 def oeffnen(art: str, schluessel: str):
     """Go to the library page of a volume ('band'), an author ('autor') or a poem ('gedicht')."""
-    st.switch_page(BIBLIOTHEK, query_params={art: schluessel})
+    st.switch_page(BIBLIOTHEK, query_params={art: schluessel, "lang": st.session_state.get("lang", "de")})
 
 
 def link(text, art: str = "", schluessel: str = "") -> str:
@@ -40,6 +40,6 @@ def tabelle(daten, ziele: dict, key: str, **kw):
     zeile, spalte = zellen[0]
     f = ziele.get(spalte, ziele.get(None))
     ziel = f(zeile) if f else None
-    if ziel and ziel[1]:
+    if ziel and ziel[0] and ziel[1]:
         st.session_state.pop(key, None)  # back on this page the table starts without a selection
         oeffnen(*ziel)
