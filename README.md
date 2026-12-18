@@ -200,7 +200,7 @@ External data belong in `data/extern/`, which is git-ignored.
 
 | Version | DOI | Note |
 |---|---|---|
-| 2.4.0 (18 Dec 2026) | see [all versions](https://doi.org/10.5281/zenodo.22807228) | current version: corpus of 9,088 poems, rules for mustazād, Nimāʾī, refrain and rubāʿī, typography rules, learned choice of pattern, public gold set in CI, results independent of the hash seed |
+| 2.4.0 (18 Dec 2026) | [10.5281/zenodo.25378740](https://doi.org/10.5281/zenodo.25378740) | current version: corpus of 9,088 poems, rules for mustazād, Nimāʾī, refrain and rubāʿī, typography rules, learned choice of pattern, public gold set in CI, results independent of the hash seed |
 | 2.3.0 (15 Dec 2026) | [10.5281/zenodo.25244414](https://doi.org/10.5281/zenodo.25244414) | reprints and versions counted apart, full comparison of printings |
 | 2.2.0 (14 Dec 2026) | [10.5281/zenodo.25210992](https://doi.org/10.5281/zenodo.25210992) | installable package, method checked against readings by hand only, export provenance, confirmed update, revised interface |
 | 2.1.2 (7 Dec 2026) | [10.5281/zenodo.24955910](https://doi.org/10.5281/zenodo.24955910) | safer update on start |
