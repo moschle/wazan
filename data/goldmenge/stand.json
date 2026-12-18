@@ -1,13 +1,13 @@
 {
  "regeln": {
   "version": "2.3.0",
-  "commit": "0149f87",
+  "commit": "811fada",
   "schalter": {},
   "daten": {
    "vokallaengen.json": "3fd25f9be7f3",
    "tajik_lexicon.json": "bf13fbcfda5e"
   },
-  "hash": "bf70826fb13e"
+  "hash": "91f3048cbf26"
  },
  "goldmenge": {
   "gedichte.tsv": "d595605216e7d6268da3e2bf523b6041bb9cd7e7aeef511b0d28250e07589fe0",
@@ -16,17 +16,17 @@
  },
  "halbverse": {
   "n": 1679,
-  "richtig": 0.7528,
+  "richtig": 0.7522,
   "irgendein": 0.9029,
-  "skansion_passt": 0.8636,
+  "skansion_passt": 0.863,
   "im_verzeichnis": 0.9535
  },
  "silben": {
-  "n": 13642,
+  "n": 13635,
   "richtig": 0.9593,
-  "fest": 14667,
-  "ausgerichtet": 0.9301,
-  "alle": 23239,
+  "fest": 14668,
+  "ausgerichtet": 0.9296,
+  "alle": 23240,
   "offen": 0.2963
  },
  "gedichte": {
@@ -40,11 +40,11 @@
  "prosa": {
   "n": 1000,
   "zeilen_mit_mass": 0.658,
-  "gedichte_gebunden": 0.4,
+  "gedichte_gebunden": 0.392,
   "status": {
-   "detection_failed": 73,
+   "detection_failed": 74,
    "free_verse": 2,
-   "identified": 50
+   "identified": 49
   }
  },
  "je_mass": {
@@ -278,8 +278,8 @@
   },
   "مفعول مفاعیل مفاعیل فعولن (هزج مثمن اخرب مکفوف محذوف)": {
    "n": 60,
-   "richtig": 53,
-   "skansion_passt": 55,
+   "richtig": 52,
+   "skansion_passt": 54,
    "im_verzeichnis": true
   },
   "مفعول مفاعیلن مفعول مفاعیلن (هزج مثمن اخرب)": {
@@ -312,8 +312,8 @@
   },
   "hafez": {
    "n": 176,
-   "richtig": 149,
-   "skansion_passt": 169
+   "richtig": 148,
+   "skansion_passt": 168
   },
   "iqbal": {
    "n": 2,
