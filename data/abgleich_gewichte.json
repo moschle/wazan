@@ -1,0 +1,61 @@
+{
+ "beschreibung": "Gewichte des lernenden Abgleichs (TPA_LERNABGLEICH=1), gebaut mit scripts/abgleich_lernen.py aus ParsTranslit (MIT) und dem Ganjoor-Export; die Gedichte der Goldmenge sind ausgelassen.",
+ "emission": {
+  "L>L": -0.028191,
+  "L>S": -3.582801,
+  "S>L": -2.803321,
+  "S>S": -0.062523,
+  "u>L": -1.234724,
+  "u>S": -0.34378,
+  "o>L": -3.262695,
+  "o>S": -1.245865,
+  "o>skip": -0.394491
+ },
+ "null": {
+  "L": -0.737561,
+  "S": -1.71489,
+  "u": -1.274209,
+  "o": -2.77924
+ },
+ "prior": {
+  "basīṭ musamman": -8.854151,
+  "hazaj musaddas": -2.472673,
+  "hazaj musaddas akhrab": -3.794091,
+  "hazaj musamman": -2.781567,
+  "hazaj musamman akhrab": -3.068481,
+  "hazaj musamman ashtar": -7.630376,
+  "khafīf musaddas": -2.969159,
+  "kāmil musamman": -6.438237,
+  "mujtathth musamman": -2.494923,
+  "munsariḥ musamman": -4.482175,
+  "muqtaḍab musamman": -8.671829,
+  "mutaqārib musamman": -3.093358,
+  "muḍāriʿ musaddas akhrab": -7.029602,
+  "muḍāriʿ musamman akhrab": -2.445952,
+  "qarīb musaddas akhrab": -7.419066,
+  "rajaz murabbaʿ": -9.770442,
+  "rajaz musamman": -4.056709,
+  "ramal musaddas": -2.427986,
+  "ramal musamman": -1.612785,
+  "ramal musamman mashkūl": -5.420164,
+  "rubāʿī": -1.692839,
+  "sarīʿ musaddas": -4.571945
+ },
+ "prior_rest": -10.463589,
+ "prior_gewicht": 0.5,
+ "schwelle": 0.55,
+ "spanne": 0.4523,
+ "lernzeilen": 18457,
+ "pruefzeilen": 4782,
+ "prosa": 1507,
+ "pruefung": {
+  "regel_85": {
+   "vers_richtig": 0.8235,
+   "prosa_mit_mass": 0.651
+  },
+  "gelernt": {
+   "vers_richtig": 0.8277,
+   "prosa_mit_mass": 0.4459
+  }
+ }
+}

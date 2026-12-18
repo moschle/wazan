@@ -1,13 +1,14 @@
 {
  "regeln": {
   "version": "2.3.0",
-  "commit": "811fada",
+  "commit": "7364730",
   "schalter": {},
   "daten": {
    "vokallaengen.json": "3fd25f9be7f3",
-   "tajik_lexicon.json": "bf13fbcfda5e"
+   "tajik_lexicon.json": "bf13fbcfda5e",
+   "abgleich_gewichte.json": "42afd2e0e884"
   },
-  "hash": "91f3048cbf26"
+  "hash": "40ec2d0b17f7"
  },
  "goldmenge": {
   "gedichte.tsv": "d595605216e7d6268da3e2bf523b6041bb9cd7e7aeef511b0d28250e07589fe0",
@@ -16,7 +17,7 @@
  },
  "halbverse": {
   "n": 1679,
-  "richtig": 0.7522,
+  "richtig": 0.7856,
   "irgendein": 0.9029,
   "skansion_passt": 0.863,
   "im_verzeichnis": 0.9535
@@ -62,7 +63,7 @@
   },
   "فاعلاتن فاعلاتن فاعلن (رمل مسدس محذوف یا وزن مثنوی)": {
    "n": 60,
-   "richtig": 53,
+   "richtig": 52,
    "skansion_passt": 59,
    "im_verzeichnis": true
   },
@@ -80,31 +81,31 @@
   },
   "فعلات فاعلاتن فعلات فاعلاتن (رمل مثمن مشکول)": {
    "n": 60,
-   "richtig": 49,
+   "richtig": 48,
    "skansion_passt": 51,
    "im_verzeichnis": true
   },
   "فعلاتن فعلاتن فعلاتن فع": {
    "n": 18,
-   "richtig": 8,
+   "richtig": 10,
    "skansion_passt": 10,
    "im_verzeichnis": true
   },
   "فعلاتن فعلاتن فعلاتن فعلاتن (رمل مثمن مخبون)": {
    "n": 60,
-   "richtig": 49,
+   "richtig": 57,
    "skansion_passt": 58,
    "im_verzeichnis": true
   },
   "فعلاتن فعلاتن فعلاتن فعلن (رمل مثمن مخبون محذوف)": {
    "n": 60,
-   "richtig": 42,
+   "richtig": 46,
    "skansion_passt": 46,
    "im_verzeichnis": true
   },
   "فعلاتن فعلاتن فعلن (رمل مسدس مخبون محذوف)": {
    "n": 60,
-   "richtig": 44,
+   "richtig": 45,
    "skansion_passt": 54,
    "im_verzeichnis": true
   },
@@ -116,19 +117,19 @@
   },
   "فعلاتن مفاعلن فعلن (خفیف مسدس مخبون)": {
    "n": 60,
-   "richtig": 35,
+   "richtig": 40,
    "skansion_passt": 50,
    "im_verzeichnis": true
   },
   "فعولن فعولن فعولن فعل (متقارب مثمن محذوف یا وزن شاهنامه)": {
    "n": 60,
-   "richtig": 52,
+   "richtig": 51,
    "skansion_passt": 53,
    "im_verzeichnis": true
   },
   "فعولن فعولن فعولن فعولن (متقارب مثمن سالم)": {
    "n": 60,
-   "richtig": 54,
+   "richtig": 53,
    "skansion_passt": 55,
    "im_verzeichnis": true
   },
@@ -170,13 +171,13 @@
   },
   "مفاعلن فعلاتن مفاعلن فعلاتن (مجتث مثمن مخبون)": {
    "n": 60,
-   "richtig": 41,
+   "richtig": 49,
    "skansion_passt": 50,
    "im_verzeichnis": true
   },
   "مفاعلن فعلاتن مفاعلن فعلن (مجتث مثمن مخبون محذوف)": {
    "n": 60,
-   "richtig": 48,
+   "richtig": 52,
    "skansion_passt": 53,
    "im_verzeichnis": true
   },
@@ -194,19 +195,19 @@
   },
   "مفاعیلن مفاعیلن مفاعیلن مفاعیلن (هزج مثمن سالم)": {
    "n": 60,
-   "richtig": 53,
+   "richtig": 51,
    "skansion_passt": 53,
    "im_verzeichnis": true
   },
   "مفتعلن فاعلات مفتعلن فع (منسرح مثمن مطوی منحور)": {
    "n": 60,
-   "richtig": 48,
+   "richtig": 49,
    "skansion_passt": 49,
    "im_verzeichnis": true
   },
   "مفتعلن فاعلن مفتعلن فاعلن (منسرح مطوی مکشوف)": {
    "n": 60,
-   "richtig": 53,
+   "richtig": 52,
    "skansion_passt": 55,
    "im_verzeichnis": true
   },
@@ -224,13 +225,13 @@
   },
   "مفتعلن مفتعلن فاعلن (سریع مطوی مکشوف)": {
    "n": 60,
-   "richtig": 27,
+   "richtig": 48,
    "skansion_passt": 53,
    "im_verzeichnis": true
   },
   "مفتعلن مفتعلن مفتعلن مفتعلن (رجز مثمن مطوی)": {
    "n": 31,
-   "richtig": 18,
+   "richtig": 24,
    "skansion_passt": 24,
    "im_verzeichnis": true
   },
@@ -248,7 +249,7 @@
   },
   "مفعول فاعلات مفاعیلن (مضارع مسدس اخرب مکفوف)": {
    "n": 22,
-   "richtig": 13,
+   "richtig": 9,
    "skansion_passt": 15,
    "im_verzeichnis": true
   },
@@ -260,25 +261,25 @@
   },
   "مفعول مفاعلن فعولن (هزج مسدس اخرب مقبوض محذوف)": {
    "n": 60,
-   "richtig": 52,
+   "richtig": 56,
    "skansion_passt": 58,
    "im_verzeichnis": true
   },
   "مفعول مفاعلن مفاعیلن (هزج مسدس اخرب مقبوض)": {
    "n": 45,
-   "richtig": 34,
+   "richtig": 32,
    "skansion_passt": 36,
    "im_verzeichnis": true
   },
   "مفعول مفاعیل مفاعیل فعل (وزن رباعی)": {
    "n": 60,
-   "richtig": 45,
+   "richtig": 53,
    "skansion_passt": 54,
    "im_verzeichnis": true
   },
   "مفعول مفاعیل مفاعیل فعولن (هزج مثمن اخرب مکفوف محذوف)": {
    "n": 60,
-   "richtig": 52,
+   "richtig": 49,
    "skansion_passt": 54,
    "im_verzeichnis": true
   },
@@ -302,7 +303,7 @@
   },
   "bidel": {
    "n": 220,
-   "richtig": 157,
+   "richtig": 160,
    "skansion_passt": 184
   },
   "ferdousi": {
@@ -312,7 +313,7 @@
   },
   "hafez": {
    "n": 176,
-   "richtig": 148,
+   "richtig": 156,
    "skansion_passt": 168
   },
   "iqbal": {
@@ -322,42 +323,42 @@
   },
   "jami": {
    "n": 166,
-   "richtig": 140,
+   "richtig": 146,
    "skansion_passt": 150
   },
   "khayyam": {
    "n": 14,
-   "richtig": 12,
+   "richtig": 13,
    "skansion_passt": 13
   },
   "khojandi": {
    "n": 221,
-   "richtig": 180,
+   "richtig": 185,
    "skansion_passt": 201
   },
   "moulavi": {
    "n": 291,
-   "richtig": 173,
+   "richtig": 192,
    "skansion_passt": 229
   },
   "naserkhosro": {
    "n": 164,
-   "richtig": 117,
+   "richtig": 119,
    "skansion_passt": 129
   },
   "nezami": {
    "n": 29,
-   "richtig": 19,
+   "richtig": 26,
    "skansion_passt": 28
   },
   "roodaki": {
    "n": 164,
-   "richtig": 110,
+   "richtig": 109,
    "skansion_passt": 126
   },
   "saadi": {
    "n": 219,
-   "richtig": 193,
+   "richtig": 199,
    "skansion_passt": 207
   },
   "saeb": {
