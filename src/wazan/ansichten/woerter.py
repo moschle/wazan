@@ -144,7 +144,7 @@ with a_ueber:
     gross = je_jz[je_jz >= MIN_JAHRZEHNT]
     u1, u2, u3 = st.columns([1, 1, 2])
     einheit_u = u1.radio(t("wi_unit"), ["grundform", "wort"], format_func=lambda k: t("wi_unit_" + k), key="w_u_einheit")
-    bild = u2.radio(t("wi_ov_view"), ["kreise", "balken"], format_func=lambda k: t("wi_ov_" + k), key="w_u_bild")
+    bild = u2.radio(t("wi_ov_view"), ["linien", "kreise"], format_func=lambda k: t("wi_ov_" + k), key="w_u_bild")
     anzahl = u3.slider(t("wi_ov_n"), 5, 25, 10, key="w_u_n")
     if len(gross) < 2:
         st.info(t("wi_ov_none").format(m=f"{MIN_JAHRZEHNT:,}".replace(",", ".")))
@@ -187,15 +187,23 @@ with a_ueber:
                 st.altair_chart(diagramm((linien + kreise).properties(height=30 * len(ordnung) + 30)),
                                 use_container_width=True)
             else:
-                balken = alt.Chart(d).mark_bar(color="#000").encode(
-                    x=alt.X("zeit:O", title=None, sort=zeiten, axis=alt.Axis(labelAngle=0)),
-                    y=alt.Y("je:Q", title=None, scale=alt.Scale(zero=True),
-                            axis=alt.Axis(ticks=False, labels=False, grid=False, domain=False)),
-                    tooltip=tipp).properties(height=40, width=520).facet(
-                    row=alt.Row("etikett:N", sort=ordnung, title=None,
-                                header=alt.Header(labelAngle=0, labelAlign="left", labelLimit=320)),
-                    spacing=6)
-                st.altair_chart(diagramm(balken), use_container_width=False)
+                # one line per word across the decades, as the lines per poet in the comparison;
+                # a click on a word in the legend brings it forward (shift-click for more)
+                legende = alt.Legend(orient="bottom", columns=4, symbolLimit=0, labelLimit=260, columnPadding=24,
+                                     symbolStrokeWidth=1.5, symbolType="stroke", title=None)
+                hervor = alt.selection_point(fields=["etikett"], bind="legend")
+                basis_l = alt.Chart(d).encode(
+                    x=alt.X("zeit:Q", title=t("wi_decade"), axis=alt.Axis(format="d", labelAngle=0, values=zeiten),
+                            scale=alt.Scale(domain=[zeiten[0] - 3, zeiten[-1] + 3], nice=False)),
+                    y=alt.Y("je:Q", title=t("wi_per10k")),
+                    color=alt.Color("etikett:N", sort=ordnung, scale=alt.Scale(range=["#000", "#888", "#bbb"]),
+                                    legend=legende),
+                    opacity=alt.condition(hervor, alt.value(1), alt.value(0.12)))
+                linie = basis_l.mark_line(strokeWidth=1.5).encode(
+                    strokeDash=alt.StrokeDash("etikett:N", sort=ordnung, legend=legende)).add_params(hervor)
+                punkte = basis_l.mark_point(size=40, filled=True).encode(tooltip=tipp)
+                st.altair_chart(diagramm((linie + punkte).properties(height=340 + 22 * -(-len(ordnung) // 4))),
+                                use_container_width=True)
         st.caption(t("wi_ov_irregular_txt"))
 
 # ---------------------------------------------------------------- one word or a few, over time
