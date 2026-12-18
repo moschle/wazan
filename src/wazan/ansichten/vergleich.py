@@ -8,7 +8,7 @@ import streamlit as st
 
 from wazan import wortfelder as wf
 from wazan import WURZEL as W
-from wazan.ansichten.daten import abdruck_tabelle, diagramm, korpus
+from wazan.ansichten.daten import SCHRIFT, abdruck_tabelle, diagramm, korpus
 from wazan.corpus_analysis import compare_groups, group_poems, profile_groups
 from wazan.corpus_core import GEAENDERT, Corpus, abdruck_arten
 from wazan.i18n import prozent, t, zahl
@@ -30,21 +30,103 @@ with a_ueb:
     abd = abdruck_tabelle()
     df = abd if alle else abd[abd["first"]]
     st.markdown(f"### {t('timeline')}")
-    z = (df.dropna(subset=["year"]).assign(frei=lambda x: x["status"] == "free_verse")
-         .groupby(["author", "year"]).agg(n=("id", "size"), frei=("frei", "mean")).reset_index())
-    z["pct"] = (z["frei"] * 100).round(1)
-    z["anteil"] = z["frei"].map(lambda x: prozent(x, 1))
-    z["year"] = z["year"].astype(int)
-    tipp = [alt.Tooltip("author:N", title=t("author")), alt.Tooltip("year:O", title=t("year")),
-            alt.Tooltip("n:Q", title=t("poems")), alt.Tooltip("anteil:N", title=t("free_share"))]
-    st.altair_chart(diagramm(
-        alt.Chart(z).mark_line(point=alt.OverlayMarkDef(size=45), strokeWidth=1.5).encode(
+    ansicht = st.radio(t("tl_view"), ["linien", "baende"], format_func=lambda k: t("tl_" + k),
+                       horizontal=True, key="v_ansicht")
+    # one row per volume: counts and the values that can be compared
+    WERTE = {
+        "frei": (t("free_share"), True), "frei_zeilen": (t("free_share_lines"), True),
+        "nimai": (t("nimai_share"), True), "reim": (t("rhyme_cont_share"), True),
+        "frei_ohne_reim": (t("free_no_rhyme_share"), True),
+        "zeilen": (t("lines_mean"), False), "mtld": ("MTLD (Median)", False)}
+
+    def band_werte(g):
+        frei = g["status"] == "free_verse"
+        z = g["lines"].fillna(0)
+        return pd.Series({
+            "n": len(g), "kurz": bool(g["lines"].median() <= 4) if g["lines"].notna().any() else False,
+            "frei": 100 * frei.mean(), "frei_zeilen": 100 * z[frei].sum() / z.sum() if z.sum() else None,
+            "nimai": 100 * (frei & (g["foot_share"].fillna(0) >= 0.7)).mean(),
+            "reim": 100 * (g["end_rhyme"] == "continuous").mean(),
+            "frei_ohne_reim": 100 * (frei & (g["end_rhyme"] != "continuous")).mean(),
+            "zeilen": g["lines"].mean(), "mtld": g["mtld"].median()})
+    @st.cache_data(show_spinner=False)
+    def baende(alle_abdrucke):
+        quelle = abd if alle_abdrucke else abd[abd["first"]]
+        return (quelle.dropna(subset=["year"]).groupby(["author", "wid", "work", "year"])
+                .apply(band_werte, include_groups=False).reset_index())
+    bd = baende(alle).copy()
+    bd["year"] = bd["year"].astype(int)
+    bd["n"] = bd["n"].astype(int)
+    farbe = alt.Scale(range=["#000", "#888", "#bbb"])
+
+    if ansicht == "linien":
+        # volumes of one author in one year are one point, weighed by their poems; a point is hollow
+        # when only volumes of short forms (median at most 4 lines) stand behind it
+        def jahr(g):
+            return pd.Series({"n": g["n"].sum(), "pct": round((g["frei"] * g["n"]).sum() / g["n"].sum(), 1),
+                              "kurz": bool(g["kurz"].all()),
+                              "baende": "; ".join(f"{w} ({n})" for w, n in zip(g["work"], g["n"]))})
+        z = bd.groupby(["author", "year"]).apply(jahr, include_groups=False).reset_index()
+        z["anteil"] = z["pct"].map(lambda x: prozent(x / 100, 1))
+        tipp = [alt.Tooltip("author:N", title=t("author")), alt.Tooltip("year:O", title=t("year")),
+                alt.Tooltip("n:Q", title=t("poems")), alt.Tooltip("anteil:N", title=t("free_share")),
+                alt.Tooltip("baende:N", title=t("volumes"))]
+        basis = alt.Chart(z).encode(
             x=alt.X("year:O", title=t("year"), axis=alt.Axis(labelAngle=0)),
             y=alt.Y("pct:Q", title=t("share_free_pct"), scale=alt.Scale(domain=[0, 100])),
-            color=alt.Color("author:N", title=t("author"), scale=alt.Scale(range=["#000", "#888", "#bbb"])),
-            strokeDash=alt.StrokeDash("author:N", legend=None),
-            tooltip=tipp).properties(height=320)),
-        use_container_width=True)
+            color=alt.Color("author:N", title=t("author"), scale=farbe))
+        linie = basis.mark_line(strokeWidth=1.5).encode(strokeDash=alt.StrokeDash("author:N", title=t("author")))
+        voll = basis.mark_point(size=45, filled=True).encode(tooltip=tipp).transform_filter("!datum.kurz")
+        hohl = basis.mark_point(size=45, fill="white", strokeWidth=1.5).encode(
+            tooltip=tipp).transform_filter("datum.kurz")
+        st.altair_chart(diagramm((linie + voll + hohl).properties(height=320)), use_container_width=True)
+        st.caption(t("tl_linien_txt"))
+    else:
+        c1, c2 = st.columns(2)
+        wert = c1.selectbox(t("tl_value"), list(WERTE), format_func=lambda k: WERTE[k][0], key="v_wert")
+        dichter = c2.selectbox(t("author"), [""] + sorted(bd["author"].unique()),
+                               format_func=lambda x: x or t("tl_all_small"), key="v_dichter")
+        titel, prozentwert = WERTE[wert]
+        b = bd[(bd["n"] >= 5) & bd[wert].notna()].copy()
+        b["w"] = b[wert].round(1)
+        y = alt.Y("w:Q", title=titel + (" (%)" if prozentwert else ""),
+                  scale=alt.Scale(domain=[0, 100]) if prozentwert else alt.Scale(zero=False))
+        x = alt.X("year:Q", title=t("year"), axis=alt.Axis(format="d", labelAngle=0),
+                  scale=alt.Scale(domain=[int(b["year"].min()) - 1, int(b["year"].max()) + 1]))
+        groesse = alt.Size("n:Q", title=t("poems"), scale=alt.Scale(range=[20, 400]),
+                           legend=alt.Legend(orient="top", direction="horizontal"))
+        tipp = [alt.Tooltip("author:N", title=t("author")), alt.Tooltip("work:N", title=t("work")),
+                alt.Tooltip("year:Q", title=t("year"), format="d"), alt.Tooltip("n:Q", title=t("poems")),
+                alt.Tooltip("w:Q", title=titel)]
+
+        def mittel(g):
+            return pd.Series({"w": (g["w"] * g["n"]).sum() / g["n"].sum()})
+
+        def feld(daten, eigen):
+            """The volumes of one author over the faint volumes of all others, with the line of the
+            yearly means weighed by poems."""
+            andere = alt.Chart(daten[daten["author"] != eigen]).mark_circle(color="#ddd", opacity=0.7).encode(
+                x=x, y=y, size=groesse)
+            e = daten[daten["author"] == eigen]
+            linie = alt.Chart(e.groupby("year").apply(mittel, include_groups=False).reset_index()).mark_line(
+                color="#000", strokeWidth=1).encode(x=x, y="w:Q")
+            voll = alt.Chart(e[~e["kurz"]]).mark_circle(color="#000", opacity=1).encode(
+                x=x, y=y, size=groesse, tooltip=tipp)
+            hohl = alt.Chart(e[e["kurz"]]).mark_point(color="#000", fill="white", strokeWidth=1.5,
+                                                      opacity=1).encode(x=x, y=y, size=groesse, tooltip=tipp)
+            return andere + linie + voll + hohl
+
+        if dichter:
+            st.altair_chart(diagramm(feld(b, dichter).properties(height=380, title=dichter)),
+                            use_container_width=True)
+        else:
+            namen = list(b.groupby("author")["n"].sum().sort_values(ascending=False).index)
+            reihen = [namen[i:i + 3] for i in range(0, len(namen), 3)]
+            st.altair_chart(diagramm(alt.vconcat(*[alt.hconcat(*[
+                feld(b, n).properties(width=140, height=140, title=n) for n in r], spacing=12) for r in reihen])
+                .configure_title(font=SCHRIFT, fontSize=14, fontWeight="normal", anchor="start")),
+                use_container_width=False)
+        st.caption(t("tl_baende_txt"))
 
     def balken(daten, spalte):
         """Horizontal bars of counts, one row per value, whole numbers on the axis."""
