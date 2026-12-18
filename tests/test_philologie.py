@@ -103,7 +103,10 @@ def test_auslaut_a(monkeypatch):
 
 
 def test_ki_chi(monkeypatch):
-    """One-syllable кӣ, чӣ (ki, či) are short or long; longer words keep a long ӣ."""
+    """One-syllable кӣ, чӣ (ki, či) are short or long (by default since 18 Dec 2026, before only with
+    the lexicon); longer words keep a long ӣ."""
+    assert symbole("кӣ бод") == "uX"
+    monkeypatch.setenv("TPA_OHNE_KICHI_OFFEN", "1")
     assert symbole("кӣ бод") == "LX"
     monkeypatch.setenv("TPA_LEXIKON", "1")
     assert symbole("кӣ бод") == "uX"

@@ -40,6 +40,9 @@ logger = logging.getLogger(__name__)
 # mostly recognition noise, not encoded letters. й is a letter of its own in Tajik and is left alone.
 # TPA_OHNE_U_ANGLEICH=1 switches this off (earlier behaviour).
 _ERSATZZEICHEN = str.maketrans("ўЎ", "ӯӮ")
+# ѐ (е with grave) for ё: an encoding of some Tajik fonts and of ParsTranslit's texts (пиѐда, дарѐ);
+# the corpus has none. TPA_OHNE_IO_ANGLEICH=1 switches it off. Typography rules of 18 Dec 2026.
+_IO_ERSATZ = str.maketrans("ѐЀ", "ёЁ")
 # й for ӣ: the same substitution, at the end of a word after a consonant, where Tajik has no й
 # (чй, ҳастй). TPA_OHNE_I_ANGLEICH=1 switches it off. Typography rules of 18 Dec 2026.
 _I_ERSATZ = re.compile(r"(?<=[бвгғджзклмнпрстфхҳчҷшқБВГҒДЖЗКЛМНПРСТФХҲЧҶШҚ])([йЙ])(?![\w])")
@@ -63,6 +66,8 @@ def angleichen(text: str) -> str:
         return text
     if os.environ.get("TPA_OHNE_U_ANGLEICH") != "1":
         text = text.translate(_ERSATZZEICHEN)
+    if os.environ.get("TPA_OHNE_IO_ANGLEICH") != "1":
+        text = text.translate(_IO_ERSATZ)
     if os.environ.get("TPA_OHNE_I_ANGLEICH") != "1":
         text = _I_ERSATZ.sub(lambda m: "ӣ" if m.group(1) == "й" else "Ӣ", text)
     if os.environ.get("TPA_OHNE_LATEIN_ANGLEICH") != "1":
@@ -1070,9 +1075,11 @@ class AruzMeterAnalyzer:
                 sym.append("L")
                 if s.coda and s.coda != "н":
                     sym.append("S")
-            elif w == SyllableType.HEAVY and neu and s is not None and not s.coda \
+            elif w == SyllableType.HEAVY and (neu or os.environ.get("TPA_OHNE_KICHI_OFFEN") != "1") and s is not None and not s.coda \
                     and syl.strip().lower() in ("кӣ", "чӣ") and wortende and (i == 0 or syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) != pos):
-                sym.append("u")     # one-syllable кӣ, чӣ: ki, či, short or long by the metre
+                # one-syllable кӣ, чӣ: ki, či, short or long by the metre (default since 18 Dec 2026,
+                # TPA_OHNE_KICHI_OFFEN=1: only with the lexicon, as before)
+                sym.append("u")
             elif w == SyllableType.LIGHT and neu and s is not None \
                     and not s.coda and s.nucleus == "а" and wortende \
                     and i > 0 and syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) == pos:
@@ -1083,8 +1090,18 @@ class AruzMeterAnalyzer:
                 sym.append("L")                           # kurzer Vokal, eine Koda: keine Überlänge
             elif w == SyllableType.HEAVY:
                 sym.append("L")
+                if s is not None and s.is_diphthong and os.environ.get("TPA_OHNE_DIPHTHONG_UEBERLAENGE") != "1":
+                    # long vowel + й/в (пой = pāy, рӯй = rūy, ов) before a consonant: overlong like кор;
+                    # уй and ей may stand for ūy and ēy or for short vowels: overlength optional
+                    d = s.nucleus.lower()
+                    if d in ("ой", "ӯй", "ов") and not s.coda:
+                        sym.append("S")
+                    elif d in ("уй", "ей") and not s.coda:
+                        sym.append("o")
                 if s is not None and not s.is_diphthong:
                     long_nuc = s.is_long_vowel or s.nucleus in long_v
+                    if os.environ.get("TPA_OHNE_JO_UEBERLAENGE") != "1" and s.nucleus == "ё":
+                        long_nuc = True     # ё = jō: overlong before a consonant like о (ёр = yār, L+S)
                     if regeln and (s.nucleus == 'ӯ' or (s.nucleus == 'е' and os.environ.get("TPA_OHNE_E_OFFEN") != "1")) \
                             and len(s.coda) == 1 and s.coda != 'н':
                         # ӯ steht auch fuer kurzes o (шӯҳрат), е fuer kurzes i (деҳ, меҳр): Ueberlaenge offen
@@ -2206,8 +2223,11 @@ class StructuralAnalyzer:
                     for x, acc in namen.items():
                         b = grundmass(x)
                         beste[b] = max(beste.get(b, 0.0), acc)
+                    # TPA_ZAEHL_ANTEILIG=1: a line that several basic measures accept counts for each
+                    # by a share (1/n), so chance matches of prose in many measures add up less
+                    teil = 1 / len(beste) if beste and os.environ.get("TPA_ZAEHL_ANTEILIG") == "1" else 1
                     for b, acc in beste.items():
-                        zaehl[b] += 1
+                        zaehl[b] += teil
                         gewicht[b] += acc - 0.8      # sichere Zeilen zaehlen mehr als knappe
                 schwelle = max(2, 0.4 * len(meters))
                 moeglich = [b for b, _ in gewicht.most_common(1) if zaehl[b] >= schwelle]

@@ -16,6 +16,7 @@ Beschlossen von Moritz Schlenstedt am 18.12.2026 (die ў-Regel am 17.12.2026). U
 |---|---|---|---|---|---|
 | ў für ӯ | 1.426 / 380 | Ersatzzeichen (sowjetischer Satz, Schreibmaschine, frühe Computerschrift) | bleibt | als ӯ | `TPA_OHNE_U_ANGLEICH` |
 | й für ӣ am Wortende nach Konsonant (чй, ҳастй) | 150 / 136 | dasselbe Ersatzzeichen; nach Konsonant am Wortende hat das Tadschikische kein й | bleibt | als ӣ | `TPA_OHNE_I_ANGLEICH` |
+| ѐ (е mit Gravis) für ё (пиѐда, дарѐ) | 0 / 0 im Korpus; 92 Zeilen der Goldmenge, ParsTranslit | Kodierung mancher Schriften (ergänzt 18.12.2026 nach der großen Prüfmenge) | bleibt | als ё | `TPA_OHNE_IO_ANGLEICH` |
 | й sonst (мой, ҷой) | rund 19.500 / 6.000 | echter Buchstabe | bleibt | unverändert | – |
 | Lateinische Doppelgänger im kyrillischen Wort (a e o p c x y, A E O P C X Y K M H B T) | 1 / 1 | OCR- oder Satzfehler | berichtigt | als kyrillisch | `TPA_OHNE_LATEIN_ANGLEICH` |
 | ь nach Vokal im Wort (шеьр, маьно, Баьд) | 13 | OCR: ъ als ь erkannt. Weder tadschikische noch russische Schreibung setzt ь nach Vokal | berichtigt zu ъ | ь und ъ zählen gleich (Konsonant, schließt die Silbe) | – |

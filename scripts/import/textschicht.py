@@ -10,7 +10,11 @@ wird eine eigene Seite pNNNN, links zuerst.
 --tj8: Der Band ist in einer alten 8-Bit-Schrift gesetzt, deren Glyphen für ҳ қ ҷ ӣ ғ ӯ auf
 њ ќ љ ї ѓ ў liegen. Die Zuordnung gilt dann für den ganzen Band und wird vorher an Seitenbildern
 geprüft (data/typografie_regeln.md, Bandkodierung); einzelne Zeichen im OCR-Text sind dagegen
-fast immer Erkennungsfehler und werden nicht so ersetzt."""
+fast immer Erkennungsfehler und werden nicht so ersetzt.
+
+--zuordnung ALT=NEU: eine andere alte Schrift, Zeichen für Zeichen (ALT und NEU gleich lang), ebenfalls
+erst nach der Prüfung am Seitenbild; z. B. Лоиқ, Куллиёти ашъор (2001):
+--zuordnung іІїЇѕЅќЌћЋўЎњљЉҐ=ҳҲҷҶқҚӣӢғҒӯӮӣғҒҚ"""
 import html, re, shutil, subprocess, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -19,6 +23,11 @@ import basis
 DPI = 300 / 72
 ordner = sys.argv[1]
 TJ8 = str.maketrans("њќљїѓўЊЌЉЇЃЎ", "ҳқҷӣғӯҲҚҶӢҒӮ") if "--tj8" in sys.argv else {}
+for _a in sys.argv:
+    if _a.startswith("--zuordnung"):
+        _alt, _neu = sys.argv[sys.argv.index(_a) + 1].split("=") if _a == "--zuordnung" else _a.split(" ", 1)[1].split("=")
+        assert len(_alt) == len(_neu), "--zuordnung: ALT und NEU müssen gleich lang sein"
+        TJ8 = str.maketrans(_alt, _neu)
 d = basis.OUT / ordner
 pdf = next(d.glob("*.pdf"))
 ocr = d / "ocr"
