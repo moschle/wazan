@@ -18,7 +18,14 @@ dynamic programming as aufloesen); a metre is accepted when its alignment beats 
 outside verse by at least `schwelle` per syllable (log-likelihood ratio). The threshold is fitted so
 that verse is recognised at least as often as by the 85 % rule, with fewer chance matches in prose.
 The result is mapped onto the old accuracy scale (accepted = 0.85 and above), so the rest of the
-analysis (basic measure of a poem, alternatives) is unchanged."""
+analysis (basic measure of a poem, alternatives) is unchanged.
+
+Prior (since 18 Dec 2026): the share of verse lines per metre family in P3R (1.34 million couplets
+from Ganjoor, data/abgleich_prior_vers.json, built by scripts/abgleich_prior_vers.py) replaces the
+share of poems from abgleich_gewichte.json. A line is a line: counted by poems, the four-line rubāʿī
+weighed five times as much as by lines and won ties it should lose. TPA_PRIOR=gedichte restores the
+share of poems."""
+import os
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -34,6 +41,9 @@ def gewichte():
     if _G is None:
         g = json.loads(_DATEI.read_text(encoding="utf-8"))
         g["emission"] = {tuple(k.split(">")): v for k, v in g["emission"].items()}
+        vers = _DATEI.with_name("abgleich_prior_vers.json")
+        if os.environ.get("TPA_PRIOR") != "gedichte" and vers.exists():
+            g["prior"] = json.loads(vers.read_text(encoding="utf-8"))["prior"]
         _G = g
     return _G
 

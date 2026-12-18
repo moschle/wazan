@@ -89,7 +89,7 @@ def software_version() -> str:
 
 # the files whose content decides a result: the analysis code and the data it reads
 REGEL_CODE = ("analyzer.py", "persian_meters.py", "lernabgleich.py", "typografie.py", "corpus_core.py", "endreim.py")
-REGEL_DATEN = ("vokallaengen.json", "tajik_lexicon.json", "abgleich_gewichte.json")
+REGEL_DATEN = ("vokallaengen.json", "tajik_lexicon.json", "abgleich_gewichte.json", "abgleich_prior_vers.json")
 
 
 def regelstand() -> Dict[str, Any]:

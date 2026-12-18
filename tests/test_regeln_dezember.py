@@ -36,3 +36,15 @@ def test_ki_chi_einsilbig_offen(monkeypatch):
     assert symbole("баҳри чӣ бисёр")[2] == "u"
     monkeypatch.setenv("TPA_OHNE_KICHI_OFFEN", "1")
     assert symbole("баҳри чӣ бисёр")[2] == "L"
+
+
+def test_prior_nach_versen(monkeypatch):
+    import wazan.lernabgleich as L
+    L._G = None
+    vers = L.gewichte()["prior"]
+    monkeypatch.setenv("TPA_PRIOR", "gedichte")
+    L._G = None
+    gedichte = L.gewichte()["prior"]
+    L._G = None
+    # counted by poems the rubāʿī (four lines) weighed far more than counted by lines
+    assert gedichte["rubāʿī"] - vers["rubāʿī"] > 1
