@@ -3,8 +3,20 @@
 Marks pages of front/back matter that are not verse: prose (prefaces, biographies), tables of contents, Uzbek
 sections. Writes seite_weg corrections into data/import/<basis>/korrekturen.json with a reason, and a list for checking."""
 import json, os, re, sys, statistics
-B, KORR = sys.argv[1], sys.argv[2]
+W = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+def im_projekt(p):
+    """Command-line paths must lie inside the project (data folders linked into it count): no '..' out of it."""
+    a = os.path.abspath(p)
+    if os.path.commonpath([a, W]) != W:
+        sys.exit(f"Pfad außerhalb des Projekts: {p}")
+    return a
+
+
+B, KORR = im_projekt(sys.argv[1]), im_projekt(sys.argv[2])
 ORDNER = sys.argv[3:]
+if any(os.sep in v or v.startswith(".") for v in ORDNER):
+    sys.exit("ORDNER sind Namen von Bandordnern in BASIS, keine Pfade")
 TOC = re.compile(r"(\.\s?){4,}\s*\d*\s*$|…{2,}|\s\d{1,3}\s*$")
 UZ = re.compile(r"(?i)\b\w+(лар|ларни|ларга|ларда|ган|миз|ий|сиз)\b|\b(билан|учун|эмас|ҳам|бу|менинг|сенинг)\b")
 WORT = re.compile(r"\w+")

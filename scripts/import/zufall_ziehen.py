@@ -3,7 +3,18 @@
 KATALOG.jsonl: Angaben zu den Bänden der Rubrik Назм auf kitobkhon.net (lokal, nicht im Repository).
 Draws the random comparison group: up to 5 poetry volumes per decade, one per author, authors not in the corpus."""
 import json, random, re, sys, unicodedata
-KAT, KORPUS, AUS = sys.argv[1:4]
+import os
+W = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+def im_projekt(p):
+    """Command-line paths must lie inside the project (data folders linked into it count): no '..' out of it."""
+    a = os.path.abspath(p)
+    if os.path.commonpath([a, W]) != W:
+        sys.exit(f"Pfad außerhalb des Projekts: {p}")
+    return a
+
+
+KAT, KORPUS, AUS = (im_projekt(a) for a in sys.argv[1:4])
 SEED = 20261219
 WEG = {"Адабиёти классикӣ", "Адабиёти бачагона", "Барои кӯдакон", "Барои наврасон", "Адабиёти ҷаҳон", "Илмӣ",
        "дастури таълимӣ", "Тазкира", "Исломӣ", "Зиндагинома", "рисола", "Мақола", "Китобхонаи мактаб", "афсонаҳо", "Саду як ғазал"}
