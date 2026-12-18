@@ -1,12 +1,12 @@
 {
  "regeln": {
   "version": "2.4.0",
-  "commit": "279d550",
+  "commit": "c97bdf5",
   "schalter": {},
   "code": {
-   "analyzer.py": "dd46595a6575",
+   "analyzer.py": "98c9aeb8566e",
    "persian_meters.py": "6f443eca4ae9",
-   "lernabgleich.py": "cc7e5bc1cb3b",
+   "lernabgleich.py": "33d22c0a0d04",
    "typografie.py": "d8a709a01ad7",
    "corpus_core.py": "a929a6e1849e",
    "endreim.py": "a483875a6c2c"
@@ -17,7 +17,7 @@
    "abgleich_gewichte.json": "42afd2e0e884",
    "abgleich_prior_vers.json": "bb433679e1b6"
   },
-  "hash": "84f7826403af"
+  "hash": "b6960ae772aa"
  },
  "goldmenge": {
   "gedichte.tsv": "57947768d6aa6b284647de50f1e37240f133afb9f8f7eb24b02e62f009c809a2",
@@ -25,7 +25,7 @@
  },
  "halbverse": {
   "n": 2000,
-  "richtig": 0.9675,
+  "richtig": 0.981,
   "irgendein": 0.9915,
   "skansion_passt": 0.9825,
   "im_verzeichnis": 1.0
@@ -54,7 +54,7 @@
  "je_mass": {
   "فعولن فعولن فعولن فعل (متقارب مثمن محذوف یا وزن شاهنامه)": {
    "n": 2000,
-   "richtig": 1935,
+   "richtig": 1962,
    "skansion_passt": 1965,
    "im_verzeichnis": true
   }
@@ -67,12 +67,12 @@
   },
   "aghakhan": {
    "n": 20,
-   "richtig": 17,
+   "richtig": 18,
    "skansion_passt": 18
   },
   "asadi": {
    "n": 1937,
-   "richtig": 1875,
+   "richtig": 1901,
    "skansion_passt": 1904
   },
   "ebneyamin": {

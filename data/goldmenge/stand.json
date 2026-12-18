@@ -1,12 +1,12 @@
 {
  "regeln": {
   "version": "2.4.0",
-  "commit": "279d550",
+  "commit": "c97bdf5",
   "schalter": {},
   "code": {
-   "analyzer.py": "dd46595a6575",
+   "analyzer.py": "98c9aeb8566e",
    "persian_meters.py": "6f443eca4ae9",
-   "lernabgleich.py": "cc7e5bc1cb3b",
+   "lernabgleich.py": "33d22c0a0d04",
    "typografie.py": "d8a709a01ad7",
    "corpus_core.py": "a929a6e1849e",
    "endreim.py": "a483875a6c2c"
@@ -17,7 +17,7 @@
    "abgleich_gewichte.json": "42afd2e0e884",
    "abgleich_prior_vers.json": "bb433679e1b6"
   },
-  "hash": "84f7826403af"
+  "hash": "b6960ae772aa"
  },
  "goldmenge": {
   "gedichte.tsv": "d595605216e7d6268da3e2bf523b6041bb9cd7e7aeef511b0d28250e07589fe0",
@@ -26,7 +26,7 @@
  },
  "halbverse": {
   "n": 1679,
-  "richtig": 0.9297,
+  "richtig": 0.9363,
   "irgendein": 0.9803,
   "skansion_passt": 0.9565,
   "im_verzeichnis": 0.9946
@@ -72,7 +72,7 @@
   },
   "فاعلاتن فاعلاتن فاعلن (رمل مسدس محذوف یا وزن مثنوی)": {
    "n": 60,
-   "richtig": 54,
+   "richtig": 56,
    "skansion_passt": 59,
    "im_verzeichnis": true
   },
@@ -90,7 +90,7 @@
   },
   "فعلات فاعلاتن فعلات فاعلاتن (رمل مثمن مشکول)": {
    "n": 60,
-   "richtig": 58,
+   "richtig": 60,
    "skansion_passt": 60,
    "im_verzeichnis": true
   },
@@ -114,7 +114,7 @@
   },
   "فعلاتن فعلاتن فعلن (رمل مسدس مخبون محذوف)": {
    "n": 60,
-   "richtig": 54,
+   "richtig": 56,
    "skansion_passt": 59,
    "im_verzeichnis": true
   },
@@ -126,7 +126,7 @@
   },
   "فعلاتن مفاعلن فعلن (خفیف مسدس مخبون)": {
    "n": 60,
-   "richtig": 58,
+   "richtig": 59,
    "skansion_passt": 60,
    "im_verzeichnis": true
   },
@@ -150,13 +150,13 @@
   },
   "مستفعلتن مستفعلتن": {
    "n": 12,
-   "richtig": 11,
+   "richtig": 10,
    "skansion_passt": 12,
    "im_verzeichnis": true
   },
   "مستفعلن فع مستفعلن فع (متقارب مثمن اثلم)": {
    "n": 18,
-   "richtig": 9,
+   "richtig": 12,
    "skansion_passt": 16,
    "im_verzeichnis": true
   },
@@ -210,7 +210,7 @@
   },
   "مفتعلن فاعلات مفتعلن فع (منسرح مثمن مطوی منحور)": {
    "n": 60,
-   "richtig": 52,
+   "richtig": 53,
    "skansion_passt": 53,
    "im_verzeichnis": true
   },
@@ -234,7 +234,7 @@
   },
   "مفتعلن مفتعلن فاعلن (سریع مطوی مکشوف)": {
    "n": 60,
-   "richtig": 54,
+   "richtig": 55,
    "skansion_passt": 57,
    "im_verzeichnis": true
   },
@@ -312,7 +312,7 @@
   },
   "bidel": {
    "n": 220,
-   "richtig": 193,
+   "richtig": 197,
    "skansion_passt": 209
   },
   "ferdousi": {
@@ -322,7 +322,7 @@
   },
   "hafez": {
    "n": 176,
-   "richtig": 167,
+   "richtig": 169,
    "skansion_passt": 174
   },
   "iqbal": {
@@ -332,7 +332,7 @@
   },
   "jami": {
    "n": 166,
-   "richtig": 159,
+   "richtig": 160,
    "skansion_passt": 160
   },
   "khayyam": {
@@ -342,7 +342,7 @@
   },
   "khojandi": {
    "n": 221,
-   "richtig": 210,
+   "richtig": 212,
    "skansion_passt": 215
   },
   "moulavi": {
@@ -352,7 +352,7 @@
   },
   "naserkhosro": {
    "n": 164,
-   "richtig": 147,
+   "richtig": 146,
    "skansion_passt": 148
   },
   "nezami": {
@@ -362,12 +362,12 @@
   },
   "roodaki": {
    "n": 164,
-   "richtig": 142,
+   "richtig": 144,
    "skansion_passt": 150
   },
   "saadi": {
    "n": 219,
-   "richtig": 215,
+   "richtig": 216,
    "skansion_passt": 218
   },
   "saeb": {
