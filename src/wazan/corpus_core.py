@@ -72,10 +72,31 @@ def _git_commit() -> str:
         return ""
 
 
+def regelschalter() -> Dict[str, str]:
+    """The TPA_* switches set in this process. They change results (experiments, see the method page),
+    so they belong to every result computed with them."""
+    return {k: v for k, v in sorted(os.environ.items()) if k.startswith("TPA_") and v}
+
+
 def software_version() -> str:
-    """Version and commit, e.g. '2.2.0 (5c04742)': written into exports and readings."""
+    """Version and commit, e.g. '2.2.0 (5c04742)': written into exports and readings. Set TPA_*
+    switches follow it ('2.2.0 (5c04742) TPA_LEXIKON=1'); with none set the string is as before."""
     c = software_commit()
-    return f"{__version__} ({c})" if c else __version__
+    v = f"{__version__} ({c})" if c else __version__
+    return v + "".join(f" {k}={w}" for k, w in regelschalter().items())
+
+
+def regelstand() -> Dict[str, Any]:
+    """The rules a result was computed with: version, commit, switches and the data files the analyzer
+    reads (SHA-256, first 12 hex), with one hash over all of it. Two results with the same hash come
+    from the same rules; the hash does not depend on the machine or on PYTHONHASHSEED."""
+    daten = {}
+    for name in ("vokallaengen.json", "tajik_lexicon.json"):
+        f = WURZEL / "data" / name
+        daten[name] = hashlib.sha256(f.read_bytes()).hexdigest()[:12] if f.exists() else None
+    d = {"version": __version__, "commit": software_commit(), "schalter": regelschalter(), "daten": daten}
+    d["hash"] = hashlib.sha256(json.dumps(d, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+    return d
 
 
 def form_label(form: Optional[str]) -> Optional[str]:

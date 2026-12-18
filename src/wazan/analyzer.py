@@ -2359,7 +2359,8 @@ class ContentAnalyzer:
         return ContentAnalysis(
             word_frequencies=word_freq.most_common(20),
             neologisms=neologisms[:self.config.max_neologisms],
-            archaisms=list(archaisms),
+            # in order of first occurrence: a set's order depends on PYTHONHASHSEED
+            archaisms=[w for w in dict.fromkeys(words) if w in archaisms],
             lexical_diversity=round(lexical_diversity, 3),
             total_words=total_words,
             unique_words=unique_words,

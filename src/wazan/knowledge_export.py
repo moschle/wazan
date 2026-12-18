@@ -118,7 +118,7 @@ def _vocabulary_by_work(poems: list) -> dict:
         per_poem.append((works, _Counter(toks)))
     out = {}
     for works, cnt in per_poem:
-        for wid in set(filter(None, works)):
+        for wid in dict.fromkeys(filter(None, works)):  # attestation order, not hash order
             bucket = out.setdefault(wid, _Counter())
             for w, c in cnt.items():
                 if total[w] >= VOCAB_MIN_COUNT:
@@ -133,7 +133,7 @@ def _not_in_lexicon_by_work(poems: list) -> dict:
     for p in poems:
         neo = ((p.get("analysis") or {}).get("content") or {}).get("neologisms") or []
         works = [a.get("work_id") for a in p.get("attestations") or []] or [p.get("work_id")]
-        for wid in set(filter(None, works)):
+        for wid in dict.fromkeys(filter(None, works)):  # attestation order, not hash order
             out.setdefault(wid, _Counter()).update(w.lower() for w in neo)
     return {wid: dict(c.most_common()) for wid, c in out.items()}
 
@@ -160,8 +160,9 @@ def clean_public(public: dict) -> dict:
     stanza_form without 'free_verse', no unpublished fields. Idempotent; also applied to exports
     written by earlier versions. metadata.software_version (the code that computed the
     classifications) is never filled in here: if it is not known, it stays 'unknown'.
-    metadata.exported_with is the code that wrote or cleaned the file."""
-    from wazan.corpus_core import form_label, software_version
+    metadata.exported_with is the code that wrote or cleaned the file, exported_with_rules its rules
+    (switches, data files, one hash: corpus_core.regelstand)."""
+    from wazan.corpus_core import form_label, regelstand, software_version
     for p in public.get("poems", []):
         f = p.get("features") or {}
         for k in UNPUBLISHED_FEATURES:
@@ -181,6 +182,7 @@ def clean_public(public: dict) -> dict:
     meta = public.setdefault("metadata", {})
     meta.setdefault("software_version", "unknown")
     meta["exported_with"] = software_version()
+    meta["exported_with_rules"] = regelstand()
     public["schema_version"] = PUBLIC_SCHEMA_VERSION
     return public
 

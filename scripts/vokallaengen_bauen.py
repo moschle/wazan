@@ -10,7 +10,8 @@ word pair the two spellings are aligned letter by letter; an и/у/е/э that me
 meets nothing is short. Sources, in this order:
   1. the word list and the aligned lines of poetry, blogs (ParsTranslit data/raw: stibiumghost_updated
      words.tsv and poetry_parts.tsv, blogs/*.tsv); lines of the Shahnameh and the Masnavi are left out,
-     because they are the public test set (scripts/pruefung/klassiker_pruefen.py);
+     because they are the public test set (scripts/pruefung/klassiker_pruefen.py), and so are the lines
+     of the gold set data/goldmenge/ (scripts/pruefung/goldmenge_pruefen.py);
   2. for the words of data/tajik_lexicon.json still missing: the ParsTranslit model (ct2_tgfa, needs
      `pip install ctranslate2`); its word-final и/у are not used (the model writes the iżāfa).
 A word enters with one sign per и/у/е/э: L long, S short, ? undecided (sources disagree, or ху + خو,
@@ -131,7 +132,8 @@ def paare_aus(dateien, ohne):
     test = set()
     for f in ohne:
         for z in f.read_text(encoding="utf-8").splitlines():
-            test.add(" ".join(woerter_tg(z.split("\t")[0])))
+            # gold set files carry the Tajik line in their last column
+            test.add(" ".join(woerter_tg(z.split("\t")[-1 if f.parent.name == "goldmenge" else 0])))
     paare = Counter()
     for f in dateien:
         liste = f.name == "words.tsv"
@@ -200,7 +202,9 @@ def main():
     roh = pt / "data" / "raw"
     dateien = [roh / "stibiumghost_updated" / "words.tsv", roh / "stibiumghost_updated" / "poetry_parts.tsv",
                *sorted((roh / "blogs").glob("*.tsv"))]
-    lex = lexikon(paare_aus(dateien, [roh / "shahnameh" / "shahnameh.tsv", roh / "masnavi" / "masnavi.tsv"]))
+    ohne = [roh / "shahnameh" / "shahnameh.tsv", roh / "masnavi" / "masnavi.tsv",
+            *sorted((W / "data" / "goldmenge").glob("*.tsv"))]
+    lex = lexikon(paare_aus(dateien, ohne))
     n_text = len(lex)
     if "--ohne-modell" not in sys.argv:
         bekannt = json.loads((W / "data" / "tajik_lexicon.json").read_text(encoding="utf-8"))

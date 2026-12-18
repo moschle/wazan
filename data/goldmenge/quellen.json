@@ -1,0 +1,69 @@
+{
+ "parstranslit": {
+  "url": "https://github.com/merchantrayyan/ParsTranslit",
+  "commit": "29ac039694e43f149ece6087cf14abbf86e5c552",
+  "ohne_lokale_aenderungen": true,
+  "lizenz": "MIT",
+  "dateien_sha256": {
+   "poetry_parts.tsv": "529c35debfdb262202e00792c70e2f6b8520fbc5a7b5c71abea09a7c094d4d37",
+   "shahnameh.tsv": "bfd2d853ac5db9c04ed0272e3f4130e4db8de5e767a0829525c32d0cc42eaca0",
+   "masnavi.tsv": "f79806ecfab35443859cab54eb006030503902eb47ac499efb21775143880ef3",
+   "prose_parts.tsv": "0fe8e66cbf0951e27fbe7464c132f14db4f2c4f3c182b39edaedbfafbe8d1248"
+  }
+ },
+ "ganjoor": {
+  "url": "https://github.com/ganjoor/ganjoor-data",
+  "commit": "0a5a4da0d1b57e635750e869a347506bf093a602",
+  "ohne_lokale_aenderungen": true,
+  "dichter": [
+   "ferdousi",
+   "moulavi",
+   "nezami",
+   "saadi",
+   "hafez",
+   "bidel",
+   "naserkhosro",
+   "khojandi",
+   "jami",
+   "roodaki",
+   "khayyam",
+   "abusaeed",
+   "attar",
+   "sanaee",
+   "iqbal",
+   "babataher",
+   "parvin",
+   "vahshi",
+   "saeb"
+  ]
+ },
+ "zeilen_zugeordnet": 231457,
+ "halbverse": 1679,
+ "gedichte": 232,
+ "prosa": 1000,
+ "masse_halbverse": 40,
+ "dichter_halbverse": {
+  "abusaeed": 1,
+  "attar": 1,
+  "bidel": 220,
+  "ferdousi": 7,
+  "hafez": 176,
+  "iqbal": 2,
+  "jami": 166,
+  "khayyam": 14,
+  "khojandi": 221,
+  "moulavi": 291,
+  "naserkhosro": 164,
+  "nezami": 29,
+  "roodaki": 164,
+  "saadi": 219,
+  "saeb": 1,
+  "sanaee": 1,
+  "vahshi": 2
+ },
+ "sha256": {
+  "gedichte.tsv": "d595605216e7d6268da3e2bf523b6041bb9cd7e7aeef511b0d28250e07589fe0",
+  "halbverse.tsv": "29fa14d1d64e34953917ea2390c5347a368adba2d07e4cdc84938ffec5d677e8",
+  "prosa.tsv": "e994e67134cc0c80a0e1eb5a8cdc0118d2a550370cab284affb5c3330176c5a2"
+ }
+}
