@@ -82,6 +82,15 @@ hr { border-color: #000; }
 .person p { margin: 0 0 .35rem; }
 .person .klein { color: #666; }
 .vorstellung { max-width: 46rem; margin: .5rem 0 .75rem; }
+.baum-rahmen { overflow-x: auto; margin: .5rem 0 .5rem; }
+.baum text { font-family: 'PT Serif', Georgia, serif; }
+.baum .jahr { font-size: 13px; fill: #666; }
+.baum .titel { font-size: 13px; font-weight: 700; fill: #000; }
+.baum a .titel { text-decoration: underline; }
+.baum .band { font-size: 12px; fill: #444; }
+.baum .kante { font-size: 11px; fill: #666; }
+.baum-legende { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: .875rem; margin: .25rem 0 .5rem; }
+.baum-legende svg { vertical-align: middle; }
 .pfad { font-size: .9375rem; color: #666; margin: 0 0 .6rem; }
 .wortmarke img { width: 2.6rem; height: 2.6rem; margin-right: .9rem; vertical-align: -.55rem; }
 </style>

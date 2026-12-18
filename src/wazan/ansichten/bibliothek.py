@@ -11,6 +11,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from wazan.ansichten import fassungsbaum as fb
 from wazan.ansichten import verweise as v
 from wazan.ansichten.analyse import zeige
 from wazan.ansichten.daten import baende, diagramm, korpus, tabelle
@@ -132,7 +133,7 @@ GEDICHT_SPALTEN = {"id": t("nr"), "title": t("title"), "author": t("author"), "w
 def uebersicht():
     st.title(t("nav_library"))
     st.markdown(f"{len(AU)} {t('authors')} \\ {len(WK)} {t('volumes')} \\ {len(df)} {t('poems')}")
-    a_b, a_a, a_g = st.tabs([t("volumes"), t("authors_cap"), t("poems_cap")])
+    a_b, a_a, a_g, a_f = st.tabs([t("volumes"), t("authors_cap"), t("poems_cap"), t("versions_tab")])
 
     with a_b:
         c = st.columns([2, 3])
@@ -178,6 +179,44 @@ def uebersicht():
                   | f["incipit"].str.contains(such.strip(), case=False, regex=False)]
         st.caption(f"{len(f)} {t('poems')} \\ {t('click_poem')}")
         gedicht_liste(f.reset_index(drop=True), "k_tab", list(GEDICHT_SPALTEN), GEDICHT_SPALTEN)
+
+
+    with a_f:
+        st.write(t("tree_txt"))
+        f = pd.DataFrame(fb.uebersicht(sprache()))
+        if f.empty:
+            st.info(t("no_versions"))
+            return
+        c = st.columns([2, 2])
+        au = c[0].multiselect(t("author"), sorted(f["author"].unique()), placeholder=t("all"), key="k_f_au")
+        nur = c[1].checkbox(t("only_changed"), value=True, key="k_f_nur")
+        if au:
+            f = f[f["author"].isin(au)]
+        if nur:
+            f = f[f["ueberarbeitung"] + f["starke_ueberarbeitung"] + f["neufassung"] > 0]
+        f = f.reset_index(drop=True)
+        st.caption(f"{len(f)} {t('families')} \\ {t('click_tree')}")
+        zeige_f = f.rename(columns={"wieder": "wiederabdruck"}).assign(span=[f"{jahr(a)}–{jahr(b)}" if jahr(a) != jahr(b) else jahr(a) for a, b in zip(f["von"], f["bis"])])[
+            ["title", "author", "drucke", "gedichte", "ueberarbeitung", "starke_ueberarbeitung", "neufassung", "wiederabdruck", "span"]]
+        v.tabelle(zeige_f, {"author": lambda i: ("autor", f.iloc[i]["aid"]), None: lambda i: ("gedicht", f.iloc[i]["id"])},
+                  key="k_familien", hide_index=True, use_container_width=True, height=min(38 + 35 * len(zeige_f), 600),
+                  column_config={"title": st.column_config.TextColumn(t("poem"), width="large"),
+                                 "author": t("author"), "drucke": t("printings"), "gedichte": t("poems_cap"),
+                                 **{k: t("kurz_" + k) for k in ("ueberarbeitung", "starke_ueberarbeitung",
+                                                                 "neufassung", "wiederabdruck")},
+                                 "span": t("span")})
+
+
+def baum(pid):
+    """The versions and printings of a poem as a tree, if it has more than one printing."""
+    familie = fb.familien().get(pid, (pid,))
+    knoten, _ = fb.graph(familie)
+    if len(knoten) < 2:
+        return
+    st.markdown(f"### {t('versions_tab')}")
+    st.markdown("<div class='baum-rahmen'>" + fb.svg(familie, aktuell=pid, adresse=v.adresse) + "</div>" + fb.legende(),
+                unsafe_allow_html=True)
+    st.caption(t("tree_note"))
 
 
 def band_seite(wid):
@@ -282,6 +321,7 @@ def gedicht_seite(pid):
     r = df[df["id"] == pid].iloc[0]
     pfad(v.link(r["author"], "autor", r["aid"]), v.link(r["work"], "band", r["wid"]))
     st.title(p.get("title", "") or pid)
+    baum(pid)
     zeige(p["text"], p)
     st.caption(t("local_note"))
 

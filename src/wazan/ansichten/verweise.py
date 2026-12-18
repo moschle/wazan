@@ -17,9 +17,14 @@ def link(text, art: str = "", schluessel: str = "") -> str:
 
     It reloads the page, so it carries the language of the interface along.
     """
+    return f"<a href='{html.escape(adresse(art, schluessel))}' target='_self'>{html.escape(str(text))}</a>"
+
+
+def adresse(art: str = "", schluessel: str = "") -> str:
+    """The address of a page of the library, with the language of the interface."""
     q = {art: schluessel} if art else {}
     q["lang"] = st.session_state.get("lang", "de")
-    return f"<a href='bibliothek?{html.escape(urlencode(q))}' target='_self'>{html.escape(str(text))}</a>"
+    return "bibliothek?" + urlencode(q)
 
 
 def tabelle(daten, ziele: dict, key: str, **kw):
