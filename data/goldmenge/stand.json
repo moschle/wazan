@@ -1,14 +1,14 @@
 {
  "regeln": {
-  "version": "2.3.0",
-  "commit": "7364730",
+  "version": "2.4.0",
+  "commit": "e799b7f",
   "schalter": {},
   "daten": {
    "vokallaengen.json": "3fd25f9be7f3",
    "tajik_lexicon.json": "bf13fbcfda5e",
    "abgleich_gewichte.json": "42afd2e0e884"
   },
-  "hash": "40ec2d0b17f7"
+  "hash": "4c5b7567b647"
  },
  "goldmenge": {
   "gedichte.tsv": "d595605216e7d6268da3e2bf523b6041bb9cd7e7aeef511b0d28250e07589fe0",
