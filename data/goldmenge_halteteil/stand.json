@@ -1,0 +1,108 @@
+{
+ "regeln": {
+  "version": "2.4.0",
+  "commit": "a72239d",
+  "schalter": {},
+  "code": {
+   "analyzer.py": "3487083e4fe2",
+   "persian_meters.py": "06e4c9424b38",
+   "lernabgleich.py": "ff613ce53944",
+   "typografie.py": "d8a709a01ad7",
+   "corpus_core.py": "535aee22e553"
+  },
+  "daten": {
+   "vokallaengen.json": "3fd25f9be7f3",
+   "tajik_lexicon.json": "38ac573e4f5e",
+   "abgleich_gewichte.json": "42afd2e0e884"
+  },
+  "hash": "4349a9028970"
+ },
+ "goldmenge": {
+  "gedichte.tsv": "57947768d6aa6b284647de50f1e37240f133afb9f8f7eb24b02e62f009c809a2",
+  "halbverse.tsv": "73a965e814aa6d76f5b36167b3c37f3524646b581d682739dbe51a50e0ff20f3"
+ },
+ "halbverse": {
+  "n": 2000,
+  "richtig": 0.867,
+  "irgendein": 0.9545,
+  "skansion_passt": 0.898,
+  "im_verzeichnis": 1.0
+ },
+ "silben": {
+  "n": 13715,
+  "richtig": 0.963,
+  "fest": 14545,
+  "ausgerichtet": 0.9429,
+  "alle": 22671,
+  "offen": 0.2702
+ },
+ "gedichte": {
+  "n": 150,
+  "richtig": 0.9933,
+  "status": {
+   "detection_failed": 1,
+   "identified": 149
+  }
+ },
+ "prosa": {
+  "n": 0,
+  "zeilen_mit_mass": null,
+  "gedichte_gebunden": null,
+  "status": {}
+ },
+ "je_mass": {
+  "فعولن فعولن فعولن فعل (متقارب مثمن محذوف یا وزن شاهنامه)": {
+   "n": 2000,
+   "richtig": 1734,
+   "skansion_passt": 1796,
+   "im_verzeichnis": true
+  }
+ },
+ "je_dichter": {
+  "afsar": {
+   "n": 4,
+   "richtig": 2,
+   "skansion_passt": 2
+  },
+  "aghakhan": {
+   "n": 20,
+   "richtig": 18,
+   "skansion_passt": 18
+  },
+  "asadi": {
+   "n": 1937,
+   "richtig": 1679,
+   "skansion_passt": 1741
+  },
+  "ebneyamin": {
+   "n": 2,
+   "richtig": 0,
+   "skansion_passt": 0
+  },
+  "iranshan": {
+   "n": 13,
+   "richtig": 11,
+   "skansion_passt": 11
+  },
+  "khajoo": {
+   "n": 11,
+   "richtig": 11,
+   "skansion_passt": 11
+  },
+  "koosaj": {
+   "n": 3,
+   "richtig": 3,
+   "skansion_passt": 3
+  },
+  "mokhtari": {
+   "n": 1,
+   "richtig": 1,
+   "skansion_passt": 1
+  },
+  "nashenas": {
+   "n": 9,
+   "richtig": 9,
+   "skansion_passt": 9
+  }
+ }
+}

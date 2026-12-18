@@ -162,6 +162,7 @@ What others add does not appear automatically: shared readings and derived data 
 | P3R in Tajik Cyrillic | `python scripts/pruefung/p3r_kyrillisch.py P3R.csv ct2_fatg out.tsv` then `python scripts/pruefung/p3r_pruefen.py out.tsv` | P3R, [ParsTranslit](https://github.com/merchantrayyan/ParsTranslit) model |
 | Scansion line by line | `python scripts/pruefung/skansion_pruefen.py` | lines scanned by hand in the app |
 | Gold set (classics in Cyrillic, Ganjoor metre) | `python scripts/pruefung/goldmenge_pruefen.py --gegen data/goldmenge/stand.json` | public files only |
+| Unseen set (Garshāspnāma of Asadī, for measuring only) | `python scripts/pruefung/goldmenge_pruefen.py --menge data/goldmenge_halteteil` | public files only |
 | All of the above, one report | `python scripts/pruefung/pipeline.py` | what is there |
 
 External data belong in `data/extern/`, which is git-ignored.

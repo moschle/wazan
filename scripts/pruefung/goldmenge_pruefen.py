@@ -1,4 +1,4 @@
-"""goldmenge_pruefen.py [AUSGABE.json] [--gegen STAND.json] -- measure wazan on the public gold set.
+"""goldmenge_pruefen.py [AUSGABE.json] [--gegen STAND.json] [--menge ORDNER] -- measure wazan on the public gold set.
 
 Reads data/goldmenge/ (built by goldmenge_bauen.py from ParsTranslit and the Ganjoor export) and reports:
   Halbverse  correct basic measure (best metre >= 0.85 in the family of the Ganjoor metre), any metre,
@@ -11,7 +11,9 @@ Reads data/goldmenge/ (built by goldmenge_bauen.py from ParsTranslit and the Gan
   Prosa      null model: prose stretches with some metre (lines), prose 'poems' found bound
 With --gegen the run is compared to a stored result (data/goldmenge/stand.json in CI): the script fails
 when a headline value gets worse, and names values that got better, so the stored result can be renewed
-on purpose (python scripts/pruefung/goldmenge_pruefen.py data/goldmenge/stand.json)."""
+on purpose (python scripts/pruefung/goldmenge_pruefen.py data/goldmenge/stand.json).
+With --menge another set of the same layout inside the repository is measured, e.g. the unseen set
+data/goldmenge_halteteil (built by halteteil_bauen.py); a set without prosa.tsv has no null model."""
 import csv
 import json
 import logging
@@ -112,7 +114,7 @@ def rechnen():
         g["n"] += 1
         g_status[s] += 1
         g["richtig"] += s == "identified" and fam is not None and fam == soll
-    pr = [z["text"] for z in lesen("prosa.tsv")]
+    pr = [z["text"] for z in lesen("prosa.tsv")] if (G / "prosa.tsv").is_file() else []
     p = Counter(n=len(pr))
     for t in pr:
         p["zeilen_mit_mass"] += zeile(t)[0] is not None
@@ -139,7 +141,8 @@ def rechnen():
                       "alle": sil["alle"], "offen": round(sil["offen"] / sil["alle"], 4) if sil["alle"] else None},
            "gedichte": {"n": g["n"], "richtig": anteil(g, "richtig"), "status": dict(sorted(g_status.items()))},
            "prosa": {"n": p["n"], "zeilen_mit_mass": anteil(p, "zeilen_mit_mass"),
-                     "gedichte_gebunden": round(p_status["identified"] / sum(p_status.values()), 4),
+                     "gedichte_gebunden": (round(p_status["identified"] / sum(p_status.values()), 4)
+                                           if p_status else None),
                      "status": dict(sorted(p_status.items()))},
            "je_mass": {k: {"n": c["n"], "richtig": c["richtig"], "skansion_passt": c["skansion_passt"],
                            "im_verzeichnis": c["im_verzeichnis"] == c["n"]} for k, c in sorted(je_mass.items())},
@@ -179,8 +182,16 @@ def json_pfad(arg):
 
 
 def main():
+    global G
     args = sys.argv[1:]
     gegen = None
+    if "--menge" in args:
+        i = args.index("--menge")
+        ordner = os.path.realpath(args[i + 1])
+        if not ordner.startswith(os.path.realpath(W) + os.sep) or not os.path.isfile(os.path.join(ordner, "halbverse.tsv")):
+            sys.exit(f"{args[i + 1]}: kein Ordner mit halbverse.tsv im Repository")
+        G = Path(ordner)
+        del args[i:i + 2]
     if "--gegen" in args:
         i = args.index("--gegen")
         with open(json_pfad(args[i + 1]), encoding="utf-8") as f:
