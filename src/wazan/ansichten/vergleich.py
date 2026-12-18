@@ -60,6 +60,7 @@ with a_ueb:
     farbe = alt.Scale(range=["#000", "#888", "#bbb"])
 
     if ansicht == "linien":
+        massstab = st.checkbox(t("tl_massstab"), key="v_massstab", help=t("tl_massstab_txt"))
         # volumes of one author in one year are one point, weighed by their poems; a point is hollow
         # when only volumes of short forms (median at most 4 lines) stand behind it
         def jahr(g):
@@ -72,7 +73,9 @@ with a_ueb:
                 alt.Tooltip("n:Q", title=t("poems")), alt.Tooltip("anteil:N", title=t("free_share")),
                 alt.Tooltip("baende:N", title=t("volumes"))]
         basis = alt.Chart(z).encode(
-            x=alt.X("year:O", title=t("year"), axis=alt.Axis(labelAngle=0)),
+            x=(alt.X("year:Q", title=t("year"), axis=alt.Axis(format="d", labelAngle=0),
+                     scale=alt.Scale(domain=[int(z["year"].min()) - 1, int(z["year"].max()) + 1]))
+               if massstab else alt.X("year:O", title=t("year"), axis=alt.Axis(labelAngle=0))),
             y=alt.Y("pct:Q", title=t("share_free_pct"), scale=alt.Scale(domain=[0, 100])),
             color=alt.Color("author:N", title=t("author"), scale=farbe))
         linie = basis.mark_line(strokeWidth=1.5).encode(strokeDash=alt.StrokeDash("author:N", title=t("author")))
@@ -83,28 +86,33 @@ with a_ueb:
         st.caption(t("tl_linien_txt"))
     else:
         c1, c2 = st.columns(2)
-        wert = c1.selectbox(t("tl_value"), list(WERTE), format_func=lambda k: WERTE[k][0], key="v_wert")
-        dichter = c2.selectbox(t("author"), [""] + sorted(bd["author"].unique()),
+        # one author against all others is the purpose of this view; the small multiples are the option
+        namen_n = bd.groupby("author")["n"].sum().sort_values(ascending=False)
+        dichter = c2.selectbox(t("author"), list(namen_n.index) + [""],
                                format_func=lambda x: x or t("tl_all_small"), key="v_dichter")
-        titel, prozentwert = WERTE[wert]
-        b = bd[(bd["n"] >= 5) & bd[wert].notna()].copy()
-        b["w"] = b[wert].round(1)
-        y = alt.Y("w:Q", title=titel + (" (%)" if prozentwert else ""),
-                  scale=alt.Scale(domain=[0, 100]) if prozentwert else alt.Scale(zero=False))
-        x = alt.X("year:Q", title=t("year"), axis=alt.Axis(format="d", labelAngle=0),
-                  scale=alt.Scale(domain=[int(b["year"].min()) - 1, int(b["year"].max()) + 1]))
+        wahl = ["alle"] + list(WERTE) if dichter else list(WERTE)
+        wert = c1.selectbox(t("tl_value"), wahl, key="v_wert",
+                            format_func=lambda k: t("tl_alle_werte") if k == "alle" else WERTE[k][0])
         groesse = alt.Size("n:Q", title=t("poems"), scale=alt.Scale(range=[20, 400]),
                            legend=alt.Legend(orient="top", direction="horizontal"))
-        tipp = [alt.Tooltip("author:N", title=t("author")), alt.Tooltip("work:N", title=t("work")),
-                alt.Tooltip("year:Q", title=t("year"), format="d"), alt.Tooltip("n:Q", title=t("poems")),
-                alt.Tooltip("w:Q", title=titel)]
+        jahre = bd.loc[bd["n"] >= 5, "year"]
+        x = alt.X("year:Q", title=t("year"), axis=alt.Axis(format="d", labelAngle=0),
+                  scale=alt.Scale(domain=[int(jahre.min()) - 1, int(jahre.max()) + 1]))
 
         def mittel(g):
             return pd.Series({"w": (g["w"] * g["n"]).sum() / g["n"].sum()})
 
-        def feld(daten, eigen):
+        def feld(eigen, wert, achse=True):
             """The volumes of one author over the faint volumes of all others, with the line of the
             yearly means weighed by poems."""
+            titel, prozentwert = WERTE[wert]
+            daten = bd[(bd["n"] >= 5) & bd[wert].notna()].copy()
+            daten["w"] = daten[wert].round(1)
+            y = alt.Y("w:Q", title=(titel + (" (%)" if prozentwert else "")) if achse else None,
+                      scale=alt.Scale(domain=[0, 100]) if prozentwert else alt.Scale(zero=False))
+            tipp = [alt.Tooltip("author:N", title=t("author")), alt.Tooltip("work:N", title=t("work")),
+                    alt.Tooltip("year:Q", title=t("year"), format="d"), alt.Tooltip("n:Q", title=t("poems")),
+                    alt.Tooltip("w:Q", title=titel)]
             andere = alt.Chart(daten[daten["author"] != eigen]).mark_circle(color="#ddd", opacity=0.7).encode(
                 x=x, y=y, size=groesse)
             e = daten[daten["author"] == eigen]
@@ -116,16 +124,23 @@ with a_ueb:
                                                       opacity=1).encode(x=x, y=y, size=groesse, tooltip=tipp)
             return andere + linie + voll + hohl
 
-        if dichter:
-            st.altair_chart(diagramm(feld(b, dichter).properties(height=380, title=dichter)),
+        def raster(felder):
+            reihen = [felder[i:i + 3] for i in range(0, len(felder), 3)]
+            return diagramm(alt.vconcat(*[alt.hconcat(*r, spacing=12) for r in reihen])
+                            .configure_title(font=SCHRIFT, fontSize=14, fontWeight="normal", anchor="start"))
+
+        if dichter and wert == "alle":
+            # an overview of one author: every value at once, each against all others
+            st.markdown(f"**{dichter}**")
+            st.altair_chart(raster([feld(dichter, k, achse=False).properties(width=140, height=140,
+                                                                              title=WERTE[k][0])
+                                    for k in WERTE]), use_container_width=False)
+        elif dichter:
+            st.altair_chart(diagramm(feld(dichter, wert).properties(height=380, title=dichter)),
                             use_container_width=True)
         else:
-            namen = list(b.groupby("author")["n"].sum().sort_values(ascending=False).index)
-            reihen = [namen[i:i + 3] for i in range(0, len(namen), 3)]
-            st.altair_chart(diagramm(alt.vconcat(*[alt.hconcat(*[
-                feld(b, n).properties(width=140, height=140, title=n) for n in r], spacing=12) for r in reihen])
-                .configure_title(font=SCHRIFT, fontSize=14, fontWeight="normal", anchor="start")),
-                use_container_width=False)
+            st.altair_chart(raster([feld(n, wert).properties(width=140, height=140, title=n)
+                                    for n in namen_n.index]), use_container_width=False)
         st.caption(t("tl_baende_txt"))
 
     def balken(daten, spalte):
