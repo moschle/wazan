@@ -25,7 +25,10 @@ Stages (each one is skipped with a reason when what it needs is missing, never s
   klassiker, shahname, p3r
                   external sets, only if their path is given: WAZAN_PARSTRANSLIT (clone of
                   ParsTranslit), WAZAN_SHAHNAME (aligned_verse_and_chapters.json), WAZAN_P3R_TSV
-                  (output of p3r_kyrillisch.py)
+                  (output of p3r_kyrillisch.py). ParsTranslit needs only its raw data:
+                  git clone --depth 1 --filter=blob:none --sparse https://github.com/merchantrayyan/ParsTranslit
+                  data/extern/ParsTranslit, then in it: git sparse-checkout set data/raw/shahnameh
+                  data/raw/masnavi data/raw/stibiumghost_updated
   testanteil      the sealed test share: counted, not evaluated
   fehler          poems whose analysis failed, lines whose metre analysis raised an error
 
@@ -271,7 +274,7 @@ def extern(skript, var, *mehr):
     def st(e, korpus):
         pfad = os.environ.get(var)
         ok, aus, s = lauf([PY, f"scripts/pruefung/{skript}", pfad, *mehr], e["ordner"], skript[:-3])
-        return ok, {"text": letzte(aus, 8), "sekunden": s}
+        return ok, {"text": letzte(aus, 40), "sekunden": s}
     st.braucht = var
     return st
 
@@ -366,6 +369,11 @@ def bericht(e, ergebnis, alt):
         elif name == "neu_rechnen" and a:
             kurz = (f"{a['gedichte']} Gedichte neu; Status geändert (ohne Testanteil): "
                     f"{sum(a['status_geaendert_ausserhalb_testanteil'].values())}; Sicherung {a['sicherung']}")
+        elif name in ("klassiker", "shahname", "p3r") and a.get("text"):
+            wichtig = [z.strip(" |") for z in a["text"].splitlines()
+                       if any(w in z for w in ("Schāhnāme", "Masnavī", "Prosa", "line level", "poem level",
+                                               "hemistichs:", "passages:"))]
+            kurz = "; ".join(w.replace(" | ", " ") for w in wichtig)
         zeichen = {"ok": "✓", "fehler": "✗", "übersprungen": "–"}[d["stand"]]
         z.append(f"| {name} | {zeichen} {d['stand']} | {kurz} |")
     if "validierung" in ergebnis and (ergebnis["validierung"].get("ausgabe") or {}).get("tabelle"):
