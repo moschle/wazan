@@ -3,6 +3,7 @@ import streamlit as st
 
 from wazan.ansichten.analyse import zeige
 from wazan.ansichten.daten import korpus, tabelle
+from wazan.ansichten.verweise import link
 from wazan.i18n import t, zahl
 
 st.title(t("nav_review"))
@@ -47,4 +48,7 @@ def weiter():
 p = next(x for x in korpus()["poems"] if x["id"] == st.session_state["r_id"])
 st.divider()
 st.markdown(f"## {p.get('title', '')}")
+r = zeilen[p["id"]]
+st.markdown("<p class='pfad'>" + " \\ ".join([link(r.author, "autor", r.aid), link(r.work, "band", r.wid)]) + "</p>",
+            unsafe_allow_html=True)
 zeige(p["text"], p, weiter)

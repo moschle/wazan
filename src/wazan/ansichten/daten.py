@@ -31,6 +31,7 @@ def tabelle() -> pd.DataFrame:
         w, f = W_.get(alle[0], {}), p.get("features", {})
         rows.append({
             "id": p["id"], "title": p.get("title", ""), "incipit": p.get("incipit", ""),
+            "aid": p["author_id"], "wid": alle[0],
             "author": A.get(p["author_id"], {}).get("name", "?"), "work": w.get("title", "?"),
             "year": w.get("composition_year") or w.get("publication_year"),
             "status": f.get("meter_status"), "source": f.get("meter_status_source", "automatic"),
@@ -64,13 +65,44 @@ def abdruck_tabelle() -> pd.DataFrame:
         b = basis.loc[p["id"]]
         for i, (wid, art) in enumerate(abdruck_arten(p, d, index)):
             w = W_.get(wid, {})
-            rows.append({"id": p["id"], "wid": wid, "author": b["author"], "work": w.get("title", "?"),
+            rows.append({"id": p["id"], "wid": wid, "aid": b["aid"], "title": b["title"],
+                         "author": b["author"], "work": w.get("title", "?"),
                          "year": w.get("composition_year") or w.get("publication_year"),
-                         "draft": bool(w.get("is_draft")), "status": b["status"], "meter": b["meter"],
+                         "draft": bool(w.get("is_draft")), "status": b["status"], "meter": b["meter"], "source": b["source"],
                          "lines": b["lines"], "mtld": b["mtld"], "foot_share": b["foot_share"],
                          "end_rhyme": b["end_rhyme"],
                          "kind": art, "first": i == 0 and art != "wieder"})
     return pd.DataFrame(rows)
+
+
+@st.cache_data(show_spinner=False)
+def baende() -> pd.DataFrame:
+    """One row per volume: its imprint, what it prints and the share of each status among its poems.
+
+    The shares count every poem the volume prints, reprints included, with the status of the poem.
+    """
+    d = korpus()
+    W_, A = d.get("works", {}), d.get("authors", {})
+    abd = abdruck_tabelle()
+    rows = []
+    for wid, w in W_.items():
+        g = abd[abd["wid"] == wid] if len(abd) else abd
+        n = len(g)
+
+        def anteil(maske):
+            return float(maske.mean()) if n else None
+        rows.append({
+            "wid": wid, "aid": w.get("author_id"), "author": A.get(w.get("author_id"), {}).get("name", "?"),
+            "work": w.get("title", "?"), "year": w.get("publication_year") or w.get("composition_year"),
+            "publisher": w.get("publisher") or "", "city": w.get("city") or "",
+            "source_type": w.get("source_type") or "unknown", "draft": bool(w.get("is_draft")),
+            "note": w.get("notes") or "", "n": n,
+            **{k: int((g["kind"] == k).sum()) if n else 0 for k in ("erst", "fassung", "wieder")},
+            "frei": anteil(g["status"] == "free_verse") if n else None,
+            "metrisch": anteil(g["status"] == "identified") if n else None,
+            "hand": anteil(g["source"] == "human") if n else None})
+    df = pd.DataFrame(rows)
+    return df.sort_values(["author", "year", "work"], kind="stable").reset_index(drop=True) if len(df) else df
 
 
 SCHRIFT = "PT Serif, Noto Serif, Georgia, serif"

@@ -155,6 +155,7 @@ def zeige(text: str, p: dict = None, weiter=None):
 
     if p and len(p.get("attestations") or []) > 1:
         from wazan.ansichten.daten import korpus
+        from wazan.ansichten.verweise import link
         from wazan.corpus_core import GEAENDERT, abdruck_arten, frueherer_druck
         d = korpus()
         belege = {a.get("work_id"): a for a in reversed(p["attestations"])}
@@ -171,10 +172,13 @@ def zeige(text: str, p: dict = None, weiter=None):
                 teile.append(t("rel_" + frueherer_druck(p, d)))
             else:
                 teile.append(t("first_print") if art == "erst" else t("reprint"))
-            st.markdown(" \\ ".join(html.escape(str(x)) for x in teile))
+            st.markdown(" \\ ".join([link(teile[0], "band", wid)] + [html.escape(str(x)) for x in teile[1:]]),
+                        unsafe_allow_html=True)
 
     if p and p.get("fassungen"):
+        from wazan.ansichten.verweise import link
         st.markdown(f"### {t('versions')}")
         for v in p["fassungen"]:
-            st.markdown(f"{v['werk']} \\ {t('rel_' + v['beziehung'])} \\ {prozent(v['wortuebereinstimmung'])} {t('matching')} "
-                        f"\\ {t('decided') if v.get('entschieden') else t('provisional')}")
+            st.markdown(f"{link(v['werk'], 'gedicht', v['poem_id'])} \\ {t('rel_' + v['beziehung'])} \\ "
+                        f"{prozent(v['wortuebereinstimmung'])} {t('matching')} "
+                        f"\\ {t('decided') if v.get('entschieden') else t('provisional')}", unsafe_allow_html=True)

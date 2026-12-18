@@ -77,14 +77,31 @@ hr { border-color: #000; }
   animation: none !important; border: 0 !important; border-radius: 0 !important; }
 [data-testid^="stStatusWidgetRunning"] > *, [data-testid="stStatusWidgetNewYearsIcon"] > * { display: none !important; }
 .wortmarke { display: flex; align-items: center; gap: .9rem; font-size: 2.1rem; margin: 0 0 3rem; line-height: 1.2; }
+.personen { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)); column-gap: 3rem; row-gap: 1.5rem; margin-top: 1rem; }
+.person h3 { margin: 0 0 .2rem; padding: 0; }
+.person p { margin: 0 0 .35rem; }
+.person .klein { color: #666; }
+.vorstellung { max-width: 46rem; margin: .5rem 0 .75rem; }
+.baum-rahmen { overflow-x: auto; margin: .5rem 0 .5rem; }
+.baum text { font-family: 'PT Serif', Georgia, serif; }
+.baum .jahr { font-size: 13px; fill: #666; }
+.baum .titel { font-size: 13px; font-weight: 700; fill: #000; }
+.baum a .titel { text-decoration: underline; }
+.baum .band { font-size: 12px; fill: #444; }
+.baum .kante { font-size: 11px; fill: #666; }
+.baum-legende { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: .875rem; margin: .25rem 0 .5rem; }
+.baum-legende svg { vertical-align: middle; }
+.pfad { font-size: .9375rem; color: #666; margin: 0 0 .6rem; }
 .wortmarke img { width: 2.6rem; height: 2.6rem; margin-right: .9rem; vertical-align: -.55rem; }
 </style>
 """.replace("WAZAN_DATEI", t("choose_file")).replace("WAZAN_ARBEIT", als_daten_uri(rosette(animiert=True))),
     unsafe_allow_html=True)  # streamlit's upload button is English only
 
 with st.sidebar:
+    # a link into the library reloads the page and names the language in the address
+    gewaehlt = st.query_params.get("lang")
     st.radio(t("lang"), list(SPRACHEN), format_func=SPRACHEN.get, key="lang", horizontal=True,
-             index=1, label_visibility="collapsed")
+             index=list(SPRACHEN).index(gewaehlt) if gewaehlt in SPRACHEN else 1, label_visibility="collapsed")
     neu = os.environ.get("WAZAN_NEUES_RELEASE", "") if os.environ.get("WAZAN_NEUES_COMMIT") else ""
     if neu and not os.environ.get("WAZAN_NEUSTART"):
         st.info(t("update_available").format(tag=neu))
