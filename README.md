@@ -2,13 +2,13 @@
 
 **Metre and free verse in Tajik poetry**
 
-[![DOI 2.4.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25378740.svg)](https://doi.org/10.5281/zenodo.25378740)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22807228.svg)](https://doi.org/10.5281/zenodo.22807228)
 [![tests](https://github.com/moschle/wazan/actions/workflows/tests.yml/badge.svg)](https://github.com/moschle/wazan/actions/workflows/tests.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
 
 *wazan* (Persian/Tajik *vazn*, ‘metre’) is a tool for building and analysing a corpus of Tajik poetry. For every poem it determines whether the poem follows a quantitative ʿarūż metre or is written in free verse, and records the metre, form, rhyme (qāfiya), refrain (radīf) and vocabulary. Readings by hand take precedence over the computation, and every poem records where its classification comes from.
 
-The corpus currently holds 2,836 poems from 23 works by four poets: Farzona, Dilorom Soliboeva, Muʾmin Qanoat and Gulnoz. wazan was developed for the study [*stille stürme*](https://www.degruyterbrill.com/document/isbn/9783112284926/html) (De Gruyter Brill, ANOR 28, open access, April 2027) and was formerly called *tajikpoemanalyzer*; old links redirect here.
+The corpus currently holds 20,743 poems from 99 works by 224 poets, from Farzona, Dilorom Soliboeva, Muʾmin Qanoat and Gulnoz, with whom it began, to the public-domain poets of the 1920s. 4,814 of them, in 21 volumes, form a random comparison group drawn from kitobkhon.net (seed 20261219, at most five volumes per decade and one per poet, only poets not otherwise in the corpus; `data/vergleichsgruppe_zufall_2026-12-18/ziehung.tsv`); the works carry `"gruppe": "zufallsvergleich"` and are reported apart. wazan was developed for the study [*stille stürme*](https://www.degruyterbrill.com/document/isbn/9783112284926/html) (De Gruyter Brill, ANOR 28, open access, April 2027) and was formerly called *tajikpoemanalyzer*; old links redirect here.
 
 **Public data (no poem texts):** [moschle.github.io/wazan](https://moschle.github.io/wazan/)
 
@@ -131,8 +131,8 @@ External checks of the metre recognition, on collections whose metre is known:
 
 | Collection | Result |
 |---|---|
-| Tajik Shahnameh (mutaqārib throughout), 2,500 consecutive hemistichs | 84.4 % of hemistichs and all 125 sections of 20 hemistichs recognised as mutaqārib |
-| P3R, 500 passages of classical Persian poetry, transliterated into Tajik Cyrillic with ParsTranslit (Merchant & Tang 2026) | right basic measure for 68.3 % of hemistichs and 88.0 % of passages (a tie counts as wrong); transliteration errors included |
+| Tajik Shahnameh (mutaqārib throughout), 3,000 consecutive hemistichs | 92.7 % of hemistichs and all 150 sections of 20 hemistichs recognised as mutaqārib |
+| P3R, 500 passages of classical Persian poetry, transliterated into Tajik Cyrillic with ParsTranslit (Merchant & Tang 2026) | right basic measure for 73.7 % of hemistichs and 89.2 % of passages (a tie counts as wrong); transliteration errors included |
 | Persian version of the same poems (Farzona's two-script Devon 2014/15, four Persian editions of Farzona, Gulnoz „Парвози дунё“, Surush „Дарахт, сапеда ва оина“, Bozor Sobir „Баргузидаи ашъор“, Lohuti on fa.wikisource.org, free Persian web pages, Lohuti's Moscow Dīvān of 1957 and two more editions on archive.org), read by a Persian metre model | same metre for 377 of 414 bound poems whose metre is among the model's 10 (91.1 %, κ 0.90); Farzona and Gulnoz 213/234 (91.0 %), Lohuti 102/112 (91.1 %), Surush 47/48, Bozor Sobir 5/5, web 3/7, Lohuti archive.org 7/8 |
 | Machine transliteration into Persian script (ParsTranslit) of all bound poems whose metre is among the model's 10, read by the same model; a separate arm, not part of the check above | same metre for 6,609 of 7,360 poems (89.8 %, κ 0.87); 95.0 % where the model is sure (share ≥ 0.8) |
 
@@ -205,7 +205,8 @@ External data belong in `data/extern/`, which is git-ignored.
 
 | Version | DOI | Note |
 |---|---|---|
-| 2.4.0 (18 Dec 2026) | [10.5281/zenodo.25378740](https://doi.org/10.5281/zenodo.25378740) | current version: corpus of 9,088 poems, rules for mustazād, Nimāʾī, refrain and rubāʿī, typography rules, learned choice of pattern, public gold set in CI, results independent of the hash seed |
+| 2.5.0 (18 Dec 2026) | see [all versions](https://doi.org/10.5281/zenodo.22807228) | current version: corpus of 20,743 poems with a random comparison group of 21 volumes, syllable division without onset clusters, metre counted over the full line length, 84.8 % right basic measure on the gold set |
+| 2.4.0 (18 Dec 2026) | [10.5281/zenodo.25378740](https://doi.org/10.5281/zenodo.25378740) | corpus of 9,088 poems, rules for mustazād, Nimāʾī, refrain and rubāʿī, typography rules, learned choice of pattern, public gold set in CI, results independent of the hash seed |
 | 2.3.0 (15 Dec 2026) | [10.5281/zenodo.25244414](https://doi.org/10.5281/zenodo.25244414) | reprints and versions counted apart, full comparison of printings |
 | 2.2.0 (14 Dec 2026) | [10.5281/zenodo.25210992](https://doi.org/10.5281/zenodo.25210992) | installable package, method checked against readings by hand only, export provenance, confirmed update, revised interface |
 | 2.1.2 (7 Dec 2026) | [10.5281/zenodo.24955910](https://doi.org/10.5281/zenodo.24955910) | safer update on start |
@@ -218,7 +219,7 @@ Version 2 removed measures without a stated basis (literary scores, haiku and pr
 
 Please cite the version you used. Metadata are in [`CITATION.cff`](CITATION.cff); GitHub offers them as BibTeX or APA under “Cite this repository”.
 
-> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.4.0, 2026. https://doi.org/10.5281/zenodo.25378740
+> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.5.0, 2026. https://doi.org/10.5281/zenodo.22807228
 
 ## Contributing
 
