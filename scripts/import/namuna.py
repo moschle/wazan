@@ -193,7 +193,7 @@ def main():
                 cur["page"], cur["title"], cur["aus"] = p, (None if titel and titel.startswith("Аз ") else titel), vorher_aus
                 cur["vorher"], prosa = prosa, ""
                 titel = None
-            t = re.sub(r"(?<=[^\W\d_])\d{1,2}(?=[\s,.;:!?»)]|$)|(?<=[,.;:!?»])\d{1,2}$", "", t)   # Fussnotenzeichen
+            t = re.sub(r"(?:(?<=[^\W\d_])\d{1,2}(?=[\s,.;:!?»)]|$))|(?:(?<=[,.;:!?»])\d{1,2}$)", "", t)   # Fussnotenzeichen
             cur["lines"].append(t); cur["lpages"].append(p)
     schliessen()
 
