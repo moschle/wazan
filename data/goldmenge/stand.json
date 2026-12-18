@@ -1,14 +1,21 @@
 {
  "regeln": {
   "version": "2.4.0",
-  "commit": "3382b37",
+  "commit": "2c08b11",
   "schalter": {},
+  "code": {
+   "analyzer.py": "3487083e4fe2",
+   "persian_meters.py": "06e4c9424b38",
+   "lernabgleich.py": "ff613ce53944",
+   "typografie.py": "d8a709a01ad7",
+   "corpus_core.py": "535aee22e553"
+  },
   "daten": {
    "vokallaengen.json": "3fd25f9be7f3",
-   "tajik_lexicon.json": "bf13fbcfda5e",
+   "tajik_lexicon.json": "38ac573e4f5e",
    "abgleich_gewichte.json": "42afd2e0e884"
   },
-  "hash": "95cf5deb8b37"
+  "hash": "4349a9028970"
  },
  "goldmenge": {
   "gedichte.tsv": "d595605216e7d6268da3e2bf523b6041bb9cd7e7aeef511b0d28250e07589fe0",
