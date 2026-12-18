@@ -86,13 +86,15 @@ def main():
             args.append(bandname(a))
     ausfuehren = "--ausfuehren" in sys.argv
     c = Corpus(ordner(wert("--korpus", basis.ROOT / "tajik_corpus")))
-    erst_neu = json.load(open(basis.OUT / "dubletten.json", encoding="utf-8"))
+    erst_neu = json.loads((basis.OUT / "dubletten.json").read_text(encoding="utf-8"))
     an = EnhancedTajikPoemAnalyzer(enable_corpus=False)
     nach_hash = {p["text_sha256"]: p for p in c.data["poems"]}
     nach_id = {p["id"]: p for p in c.data["poems"]}
     neu_stuecke = {}                       # "ordner#nr" -> Stück der neuen Trennung (alle Bände der Basis)
     for f in (basis.OUT / "gedichte").glob("*.jsonl"):
-        for l in open(f, encoding="utf-8"):
+        for l in Path(f).read_text(encoding="utf-8").split("\n"):
+            if not l.strip():
+                continue
             pm = json.loads(l)
             neu_stuecke[f"{f.stem}#{pm['nr']}"] = pm
     vergeben = {}                          # "ordner#nr" -> Gedicht-ID für geteilte Stücke
@@ -114,8 +116,8 @@ def main():
 
     bericht = {"geteilt": [], "neu": [], "beleg": [], "verschoben": [], "zusammengefuehrt": [], "ohne_vers": []}
     for v in args:
-        alt = [json.loads(l) for l in open(alt_dir / f"{v}.jsonl", encoding="utf-8")]
-        neu = [json.loads(l) for l in open(basis.OUT / "gedichte" / f"{v}.jsonl", encoding="utf-8")]
+        alt = [json.loads(l) for l in (alt_dir / f"{v}.jsonl").read_text(encoding="utf-8").split("\n") if l.strip()]
+        neu = [json.loads(l) for l in (basis.OUT / "gedichte" / f"{v}.jsonl").read_text(encoding="utf-8").split("\n") if l.strip()]
         gruppen = zuordnung([o for o in alt if not o.get("uebersetzung")], [n for n in neu if not n.get("uebersetzung")])
         nr_neu = {n["nr"]: n for n in neu}
         for o in alt:
