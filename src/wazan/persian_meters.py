@@ -90,10 +90,11 @@ METREN += [
 if __import__("os").environ.get("TPA_MASSE_1812") == "1":
     METREN += [
         ("hazaj musamman makfūf maḥdhūf (mafāʿīlu ×3 faʿūlun)", "SLLS SLLS SLLS SLL"),
-        ("mutaqārib musamman athlam (mustafʿilun faʿ ×2)", "LLSL L LLSL L"),
         ("muḍāriʿ musamman akhrab makfūf majbūb (mafʿūlu fāʿilātu mafāʿīlu faʿ)", "LLS LSLS SLLS L"),
         ("madīd musamman sālim (fāʿilātun fāʿilun ×2)", "LSLL LSL LSLL LSL"),
     ]
+    if __import__("os").environ.get("TPA_ATHLAM") == "1":
+        METREN += [("mutaqārib musamman athlam (mustafʿilun faʿ ×2)", "LLSL L LLSL L")]
 
 def _rubai():
     """Die 24 Rubai-Varianten als Schema: LL SS LL SS LL SS L; jedes SS darf zu L werden,
@@ -107,6 +108,21 @@ METREN = [m for m in METREN if not m[0].startswith("rubāʿī")] + \
 MUSTER = [(n, m.replace(" ", "")) for n, m in METREN]
 import os as _os
 BAYT = _os.environ.get("TPA_OHNE_BAYT") != "1"
+
+
+A_LANG = float(_os.environ.get("TPA_A_LANG", "0.5"))
+
+
+def _treffer(s, soll, letzte=False):
+    """Score of symbol s on a metre position soll ('L'/'S'): 1 for a hit, 0.9 for an open i/u ('u'),
+    for 'a' (mostly short, may be long: word-final -а) 1 on a short and A_LANG on a long position."""
+    if letzte or s == "X" or s == soll:
+        return 1.0
+    if s == "u":
+        return 0.9
+    if s == "a":
+        return 1.0 if soll == "S" else A_LANG
+    return 0.0
 
 
 def _passung(silben, m):
@@ -126,7 +142,7 @@ def _passung(silben, m):
             r = f(i + 1, j)
             best = r
             s = "S"
-        sc = 1.0 if (j == k - 1 or s == "X" or s == m[j]) else (0.9 if s == "u" else 0.0)
+        sc = _treffer(s, m[j], j == k - 1)
         r = f(i + 1, j + 1)
         if r is not None and (best is None or r + sc > best):
             best = r + sc
@@ -153,10 +169,10 @@ def aufloesen(silben, m, mit_soll=False):
             if r is not None:
                 best = (r[0], (("", ""),) + r[1])
             s = "S"
-        sc = 1.0 if (j == k - 1 or s == "X" or s == m[j]) else (0.9 if s == "u" else 0.0)
+        sc = _treffer(s, m[j], j == k - 1)
         r = f(i + 1, j + 1)
         if r is not None and (best is None or r[0] + sc > best[0]):
-            wert = "X" if j == k - 1 else (m[j] if s in ("u", "X") else s)
+            wert = "X" if j == k - 1 else (m[j] if s in ("u", "a", "X") else s)
             best = (r[0] + sc, ((wert, m[j]),) + r[1])
         return best
     r = f(0, 0)

@@ -969,6 +969,7 @@ class AruzMeterAnalyzer:
             return self._create_empty_analysis(f"Analysis error: {str(e)}")
 
     _LAENGEN = None
+    _IMMER_KURZ = {"ки", "чу", "ба"}
 
     def _laenge(self, pos, syl):
         """'L'/'S' for an и/у/е/э nucleus of the syllable at text position pos, from the Persian
@@ -1050,6 +1051,7 @@ class AruzMeterAnalyzer:
                for _, syl in syllable_tuples]
         regeln = os.environ.get("TPA_OHNE_VASL") != "1"
         neu = self._mit_lexikon()   # Lexikon und neue Längenregeln (кӣ/чӣ, Auslaut-а)
+        scharf = os.environ.get("TPA_OHNE_SCHAERFUNG") != "1"
         quelle = []  # syllable behind every symbol and whether it ends a word (overlength: 2 symbols)
         for i, ((pos, syl), w) in enumerate(zip(syllable_tuples, weights)):
             if i:
@@ -1064,8 +1066,15 @@ class AruzMeterAnalyzer:
                 w = SyllableType.HEAVY      # ё = jō, lang
             wortende = i + 1 < n and syllable_tuples[i + 1][0] != pos + len(syl)
             lx = self._laenge(pos, syl) if s is not None else None
+            einsilbig = wortende and (i == 0 or syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) != pos)
             if i == n - 1:
                 sym.append("X")
+            elif scharf and s is not None and not s.coda and w == SyllableType.LIGHT and (
+                    (einsilbig and syl.strip().lower() in self._IMMER_KURZ)
+                    or (vok_folgt and not wortende and s.nucleus == "а")):
+                # ки, чу, ба are short in verse (Ganjoor development share: 97-100 % on a short position),
+                # also word-internal open а before a vowel; no open length for them (TPA_OHNE_SCHAERFUNG=1: open)
+                sym.append("S")
             elif regeln and vok_folgt and s is not None and s.is_diphthong and not s.coda:
                 # Diphthong vor Vokal: Gleitlaut wird Anlaut (навӣ = na-vī)
                 sym.append("L" if s.nucleus[:1] in long_v else "u")
@@ -1079,6 +1088,14 @@ class AruzMeterAnalyzer:
             elif regeln and vok_folgt and s is not None and not s.coda and w == SyllableType.LIGHT:
                 # Hiat (verlorenes ʿayn/hamza, Izafa nach -ī): Laenge offen
                 sym.append("L" if lx == "L" else "u")
+            elif scharf and w == SyllableType.LIGHT and s is not None and not s.coda and not wortende \
+                    and s.nucleus in "эю" and os.environ.get("TPA_OHNE_E_LANG") != "1":
+                # open э and ю inside a word are long in verse (Эрон = Ērān, эшон = īšān; development share:
+                # 442 of 442 on a long position). TPA_OHNE_E_LANG=1: short as before
+                sym.append("L")
+            elif scharf and w == SyllableType.LIGHT and s is not None and not s.coda and wortende \
+                    and s.nucleus in "яю" and not einsilbig and os.environ.get("TPA_OHNE_E_LANG") != "1":
+                sym.append("a")     # final -я/-ю (соя, рӯю): like final -а mostly short, may be long
             elif w == SyllableType.LIGHT and lx == "L" and s.nucleus == "э":
                 # э long by the lexicon (Эрон = Ērān)
                 sym.append("L")
@@ -1089,10 +1106,12 @@ class AruzMeterAnalyzer:
                 # one-syllable кӣ, чӣ: ki, či, short or long by the metre (default since 18 Dec 2026,
                 # TPA_OHNE_KICHI_OFFEN=1: only with the lexicon, as before)
                 sym.append("u")
-            elif w == SyllableType.LIGHT and neu and s is not None \
+            elif w == SyllableType.LIGHT and (neu or os.environ.get("TPA_OHNE_AUSLAUT_A") != "1") and s is not None \
                     and not s.coda and s.nucleus == "а" and wortende \
                     and i > 0 and syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) == pos:
-                sym.append("u")     # final -a of a word of two or more syllables (ҳама, тоза): short or long
+                # final -a of a word of two or more syllables (ҳама, тоза): mostly short, may be long ('a');
+                # with the lexicon open ('u') as before
+                sym.append("u" if neu else "a")
             elif w == SyllableType.HEAVY and lx == "S" and s.nucleus == "е" and not s.coda:
                 sym.append("u" if wortende else "S")     # е für kurzes i (меҳр, шеър)
             elif w == SyllableType.HEAVY and lx == "S" and s.nucleus in "иуе" and len(s.coda) == 1:

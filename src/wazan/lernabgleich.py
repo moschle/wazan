@@ -64,7 +64,7 @@ def loglik(silben, m):
             r = f(i + 1, j)
             if r is not None:
                 best = r + e[("o", "skip")]
-        sc = 0.0 if (j == k - 1 or s == "X") else e[(s, m[j])]
+        sc = 0.0 if (j == k - 1 or s == "X") else e.get((s, m[j])) or e[("u", m[j])]
         r = f(i + 1, j + 1)
         if r is not None and (best is None or r + sc > best):
             best = r + sc
@@ -74,7 +74,7 @@ def loglik(silben, m):
 
 def _null(silben):
     p = gewichte()["null"]
-    return sum(p[s] for s in silben if s != "X")
+    return sum(p.get(s, p["u"]) for s in silben if s != "X")
 
 
 def _werte(silben, namen=None):
