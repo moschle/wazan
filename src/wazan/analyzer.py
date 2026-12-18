@@ -2569,6 +2569,9 @@ class EnhancedTajikPoemAnalyzer:
         analysis.quality_metrics = validation
         # a program error in the metre analysis reads like 'no metre': count it, so it cannot pass as free verse unseen
         analysis.quality_metrics["meter_errors"] = self.structural_analyzer.aruz_analyzer.fehler - fehler_vorher
+        # end rhyme as a feature beside the classification, which it does not change (src/wazan/endreim.py)
+        from wazan.endreim import endreim
+        analysis.quality_metrics["end_rhyme"] = endreim(clean_content)
 
         return analysis
 
