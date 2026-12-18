@@ -3636,13 +3636,13 @@
    "stichprobe": false
   },
   {
-   "id": "P11227",
+   "id": "P21078",
    "quelle": "lohuti_wikisource",
    "ort": "fa.wikisource curid=31162 (Ghaselen)",
    "verse": 8,
    "modell_mass": 7,
    "modell_anteil": 0.875,
-   "wazan_17_12": 0,
+   "wazan_17_12": 7,
    "stichprobe": false
   },
   {
@@ -3652,7 +3652,7 @@
    "verse": 8,
    "modell_mass": 7,
    "modell_anteil": 1.0,
-   "wazan_17_12": 2,
+   "wazan_17_12": 7,
    "stichprobe": false
   },
   {
@@ -4136,17 +4136,17 @@
    "stichprobe": false
   },
   {
-   "id": "P11261",
+   "id": "P21082",
    "quelle": "lohuti_archive",
    "ort": "archive.org Lahooti (Dīvān, Moskau 1957)",
    "verse": 12,
    "modell_mass": 3,
    "modell_anteil": 0.5,
-   "wazan_17_12": 4,
+   "wazan_17_12": 3,
    "stichprobe": false
   },
   {
-   "id": "P11254",
+   "id": "P21081",
    "quelle": "lohuti_archive",
    "ort": "archive.org Lahooti (Dīvān, Moskau 1957)",
    "verse": 12,
