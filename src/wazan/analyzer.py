@@ -1091,6 +1091,14 @@ class AruzMeterAnalyzer:
         self._letzte_symbole = list(sym)
 
         from wazan.persian_meters import alle_metren
+        if os.environ.get("TPA_LERNABGLEICH") == "1":
+            # learned matching (src/wazan/lernabgleich.py); a whole bayt in one line keeps the old rule
+            from wazan.lernabgleich import bewerten
+            gelernt = bewerten(sym)
+            if gelernt or len(sym) < 16:
+                name, acc = gelernt[0] if gelernt else (None, 0.0)
+                self._letzte_kandidaten = gelernt
+                return (name, acc, "".join(sym)) if name else None
         self._letzte_kandidaten = alle_metren(sym, 0.85)
         if name and acc >= 0.85:
             return name, acc, "".join(sym)

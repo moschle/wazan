@@ -1,0 +1,93 @@
+"""Learned metre matching (TPA_LERNABGLEICH=1): probabilities instead of a fixed tolerance.
+
+The rule-based match (persian_meters.bestes_metrum) counts hits per position: 1 for a hit, 0.9 for an
+open i/u, 0 for a miss, and accepts a metre at 85 %. Here every symbol of the weighing has a learned
+probability of standing on a long or a short position of the metre, e.g. how often an 'S' turns out
+long in real verse, or how often an optional overlength ('o') is left out. These probabilities, a
+prior over metre families and a model of symbols outside verse come from data/abgleich_gewichte.json,
+which scripts/abgleich_lernen.py fits on about 23,000 classical hemistichs whose metre Ganjoor names
+(the poems of the gold set data/goldmenge are left out).
+
+For a line, every pattern gets the log-probability of its best alignment with the symbols (same
+dynamic programming as aufloesen); a metre is accepted when its alignment beats the model of symbols
+outside verse by at least `schwelle` per syllable (log-likelihood ratio). The threshold is fitted so
+that verse is recognised at least as often as by the 85 % rule, with fewer chance matches in prose.
+The result is mapped onto the old accuracy scale (accepted = 0.85 and above), so the rest of the
+analysis (basic measure of a poem, alternatives) is unchanged."""
+import json
+from functools import lru_cache
+from pathlib import Path
+
+from wazan.persian_meters import MUSTER, grundmass
+
+_DATEI = Path(__file__).resolve().parents[2] / "data" / "abgleich_gewichte.json"
+_G = None
+
+
+def gewichte():
+    global _G
+    if _G is None:
+        g = json.loads(_DATEI.read_text(encoding="utf-8"))
+        g["emission"] = {tuple(k.split(">")): v for k, v in g["emission"].items()}
+        _G = g
+    return _G
+
+
+def loglik(silben, m):
+    """Best log-probability of the symbols under pattern m, or None if they cannot be aligned."""
+    e = gewichte()["emission"]
+    silben, n, k = tuple(silben), len(silben), len(m)
+
+    @lru_cache(maxsize=None)
+    def f(i, j):
+        if j == k:
+            return 0.0 if all(x == "o" for x in silben[i:]) else None
+        if i == n:
+            return None
+        s, best = silben[i], None
+        if s == "o":
+            r = f(i + 1, j)
+            if r is not None:
+                best = r + e[("o", "skip")]
+        sc = 0.0 if (j == k - 1 or s == "X") else e[(s, m[j])]
+        r = f(i + 1, j + 1)
+        if r is not None and (best is None or r + sc > best):
+            best = r + sc
+        return best
+    return f(0, 0)
+
+
+def _null(silben):
+    p = gewichte()["null"]
+    return sum(p[s] for s in silben if s != "X")
+
+
+def bewerten(silben):
+    """[(name, accuracy)] of all accepted metres, best first; accuracy >= 0.85 means accepted."""
+    g = gewichte()
+    silben = tuple(silben)
+    if not silben:
+        return []
+    fest = sum(1 for x in silben if x != "o")
+    opt = len(silben) - fest
+    null = _null(silben)
+    beste = {}
+    for name, m in MUSTER:
+        if not fest <= len(m) <= fest + opt:
+            continue
+        ll = loglik(silben, m)
+        if ll is None:
+            continue
+        verhaeltnis = (ll - null) / len(silben)
+        wert = verhaeltnis + g["prior_gewicht"] * g["prior"].get(grundmass(name), g["prior_rest"]) / len(silben)
+        if verhaeltnis >= g["schwelle"] and (name not in beste or wert > beste[name][0]):
+            beste[name] = (wert, verhaeltnis)
+    out = [(n, round(min(1.0, 0.85 + 0.15 * (v - g["schwelle"]) / g["spanne"]), 4))
+           for n, (w, v) in sorted(beste.items(), key=lambda x: -x[1][0])]
+    return out
+
+
+def bestes_metrum(silben):
+    """(name, accuracy) of the best accepted metre, or (None, 0.0)."""
+    r = bewerten(silben)
+    return r[0] if r else (None, 0.0)
