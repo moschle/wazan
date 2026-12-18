@@ -285,6 +285,7 @@ class Work:
     collected_date: Optional[str] = None
     notes: Optional[str] = None
     anthology: bool = False                      # poems by several poets; author_id is the editor
+    gruppe: Optional[str] = None                 # sampling group, e.g. "zufallsvergleich": reported apart in statistics
 
     @property
     def period(self) -> Optional[str]:

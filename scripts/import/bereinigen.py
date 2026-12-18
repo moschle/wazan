@@ -1,7 +1,8 @@
 """Bereinigt die getrennten Stücke einer Basis nach trennen.py, vor nachdrucke.py.
 
 1. Leerzeichen vor Satzzeichen ("шавам ," -> "шавам,"), wie es die Textschicht einiger PDFs liefert.
-2. Stücke mit weniger als zwei Zeilen (Zwischentitel, Ländernamen unter Gedichten, Abschnittsköpfe) und
+   Hinweiszeilen von Scanportalen (www.…, „барои мутолиаи бештар ба сомонаи …“) entfallen.
+2. Stücke mit weniger als zwei Zeilen (oder weniger als zwei Zeilen mit mindestens zwei Wörtern) (Zwischentitel, Ländernamen unter Gedichten, Abschnittsköpfe) und
    Stücke, die Impressum oder Druckvermerk sind (ББК, ISBN, Andozai, Muharrir, Verlag mit Adresse), fallen weg.
    Weggefallene Stücke stehen mit Seite in <basis>/bereinigt_weg.json, damit man sie am Bild prüfen kann.
 3. Mit --wortluecken ORDNER [ORDNER ...]: Wörter, die die Textschicht mit einem Leerzeichen zerrissen hat
@@ -16,6 +17,8 @@ import basis
 
 IMPRESSUM = re.compile(r"ББК|ISBN|ЅВМ|УДК|Андозаи \d|Гарнитураи|Ба чоп .*имзо|Муҳаррир|Мураттиб|734\d{3}|"
                        r"Нашриёти «|Муассисаи нашриявӣ|Матбааи «|Хуҷанд\s*[–-]\s*\d{4}|Душанбе\s*[–:-]\s*\d{4}")
+# Hinweiszeilen, die Scanportale auf jede Seite setzen („барои мутолиаи бештар ба сомонаи … муроҷиат намоед“, www.…)
+WASSERZEICHEN = re.compile(r"(?i)барои мутолиаи бештар|www\.|https?:/|bikhon|kitobkhon|[a-zа-яѕ]{1,4}:/|/Љ|[НH]оп\.")
 WORT = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
 
 
@@ -52,7 +55,7 @@ def main():
     for f in sorted((basis.OUT / "gedichte").glob("*.jsonl")):
         neu = []
         for pm in map(json.loads, Path(f).read_text(encoding="utf-8").splitlines()):
-            pm["lines"] = [re.sub(r"\s+([,.!?;:])", r"\1", z) for z in pm["lines"]]
+            pm["lines"] = [re.sub(r"\s+([,.!?;:])", r"\1", z) for z in pm["lines"] if not WASSERZEICHEN.search(z)]
             if f.stem in luecken:
                 zs = []
                 for z in pm["lines"]:
@@ -62,7 +65,8 @@ def main():
                         gefuegt.setdefault(f"{f.stem}#{pm['nr']}", []).extend(paare)
                 pm["lines"] = zs
             verse = [z for z in pm["lines"] if z.strip()]
-            if sum(len(z.strip()) >= 3 for z in verse) < 2:
+            # at least two lines of two or more words: headings, captions and dates split off a page are no poem
+            if sum(len(z.strip()) >= 3 for z in verse) < 2 or sum(len(WORT.findall(z)) >= 2 for z in verse) < 2:
                 weg.append({"stueck": f"{f.stem}#{pm['nr']}", "seite": pm["page"], "anfang": verse[0][:60] if verse else ""})
                 continue
             if IMPRESSUM.search("\n".join(verse[:4])) and len(verse) <= 30:   # Vermerk am Anfang, nicht im Gedicht
