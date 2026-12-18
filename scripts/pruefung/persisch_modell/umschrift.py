@@ -88,7 +88,7 @@ def main():
     ct2, mdir = Path(sys.argv[1]), Path(sys.argv[2])
     liste = json.loads(pg.LISTE.read_text(encoding="utf-8"))
     if "--eichung" in sys.argv:
-        paare = json.load(open(json_pfad(sys.argv[sys.argv.index("--eichung") + 1]), encoding="utf-8"))
+        paare = json.loads(Path(json_pfad(sys.argv[sys.argv.index("--eichung") + 1])).read_text(encoding="utf-8"))
         ky = [k for p in paare for k, _ in p["verse"]]; fa = [f for p in paare for _, f in p["verse"]]
         u, e = modell(umschreiben(ky, ct2), mdir), modell(fa, mdir)
         i, rs = 0, []
