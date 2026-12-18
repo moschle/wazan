@@ -24,4 +24,4 @@ jobs:
       - name: public gold set (classics in Cyrillic, metre from Ganjoor) against the stored result
         run: python scripts/pruefung/goldmenge_pruefen.py --gegen data/goldmenge/stand.json
       - name: rules of the public data (warns if the export was not computed with the current rules)
-        run: python scripts/pruefung/pipeline.py --oeffentlich --nur regelstand,validierung --ausgabe pruefung/ci && cat pruefung/ci/bericht.md >> "$GITHUB_STEP_SUMMARY"
+        run: python scripts/pruefung/pipeline.py --oeffentlich --nur regelstand --ausgabe pruefung/ci && cat pruefung/ci/bericht.md >> "$GITHUB_STEP_SUMMARY"

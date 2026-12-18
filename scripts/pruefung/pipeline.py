@@ -16,7 +16,8 @@ Stages (each one is skipped with a reason when what it needs is missing, never s
                   (goldmenge_pruefen.py, compared with data/goldmenge/stand.json)
   lernabgleich    the gold set once more without the learned choice between patterns (TPA_LERNABGLEICH=0)
   nullmodell      local corpus: lines of poems read by a person as free verse, sent through the metre
-                  matching; share of lines that some metre accepts, by syllable count (chance matches)
+                  matching; share of lines that some metre accepts, by syllable count (chance matches).
+                  The null model from prose (data/goldmenge/prosa.tsv) is part of the stage goldmenge.
   methode         computation without readings against the readings by hand, development and test share
                   (methode_pruefen.py)
   skansion        scansion line by line against the lines scanned by hand (skansion_pruefen.py)
@@ -343,7 +344,7 @@ def bericht(e, ergebnis, alt):
                     f"(95 %: {a.get('richtiges_grundmass_wilson_95')}); Prosa: {100 * (a.get('prosazeilen_mit_mass') or 0):.1f} % "
                     f"der Zeilen mit Maß, {100 * (a.get('prosastuecke_gebunden') or 0):.1f} % der Stücke gebunden")
         elif name == "nullmodell" and a.get("zeilen"):
-            kurz = (f"{a['zeilen']} Zeilen aus {a['gedichte']} frei gelesenen Gedichten: "
+            kurz = (f"frei gelesene Gedichte (das Prosa-Nullmodell steht bei goldmenge): {a['zeilen']} Zeilen aus {a['gedichte']} Gedichten: "
                     f"{a['zeilen_mit_mass_prozent']} % bekommen ein Maß (95 %: {a['wilson_95']})")
         elif name == "regelstand":
             kurz = "; ".join(a.get("befund") or ["alles mit den aktuellen Regeln gerechnet"])
