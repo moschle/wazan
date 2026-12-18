@@ -1,0 +1,25 @@
+"""Regeln vom 18.12.2026, gefunden an der Entwicklungshälfte der großen Prüfmenge (ParsTranslit + P3R)."""
+import logging
+
+from wazan.analyzer import AruzMeterAnalyzer, angleichen
+
+logging.disable(logging.WARNING)
+
+
+def symbole(text):
+    a = AruzMeterAnalyzer()
+    a.analyze_meter(text)
+    return "".join(a._letzte_symbole)
+
+
+def test_e_mit_gravis_als_jo(monkeypatch):
+    assert angleichen("пиѐда, Ѐр") == "пиёда, Ёр"
+    monkeypatch.setenv("TPA_OHNE_IO_ANGLEICH", "1")
+    assert angleichen("пиѐда") == "пиѐда"
+
+
+def test_jo_ueberlang_vor_konsonant(monkeypatch):
+    # ёр wie кор: lang + kurz vor einem Konsonanten (hazaj musaddas: SLLL SLLL SLL)
+    assert symbole("назар бар ёр медошт") == symbole("назар бар кор медошт")
+    monkeypatch.setenv("TPA_OHNE_JO_UEBERLAENGE", "1")
+    assert len(symbole("назар бар ёр медошт")) == len(symbole("назар бар кор медошт")) - 1

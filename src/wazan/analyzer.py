@@ -40,6 +40,9 @@ logger = logging.getLogger(__name__)
 # mostly recognition noise, not encoded letters. й is a letter of its own in Tajik and is left alone.
 # TPA_OHNE_U_ANGLEICH=1 switches this off (earlier behaviour).
 _ERSATZZEICHEN = str.maketrans("ўЎ", "ӯӮ")
+# ѐ (е with grave) for ё: an encoding of some Tajik fonts and of ParsTranslit's texts (пиѐда, дарѐ);
+# the corpus has none. TPA_OHNE_IO_ANGLEICH=1 switches it off. Typography rules of 18 Dec 2026.
+_IO_ERSATZ = str.maketrans("ѐЀ", "ёЁ")
 # й for ӣ: the same substitution, at the end of a word after a consonant, where Tajik has no й
 # (чй, ҳастй). TPA_OHNE_I_ANGLEICH=1 switches it off. Typography rules of 18 Dec 2026.
 _I_ERSATZ = re.compile(r"(?<=[бвгғджзклмнпрстфхҳчҷшқБВГҒДЖЗКЛМНПРСТФХҲЧҶШҚ])([йЙ])(?![\w])")
@@ -63,6 +66,8 @@ def angleichen(text: str) -> str:
         return text
     if os.environ.get("TPA_OHNE_U_ANGLEICH") != "1":
         text = text.translate(_ERSATZZEICHEN)
+    if os.environ.get("TPA_OHNE_IO_ANGLEICH") != "1":
+        text = text.translate(_IO_ERSATZ)
     if os.environ.get("TPA_OHNE_I_ANGLEICH") != "1":
         text = _I_ERSATZ.sub(lambda m: "ӣ" if m.group(1) == "й" else "Ӣ", text)
     if os.environ.get("TPA_OHNE_LATEIN_ANGLEICH") != "1":
@@ -1085,6 +1090,8 @@ class AruzMeterAnalyzer:
                 sym.append("L")
                 if s is not None and not s.is_diphthong:
                     long_nuc = s.is_long_vowel or s.nucleus in long_v
+                    if os.environ.get("TPA_OHNE_JO_UEBERLAENGE") != "1" and s.nucleus == "ё":
+                        long_nuc = True     # ё = jō: overlong before a consonant like о (ёр = yār, L+S)
                     if regeln and (s.nucleus == 'ӯ' or (s.nucleus == 'е' and os.environ.get("TPA_OHNE_E_OFFEN") != "1")) \
                             and len(s.coda) == 1 and s.coda != 'н':
                         # ӯ steht auch fuer kurzes o (шӯҳрат), е fuer kurzes i (деҳ, меҳр): Ueberlaenge offen
