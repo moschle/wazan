@@ -27,6 +27,12 @@ Dichtern ohne belegten Tod vor 1976 ausgeschlossen (`namuna_dichter_todesjahre.t
 Im Korpus ist jeder Band EIN Werk, auch die Намуна (Herausgeber Ajni) und der Anhang zu Payrav (Teil seines
 Bandes); jedes Gedicht trägt seinen eigenen Verfasser.
 
+Texterkennung: Die Bände von 2010 und 2020 sind digital gesetzt (Word/Distiller, eingebettete tadschikische
+Schriften); ihr Text kommt aus der Textschicht und ist nicht erkannt. Die Scans von 1941 und 1958 haben keine
+Textschicht und Seitenbilder von nur etwa 96 ppi; sie sind mit Tesseract (`tgk`) erkannt und anschließend
+nachkorrigiert (`nachkorrektur`, 462 Wörter). Dort bleiben Lesefehler, beim Band von 1958 nach einer Stichprobe
+etwa ein Fehler auf drei Verse, vor allem қ/к und verwechselte Buchstaben.
+
 Bekannte Grenzen: In der Намуна kann ein Gedicht, das Ajni im Abschnitt eines Dichters von einem anderen zitiert,
 noch dem Dichter des Abschnitts zugeschrieben sein. Die Zuordnung des Gedichts S. 150 im Anhang zu Abdusalom
 Dehoti ist am Seitenbild noch zu prüfen.
