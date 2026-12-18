@@ -19,6 +19,18 @@ IMPRESSUM = re.compile(r"ББК|ISBN|ЅВМ|УДК|Андозаи \d|Гарни�
                        r"Нашриёти «|Муассисаи нашриявӣ|Матбааи «|Хуҷанд\s*[–-]\s*\d{4}|Душанбе\s*[–:-]\s*\d{4}")
 # Hinweiszeilen, die Scanportale auf jede Seite setzen („барои мутолиаи бештар ба сомонаи … муроҷиат намоед“, www.…)
 WASSERZEICHEN = re.compile(r"(?i)барои мутолиаи бештар|www\.|https?:/|bikhon|kitobkhon|[a-zа-яѕ]{1,4}:/|/Љ|[НH]оп\.")
+SATZZEICHEN = ",.!?;:"
+
+
+def vor_satzzeichen(z):
+    """Drops whitespace before punctuation (OCR puts a space before commas). Linear, no regex backtracking."""
+    aus = []
+    for ch in z:
+        if ch in SATZZEICHEN:
+            while aus and aus[-1].isspace():
+                aus.pop()
+        aus.append(ch)
+    return "".join(aus)
 WORT = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
 
 
@@ -55,7 +67,7 @@ def main():
     for f in sorted((basis.OUT / "gedichte").glob("*.jsonl")):
         neu = []
         for pm in map(json.loads, Path(f).read_text(encoding="utf-8").splitlines()):
-            pm["lines"] = [re.sub(r"\s+([,.!?;:])", r"\1", z) for z in pm["lines"] if not WASSERZEICHEN.search(z)]
+            pm["lines"] = [vor_satzzeichen(z) for z in pm["lines"] if not WASSERZEICHEN.search(z)]
             if f.stem in luecken:
                 zs = []
                 for z in pm["lines"]:

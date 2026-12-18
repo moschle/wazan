@@ -1,20 +1,27 @@
-"""Aufruf: zufall_ziehen.py KATALOG.jsonl corpus.json ziehung.tsv
+"""Aufruf: zufall_ziehen.py [KORPUSDATEI]
 
-KATALOG.jsonl: Angaben zu den Bänden der Rubrik Назм auf kitobkhon.net (lokal, nicht im Repository).
+Liest data/vergleichsgruppe_zufall_2026-12-18/katalog_teil.jsonl (Angaben zu den Bänden der Rubrik Назм auf
+kitobkhon.net, lokal, nicht im Repository) und eine Korpusdatei aus tajik_corpus/corpus/ (Name, Vorgabe corpus.json;
+für die Ziehung vom 18.12.2026 corpus_vor_zufallsvergleich_2026-12-18.json). Schreibt ziehung_gerechnet.tsv daneben (ziehung.tsv ist die gesichtete Fassung).
 Draws the random comparison group: up to 5 poetry volumes per decade, one per author, authors not in the corpus."""
 import json, random, re, sys, unicodedata
 import os
 W = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-def im_projekt(p):
-    """Command-line paths must lie inside the project (data folders linked into it count): no '..' out of it."""
-    a = os.path.abspath(p)
-    if os.path.commonpath([a, W]) != W:
-        sys.exit(f"Pfad außerhalb des Projekts: {p}")
-    return a
+GRUPPE = os.path.join(W, "data", "vergleichsgruppe_zufall_2026-12-18")
+KORPUSORDNER = os.path.join(W, "tajik_corpus", "corpus")
 
 
-KAT, KORPUS, AUS = (im_projekt(a) for a in sys.argv[1:4])
+def eintrag(ordner, name):
+    """Only names that exist in the folder, never a path: the entry is taken from the listing itself."""
+    treffer = [e for e in os.listdir(ordner) if e == name and not e.startswith(".")]
+    if not treffer:
+        sys.exit(f"{name} gibt es in {ordner} nicht")
+    return os.path.join(ordner, treffer[0])
+
+
+KAT = eintrag(GRUPPE, "katalog_teil.jsonl")
+KORPUS = eintrag(KORPUSORDNER, sys.argv[1] if len(sys.argv) > 1 else "corpus.json")
+AUS = os.path.join(GRUPPE, "ziehung_gerechnet.tsv")   # ziehung.tsv trägt zusätzlich die Rollen nach Sichtung (ersetzt, nachgerückt)
 SEED = 20261219
 WEG = {"Адабиёти классикӣ", "Адабиёти бачагона", "Барои кӯдакон", "Барои наврасон", "Адабиёти ҷаҳон", "Илмӣ",
        "дастури таълимӣ", "Тазкира", "Исломӣ", "Зиндагинома", "рисола", "Мақола", "Китобхонаи мактаб", "афсонаҳо", "Саду як ғазал"}
