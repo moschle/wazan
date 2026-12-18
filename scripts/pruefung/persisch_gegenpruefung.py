@@ -72,8 +72,9 @@ def bewerten(zeilen, liste):
     gekippt = [z for z in da if z["wazan_17_12"] == z["modell_mass"] and z["wazan"] != z["modell_mass"]]
     sicher_gekippt = [z for z in gekippt if z["modell_anteil"] >= s["sicher_ab"]]
     k = kappa([str(z["wazan"]) for z in da], [str(z["modell_mass"]) for z in da])
-    schlechter = len(vorher) - len(gleich) > s["rueckgang_hoechstens"] or bool(sicher_gekippt)
-    return {"gedichte": len(da), "fehlen": len(zeilen) - len(da), "gleich": len(gleich), "stand_liste": len(vorher),
+    fehlen = [z["id"] for z in zeilen if z.get("fehlt")]
+    schlechter = len(gekippt) > s["rueckgang_hoechstens"] or bool(sicher_gekippt) or bool(fehlen)
+    return {"gedichte": len(da), "fehlen": fehlen, "gleich": len(gleich), "stand_liste": len(vorher),
             "kappa": round(k, 3), "gekippt": [z["id"] for z in gekippt], "sicher_gekippt": [z["id"] for z in sicher_gekippt],
             "neu_gleich": [z["id"] for z in gleich if z["wazan_17_12"] != z["modell_mass"]],
             "frei_statt_gebunden": [z["id"] for z in da if z.get("status") == "free_verse"],
@@ -88,7 +89,7 @@ def main():
     e = bewerten(z, liste)
     print(f"Gegenprüfung persisch: gleiches Maß {e['gleich']}/{e['gedichte']} (Stand der Liste {e['stand_liste']}), "
           f"κ {e['kappa']}")
-    for k in ("gekippt", "sicher_gekippt", "neu_gleich", "frei_statt_gebunden"):
+    for k in ("fehlen", "gekippt", "sicher_gekippt", "neu_gleich", "frei_statt_gebunden"):
         if e[k]:
             print(f"  {k}: {', '.join(e[k])}")
     if "--liste" in sys.argv:
