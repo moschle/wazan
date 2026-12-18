@@ -159,16 +159,28 @@ def bericht(r):
         print(f"| {name} | {n} | {v:.1%} |".replace(".", ",", 1) if v is not None else f"| {name} | {n} | - |")
 
 
+def json_pfad(arg):
+    """A .json file inside the working folder or the repository (results are written only there)."""
+    p = os.path.realpath(arg)
+    for basis in (os.path.realpath(os.getcwd()), os.path.realpath(W)):
+        if p.startswith(basis + os.sep) and p.endswith(".json"):
+            return p
+    sys.exit(f"{arg}: nur .json-Dateien im Arbeitsordner oder im Repository")
+
+
 def main():
     args = sys.argv[1:]
     gegen = None
     if "--gegen" in args:
         i = args.index("--gegen")
-        gegen = json.loads(Path(args[i + 1]).read_text(encoding="utf-8"))
+        with open(json_pfad(args[i + 1]), encoding="utf-8") as f:
+            gegen = json.load(f)
         del args[i:i + 2]
+    aus = json_pfad(args[0]) if args else None
     r = rechnen()
-    if args:
-        Path(args[0]).write_text(json.dumps(r, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if aus:
+        with open(aus, "w", encoding="utf-8") as f:
+            f.write(json.dumps(r, ensure_ascii=False, indent=1) + "\n")
     bericht(r)
     if gegen:
         if gegen.get("goldmenge") != r["goldmenge"]:

@@ -60,8 +60,12 @@ def muster(rhythmus):
 
 
 def commit(pfad):
+    """HEAD of the clone at pfad; git runs inside it, the path is not an argument of the command."""
+    ordner = Path(os.path.realpath(pfad))
+    if not ordner.is_dir():
+        return None
     try:
-        return subprocess.run(["git", "-C", str(pfad), "rev-parse", "HEAD"], capture_output=True, text=True,
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ordner, capture_output=True, text=True,
                               check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return None
