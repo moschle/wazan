@@ -60,6 +60,7 @@ with a_ueb:
     farbe = alt.Scale(range=["#000", "#888", "#bbb"])
 
     if ansicht == "linien":
+        massstab = st.checkbox(t("tl_massstab"), key="v_massstab", help=t("tl_massstab_txt"))
         # volumes of one author in one year are one point, weighed by their poems; a point is hollow
         # when only volumes of short forms (median at most 4 lines) stand behind it
         def jahr(g):
@@ -72,7 +73,9 @@ with a_ueb:
                 alt.Tooltip("n:Q", title=t("poems")), alt.Tooltip("anteil:N", title=t("free_share")),
                 alt.Tooltip("baende:N", title=t("volumes"))]
         basis = alt.Chart(z).encode(
-            x=alt.X("year:O", title=t("year"), axis=alt.Axis(labelAngle=0)),
+            x=(alt.X("year:Q", title=t("year"), axis=alt.Axis(format="d", labelAngle=0),
+                     scale=alt.Scale(domain=[int(z["year"].min()) - 1, int(z["year"].max()) + 1]))
+               if massstab else alt.X("year:O", title=t("year"), axis=alt.Axis(labelAngle=0))),
             y=alt.Y("pct:Q", title=t("share_free_pct"), scale=alt.Scale(domain=[0, 100])),
             color=alt.Color("author:N", title=t("author"), scale=farbe))
         linie = basis.mark_line(strokeWidth=1.5).encode(strokeDash=alt.StrokeDash("author:N", title=t("author")))
@@ -84,7 +87,9 @@ with a_ueb:
     else:
         c1, c2 = st.columns(2)
         wert = c1.selectbox(t("tl_value"), list(WERTE), format_func=lambda k: WERTE[k][0], key="v_wert")
-        dichter = c2.selectbox(t("author"), [""] + sorted(bd["author"].unique()),
+        # one author against all others is the purpose of this view; the small multiples are the option
+        namen_n = bd.groupby("author")["n"].sum().sort_values(ascending=False)
+        dichter = c2.selectbox(t("author"), list(namen_n.index) + [""],
                                format_func=lambda x: x or t("tl_all_small"), key="v_dichter")
         titel, prozentwert = WERTE[wert]
         b = bd[(bd["n"] >= 5) & bd[wert].notna()].copy()
