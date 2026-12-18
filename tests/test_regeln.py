@@ -53,10 +53,32 @@ def test_ersatzzeichen_angleichen(an, monkeypatch):
     """ў is read as ӯ; й and the letters of old encodings stay; TPA_OHNE_U_ANGLEICH=1 turns it off."""
     from wazan.analyzer import angleichen
     alt = RUDAKI.replace("ӯ", "ў")
-    assert angleichen(alt) == RUDAKI and angleichen("й ѓ ї") == "й ѓ ї"
+    assert angleichen(alt) == RUDAKI and angleichen("ѓ ї мой ҷой") == "ѓ ї мой ҷой"
     assert merkmale(an, alt) == merkmale(an, RUDAKI)
     monkeypatch.setenv("TPA_OHNE_U_ANGLEICH", "1")
     assert angleichen(alt) == alt
+
+
+def test_i_und_latein_angleichen(an, monkeypatch):
+    """Final й after a consonant is read as ӣ, Latin look-alikes in Cyrillic words as Cyrillic;
+    each can be switched off."""
+    from wazan.analyzer import angleichen
+    assert angleichen("Чй сон ҳастй, Дилo, мой") == "Чӣ сон ҳастӣ, Дило, мой"
+    assert angleichen("word Йод") == "word Йод"
+    assert merkmale(an, RUDAKI.replace("о", "o")) == merkmale(an, RUDAKI)
+    monkeypatch.setenv("TPA_OHNE_I_ANGLEICH", "1")
+    monkeypatch.setenv("TPA_OHNE_LATEIN_ANGLEICH", "1")
+    assert angleichen("чй Дилo") == "чй Дилo"
+
+
+def test_typografie_berichtigen():
+    """Stored-text corrections: ь after a vowel, double hyphens, Latin look-alikes; the Soviet
+    spelling гирья and Russian names stay."""
+    from wazan.typografie import berichtigen
+    t, n = berichtigen("Шеьри ман -- гирья, Энгельс, Дилo; барьакс", belegt={"баръакс"})
+    assert t == "Шеъри ман — гирья, Энгельс, Дило; баръакс"
+    assert n == {"ь→ъ": 2, "--→—": 1, "lat→kyr": 1}
+    assert berichtigen("мой ҷой")[1] == {}
 
 
 def test_zeile_skansion():

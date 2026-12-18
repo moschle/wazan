@@ -4,7 +4,8 @@ gelesenen Gedichte berechnen und mit der Lesung vergleichen. Schalter über Umge
 Farzona-Stichprobe Seed 7. Lesungen von Hand werden wie in validierung.py nur nach der Prüfsumme geteilt.
 
 Standard seit 2.2.0: nur Lesungen von Hand. Mit --mit-maschine auch die ungeprüften Maschinenlesungen
-(so wurden die Regeländerungen bis 2.1.2 verglichen); jede Zeile der Ausgabe trägt ihre Quelle."""
+(so wurden die Regeländerungen bis 2.1.2 verglichen); jede Zeile der Ausgabe trägt ihre Quelle.
+Mit --persisch läuft danach die Gegenprüfung der Maßbenennung über die persische Fassung (persisch_gegenpruefung.py)."""
 import json, sys, logging
 from dataclasses import asdict
 from pathlib import Path
@@ -13,7 +14,8 @@ sys.path.insert(0, str(W / "src")); logging.disable(logging.WARNING)
 from wazan.corpus_core import reading_records, extract_features
 from wazan.analyzer import EnhancedTajikPoemAnalyzer
 MIT_MASCHINE = "--mit-maschine" in sys.argv
-sys.argv = [a for a in sys.argv if a != "--mit-maschine"]
+PERSISCH = "--persisch" in sys.argv
+sys.argv = [a for a in sys.argv if a not in ("--mit-maschine", "--persisch")]
 R = {k: v for k, v in reading_records().items() if MIT_MASCHINE or v[1] == "human"}
 L = {k: v[0] for k, v in R.items()}
 gold7 = {x["sha256"] for x in json.loads((W / "data/validierung/farzona_metrum_gold.json").read_text())["stichproben"].get("7", [])}
@@ -31,3 +33,6 @@ for p in ps[a:b]:
                 "quelle": quelle,
                 "test": p["text_sha256"][0] in "ef" or (quelle != "human" and p["text_sha256"] in gold7)})
 Path(sys.argv[1]).write_text(json.dumps(out))
+if PERSISCH:
+    import subprocess
+    sys.exit(subprocess.call([sys.executable, str(W / "scripts/pruefung/persisch_gegenpruefung.py")]))

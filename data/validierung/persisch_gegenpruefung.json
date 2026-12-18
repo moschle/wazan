@@ -1,0 +1,2369 @@
+{
+ "beschreibung": "Unabhängige Gegenprüfung der Maßbenennung: Urteil eines persischen Maßmodells (GPT2-FA, nachtrainiert auf Ganjoor-Daten, 10 Maße) über die persische Fassung, je Gedicht die Mehrheit der Halbverse mit Sicherheit ≥ 0,5. Nur gebundene Gedichte, deren Maß zu den 10 Klassen gehört. Keine Gedichttexte; die persischen Fassungen und das Modell liegen nur lokal.",
+ "stand": "2026-12-17",
+ "modell": {
+  "basis": "HooshvareLab/gpt2-fa (Apache-2.0)",
+  "daten": "kasraSMD/Persian-Poetry-Rhythm-Detection, VersesRhythm_DataFrame.csv (MIT), Labels aus Ganjoor",
+  "training": "scripts/pruefung/persisch_modell/feintunen.py, 3 Epochen, Teilung nach Gedicht",
+  "test_genauigkeit": 0.8329
+ },
+ "auswahl": "alle zweischriftigen Paare (Farzona Devon 2014/15, Farzona Iran/USA, Gulnoz „Парвози дунё“) mit mindestens 4 wortgleichen Versen, ohne den verschlossenen Testanteil; stichprobe=true: die 100 Gedichte der geschichteten Stichprobe (Seed 20261218)",
+ "klassen": {
+  "0": "ramal musamman maḥdhūf",
+  "1": "ramal musaddas maḥdhūf",
+  "2": "ramal musamman makhbūn maḥdhūf",
+  "3": "khafīf musaddas makhbūn maḥdhūf",
+  "4": "mutaqārib musamman maḥdhūf",
+  "5": "mujtathth musamman makhbūn maḥdhūf",
+  "6": "hazaj musaddas maḥdhūf",
+  "7": "hazaj musamman sālim",
+  "8": "muḍāriʿ musamman akhrab makfūf maḥdhūf",
+  "9": "hazaj musamman akhrab makfūf maḥdhūf"
+ },
+ "schwelle": {
+  "rueckgang_hoechstens": 2,
+  "sicher_ab": 0.8
+ },
+ "gedichte": [
+  {
+   "id": "P0116",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 60",
+   "verse": 14,
+   "modell_mass": 8,
+   "modell_anteil": 0.429,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0182",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 14",
+   "verse": 6,
+   "modell_mass": 8,
+   "modell_anteil": 0.333,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0183",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 116",
+   "verse": 16,
+   "modell_mass": 0,
+   "modell_anteil": 0.625,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0186",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 19",
+   "verse": 11,
+   "modell_mass": 9,
+   "modell_anteil": 0.636,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P0190",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 21",
+   "verse": 10,
+   "modell_mass": 2,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 2,
+   "stichprobe": true
+  },
+  {
+   "id": "P0195",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 23",
+   "verse": 11,
+   "modell_mass": 6,
+   "modell_anteil": 0.636,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P0203",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 40",
+   "verse": 8,
+   "modell_mass": 3,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P0220",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 114",
+   "verse": 9,
+   "modell_mass": 5,
+   "modell_anteil": 0.556,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0245",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 62",
+   "verse": 14,
+   "modell_mass": 8,
+   "modell_anteil": 0.429,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0273",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 136",
+   "verse": 8,
+   "modell_mass": 0,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0274",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 138",
+   "verse": 8,
+   "modell_mass": 7,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P0280",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 37",
+   "verse": 5,
+   "modell_mass": 7,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P0287",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 140",
+   "verse": 6,
+   "modell_mass": 7,
+   "modell_anteil": 0.833,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P0289",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 446",
+   "verse": 8,
+   "modell_mass": 0,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0291",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 141",
+   "verse": 8,
+   "modell_mass": 5,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0311",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 122",
+   "verse": 5,
+   "modell_mass": 8,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0317",
+   "quelle": "farzona_v1",
+   "ort": "v1 S. 110",
+   "verse": 4,
+   "modell_mass": 8,
+   "modell_anteil": 0.25,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0318",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 452",
+   "verse": 15,
+   "modell_mass": 7,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P0320",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 112",
+   "verse": 15,
+   "modell_mass": 7,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P0372",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 222",
+   "verse": 9,
+   "modell_mass": 0,
+   "modell_anteil": 0.556,
+   "wazan_17_12": 0,
+   "stichprobe": true
+  },
+  {
+   "id": "P0376",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 330",
+   "verse": 15,
+   "modell_mass": 5,
+   "modell_anteil": 0.733,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0392",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 224",
+   "verse": 8,
+   "modell_mass": 2,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P0395",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 260",
+   "verse": 10,
+   "modell_mass": 5,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0398",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 73",
+   "verse": 5,
+   "modell_mass": 0,
+   "modell_anteil": 0.4,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0400",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 488",
+   "verse": 9,
+   "modell_mass": 1,
+   "modell_anteil": 0.778,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P0401",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 490",
+   "verse": 11,
+   "modell_mass": 8,
+   "modell_anteil": 0.636,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0411",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 76",
+   "verse": 11,
+   "modell_mass": 8,
+   "modell_anteil": 0.909,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0430",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 162",
+   "verse": 11,
+   "modell_mass": 3,
+   "modell_anteil": 0.818,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P0431",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 178",
+   "verse": 8,
+   "modell_mass": 5,
+   "modell_anteil": 0.875,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0443",
+   "quelle": "farzona_v3",
+   "ort": "v3 S. 27",
+   "verse": 12,
+   "modell_mass": 5,
+   "modell_anteil": 0.917,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0449",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 28",
+   "verse": 11,
+   "modell_mass": 8,
+   "modell_anteil": 0.727,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0450",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 104",
+   "verse": 9,
+   "modell_mass": 0,
+   "modell_anteil": 0.556,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0456",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 30",
+   "verse": 11,
+   "modell_mass": 3,
+   "modell_anteil": 0.636,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P0458",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 440",
+   "verse": 17,
+   "modell_mass": 8,
+   "modell_anteil": 0.765,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0462",
+   "quelle": "farzona_v3",
+   "ort": "v3 S. 16",
+   "verse": 7,
+   "modell_mass": 8,
+   "modell_anteil": 0.714,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0465",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 54",
+   "verse": 15,
+   "modell_mass": 5,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0467",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 108",
+   "verse": 9,
+   "modell_mass": 2,
+   "modell_anteil": 0.778,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P0474",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 42",
+   "verse": 20,
+   "modell_mass": 8,
+   "modell_anteil": 0.45,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0486",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 63",
+   "verse": 11,
+   "modell_mass": 5,
+   "modell_anteil": 0.818,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0492",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 130",
+   "verse": 7,
+   "modell_mass": 5,
+   "modell_anteil": 0.857,
+   "wazan_17_12": 5,
+   "stichprobe": true
+  },
+  {
+   "id": "P0502",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 54",
+   "verse": 8,
+   "modell_mass": 7,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P0504",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 450",
+   "verse": 12,
+   "modell_mass": 0,
+   "modell_anteil": 0.583,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0506",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 34",
+   "verse": 18,
+   "modell_mass": 8,
+   "modell_anteil": 0.722,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0514",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 82",
+   "verse": 11,
+   "modell_mass": 5,
+   "modell_anteil": 0.545,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0530",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 106",
+   "verse": 18,
+   "modell_mass": 6,
+   "modell_anteil": 0.833,
+   "wazan_17_12": 6,
+   "stichprobe": true
+  },
+  {
+   "id": "P0538",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 127",
+   "verse": 24,
+   "modell_mass": 3,
+   "modell_anteil": 0.542,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P0552",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 105",
+   "verse": 13,
+   "modell_mass": 8,
+   "modell_anteil": 0.385,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0557",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 104",
+   "verse": 13,
+   "modell_mass": 8,
+   "modell_anteil": 0.769,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0571",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 49",
+   "verse": 6,
+   "modell_mass": 5,
+   "modell_anteil": 0.833,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0601",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 95",
+   "verse": 12,
+   "modell_mass": 5,
+   "modell_anteil": 0.833,
+   "wazan_17_12": 5,
+   "stichprobe": true
+  },
+  {
+   "id": "P0607",
+   "quelle": "farzona_v3",
+   "ort": "v3 S. 55",
+   "verse": 5,
+   "modell_mass": 8,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 2,
+   "stichprobe": true
+  },
+  {
+   "id": "P0615",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 50",
+   "verse": 16,
+   "modell_mass": 5,
+   "modell_anteil": 0.625,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0649",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 148",
+   "verse": 15,
+   "modell_mass": 2,
+   "modell_anteil": 0.467,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P0656",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 80",
+   "verse": 13,
+   "modell_mass": 7,
+   "modell_anteil": 0.769,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P0659",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 166",
+   "verse": 12,
+   "modell_mass": 8,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 8,
+   "stichprobe": true
+  },
+  {
+   "id": "P0678",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 48",
+   "verse": 9,
+   "modell_mass": 8,
+   "modell_anteil": 0.889,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0690",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 406",
+   "verse": 18,
+   "modell_mass": 6,
+   "modell_anteil": 0.889,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P0692",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 66",
+   "verse": 15,
+   "modell_mass": 6,
+   "modell_anteil": 0.933,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P0693",
+   "quelle": "farzona_v3",
+   "ort": "v3 S. 100",
+   "verse": 6,
+   "modell_mass": 2,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 2,
+   "stichprobe": true
+  },
+  {
+   "id": "P0695",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 98",
+   "verse": 10,
+   "modell_mass": 5,
+   "modell_anteil": 0.7,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0696",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 38",
+   "verse": 16,
+   "modell_mass": 5,
+   "modell_anteil": 0.688,
+   "wazan_17_12": 5,
+   "stichprobe": true
+  },
+  {
+   "id": "P0698",
+   "quelle": "farzona_v3",
+   "ort": "v3 S. 126",
+   "verse": 9,
+   "modell_mass": 6,
+   "modell_anteil": 0.889,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P0703",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 103",
+   "verse": 12,
+   "modell_mass": 1,
+   "modell_anteil": 0.417,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P0704",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 256",
+   "verse": 12,
+   "modell_mass": 6,
+   "modell_anteil": 0.917,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P0707",
+   "quelle": "farzona_v3",
+   "ort": "v3 S. 137",
+   "verse": 11,
+   "modell_mass": 6,
+   "modell_anteil": 0.909,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P0709",
+   "quelle": "farzona_v1",
+   "ort": "v1 S. 67",
+   "verse": 6,
+   "modell_mass": 2,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P0710",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 100",
+   "verse": 18,
+   "modell_mass": 3,
+   "modell_anteil": 0.833,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P0717",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 146",
+   "verse": 11,
+   "modell_mass": 7,
+   "modell_anteil": 0.455,
+   "wazan_17_12": 7,
+   "stichprobe": true
+  },
+  {
+   "id": "P0718",
+   "quelle": "farzona_v3",
+   "ort": "v3 S. 74",
+   "verse": 13,
+   "modell_mass": 2,
+   "modell_anteil": 0.538,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P0719",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 10",
+   "verse": 11,
+   "modell_mass": 8,
+   "modell_anteil": 0.636,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0721",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 32",
+   "verse": 8,
+   "modell_mass": 3,
+   "modell_anteil": 0.375,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P0722",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 130",
+   "verse": 10,
+   "modell_mass": 1,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P0724",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 90",
+   "verse": 12,
+   "modell_mass": 7,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P0725",
+   "quelle": "farzona_v3",
+   "ort": "v3 S. 118",
+   "verse": 9,
+   "modell_mass": 7,
+   "modell_anteil": 0.889,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P0729",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 452",
+   "verse": 9,
+   "modell_mass": 6,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P0731",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 340",
+   "verse": 5,
+   "modell_mass": 7,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P0734",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 344",
+   "verse": 10,
+   "modell_mass": 5,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0736",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 262",
+   "verse": 9,
+   "modell_mass": 2,
+   "modell_anteil": 0.333,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0737",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 332",
+   "verse": 13,
+   "modell_mass": 0,
+   "modell_anteil": 0.692,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0740",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 24",
+   "verse": 7,
+   "modell_mass": 2,
+   "modell_anteil": 0.429,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P0742",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 518",
+   "verse": 10,
+   "modell_mass": 8,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0744",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 68",
+   "verse": 10,
+   "modell_mass": 0,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0746",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 88",
+   "verse": 15,
+   "modell_mass": 3,
+   "modell_anteil": 0.933,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P0748",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 292",
+   "verse": 15,
+   "modell_mass": 0,
+   "modell_anteil": 0.467,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0749",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 96",
+   "verse": 15,
+   "modell_mass": 6,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P0750",
+   "quelle": "farzona_v3",
+   "ort": "v3 S. 123",
+   "verse": 14,
+   "modell_mass": 5,
+   "modell_anteil": 0.786,
+   "wazan_17_12": 5,
+   "stichprobe": true
+  },
+  {
+   "id": "P0751",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 61",
+   "verse": 11,
+   "modell_mass": 8,
+   "modell_anteil": 0.455,
+   "wazan_17_12": 8,
+   "stichprobe": true
+  },
+  {
+   "id": "P0755",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 119",
+   "verse": 47,
+   "modell_mass": 6,
+   "modell_anteil": 0.83,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P0759",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 139",
+   "verse": 35,
+   "modell_mass": 1,
+   "modell_anteil": 0.457,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P0760",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 248",
+   "verse": 8,
+   "modell_mass": 5,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0761",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 78",
+   "verse": 4,
+   "modell_mass": 0,
+   "modell_anteil": 0.25,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0766",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 35",
+   "verse": 5,
+   "modell_mass": 5,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 5,
+   "stichprobe": true
+  },
+  {
+   "id": "P0767",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 470",
+   "verse": 9,
+   "modell_mass": 7,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 7,
+   "stichprobe": true
+  },
+  {
+   "id": "P0772",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 310",
+   "verse": 15,
+   "modell_mass": 8,
+   "modell_anteil": 0.733,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0777",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 44",
+   "verse": 21,
+   "modell_mass": 3,
+   "modell_anteil": 0.429,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P0782",
+   "quelle": "farzona_v3",
+   "ort": "v3 S. 90",
+   "verse": 7,
+   "modell_mass": 2,
+   "modell_anteil": 0.286,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P0790",
+   "quelle": "farzona_v3",
+   "ort": "v3 S. 116",
+   "verse": 12,
+   "modell_mass": 8,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0793",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 98",
+   "verse": 12,
+   "modell_mass": 7,
+   "modell_anteil": 0.583,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P0805",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 318",
+   "verse": 10,
+   "modell_mass": 0,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0810",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 268",
+   "verse": 4,
+   "modell_mass": 4,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 4,
+   "stichprobe": false
+  },
+  {
+   "id": "P0831",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 422",
+   "verse": 17,
+   "modell_mass": 5,
+   "modell_anteil": 0.824,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0834",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 114",
+   "verse": 13,
+   "modell_mass": 1,
+   "modell_anteil": 0.846,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P0836",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 40",
+   "verse": 13,
+   "modell_mass": 6,
+   "modell_anteil": 0.538,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0838",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 81",
+   "verse": 6,
+   "modell_mass": 5,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 5,
+   "stichprobe": true
+  },
+  {
+   "id": "P0840",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 444",
+   "verse": 11,
+   "modell_mass": 0,
+   "modell_anteil": 0.636,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0842",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 314",
+   "verse": 8,
+   "modell_mass": 0,
+   "modell_anteil": 0.625,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0846",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 504",
+   "verse": 13,
+   "modell_mass": 5,
+   "modell_anteil": 0.769,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0847",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 60",
+   "verse": 10,
+   "modell_mass": 2,
+   "modell_anteil": 0.4,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P0848",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 120",
+   "verse": 9,
+   "modell_mass": 0,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0861",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 86",
+   "verse": 12,
+   "modell_mass": 5,
+   "modell_anteil": 0.833,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0864",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 328",
+   "verse": 12,
+   "modell_mass": 7,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P0868",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 154",
+   "verse": 9,
+   "modell_mass": 3,
+   "modell_anteil": 0.889,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P0870",
+   "quelle": "farzona_v1",
+   "ort": "v1 S. 80",
+   "verse": 7,
+   "modell_mass": 8,
+   "modell_anteil": 0.714,
+   "wazan_17_12": 8,
+   "stichprobe": true
+  },
+  {
+   "id": "P0873",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 33",
+   "verse": 10,
+   "modell_mass": 5,
+   "modell_anteil": 0.9,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0874",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 130",
+   "verse": 7,
+   "modell_mass": 0,
+   "modell_anteil": 0.857,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0877",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 82",
+   "verse": 11,
+   "modell_mass": 6,
+   "modell_anteil": 0.455,
+   "wazan_17_12": 4,
+   "stichprobe": false
+  },
+  {
+   "id": "P0882",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 426",
+   "verse": 9,
+   "modell_mass": 1,
+   "modell_anteil": 0.556,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P0883",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 478",
+   "verse": 11,
+   "modell_mass": 2,
+   "modell_anteil": 0.455,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0887",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 336",
+   "verse": 13,
+   "modell_mass": 9,
+   "modell_anteil": 0.154,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0892",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 270",
+   "verse": 15,
+   "modell_mass": 1,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P0893",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 192",
+   "verse": 11,
+   "modell_mass": 2,
+   "modell_anteil": 0.455,
+   "wazan_17_12": 0,
+   "stichprobe": true
+  },
+  {
+   "id": "P0895",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 52",
+   "verse": 8,
+   "modell_mass": 6,
+   "modell_anteil": 0.375,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P0896",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 182",
+   "verse": 14,
+   "modell_mass": 8,
+   "modell_anteil": 0.643,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0897",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 338",
+   "verse": 8,
+   "modell_mass": 8,
+   "modell_anteil": 0.625,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0898",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 34",
+   "verse": 9,
+   "modell_mass": 6,
+   "modell_anteil": 0.778,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P0900",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 464",
+   "verse": 8,
+   "modell_mass": 2,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P0904",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 224",
+   "verse": 9,
+   "modell_mass": 8,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0905",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 428",
+   "verse": 10,
+   "modell_mass": 1,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P0906",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 430",
+   "verse": 7,
+   "modell_mass": 8,
+   "modell_anteil": 0.286,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0913",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 138",
+   "verse": 7,
+   "modell_mass": 3,
+   "modell_anteil": 0.857,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P0914",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 464",
+   "verse": 8,
+   "modell_mass": 8,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P0931",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 272",
+   "verse": 10,
+   "modell_mass": 8,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0934",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 80",
+   "verse": 13,
+   "modell_mass": 0,
+   "modell_anteil": 0.538,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0936",
+   "quelle": "farzona_v1",
+   "ort": "v1 S. 82",
+   "verse": 4,
+   "modell_mass": 2,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 2,
+   "stichprobe": true
+  },
+  {
+   "id": "P0940",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 50",
+   "verse": 13,
+   "modell_mass": 7,
+   "modell_anteil": 0.769,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P0943",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 432",
+   "verse": 5,
+   "modell_mass": 2,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P0951",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 206",
+   "verse": 12,
+   "modell_mass": 8,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0953",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 250",
+   "verse": 8,
+   "modell_mass": 8,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 8,
+   "stichprobe": true
+  },
+  {
+   "id": "P0957",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 24",
+   "verse": 8,
+   "modell_mass": 6,
+   "modell_anteil": 0.625,
+   "wazan_17_12": 5,
+   "stichprobe": true
+  },
+  {
+   "id": "P0959",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 30",
+   "verse": 7,
+   "modell_mass": 8,
+   "modell_anteil": 0.714,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0961",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 96",
+   "verse": 16,
+   "modell_mass": 0,
+   "modell_anteil": 0.688,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P0962",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 288",
+   "verse": 13,
+   "modell_mass": 6,
+   "modell_anteil": 0.615,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P0964",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 372",
+   "verse": 11,
+   "modell_mass": 7,
+   "modell_anteil": 0.727,
+   "wazan_17_12": 7,
+   "stichprobe": true
+  },
+  {
+   "id": "P0966",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 438",
+   "verse": 7,
+   "modell_mass": 8,
+   "modell_anteil": 0.857,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0968",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 290",
+   "verse": 6,
+   "modell_mass": 8,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0979",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 350",
+   "verse": 11,
+   "modell_mass": 3,
+   "modell_anteil": 0.818,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P0983",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 456",
+   "verse": 10,
+   "modell_mass": 8,
+   "modell_anteil": 0.4,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P0984",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 376",
+   "verse": 15,
+   "modell_mass": 3,
+   "modell_anteil": 0.867,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P0990",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 216",
+   "verse": 7,
+   "modell_mass": 2,
+   "modell_anteil": 0.286,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P1001",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 292",
+   "verse": 5,
+   "modell_mass": 5,
+   "modell_anteil": 0.4,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1003",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 298",
+   "verse": 11,
+   "modell_mass": 3,
+   "modell_anteil": 0.727,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P1009",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 380",
+   "verse": 13,
+   "modell_mass": 5,
+   "modell_anteil": 0.692,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1010",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 236",
+   "verse": 13,
+   "modell_mass": 8,
+   "modell_anteil": 0.692,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P1183",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 312",
+   "verse": 10,
+   "modell_mass": 5,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1185",
+   "quelle": "farzona_v3",
+   "ort": "v3 S. 141",
+   "verse": 4,
+   "modell_mass": 7,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P1187",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 28",
+   "verse": 8,
+   "modell_mass": 7,
+   "modell_anteil": 0.625,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P1189",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 137",
+   "verse": 5,
+   "modell_mass": 5,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1190",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 72",
+   "verse": 9,
+   "modell_mass": 5,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1191",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 76",
+   "verse": 10,
+   "modell_mass": 5,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1193",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 72",
+   "verse": 10,
+   "modell_mass": 8,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P1195",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 246",
+   "verse": 10,
+   "modell_mass": 1,
+   "modell_anteil": 0.4,
+   "wazan_17_12": 1,
+   "stichprobe": true
+  },
+  {
+   "id": "P1196",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 250",
+   "verse": 9,
+   "modell_mass": 3,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P1199",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 482",
+   "verse": 15,
+   "modell_mass": 3,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P1201",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 476",
+   "verse": 10,
+   "modell_mass": 7,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P1209",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 296",
+   "verse": 8,
+   "modell_mass": 5,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1228",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 486",
+   "verse": 13,
+   "modell_mass": 5,
+   "modell_anteil": 0.692,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1234",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 174",
+   "verse": 6,
+   "modell_mass": 3,
+   "modell_anteil": 0.833,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P1236",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 380",
+   "verse": 8,
+   "modell_mass": 2,
+   "modell_anteil": 0.625,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P1238",
+   "quelle": "farzona_v1",
+   "ort": "v1 S. 47",
+   "verse": 4,
+   "modell_mass": 8,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P1240",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 300",
+   "verse": 8,
+   "modell_mass": 5,
+   "modell_anteil": 0.625,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1247",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 266",
+   "verse": 5,
+   "modell_mass": 1,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P1253",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 184",
+   "verse": 9,
+   "modell_mass": 5,
+   "modell_anteil": 0.889,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1255",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 110",
+   "verse": 9,
+   "modell_mass": 3,
+   "modell_anteil": 0.778,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P1257",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 254",
+   "verse": 16,
+   "modell_mass": 9,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P1259",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 126",
+   "verse": 9,
+   "modell_mass": 9,
+   "modell_anteil": 0.556,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P1261",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 46",
+   "verse": 14,
+   "modell_mass": 1,
+   "modell_anteil": 0.714,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P1271",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 188",
+   "verse": 5,
+   "modell_mass": 3,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P1275",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 260",
+   "verse": 11,
+   "modell_mass": 3,
+   "modell_anteil": 0.909,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P1276",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 134",
+   "verse": 10,
+   "modell_mass": 5,
+   "modell_anteil": 0.7,
+   "wazan_17_12": 5,
+   "stichprobe": true
+  },
+  {
+   "id": "P1277",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 92",
+   "verse": 9,
+   "modell_mass": 7,
+   "modell_anteil": 0.778,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P1286",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 148",
+   "verse": 7,
+   "modell_mass": 3,
+   "modell_anteil": 0.857,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P1288",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 132",
+   "verse": 8,
+   "modell_mass": 3,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P1289",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 450",
+   "verse": 8,
+   "modell_mass": 7,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P1290",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 472",
+   "verse": 10,
+   "modell_mass": 5,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1292",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 48",
+   "verse": 6,
+   "modell_mass": 2,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P1293",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 168",
+   "verse": 9,
+   "modell_mass": 5,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1302",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 226",
+   "verse": 8,
+   "modell_mass": 1,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P1307",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 44",
+   "verse": 11,
+   "modell_mass": 7,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P1308",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 430",
+   "verse": 10,
+   "modell_mass": 3,
+   "modell_anteil": 0.9,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P1309",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 282",
+   "verse": 8,
+   "modell_mass": 1,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P1312",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 388",
+   "verse": 8,
+   "modell_mass": 0,
+   "modell_anteil": 0.375,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P1314",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 302",
+   "verse": 17,
+   "modell_mass": 8,
+   "modell_anteil": 0.529,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P1322",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 462",
+   "verse": 15,
+   "modell_mass": 3,
+   "modell_anteil": 0.933,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P1323",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 152",
+   "verse": 13,
+   "modell_mass": 5,
+   "modell_anteil": 0.692,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1331",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 444",
+   "verse": 11,
+   "modell_mass": 6,
+   "modell_anteil": 0.545,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P1338",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 142",
+   "verse": 8,
+   "modell_mass": 2,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P1341",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 196",
+   "verse": 15,
+   "modell_mass": 5,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1342",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 326",
+   "verse": 6,
+   "modell_mass": 8,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P1345",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 404",
+   "verse": 7,
+   "modell_mass": 8,
+   "modell_anteil": 0.714,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P1346",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 100",
+   "verse": 7,
+   "modell_mass": 9,
+   "modell_anteil": 0.286,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P1350",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 298",
+   "verse": 11,
+   "modell_mass": 8,
+   "modell_anteil": 0.636,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P1596",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 82",
+   "verse": 11,
+   "modell_mass": 8,
+   "modell_anteil": 0.818,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P1602",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 136",
+   "verse": 13,
+   "modell_mass": 3,
+   "modell_anteil": 0.846,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P1604",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 170",
+   "verse": 8,
+   "modell_mass": 8,
+   "modell_anteil": 0.375,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P1608",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 204",
+   "verse": 11,
+   "modell_mass": 5,
+   "modell_anteil": 0.909,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1616",
+   "quelle": "farzona_v3",
+   "ort": "v3 S. 101",
+   "verse": 7,
+   "modell_mass": 6,
+   "modell_anteil": 0.571,
+   "wazan_17_12": 4,
+   "stichprobe": false
+  },
+  {
+   "id": "P1618",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 236",
+   "verse": 10,
+   "modell_mass": 3,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P1624",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 262",
+   "verse": 11,
+   "modell_mass": 7,
+   "modell_anteil": 0.636,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P1625",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 264",
+   "verse": 7,
+   "modell_mass": 8,
+   "modell_anteil": 0.714,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P1628",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 284",
+   "verse": 4,
+   "modell_mass": 8,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P1637",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 352",
+   "verse": 11,
+   "modell_mass": 5,
+   "modell_anteil": 0.909,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1638",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 356",
+   "verse": 12,
+   "modell_mass": 2,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P1643",
+   "quelle": "farzona_devon",
+   "ort": "v1 S. 390",
+   "verse": 16,
+   "modell_mass": 6,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P1645",
+   "quelle": "farzona_v1",
+   "ort": "v1 S. 104",
+   "verse": 5,
+   "modell_mass": 7,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P1667",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 12",
+   "verse": 14,
+   "modell_mass": 1,
+   "modell_anteil": 0.643,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P1675",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 66",
+   "verse": 7,
+   "modell_mass": 2,
+   "modell_anteil": 0.714,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P1677",
+   "quelle": "farzona_v1",
+   "ort": "v1 S. 49",
+   "verse": 13,
+   "modell_mass": 1,
+   "modell_anteil": 0.615,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P1689",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 212",
+   "verse": 6,
+   "modell_mass": 5,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P1693",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 294",
+   "verse": 6,
+   "modell_mass": 8,
+   "modell_anteil": 0.833,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P1712",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 436",
+   "verse": 5,
+   "modell_mass": 0,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 0,
+   "stichprobe": true
+  },
+  {
+   "id": "P1714",
+   "quelle": "farzona_devon",
+   "ort": "v2 S. 478",
+   "verse": 5,
+   "modell_mass": 2,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P1762",
+   "quelle": "farzona_v2",
+   "ort": "v2 S. 142",
+   "verse": 4,
+   "modell_mass": 5,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 5,
+   "stichprobe": true
+  },
+  {
+   "id": "P1790",
+   "quelle": "farzona_v4",
+   "ort": "v4 S. 129",
+   "verse": 73,
+   "modell_mass": 6,
+   "modell_anteil": 0.685,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P2744",
+   "quelle": "gulnoz",
+   "ort": "",
+   "verse": 17,
+   "modell_mass": 8,
+   "modell_anteil": 0.588,
+   "wazan_17_12": 8,
+   "stichprobe": true
+  },
+  {
+   "id": "P2772",
+   "quelle": "gulnoz",
+   "ort": "",
+   "verse": 10,
+   "modell_mass": 6,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 4,
+   "stichprobe": true
+  },
+  {
+   "id": "P2785",
+   "quelle": "gulnoz",
+   "ort": "",
+   "verse": 10,
+   "modell_mass": 8,
+   "modell_anteil": 0.4,
+   "wazan_17_12": 8,
+   "stichprobe": true
+  },
+  {
+   "id": "P2817",
+   "quelle": "gulnoz",
+   "ort": "",
+   "verse": 12,
+   "modell_mass": 3,
+   "modell_anteil": 0.833,
+   "wazan_17_12": 3,
+   "stichprobe": true
+  },
+  {
+   "id": "P2828",
+   "quelle": "gulnoz",
+   "ort": "",
+   "verse": 9,
+   "modell_mass": 5,
+   "modell_anteil": 0.444,
+   "wazan_17_12": 5,
+   "stichprobe": true
+  },
+  {
+   "id": "P2829",
+   "quelle": "gulnoz",
+   "ort": "",
+   "verse": 8,
+   "modell_mass": 9,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 8,
+   "stichprobe": true
+  },
+  {
+   "id": "P2830",
+   "quelle": "gulnoz",
+   "ort": "",
+   "verse": 7,
+   "modell_mass": 5,
+   "modell_anteil": 0.286,
+   "wazan_17_12": 5,
+   "stichprobe": true
+  },
+  {
+   "id": "P2831",
+   "quelle": "gulnoz",
+   "ort": "",
+   "verse": 11,
+   "modell_mass": 3,
+   "modell_anteil": 0.636,
+   "wazan_17_12": 3,
+   "stichprobe": true
+  },
+  {
+   "id": "P2832",
+   "quelle": "gulnoz",
+   "ort": "",
+   "verse": 9,
+   "modell_mass": 6,
+   "modell_anteil": 0.444,
+   "wazan_17_12": 1,
+   "stichprobe": true
+  },
+  {
+   "id": "P2834",
+   "quelle": "gulnoz",
+   "ort": "",
+   "verse": 7,
+   "modell_mass": 3,
+   "modell_anteil": 0.286,
+   "wazan_17_12": 3,
+   "stichprobe": true
+  },
+  {
+   "id": "P2835",
+   "quelle": "gulnoz",
+   "ort": "",
+   "verse": 5,
+   "modell_mass": 3,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 3,
+   "stichprobe": true
+  }
+ ]
+}
