@@ -27,6 +27,9 @@ und die von Hand erarbeiteten Eingaben in `data/import/<basis>/`, damit jede Tre
 | 9. Fehlende Scanseiten | Fehlt eine Seite schon im Scan, kann der Text aus einer anderen Ausgabe nachgetragen werden: `hand/<ordner>.json` → `"ergaenzt"` (Lücke, Quelle, Art `gedicht` oder `fortsetzung`), der Verstext lokal in `hand_text/<ordner>.json` → `"ergaenzt_text"`. `trennen.py` fügt ihn ein; `luecken_nachtragen.py ORDNER [--ausfuehren]` trägt ihn in ein schon importiertes Korpus nach (Nachdruck eines vorhandenen Gedichts → Beleg). Das Korpusfeld `ergaenzt` hält Lücke und Quelle fest. | `corpus.json` |
 | 10. Typografie | `Corpus.add_poem` berichtigt beim Import nachweisliche Erkennungsfehler (ь nach Vokal → ъ, `--` → —, lateinische Doppelgänger) und vermerkt sie im Feld `typografie`; die Prüfsumme bleibt die des erfassten Textes. Für ein schon importiertes Korpus: `typografie_berichtigen.py [--ausfuehren]` (sichert vorher). Zeichen alter Kodierungen (њ ќ љ ї ѓ) nur nach Durchsicht am Seitenbild: `altkodierung_berichtigen.py [--ausfuehren]` übernimmt die lokalen Entscheidungen. Regeln: `data/typografie_regeln.md`. | `corpus.json` |
 
+| 11. Anthologie Намуна (gemeinfrei) | `namuna.py`: trennt Ajnis Anthologie über den Satzspiegel in Prosa und Verse, ordnet jedem Gedicht seinen Verfasser zu (`namuna_verfasser.tsv`) und nimmt nur Dichter auf, deren Tod vor 1976 belegt ist. Ersetzt für diesen Band `trennen.py`. | `gedichte/<ordner>.jsonl` |
+| 12. Gemeinfreie Volltexte | `gemeinfrei_export.py`: schreibt die Gedichte gemeinfreier Dichter mit Rechtsvermerk (`rechte.json` bzw. je Gedicht) nach `data/gemeinfrei/`. `band_importieren.py` übernimmt Verfasser je Gedicht und das Feld `rechte` ins Korpus. | `data/gemeinfrei/<ordner>.jsonl` |
+
 Schritt 3 bis 5 lassen sich beliebig oft wiederholen. Nach jeder Korrektur erneut trennen und prüfen.
 
 ## Von Hand erarbeitete Eingaben (`data/import/<basis>/`)

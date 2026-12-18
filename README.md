@@ -49,7 +49,7 @@ python3 wazan_app.py
 
 On Linux the window needs GTK or Qt (see the [pywebview documentation](https://pywebview.flowrl.com/guide/installation.html)); without them, `wazan_app.py` opens the app in the browser instead.
 
-**Without the app.** After `pip install -r requirements.txt` (or with `.venv/bin/python`, which `wazan_app.py` sets up on first start), `python examples/analyse.py examples/rudaki.txt` prints the scansion of every line of a poem by Rūdakī and its metre; `examples/free_verse.txt` gives a free-verse poem. Any UTF-8 text file with one line of verse per line can be passed; as in the app, a short first line without final punctuation is read as a title and not scanned. The repository ships without poem texts, so these two files are also the quickest check that an installation works. The analysis can also be used as a library: `pip install -e .` installs the package `wazan` from the repository folder (e.g. `from wazan.analyzer import EnhancedTajikPoemAnalyzer`), which also holds its data and the corpus; run it from the repository folder, where the analyzer finds `data/tajik_lexicon.json`.
+**Without the app.** After `pip install -r requirements.txt` (or with `.venv/bin/python`, which `wazan_app.py` sets up on first start), `python examples/analyse.py examples/rudaki.txt` prints the scansion of every line of a poem by Rūdakī and its metre; `examples/free_verse.txt` gives a free-verse poem. Any UTF-8 text file with one line of verse per line can be passed; as in the app, a short first line without final punctuation is read as a title and not scanned. Apart from the public-domain poems in `data/gemeinfrei/`, the repository ships without poem texts, so these two files are also the quickest check that an installation works. The analysis can also be used as a library: `pip install -e .` installs the package `wazan` from the repository folder (e.g. `from wazan.analyzer import EnhancedTajikPoemAnalyzer`), which also holds its data and the corpus; run it from the repository folder, where the analyzer finds `data/tajik_lexicon.json`.
 
 The interface is available in English, German and Tajik.
 
@@ -141,9 +141,10 @@ Limits: the hand count covers one poet (Dilorom Soliboeva); for Farzona all read
 
 ## Data policy
 
-Poem texts stay on the computer on which they were entered. They are excluded from the repository and are never exported.
+Poem texts stay on the computer on which they were entered. They are excluded from the repository and are never exported; the only exception are public-domain poems (below).
 
 - **Public:** a derived layer per poem (text hash, first line, work, year, metre, form, rhyme, counts) in `tajik_corpus/exports/features_public.json`, published on the [public page](https://moschle.github.io/wazan/). Licence CC BY 4.0.
+- **Public domain:** the full texts of 1,722 poems by poets whose death before 1976 is documented (Ayni, Lohuti, Payrav Sulaymoni and the poets of Ayni's anthology of 1926) in `data/gemeinfrei/`, with the reason and its source for each poem; editors' texts and translations are left out.
 - **Research group only:** the full backup including the texts (`PYTHONPATH=src python -m wazan.knowledge_export snapshot`, or the Data page of the app), cf. § 60d UrhG.
 - **Readings** are stored by text hash only (`data/validierung/`).
 
@@ -191,6 +192,7 @@ External data belong in `data/extern/`, which is git-ignored.
 | `scripts/import/`, `data/import/` | import chain used for the printed volumes (OCR, table of contents, splitting into poems, reprints, import) and the hand-made corrections for each volume, without poem texts; see [`scripts/import/README.md`](scripts/import/README.md) (German) |
 | `docs/` | public page |
 | `tests/` | syllable rules and thresholds, readings, export schema, update, app pages in three languages |
+| `data/gemeinfrei/` | full texts of public-domain poems (poets who died before 1976), one JSON line per poem |
 | `examples/` | two short poems and a script that analyses a text file without the app |
 | `paper.md`, `paper.bib` | software paper (JOSS) |
 
@@ -219,7 +221,7 @@ Issues and pull requests are welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md) a
 
 ## Licence
 
-Code: MIT ([`LICENSE`](LICENSE)). Derived data: CC BY 4.0 ([`LICENSE-DATA.md`](LICENSE-DATA.md)). Poem texts are not part of this repository, apart from the two examples described there.
+Code: MIT ([`LICENSE`](LICENSE)). Derived data: CC BY 4.0 ([`LICENSE-DATA.md`](LICENSE-DATA.md)). Poem texts are not part of this repository, apart from the two examples and the public-domain poems in `data/gemeinfrei/` described there.
 
 ## Acknowledgements
 

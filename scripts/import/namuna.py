@@ -86,11 +86,45 @@ def finde(t, keys):
     return min(treffer)[1:] if treffer else None
 
 
+def wortschatz():
+    """Woerter des ganzen Bandes (Textschicht), um gesperrt gesetzte Namen in den Abschnittskoepfen zu heilen."""
+    from collections import Counter
+    w = Counter()
+    for f in (OUT / ORDNER / "ocr").glob("p*.txt"):
+        w.update(re.findall(r"[^\W\d_]+", f.read_text(encoding="utf-8").lower()))
+    return w
+
+
+def name_heilen(name, wort):
+    """„ШАЙ Х АБУЛАББО С“ -> „Шайх Абулаббос“: Nachbarteile verbinden, wenn das Ganze im Band als Wort vorkommt
+    und ein Teil allein nicht; dann Gross-/Kleinschreibung wie bei Namen."""
+    t = re.sub(r"\s+", " ", name).strip().split(" ")
+    i = 0
+    while i < len(t) - 1:
+        a, b = t[i], t[i + 1]
+        ganz = (a + b).lower()
+        teile = [x for x in re.split(r"[-,]", ganz) if x]
+        na, nb = wort[a.lower().strip(",")], wort[b.lower().strip(",")]
+        n = min(wort[x] for x in teile) if teile else 0
+        if n and (min(na, nb) <= 2 or n > min(na, nb)):
+            t[i:i + 2] = [a + b]
+            continue
+        i += 1
+    t = [x for x in t if x not in ("–", "-")]
+    out = " ".join("-".join(x[:1].upper() + x[1:].lower() for x in w.split("-")) for w in t)
+    out = re.sub(r"\s*\([^)]*\d[^)]*\)\s*\d*", "", out)        # Lebensdaten in Klammern, Fussnotenzahl
+    out = re.sub(r"\s*,\s*(\w)", lambda m: ", " + m.group(1).upper(), out)
+    return out.strip(" ,–-")
+
+
 def main():
     abschnitte = list(csv.DictReader(open(OUT / ORDNER / "dichter_todesjahre.tsv", encoding="utf-8"), delimiter="\t"))
     vorgabe = {(r["teil"], r["nr"]): r for r in csv.DictReader(
         open(eingabe("namuna_verfasser.tsv"), encoding="utf-8"), delimiter="\t") if r.get("teil")}
     keys = schluessel()
+    zeilen_v = {r["verfasser"]: r for r in csv.DictReader(open(eingabe("namuna_verfasser.tsv"), encoding="utf-8"),
+                                                          delimiter="\t")}
+    wort = wortschatz()
     poems, cur, ab_i, sec = [], None, -1, None
     titel, warte_titel, vorher_aus, prosa = None, False, None, ""
 
@@ -128,6 +162,9 @@ def main():
                 prosa += " " + t
                 titel = None
                 continue
+            buchst = [c for c in t if c.isalpha()]
+            if a == "vers" and (buchst and t.upper() == t or re.match(r"^\d{4}[-–]\d{4}", t)):
+                a = "titel"                       # Zwischentitel eines Teils, Zeitraum unter der Teilüberschrift
             if a == "notiz" or (a == "vers" and t.startswith("(") and t.rstrip(".").endswith(")")):
                 continue
             if a == "unterschrift":
@@ -166,7 +203,7 @@ def main():
         vorher = pm.pop("vorher")
         v = None
         if s["teil"] in ("I", "II"):
-            v = (s["name"].title(), s["status"].startswith("frei"))
+            v = (name_heilen(s["name"], wort), s["status"].startswith("frei"))
             z = finde(vorher, [k for k in keys if not k[2]])    # Zitat eines ausgeschlossenen Dichters
             if z:
                 v = (f"{z[0]} (zitiert bei {v[0]})", False)
@@ -177,8 +214,14 @@ def main():
                 r = vorgabe[(s["teil"], s["nr"])]
                 v = (r["verfasser"], r["status"].startswith("frei"))
         pm.update({"prosa": False, "anker": False, "nummer": None, "von_hand": False, "uebersetzung": False,
-                   "abschnitt": f"{s['teil']} {s['nr']}", "verfasser": v[0] if v else None,
+                   "abschnitt": f"{s['teil']} {s['nr']}", "abschnitt_zeile": abschnitte.index(s) + 2,
+                   "verfasser": v[0] if v else None,
                    "unterschrift": sig or None})
+        if s["teil"] in ("I", "II"):
+            pm["rechte"] = {"status": "gemeinfrei", "begruendung": s["status"] + ": " + s["begruendung"], "quelle": s["quelle"]}
+        elif v and v[0] in zeilen_v:
+            r = zeilen_v[v[0]]
+            pm["rechte"] = {"status": "gemeinfrei", "begruendung": f"{r['status']}: gest. {r['gestorben']}", "quelle": r["quelle"]}
         if not v or not v[1]:
             if "--weg" in sys.argv:
                 print(f"  weg: {s['teil']} {s['nr']} S. {pm['page']} {v[0] if v else '?'}: {pm['lines'][0][:50]} | {sig[:40]}")

@@ -3,9 +3,22 @@
 The MIT licence in [`LICENSE`](LICENSE) covers the source code only. It does
 not cover the poetry corpus or any poem texts.
 
-**Corpus texts.** Full texts remain the property of their authors and rights
+**Corpus texts.** Apart from the public-domain texts below, full texts remain the property of their authors and rights
 holders, are stored locally, and are excluded from this repository by
 .gitignore and .dockerignore.
+
+**Public-domain texts.** `data/gemeinfrei/` holds the full texts of 1,722 poems
+by poets whose death before 1976 is documented: Sadriddin Ayni (d. 1954),
+Abulqosim Lohuti (d. 1957), Payrav Sulaymoni (d. 1933) and the poets of Ayni's
+anthology *Намунаи адабиёти тоҷик* (1926). Tajik law protects a work for 50
+years after the author's death, so these texts are in the public domain in
+Tajikistan; for poets who died before 1956 this also holds under a 70-year
+term. Every record carries the reason and its source (`rechte`). Only the
+poems are included: prefaces, commentaries, notes, variant apparatus and
+other contributions of present-day editors are left out, and so are
+translations. Poets whose death before 1976 is not documented are excluded
+(`namuna_dichter_todesjahre.tsv`). The selection, segmentation and metadata
+of this folder are offered under CC0 1.0.
 
 **Derived data.** The feature layer under `tajik_corpus/exports/` (and its copy
 in `docs/`) is made available under CC BY 4.0. Each record contains the first
