@@ -603,8 +603,10 @@ class PersianTajikPhonetics:
         sonorous_lower = {s.lower() for s in self.sonorous}
         
         # Valid onset clusters in Persian/Tajik (limited set)
-        valid_onset_clusters = {'пр', 'бр', 'тр', 'др', 'кр', 'гр', 'фр',
-                                'пл', 'бл', 'кл', 'гл', 'фл', 'сл'}
+        # Persian and Tajik allow no consonant cluster at the start of a syllable: чанд-ро, ман-дро is wrong
+        # (Lautlehre, 18 Dec 2026). TPA_ANLAUTCLUSTER=1 restores the clusters of European languages.
+        valid_onset_clusters = {'пр', 'бр', 'тр', 'др', 'кр', 'гр', 'фр', 'пл', 'бл', 'кл', 'гл', 'фл', 'сл'} \
+            if os.environ.get("TPA_ANLAUTCLUSTER") == "1" else set()
         
         # Find all vowel/nucleus positions
         vowel_positions = []
@@ -642,6 +644,11 @@ class PersianTajikPhonetics:
                 # Determine split point
                 split = self._find_consonant_split_point(consonants, consonants_lower, 
                                                          sonorous_lower, valid_onset_clusters)
+                if consonants and word[next_v_start] in "ёяю" and os.environ.get("TPA_JOTIERT") == "1":
+                    # ё, я, ю after a consonant bring their own onset y (дарё = dar-yā, шаҳрёр = šahr-yār):
+                    # the consonants before them close the syllable before. Not the default (TPA_JOTIERT=1):
+                    # development share 90.5 -> 90.9 %, gold set 84.8 -> 84.9 %, but prose pieces bound 36.0 -> 36.8 %
+                    split = len(consonants)
                 syl_end = v_end + split
                 syllables.append((prev_end, word[prev_end:syl_end]))
                 prev_end = syl_end
@@ -681,7 +688,9 @@ class PersianTajikPhonetics:
             # Default for 2 consonants: first stays in coda
             return 1
         
-        # 3+ consonants
+        # 3+ consonants: without onset clusters only the last consonant opens the next syllable (разм-гоҳ)
+        if not valid_onsets:
+            return n - 1
         last_two = consonants[-2:]
         
         # Check if last two form valid onset
@@ -1155,6 +1164,10 @@ class AruzMeterAnalyzer:
 
     def _clean_line(self, line: str) -> str:
         """Clean and normalize a line for analysis"""
+        # Elision written with a hyphen, also with spaces around it (к - он, к- онро, з -ӯ): ki ān = kān,
+        # one syllable (Lautlehre, 18 Dec 2026; TPA_OHNE_BINDESTRICH_ELISION=1 switches it off)
+        if os.environ.get("TPA_OHNE_BINDESTRICH_ELISION") != "1":
+            line = re.sub(r'(?<![\w])([бвгғджзклмнпрстфхҳчҷшқБВГҒДЖЗКЛМНПРСТФХҲЧҶШҚ])\s*[-–—]\s*(?=\w)', r'\1', line)
         # Remove punctuation except for prosodically relevant marks
         line = re.sub(r'[.,;:!?؟،؛«»()\[\]{}"\'\-]', '', line)
         # Normalize whitespace
