@@ -284,3 +284,12 @@ def test_lexikon_ordnet_nur(monkeypatch):
     b = AruzMeterAnalyzer()
     r0 = b.analyze_meter(zeile)
     assert {n for n, _ in r0.alternative_meters} == mit and list(b._letzte_symbole) == sym
+
+
+def test_diphthong_mit_koda(monkeypatch):
+    """Diphthong and a consonant (ҳавз, айш) are overlong like дард; before a vowel the extra short is
+    optional (ғайр аз = ġay-raz)."""
+    assert symbole("ҳавз гаштам") == "LSLX"
+    assert symbole("ғайр аз ғам") == "LoLX"
+    monkeypatch.setenv("TPA_OHNE_DIPHTHONG_KODA", "1")
+    assert symbole("ҳавз гаштам") == "LLX"
