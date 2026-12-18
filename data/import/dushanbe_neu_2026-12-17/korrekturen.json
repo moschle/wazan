@@ -8413,5 +8413,770 @@
    "z": "Чашми ту маро чашмаи нурест",
    "titel": "Ояти ишқ"
   }
+ ],
+ "loik-sherali__bargi-sabz": [
+  {
+   "s": 1,
+   "a": "seite_weg",
+   "grund": "Titelei und Impressum"
+  },
+  {
+   "s": 2,
+   "a": "seite_weg",
+   "grund": "Titelei und Impressum"
+  },
+  {
+   "s": 3,
+   "a": "seite_weg",
+   "grund": "Titelei und Impressum"
+  },
+  {
+   "s": 4,
+   "a": "seite_weg",
+   "grund": "Vorwort in Versen von Ҳасани Ёрзод (Сарводи бесурӯд), nicht von Лоиқ"
+  },
+  {
+   "s": 5,
+   "a": "seite_weg",
+   "grund": "Vorwort in Versen von Ҳасани Ёрзод (Сарводи бесурӯд), nicht von Лоиқ"
+  },
+  {
+   "s": 6,
+   "a": "seite_weg",
+   "grund": "Vorwort in Versen von Ҳасани Ёрзод (Сарводи бесурӯд), nicht von Лоиқ"
+  },
+  {
+   "s": 71,
+   "a": "seite_weg",
+   "grund": "Нуктаҳо аз гуфтаҳо (Prosa über Лоиқ), Inhaltsverzeichnis, Impressum"
+  },
+  {
+   "s": 72,
+   "a": "seite_weg",
+   "grund": "Нуктаҳо аз гуфтаҳо (Prosa über Лоиқ), Inhaltsverzeichnis, Impressum"
+  },
+  {
+   "s": 73,
+   "a": "seite_weg",
+   "grund": "Нуктаҳо аз гуфтаҳо (Prosa über Лоиқ), Inhaltsverzeichnis, Impressum"
+  },
+  {
+   "s": 74,
+   "a": "seite_weg",
+   "grund": "Нуктаҳо аз гуфтаҳо (Prosa über Лоиқ), Inhaltsverzeichnis, Impressum"
+  },
+  {
+   "s": 75,
+   "a": "seite_weg",
+   "grund": "Нуктаҳо аз гуфтаҳо (Prosa über Лоиқ), Inhaltsverzeichnis, Impressum"
+  },
+  {
+   "s": 76,
+   "a": "seite_weg",
+   "grund": "Нуктаҳо аз гуфтаҳо (Prosa über Лоиқ), Inhaltsverzeichnis, Impressum"
+  },
+  {
+   "s": 77,
+   "a": "seite_weg",
+   "grund": "Нуктаҳо аз гуфтаҳо (Prosa über Лоиқ), Inhaltsverzeichnis, Impressum"
+  },
+  {
+   "s": 78,
+   "a": "seite_weg",
+   "grund": "Нуктаҳо аз гуфтаҳо (Prosa über Лоиқ), Inhaltsverzeichnis, Impressum"
+  },
+  {
+   "s": 20,
+   "z": "Достон шав",
+   "a": "vers",
+   "grund": "zentrierte Kehrzeile, kein Titel: Fortsetzung von Суруди модар (am Bild geprüft)"
+  },
+  {
+   "s": 20,
+   "z": "Достон шав",
+   "a": "vers",
+   "grund": "zentrierte Kehrzeile, kein Titel: Fortsetzung von Суруди модар (am Bild geprüft)"
+  },
+  {
+   "s": 59,
+   "a": "je",
+   "strophen": true,
+   "grund": "Резаборон: Dubaitī-Reihe, je Strophe ein Gedicht",
+   "n": 4
+  }
+ ],
+ "gulnazar-keldi__oghushi-sarshor": [
+  {
+   "s": 1,
+   "a": "seite_weg",
+   "grund": "Titelei und Impressum"
+  },
+  {
+   "s": 2,
+   "a": "seite_weg",
+   "grund": "Titelei und Impressum"
+  },
+  {
+   "s": 159,
+   "a": "seite_weg",
+   "grund": "Titelei und Impressum"
+  },
+  {
+   "s": 160,
+   "a": "seite_weg",
+   "grund": "Titelei und Impressum"
+  },
+  {
+   "s": 116,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 117,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 118,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 119,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 120,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 121,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 122,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 123,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 124,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 125,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 126,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 127,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 128,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 129,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 130,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 131,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 132,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 133,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 134,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 135,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 136,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 137,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 138,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 139,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 140,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 141,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 142,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 143,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 144,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 145,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 146,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 147,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 148,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 149,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 150,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 151,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 152,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 153,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 154,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 155,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 156,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 157,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 158,
+   "a": "seite_weg",
+   "grund": "Либретто «Субҳи бедорӣ» (Bühnenstück mit Regieanweisungen), nicht als Gedicht aufgenommen"
+  },
+  {
+   "s": 107,
+   "z": "ДИЛО, БИЁ, ТАРОНА",
+   "a": "titel",
+   "titel": "Матлаи бахт",
+   "grund": "Abschnittstitel «Биё, дило, тарона зан» und Gedichttitel in einer Zeile (am Bild geprüft)"
+  },
+  {
+   "s": 109,
+   "z": "Тоҷикистон ҷойи хуршед",
+   "a": "weiter",
+   "grund": "Teil 2 von Чакомаи наврӯзӣ"
+  },
+  {
+   "s": 110,
+   "z": "Ё",
+   "a": "weg",
+   "grund": "Teilnummer 3 als Ё erkannt"
+  },
+  {
+   "s": 110,
+   "z": "Чеҳраи мардум фурӯзон",
+   "a": "weiter",
+   "grund": "Teil 3 von Чакомаи наврӯзӣ"
+  },
+  {
+   "s": 111,
+   "z": "Кӯҳҳову сарбаландиаш",
+   "a": "weiter",
+   "grund": "Fortsetzung von Чакомаи наврӯзӣ"
+  },
+  {
+   "s": 111,
+   "z": "ШИ",
+   "a": "weg",
+   "grund": "Seitenzahl als Text erkannt"
+  },
+  {
+   "s": 113,
+   "z": "ШЕ",
+   "a": "weg",
+   "grund": "Seitenzahl als Text erkannt"
+  },
+  {
+   "s": 112,
+   "z": "Бе чашмаҳояш",
+   "a": "weiter",
+   "grund": "Fortsetzung von Бо Тоҷикистон"
+  },
+  {
+   "s": 114,
+   "z": "Бувад бо халқи олам",
+   "a": "weiter",
+   "grund": "Fortsetzung von Ҷумҳурии мо"
+  },
+  {
+   "s": 54,
+   "z": "Зиндагӣ,",
+   "a": "weiter",
+   "grund": "Teil 2 von Аналҳақ (am Bild geprüft)"
+  },
+  {
+   "s": 71,
+   "z": "Барф буду боди барфолуд",
+   "a": "neu",
+   "titel": "Як лаҳза",
+   "grund": "Titel ЯК ЛАҲЗА nicht als Titel erkannt"
+  },
+  {
+   "s": 79,
+   "z": "СЕ БАЛЛАДА",
+   "a": "titel",
+   "titel": "Се баллада: 1. Бевафоӣ",
+   "grund": "drei Balladen mit eigenem Titel, je ein Gedicht"
+  },
+  {
+   "s": 79,
+   "z": "1. Бевафоӣ",
+   "a": "weg",
+   "grund": "Untertitel in den Titel übernommen"
+  },
+  {
+   "s": 80,
+   "z": "2. «ҲЕҶ»",
+   "a": "titel",
+   "titel": "Се баллада: 2. «Ҳеҷ»",
+   "grund": "zweite Ballade"
+  },
+  {
+   "s": 82,
+   "z": "3. Хӯса",
+   "a": "weg",
+   "grund": "Untertitel in den Titel übernommen"
+  },
+  {
+   "s": 82,
+   "z": "Хӯсае буд",
+   "a": "neu",
+   "titel": "Се баллада: 3. Хӯса",
+   "grund": "dritte Ballade, Titel nicht als Titel erkannt"
+  },
+  {
+   "s": 3,
+   "z": "БО ЗАБОНИ НОЗҲО",
+   "a": "weg",
+   "grund": "Abschnittstitel, das erste Gedicht ist ohne Titel (xxx)"
+  }
+ ],
+ "gulrukhsor-safieva__jovidona": [
+  {
+   "s": 1,
+   "a": "seite_weg",
+   "grund": "Titelei und Impressum"
+  },
+  {
+   "s": 2,
+   "a": "seite_weg",
+   "grund": "Titelei und Impressum"
+  },
+  {
+   "s": 3,
+   "a": "seite_weg",
+   "grund": "Titelei und Impressum"
+  },
+  {
+   "s": 36,
+   "z": "Нодия",
+   "a": "ab_weg",
+   "grund": "Fußnote"
+  },
+  {
+   "s": 37,
+   "z": "ҳиротӣ.Самари",
+   "a": "weg",
+   "grund": "Fußnote"
+  },
+  {
+   "s": 37,
+   "z": "будаву тифлаке",
+   "a": "weg",
+   "grund": "Fußnote"
+  },
+  {
+   "s": 37,
+   "z": "** Шоираҳои",
+   "a": "weg",
+   "grund": "Fußnote"
+  },
+  {
+   "s": 37,
+   "z": "танҳо бо» ҷурм",
+   "a": "weg",
+   "grund": "Fußnote"
+  },
+  {
+   "s": 37,
+   "z": "Чунин падидаи",
+   "a": "weg",
+   "grund": "Fußnote"
+  },
+  {
+   "s": 37,
+   "z": "таърихи адабиёти",
+   "a": "weg",
+   "grund": "Fußnote"
+  },
+  {
+   "s": 37,
+   "z": "Муаллиф)",
+   "a": "weg",
+   "grund": "Fußnote"
+  },
+  {
+   "s": 5,
+   "z": "як пилта чароғ.",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 7,
+   "z": "Муждаи диданат хуш аст,",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 7,
+   "z": "Дар ҳама ҷо баҷо туӣ,",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 19,
+   "z": "Аз ту домангир не,",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 20,
+   "z": "То даме ки ҳарзагӯии сухан",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 21,
+   "z": "З -остон то осмонам мебарад да",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 21,
+   "z": "Шеъри ман акси садои ишқи поку",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 21,
+   "z": "Шеъри ман фарёди бемории худко",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 24,
+   "z": "Ман шаҳрванди Ҷумҳурии ишқам!",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 25,
+   "z": "ки ойинаи адолаташро",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 25,
+   "z": "Ман шаҳрванди Ҷумҳурии ишқам!",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 26,
+   "z": "Ман шаҳрванди Ҷумҳурии ишқам!",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 26,
+   "z": "Ман шаҳрванди Ҷумҳурии Ишқам!",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 31,
+   "z": "Дӯстам, дар гулшани сабзи суха",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 35,
+   "z": "Ахгаре то дар гили хокистари з",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 35,
+   "z": "Қатли зан,",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 67,
+   "z": "аз чашми зиёям пишт,",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** oder Seitenwechsel im selben Gedicht (alle Gedichte des Bandes tragen Titel; am Bild geprüft)"
+  },
+  {
+   "s": 24,
+   "z": "Ман шаҳрванди Ҷумҳурии",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** im selben Gedicht (am Bild geprüft)"
+  },
+  {
+   "s": 24,
+   "z": "Ман шаҳрванди Ҷумҳурии",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** im selben Gedicht (am Bild geprüft)"
+  },
+  {
+   "s": 24,
+   "z": "Ман шаҳрванди Ҷумҳурии",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** im selben Gedicht (am Bild geprüft)"
+  },
+  {
+   "s": 36,
+   "z": "Ман,",
+   "a": "weiter",
+   "grund": "Abschnitt nach *** im selben Gedicht (am Bild geprüft)"
+  },
+  {
+   "s": 83,
+   "a": "seite_weg",
+   "grund": "Abschnittsblatt «Як ҳанҷара оҳ», kein Gedicht (am Bild geprüft)"
+  }
+ ],
+ "gulrukhsor-safieva__digar-ishq": [
+  {
+   "s": 1,
+   "a": "seite_weg",
+   "grund": "Titelei, Vorwort, Impressum"
+  },
+  {
+   "s": 2,
+   "a": "seite_weg",
+   "grund": "Titelei, Vorwort, Impressum"
+  },
+  {
+   "s": 119,
+   "z": "АРҒУШТИ ЯК ҶУФТИ ПАРАСТУ",
+   "a": "neu",
+   "grund": "eigenes Gedicht, nicht im Inhaltsverzeichnis (am Bild geprüft)"
+  },
+  {
+   "s": 169,
+   "z": "БАҲОР",
+   "a": "weg",
+   "grund": "Zwischenüberschrift eines Zyklus (Чаҳор фасл, Ойини ойинаҳо), am Bild geprüft"
+  },
+  {
+   "s": 169,
+   "z": "ТОБИСТОН",
+   "a": "weg",
+   "grund": "Zwischenüberschrift eines Zyklus (Чаҳор фасл, Ойини ойинаҳо), am Bild geprüft"
+  },
+  {
+   "s": 169,
+   "z": "ТИРАМОҲ",
+   "a": "weg",
+   "grund": "Zwischenüberschrift eines Zyklus (Чаҳор фасл, Ойини ойинаҳо), am Bild geprüft"
+  },
+  {
+   "s": 169,
+   "z": "ЗИМИСТОН",
+   "a": "weg",
+   "grund": "Zwischenüberschrift eines Zyklus (Чаҳор фасл, Ойини ойинаҳо), am Bild geprüft"
+  },
+  {
+   "s": 185,
+   "z": "ОЙИНИ ОЙИНАҲО",
+   "a": "weg",
+   "grund": "Zwischenüberschrift eines Zyklus (Чаҳор фасл, Ойини ойинаҳо), am Bild geprüft"
+  },
+  {
+   "s": 210,
+   "bis": 248,
+   "a": "block",
+   "titel": "Як ҳанҷара дил (Қитъа)",
+   "abschnitte": true,
+   "grund": "Abschnitt des Bandes; jedes Stück mit eigenem Titel ist ein Gedicht, das Inhaltsverzeichnis nennt nur den Abschnitt (am Bild geprüft)"
+  },
+  {
+   "s": 249,
+   "bis": 261,
+   "a": "block",
+   "titel": "Рубоиёт",
+   "abschnitte": true,
+   "grund": "Abschnitt des Bandes; jedes Stück mit eigenem Titel ist ein Gedicht, das Inhaltsverzeichnis nennt nur den Abschnitt (am Bild geprüft)"
+  },
+  {
+   "s": 262,
+   "bis": 292,
+   "a": "block",
+   "titel": "Дубайтӣ",
+   "abschnitte": true,
+   "grund": "Abschnitt des Bandes; jedes Stück mit eigenem Titel ist ein Gedicht, das Inhaltsverzeichnis nennt nur den Abschnitt (am Bild geprüft)"
+  },
+  {
+   "s": 293,
+   "bis": 298,
+   "a": "block",
+   "titel": "Байт",
+   "abschnitte": true,
+   "grund": "Abschnitt des Bandes; jedes Stück mit eigenem Titel ist ein Gedicht, das Inhaltsverzeichnis nennt nur den Abschnitt (am Bild geprüft)"
+  },
+  {
+   "s": 117,
+   "z": "ИШҚ!-",
+   "a": "vers",
+   "grund": "Verszeile in Großbuchstaben, kein Titel"
+  },
+  {
+   "s": 3,
+   "a": "seite_weg",
+   "grund": "Abschnittsblatt (Titel mit Motto), kein eigenes Gedicht (am Bild geprüft)"
+  },
+  {
+   "s": 124,
+   "a": "seite_weg",
+   "grund": "Abschnittsblatt (Titel mit Motto), kein eigenes Gedicht (am Bild geprüft)"
+  },
+  {
+   "s": 157,
+   "a": "seite_weg",
+   "grund": "Abschnittsblatt (Titel mit Motto), kein eigenes Gedicht (am Bild geprüft)"
+  },
+  {
+   "s": 198,
+   "a": "seite_weg",
+   "grund": "Abschnittsblatt (Titel mit Motto), kein eigenes Gedicht (am Bild geprüft)"
+  },
+  {
+   "s": 249,
+   "a": "seite_weg",
+   "grund": "Abschnittsblatt (Titel mit Motto), kein eigenes Gedicht (am Bild geprüft)"
+  },
+  {
+   "s": 262,
+   "a": "seite_weg",
+   "grund": "Abschnittsblatt (Titel mit Motto), kein eigenes Gedicht (am Bild geprüft)"
+  },
+  {
+   "s": 293,
+   "a": "seite_weg",
+   "grund": "Abschnittsblatt (Titel mit Motto), kein eigenes Gedicht (am Bild geprüft)"
+  },
+  {
+   "s": 125,
+   "z": "Зи анҷум расида",
+   "a": "neu",
+   "titel": "Дигар ишқ!",
+   "grund": "Titel gleicht dem Kolumnentitel und fiel mit ihm weg"
+  },
+  {
+   "s": 125,
+   "z": "Дигар ишқ, дигар нур",
+   "a": "weiter",
+   "grund": "Fortsetzung von Дигар ишқ!"
+  }
  ]
 }

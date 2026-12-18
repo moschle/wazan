@@ -16,7 +16,7 @@ und die von Hand erarbeiteten Eingaben in `data/import/<basis>/`, damit jede Tre
 
 | Schritt | Skript | Ergebnis in der Basis |
 |---|---|---|
-| 1. Texterkennung | `ocr_baende.py`. Für Bände mit Zierrahmen `ocr_rahmen.py PDF ORDNER` oder `ocr_zuschnitt.py`, für Doppelseiten `ocr_doppelseite.py`, für Scans mit grauem Hintergrund `ocr_schwelle.py ORDNER [VON BIS]`. Bei digital gesetzten PDFs ersetzt `textschicht.py ORDNER` die Erkennung. | `<ordner>/ocr/pNNNN.txt` und `.tsv` |
+| 1. Texterkennung | `ocr_baende.py`. Für Bände mit Zierrahmen `ocr_rahmen.py PDF ORDNER` oder `ocr_zuschnitt.py`, für Doppelseiten `ocr_doppelseite.py`, für Scans mit grauem Hintergrund `ocr_schwelle.py ORDNER [VON BIS]`. Bei digital gesetzten PDFs ersetzt `textschicht.py ORDNER` die Erkennung; `--tj8` für Bände in alter 8-Bit-Schrift (њ ќ љ ї ѓ ў stehen für ҳ қ ҷ ӣ ғ ӯ, vorher am Bild prüfen), `--doppelseite` für zwei Buchseiten je PDF-Seite. | `<ordner>/ocr/pNNNN.txt` und `.tsv` |
 | 2. Inhaltsverzeichnis | `inhaltsverzeichnis.py`. Einen Rohentwurf für die Handabschrift liefert `inhaltsverzeichnis_ocr.py`. | `toc/<ordner>.json` |
 | 3. Trennen in Gedichte | `trennen.py [ORDNER ...]` | `gedichte/<ordner>.jsonl` |
 | 4. Prüftabelle | `pruefliste.py ORDNER`: Abgleich mit dem Seitenbild; Korrekturen gehen in `korrekturen.json` | `pruefung/<ordner>.md` |

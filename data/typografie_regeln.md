@@ -74,3 +74,7 @@ Jede Stelle wurde auf ihrer OCR-Seite gesucht (347 von 348 gefunden) und als gan
 - **Gespeicherter Text:** 279 Gedichte berichtigt, jede Stelle im Feld `typografie.durchsicht` vermerkt (alt, neu, Art, Datum); die Prüfsumme bleibt die des erfassten Textes. Sicherung `tajik_corpus/corpus/corpus_vor_altkodierung_2026-12-18.json`. Werkzeug: `scripts/import/altkodierung_berichtigen.py`.
 - **Einstufungen (ohne Testanteil):** 2 von 279 ändern sich: P0821 von „Maß nicht gefunden“ zu „frei“ (aus „ї китоби“ wird „Эй китоби“), P6797 von „frei“ zu „gebunden“ (mujtathth musamman makhbūn maḥdhūf), weil ein einzelnes ї am Zeilenanfang wegfällt. Zahl der freien Gedichte außerhalb des Testanteils: 1.882 vorher und nachher.
 - **Offen:** die 16 unklaren Stellen und die Stelle im Testanteil; außerdem Ziffern im Vers (370 Stellen, meist Fußnotenzeichen), die nach demselben Verfahren durchzusehen wären.
+
+## Bandkodierung (18.12.2026)
+
+Anders als einzelne Zeichen im OCR-Text ist eine **ganze Textschicht** manchmal in einer alten 8-Bit-Schrift gesetzt: Die Glyphen für ҳ қ ҷ ӣ ғ ӯ liegen dann auf њ ќ љ ї ѓ ў, und zwar durchgehend (in „Дигар ишқ!“, 2014: 2.684 × њ, 1.409 × ќ, 1.076 × ў, 877 × ї, 809 × љ, 502 × ѓ, dagegen nur 9 echte ҳ/қ). Dann wird die Zuordnung für den ganzen Band beim Lesen der Textschicht angewandt (`textschicht.py --tj8`), nachdem sie an Seitenbildern geprüft wurde. Das ist keine Ersetzung nach Wahrscheinlichkeit, sondern das Entschlüsseln einer bekannten Schrift.
