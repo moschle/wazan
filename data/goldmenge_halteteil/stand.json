@@ -1,21 +1,23 @@
 {
  "regeln": {
   "version": "2.4.0",
-  "commit": "a72239d",
+  "commit": "c123c7f",
   "schalter": {},
   "code": {
-   "analyzer.py": "3487083e4fe2",
-   "persian_meters.py": "06e4c9424b38",
-   "lernabgleich.py": "ff613ce53944",
+   "analyzer.py": "80ffae7aa0a7",
+   "persian_meters.py": "46b3839e5f57",
+   "lernabgleich.py": "7ad00d4f3521",
    "typografie.py": "d8a709a01ad7",
-   "corpus_core.py": "535aee22e553"
+   "corpus_core.py": "2bed397b861c",
+   "endreim.py": "a483875a6c2c"
   },
   "daten": {
    "vokallaengen.json": "3fd25f9be7f3",
    "tajik_lexicon.json": "38ac573e4f5e",
-   "abgleich_gewichte.json": "42afd2e0e884"
+   "abgleich_gewichte.json": "42afd2e0e884",
+   "abgleich_prior_vers.json": "bb433679e1b6"
   },
-  "hash": "4349a9028970"
+  "hash": "58696887dfbf"
  },
  "goldmenge": {
   "gedichte.tsv": "57947768d6aa6b284647de50f1e37240f133afb9f8f7eb24b02e62f009c809a2",
@@ -23,25 +25,24 @@
  },
  "halbverse": {
   "n": 2000,
-  "richtig": 0.867,
-  "irgendein": 0.9545,
-  "skansion_passt": 0.898,
+  "richtig": 0.9125,
+  "irgendein": 0.962,
+  "skansion_passt": 0.9295,
   "im_verzeichnis": 1.0
  },
  "silben": {
-  "n": 13715,
-  "richtig": 0.963,
-  "fest": 14545,
-  "ausgerichtet": 0.9429,
-  "alle": 22671,
-  "offen": 0.2702
+  "n": 14013,
+  "richtig": 0.9675,
+  "fest": 14564,
+  "ausgerichtet": 0.9622,
+  "alle": 22739,
+  "offen": 0.2716
  },
  "gedichte": {
   "n": 150,
-  "richtig": 0.9933,
+  "richtig": 1.0,
   "status": {
-   "detection_failed": 1,
-   "identified": 149
+   "identified": 150
   }
  },
  "prosa": {
@@ -53,16 +54,16 @@
  "je_mass": {
   "فعولن فعولن فعولن فعل (متقارب مثمن محذوف یا وزن شاهنامه)": {
    "n": 2000,
-   "richtig": 1734,
-   "skansion_passt": 1796,
+   "richtig": 1825,
+   "skansion_passt": 1859,
    "im_verzeichnis": true
   }
  },
  "je_dichter": {
   "afsar": {
    "n": 4,
-   "richtig": 2,
-   "skansion_passt": 2
+   "richtig": 4,
+   "skansion_passt": 4
   },
   "aghakhan": {
    "n": 20,
@@ -71,8 +72,8 @@
   },
   "asadi": {
    "n": 1937,
-   "richtig": 1679,
-   "skansion_passt": 1741
+   "richtig": 1766,
+   "skansion_passt": 1800
   },
   "ebneyamin": {
    "n": 2,
@@ -81,8 +82,8 @@
   },
   "iranshan": {
    "n": 13,
-   "richtig": 11,
-   "skansion_passt": 11
+   "richtig": 13,
+   "skansion_passt": 13
   },
   "khajoo": {
    "n": 11,

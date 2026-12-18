@@ -10,12 +10,14 @@ vorkommen. An dieser Menge werden keine Regeln abgestimmt.
 | `halbverse.tsv` | 2.000 Halbverse aus 170 Abschnitten, je Abschnitt höchstens 14 |
 | `gedichte.tsv` | 150 Pseudogedichte aus je 8 aufeinanderfolgenden Halbversen |
 | `quellen.json` | Herkunft (Commits der Quellen), Zählungen, SHA-256 der Dateien |
-| `stand.json` | Messergebnis vom 18.12.2026 (Regelstand 2.4.0) |
+| `stand.json` | Messergebnis vom 18.12.2026 mit den Regeln vom selben Tag |
 
 Messen: `python scripts/pruefung/goldmenge_pruefen.py --menge data/goldmenge_halteteil`
 
-Stand 18.12.2026: richtiges Grundmaß bei 86,7 % der Halbverse, Skansion passt bei 89,8 %, fest gewogene
-Silben zu 96,3 % richtig, 149 von 150 Pseudogedichten gebunden mit richtigem Grundmaß.
+Stand 18.12.2026, einmal gemessen nach den Regeln vom 18.12. (ѐ/ё, lange Diphthonge, Vorwissen nach Verszeilen),
+die an dieser Menge nicht abgestimmt wurden: richtiges Grundmaß bei 91,2 % der Halbverse (mit dem Regelstand 2.4.0
+waren es 86,7 %), Skansion passt bei 93,0 %, fest gewogene Silben zu 96,8 % richtig, 150 von 150 Pseudogedichten
+gebunden mit richtigem Grundmaß (vorher 149).
 
 Grenzen:
 
