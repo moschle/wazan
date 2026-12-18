@@ -2223,8 +2223,11 @@ class StructuralAnalyzer:
                     for x, acc in namen.items():
                         b = grundmass(x)
                         beste[b] = max(beste.get(b, 0.0), acc)
+                    # TPA_ZAEHL_ANTEILIG=1: a line that several basic measures accept counts for each
+                    # by a share (1/n), so chance matches of prose in many measures add up less
+                    teil = 1 / len(beste) if beste and os.environ.get("TPA_ZAEHL_ANTEILIG") == "1" else 1
                     for b, acc in beste.items():
-                        zaehl[b] += 1
+                        zaehl[b] += teil
                         gewicht[b] += acc - 0.8      # sichere Zeilen zaehlen mehr als knappe
                 schwelle = max(2, 0.4 * len(meters))
                 moeglich = [b for b, _ in gewicht.most_common(1) if zaehl[b] >= schwelle]
