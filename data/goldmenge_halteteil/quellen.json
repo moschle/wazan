@@ -1,0 +1,57 @@
+{
+ "parstranslit": {
+  "url": "https://github.com/merchantrayyan/ParsTranslit",
+  "commit": "29ac039694e43f149ece6087cf14abbf86e5c552",
+  "ohne_lokale_aenderungen": true,
+  "lizenz": "MIT"
+ },
+ "ganjoor": {
+  "url": "https://github.com/ganjoor/ganjoor-data",
+  "commit": "0a5a4da0d1b57e635750e869a347506bf093a602",
+  "ohne_lokale_aenderungen": true,
+  "ausgeschlossene_dichter": [
+   "ferdousi",
+   "moulavi",
+   "nezami",
+   "saadi",
+   "hafez",
+   "bidel",
+   "naserkhosro",
+   "khojandi",
+   "jami",
+   "roodaki",
+   "khayyam",
+   "abusaeed",
+   "attar",
+   "sanaee",
+   "iqbal",
+   "babataher",
+   "parvin",
+   "vahshi",
+   "saeb"
+  ],
+  "weitere_dichter": 229
+ },
+ "zeilen_zugeordnet": 15538,
+ "halbverse": 2000,
+ "gedichte": 150,
+ "dichter_zugeordnet": {
+  "afsar": 4,
+  "aghakhan": 20,
+  "asadi": 15475,
+  "ebneyamin": 2,
+  "iranshan": 13,
+  "khajoo": 11,
+  "koosaj": 3,
+  "mokhtari": 1,
+  "nashenas": 9
+ },
+ "masse_zugeordnet": {
+  "فعولن فعولن فعولن فعل (متقارب مثمن محذوف یا وزن شاهنامه)": 15538
+ },
+ "ganjoor_gedichte_halbverse": 170,
+ "sha256": {
+  "gedichte.tsv": "57947768d6aa6b284647de50f1e37240f133afb9f8f7eb24b02e62f009c809a2",
+  "halbverse.tsv": "73a965e814aa6d76f5b36167b3c37f3524646b581d682739dbe51a50e0ff20f3"
+ }
+}

@@ -38,6 +38,7 @@ def tabelle() -> pd.DataFrame:
             "form": form_label(f.get("stanza_form")) or "", "lines": f.get("lines"),
             "meter_share": f.get("meter_share"), "radif": f.get("radif_text") or "",
             "mtld": f.get("mtld"),
+            "foot_share": f.get("foot_share"), "end_rhyme": f.get("end_rhyme"),
             "certainty": None if f.get("meter_status_source", "automatic") == "human" else _sicherheit(f),
             "works": [W_.get(x, {}).get("title", "?") for x in alle],
             "printings": len(alle),
@@ -66,6 +67,8 @@ def abdruck_tabelle() -> pd.DataFrame:
             rows.append({"id": p["id"], "wid": wid, "author": b["author"], "work": w.get("title", "?"),
                          "year": w.get("composition_year") or w.get("publication_year"),
                          "draft": bool(w.get("is_draft")), "status": b["status"], "meter": b["meter"],
+                         "lines": b["lines"], "mtld": b["mtld"], "foot_share": b["foot_share"],
+                         "end_rhyme": b["end_rhyme"],
                          "kind": art, "first": i == 0 and art != "wieder"})
     return pd.DataFrame(rows)
 

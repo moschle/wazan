@@ -133,7 +133,7 @@ def paare_aus(dateien, ohne):
     for f in ohne:
         for z in f.read_text(encoding="utf-8").splitlines():
             # gold set files carry the Tajik line in their last column
-            test.add(" ".join(woerter_tg(z.split("\t")[-1 if f.parent.name == "goldmenge" else 0])))
+            test.add(" ".join(woerter_tg(z.split("\t")[-1 if f.parent.name in ("goldmenge", "goldmenge_halteteil") else 0])))
     paare = Counter()
     for f in dateien:
         liste = f.name == "words.tsv"
@@ -203,7 +203,8 @@ def main():
     dateien = [roh / "stibiumghost_updated" / "words.tsv", roh / "stibiumghost_updated" / "poetry_parts.tsv",
                *sorted((roh / "blogs").glob("*.tsv"))]
     ohne = [roh / "shahnameh" / "shahnameh.tsv", roh / "masnavi" / "masnavi.tsv",
-            *sorted((W / "data" / "goldmenge").glob("*.tsv"))]
+            *sorted((W / "data" / "goldmenge").glob("*.tsv")),
+            *sorted((W / "data" / "goldmenge_halteteil").glob("*.tsv"))]
     lex = lexikon(paare_aus(dateien, ohne))
     n_text = len(lex)
     if "--ohne-modell" not in sys.argv:
