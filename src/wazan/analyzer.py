@@ -1173,8 +1173,10 @@ class AruzMeterAnalyzer:
                         sym.append("o")
                     elif s.coda and os.environ.get("TPA_OHNE_DIPHTHONG_KODA") != "1":
                         # diphthong and a consonant close the syllable twice (ҳавз, айш, қавм, хайр = CVCC):
-                        # overlong like дард; before a vowel the consonant may bind (ғайр аз = ġay-raz)
-                        sym.append("o" if (vok_folgt and wortende) else "S")
+                        # overlong like дард, but the extra short is optional, as with уй/ей: before a vowel
+                        # the consonant may bind (ғайр аз = ġay-raz), and newer poets also measure хайр as one
+                        # long syllable (Loiq: … ёдат ба хайр, ёдат ба хайр)
+                        sym.append("o")
                 if s is not None and not s.is_diphthong:
                     long_nuc = s.is_long_vowel or s.nucleus in long_v
                     if os.environ.get("TPA_OHNE_JO_UEBERLAENGE") != "1" and s.nucleus == "ё":

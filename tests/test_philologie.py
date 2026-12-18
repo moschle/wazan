@@ -287,9 +287,8 @@ def test_lexikon_ordnet_nur(monkeypatch):
 
 
 def test_diphthong_mit_koda(monkeypatch):
-    """Diphthong and a consonant (ҳавз, айш) are overlong like дард; before a vowel the extra short is
-    optional (ғайр аз = ġay-raz)."""
-    assert symbole("ҳавз гаштам") == "LSLX"
+    """Diphthong and a consonant (ҳавз, айш) may be overlong like дард: the extra short is optional."""
+    assert symbole("ҳавз гаштам") == "LoLX"
     assert symbole("ғайр аз ғам") == "LoLX"
     monkeypatch.setenv("TPA_OHNE_DIPHTHONG_KODA", "1")
     assert symbole("ҳавз гаштам") == "LLX"

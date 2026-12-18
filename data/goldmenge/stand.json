@@ -1,10 +1,10 @@
 {
  "regeln": {
   "version": "2.4.0",
-  "commit": "c97bdf5",
+  "commit": "b44a708",
   "schalter": {},
   "code": {
-   "analyzer.py": "98c9aeb8566e",
+   "analyzer.py": "7052fe166328",
    "persian_meters.py": "6f443eca4ae9",
    "lernabgleich.py": "33d22c0a0d04",
    "typografie.py": "d8a709a01ad7",
@@ -17,7 +17,7 @@
    "abgleich_gewichte.json": "42afd2e0e884",
    "abgleich_prior_vers.json": "bb433679e1b6"
   },
-  "hash": "b6960ae772aa"
+  "hash": "f505ca921670"
  },
  "goldmenge": {
   "gedichte.tsv": "d595605216e7d6268da3e2bf523b6041bb9cd7e7aeef511b0d28250e07589fe0",
@@ -32,12 +32,12 @@
   "im_verzeichnis": 0.9946
  },
  "silben": {
-  "n": 14675,
+  "n": 14659,
   "richtig": 0.9877,
-  "fest": 15001,
+  "fest": 14985,
   "ausgerichtet": 0.9794,
   "alle": 23646,
-  "offen": 0.2946
+  "offen": 0.2953
  },
  "gedichte": {
   "n": 232,
@@ -49,7 +49,7 @@
  },
  "prosa": {
   "n": 1000,
-  "zeilen_mit_mass": 0.646,
+  "zeilen_mit_mass": 0.648,
   "gedichte_gebunden": 0.32,
   "status": {
    "detection_failed": 81,
