@@ -1,4 +1,9 @@
-"""Learned metre matching (TPA_LERNABGLEICH=1): probabilities instead of a fixed tolerance.
+"""Learned metre matching: probabilities instead of a fixed tolerance.
+
+Default (TPA_LERNABGLEICH=wahl): the 85 % rule decides whether a line has a metre, and `ordnen`
+chooses among the accepted patterns. TPA_LERNABGLEICH=streng lets `bewerten` also decide
+acceptance (experimental: on the corpus it takes the metre from short bound poems).
+TPA_LERNABGLEICH=0 restores the rule alone.
 
 The rule-based match (persian_meters.bestes_metrum) counts hits per position: 1 for a hit, 0.9 for an
 open i/u, 0 for a miss, and accepts a metre at 85 %. Here every symbol of the weighing has a learned
@@ -99,7 +104,7 @@ def ordnen(silben, kandidaten):
     """The rule's accepted candidates [(name, accuracy)], reordered by the learned score.
 
     Acceptance stays with the 85 % rule; the learned model only decides which of the accepted
-    patterns fits best (TPA_LERNABGLEICH=wahl)."""
+    patterns fits best (default, TPA_LERNABGLEICH=wahl)."""
     if len(kandidaten) < 2:
         return list(kandidaten)
     w = _werte(silben, {n for n, _ in kandidaten})

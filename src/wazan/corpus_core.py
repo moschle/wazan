@@ -91,7 +91,7 @@ def regelstand() -> Dict[str, Any]:
     reads (SHA-256, first 12 hex), with one hash over all of it. Two results with the same hash come
     from the same rules; the hash does not depend on the machine or on PYTHONHASHSEED."""
     daten = {}
-    for name in ("vokallaengen.json", "tajik_lexicon.json"):
+    for name in ("vokallaengen.json", "tajik_lexicon.json", "abgleich_gewichte.json"):
         f = WURZEL / "data" / name
         daten[name] = hashlib.sha256(f.read_bytes()).hexdigest()[:12] if f.exists() else None
     d = {"version": __version__, "commit": software_commit(), "schalter": regelschalter(), "daten": daten}

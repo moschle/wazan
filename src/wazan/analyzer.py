@@ -1112,8 +1112,10 @@ class AruzMeterAnalyzer:
         self._letzte_symbole = list(sym)
 
         from wazan.persian_meters import alle_metren
-        if os.environ.get("TPA_LERNABGLEICH") == "1":
-            # learned matching (src/wazan/lernabgleich.py); a whole bayt in one line keeps the old rule
+        lernmodus = os.environ.get("TPA_LERNABGLEICH", "wahl")
+        if lernmodus == "streng":
+            # learned matching also decides acceptance (src/wazan/lernabgleich.py; experimental, loses
+            # short bound poems in the corpus); a whole bayt in one line keeps the old rule
             from wazan.lernabgleich import bewerten
             gelernt = bewerten(sym)
             if gelernt or len(sym) < 16:
@@ -1121,8 +1123,9 @@ class AruzMeterAnalyzer:
                 self._letzte_kandidaten = gelernt
                 return (name, acc, "".join(sym)) if name else None
         self._letzte_kandidaten = alle_metren(sym, 0.85)
-        if os.environ.get("TPA_LERNABGLEICH") == "wahl" and self._letzte_kandidaten:
-            # the 85 % rule decides whether the line has a metre, the learned model which one
+        if lernmodus == "wahl" and self._letzte_kandidaten:
+            # default since 2.4: the 85 % rule decides whether the line has a metre, the learned
+            # model which of the accepted patterns (TPA_LERNABGLEICH=0 restores the order by accuracy)
             from wazan.lernabgleich import ordnen
             self._letzte_kandidaten = ordnen(sym, self._letzte_kandidaten)
             name, acc = self._letzte_kandidaten[0]

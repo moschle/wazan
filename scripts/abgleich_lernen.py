@@ -138,7 +138,7 @@ def main():
     null = {s: round(math.log((rand[s] + 1) / (sum(rand.values()) + 4)), 6) for s in "LSuo"}
     gesamt = sum(gedichte.values())
     prior = {f: round(math.log((c + 1) / (gesamt + len(gedichte))), 6) for f, c in sorted(gedichte.items())}
-    out = {"beschreibung": "Gewichte des lernenden Abgleichs (TPA_LERNABGLEICH=1), gebaut mit "
+    out = {"beschreibung": "Gewichte des lernenden Abgleichs (src/wazan/lernabgleich.py), gebaut mit "
                            "scripts/abgleich_lernen.py aus ParsTranslit (MIT) und dem Ganjoor-Export; "
                            "die Gedichte der Goldmenge sind ausgelassen.",
            "emission": emission, "null": null, "prior": prior,
