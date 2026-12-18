@@ -59,6 +59,15 @@ def muster(rhythmus):
         return None
 
 
+def sauber(pfad):
+    """True if the clone has no uncommitted changes (then its commit names the input exactly)."""
+    try:
+        return subprocess.run(["git", "status", "--porcelain"], cwd=Path(os.path.realpath(pfad)),
+                              capture_output=True, text=True, check=True).stdout.strip() == ""
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
 def commit(pfad):
     """HEAD of the clone at pfad; git runs inside it, the path is not an argument of the command."""
     ordner = Path(os.path.realpath(pfad))
@@ -131,16 +140,21 @@ def main():
     idx = ganjoor_verzeichnis(gj)
     # every line once, in file order (consecutive lines of one poem stay together for gedichte.tsv)
     treffer, gesehen = [], set()
-    for f in (roh / "stibiumghost_updated" / "poetry_parts.tsv", roh / "shahnameh" / "shahnameh.tsv",
-              roh / "masnavi" / "masnavi.tsv"):
-        for tj, fa in zeilen(f):
-            k = norm(fa)
+    quellen = (roh / "stibiumghost_updated" / "poetry_parts.tsv", roh / "shahnameh" / "shahnameh.tsv",
+               roh / "masnavi" / "masnavi.tsv")
+    for f in quellen:
+        for nr, z in enumerate(f.read_text(encoding="utf-8").splitlines()):
+            t = z.split("\t")
+            if len(t) < 2 or not t[0].strip():
+                continue
+            tj, k = t[0].strip(), norm(t[1])
             if k in idx and tj not in gesehen:
                 gesehen.add(tj)
                 d, url, r = idx[k]
                 m = muster(r)
                 if m:
-                    treffer.append({"dichter": d, "url": url, "rhythmus": r, "muster": m, "text": tj})
+                    treffer.append({"dichter": d, "url": url, "rhythmus": r, "muster": m, "text": tj,
+                                    "stelle": (f.name, nr)})
     rnd = random.Random(7)
     nach_mass = collections.defaultdict(list)
     for t in treffer:
@@ -175,7 +189,9 @@ def main():
     in_halb = {t["text"] for t in halb}
     laeufe, lauf = [], []
     for t in treffer:
-        if lauf and (t["url"] != lauf[-1]["url"] or t["text"] in in_halb):
+        # a run goes on only with the next line of the same source file and the same Ganjoor poem
+        if lauf and (t["url"] != lauf[-1]["url"] or t["text"] in in_halb
+                     or t["stelle"] != (lauf[-1]["stelle"][0], lauf[-1]["stelle"][1] + 1)):
             lauf = []
         if t["text"] in in_halb:
             continue
@@ -220,8 +236,11 @@ def main():
     sha = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(AUS.glob("*.tsv"))}
     (AUS / "quellen.json").write_text(json.dumps({
         "parstranslit": {"url": "https://github.com/merchantrayyan/ParsTranslit", "commit": commit(pt),
-                         "lizenz": "MIT"},
-        "ganjoor": {"url": "https://github.com/ganjoor/ganjoor-data", "commit": commit(gj), "dichter": DICHTER},
+                         "ohne_lokale_aenderungen": sauber(pt), "lizenz": "MIT",
+                         "dateien_sha256": {f.name: hashlib.sha256(f.read_bytes()).hexdigest()
+                                            for f in (*quellen, roh / "stibiumghost_updated" / "prose_parts.tsv")}},
+        "ganjoor": {"url": "https://github.com/ganjoor/ganjoor-data", "commit": commit(gj),
+                    "ohne_lokale_aenderungen": sauber(gj), "dichter": DICHTER},
         "zeilen_zugeordnet": len(treffer),
         "halbverse": len(halb), "gedichte": len(gedichte), "prosa": len(pr),
         "masse_halbverse": len({t['rhythmus'] for t in halb}),

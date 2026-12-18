@@ -2,11 +2,19 @@
  "parstranslit": {
   "url": "https://github.com/merchantrayyan/ParsTranslit",
   "commit": "29ac039694e43f149ece6087cf14abbf86e5c552",
-  "lizenz": "MIT"
+  "ohne_lokale_aenderungen": true,
+  "lizenz": "MIT",
+  "dateien_sha256": {
+   "poetry_parts.tsv": "529c35debfdb262202e00792c70e2f6b8520fbc5a7b5c71abea09a7c094d4d37",
+   "shahnameh.tsv": "bfd2d853ac5db9c04ed0272e3f4130e4db8de5e767a0829525c32d0cc42eaca0",
+   "masnavi.tsv": "f79806ecfab35443859cab54eb006030503902eb47ac499efb21775143880ef3",
+   "prose_parts.tsv": "0fe8e66cbf0951e27fbe7464c132f14db4f2c4f3c182b39edaedbfafbe8d1248"
+  }
  },
  "ganjoor": {
   "url": "https://github.com/ganjoor/ganjoor-data",
   "commit": "0a5a4da0d1b57e635750e869a347506bf093a602",
+  "ohne_lokale_aenderungen": true,
   "dichter": [
    "ferdousi",
    "moulavi",
@@ -54,7 +62,7 @@
   "vahshi": 2
  },
  "sha256": {
-  "gedichte.tsv": "0b93c1c4e46c55c162fcf02b5a5eadb5324aec2830d2c1e6b772b3bfa02d1740",
+  "gedichte.tsv": "d595605216e7d6268da3e2bf523b6041bb9cd7e7aeef511b0d28250e07589fe0",
   "halbverse.tsv": "29fa14d1d64e34953917ea2390c5347a368adba2d07e4cdc84938ffec5d677e8",
   "prosa.tsv": "e994e67134cc0c80a0e1eb5a8cdc0118d2a550370cab284affb5c3330176c5a2"
  }

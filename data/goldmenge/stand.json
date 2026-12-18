@@ -1,16 +1,16 @@
 {
  "regeln": {
   "version": "2.3.0",
-  "commit": "3ae1bba",
+  "commit": "0149f87",
   "schalter": {},
   "daten": {
    "vokallaengen.json": "3fd25f9be7f3",
    "tajik_lexicon.json": "bf13fbcfda5e"
   },
-  "hash": "22f68f1433a7"
+  "hash": "bf70826fb13e"
  },
  "goldmenge": {
-  "gedichte.tsv": "0b93c1c4e46c55c162fcf02b5a5eadb5324aec2830d2c1e6b772b3bfa02d1740",
+  "gedichte.tsv": "d595605216e7d6268da3e2bf523b6041bb9cd7e7aeef511b0d28250e07589fe0",
   "halbverse.tsv": "29fa14d1d64e34953917ea2390c5347a368adba2d07e4cdc84938ffec5d677e8",
   "prosa.tsv": "e994e67134cc0c80a0e1eb5a8cdc0118d2a550370cab284affb5c3330176c5a2"
  },
@@ -24,15 +24,17 @@
  "silben": {
   "n": 13642,
   "richtig": 0.9593,
+  "fest": 14667,
+  "ausgerichtet": 0.9301,
   "alle": 23239,
   "offen": 0.2963
  },
  "gedichte": {
   "n": 232,
-  "richtig": 0.9224,
+  "richtig": 0.9138,
   "status": {
-   "detection_failed": 9,
-   "identified": 223
+   "detection_failed": 11,
+   "identified": 221
   }
  },
  "prosa": {

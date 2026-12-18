@@ -27,7 +27,9 @@ sys.path.insert(0, os.environ.get("WAZAN_SRC") or str(W / "src"))
 logging.disable(logging.WARNING)
 G = W / "data" / "goldmenge"
 # headline values: higher is better, except those marked False
-KOPF = {"halbverse.richtig": True, "halbverse.skansion_passt": True, "silben.richtig": True,
+# ('irgendein Maß' has no good direction: more is better for verse and worse for prose, see prosa.*)
+KOPF = {"halbverse.richtig": True, "halbverse.skansion_passt": True, "halbverse.im_verzeichnis": True,
+        "silben.richtig": True, "silben.ausgerichtet": True, "silben.offen": False,
         "gedichte.richtig": True, "prosa.zeilen_mit_mass": False, "prosa.gedichte_gebunden": False}
 
 
@@ -76,7 +78,10 @@ def rechnen():
             c["skansion_passt"] += passt
             c["im_verzeichnis"] += soll is not None
         lesung = aufloesen(sym, bestes, mit_soll=True) if sym else None
+        fest = sum(x in ("L", "S") for x in sym)
+        sil["fest"] += fest
         if lesung:
+            sil["fest_ausgerichtet"] += fest
             # one entry per input symbol; only syllables the weighing fixed (L, S) count
             for roh, (ist, s) in zip(sym, lesung):
                 if roh not in ("L", "S") or ist == "X" or s == "":
@@ -126,7 +131,11 @@ def rechnen():
            "goldmenge": json.loads((G / "quellen.json").read_text(encoding="utf-8"))["sha256"],
            "halbverse": {"n": h["n"], **{k: anteil(h, k) for k in
                                          ("richtig", "irgendein", "skansion_passt", "im_verzeichnis")}},
+           # richtig: among the syllables of lines that align with the metre at all; ausgerichtet: share
+           # of all fixed syllables that stand in such lines
            "silben": {"n": sil["n"], "richtig": round(sil["richtig"] / sil["n"], 4) if sil["n"] else None,
+                      "fest": sil["fest"],
+                      "ausgerichtet": round(sil["fest_ausgerichtet"] / sil["fest"], 4) if sil["fest"] else None,
                       "alle": sil["alle"], "offen": round(sil["offen"] / sil["alle"], 4) if sil["alle"] else None},
            "gedichte": {"n": g["n"], "richtig": anteil(g, "richtig"), "status": dict(sorted(g_status.items()))},
            "prosa": {"n": p["n"], "zeilen_mit_mass": anteil(p, "zeilen_mit_mass"),
@@ -151,7 +160,8 @@ def bericht(r):
                        ("Halbverse: irgendein Maß", h["n"], h["irgendein"]),
                        ("Halbverse: Skansion passt zum Ganjoor-Maß", h["n"], h["skansion_passt"]),
                        ("Halbverse: Ganjoor-Maß im Verzeichnis", h["n"], h["im_verzeichnis"]),
-                       ("Silben: festes Gewicht wie im Maß", s["n"], s["richtig"]),
+                       ("Silben: festes Gewicht wie im Maß (ausrichtbare Verse)", s["n"], s["richtig"]),
+                       ("Silben: fest gewogene in ausrichtbaren Versen", s["fest"], s["ausgerichtet"]),
                        ("Silben: offen gelassen (u, o)", s["alle"], s["offen"]),
                        ("Gedichte (8 Zeilen): gebunden mit richtigem Grundmaß", g["n"], g["richtig"]),
                        ("Prosa: Stücke mit irgendeinem Maß (↓)", p["n"], p["zeilen_mit_mass"]),

@@ -7,7 +7,7 @@
 | Datei | Inhalt |
 |---|---|
 | `halbverse.tsv` | 1.679 Halbverse von 17 Dichtern in 40 Maßen, je Maß höchstens 60, je Dichter und Maß höchstens 25, je Gedicht höchstens 3 |
-| `gedichte.tsv` | 232 Pseudogedichte aus je 8 aufeinanderfolgenden Halbversen eines Gedichts, je Maß höchstens 8 |
+| `gedichte.tsv` | 232 Pseudogedichte aus je 8 aufeinanderfolgenden Halbversen eines Gedichts (in der Quelldatei direkt hintereinander), je Maß höchstens 8 |
 | `prosa.tsv` | 1.000 Stücke tadschikischer Prosa zu 10 bis 12 Vokalen: das Nullmodell (ein Metrum dort ist ein Zufallstreffer) |
 | `quellen.json` | Herkunft (Commits der Quellen), Zählungen, SHA-256 der Dateien |
 | `stand.json` | Messergebnis des aktuellen Regelstands, gegen das CI vergleicht |
