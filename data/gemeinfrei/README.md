@@ -11,8 +11,8 @@ gewesen. Herausgebertexte (Vorworte, Kommentare, Anmerkungen, Lesartenapparate) 
 
 | Datei | Band | Gedichte |
 |---|---|---|
-| abulqosim-lohuti__kulliyot-1.jsonl | Абулқосим Лоҳутӣ, Куллиёт, ҷилди 1 (Душанбе 2010) | 407 |
-| abulqosim-lohuti__ashori-muntakhab-ahtaroni-adab-41.jsonl | Абулқосим Лоҳутӣ, Ашъори мунтахаб (Ахтарони адаб 41, 2020) | 491 |
+| abulqosim-lohuti__kulliyot-1.jsonl | Абулқосим Лоҳутӣ, Куллиёт, ҷилди 1 (Душанбе 2010) | 409 |
+| abulqosim-lohuti__ashori-muntakhab-ahtaroni-adab-41.jsonl | Абулқосим Лоҳутӣ, Ашъори мунтахаб (Ахтарони адаб 41, 2020) | 598 |
 | sadriddin-ayni__namunai-adabiyoti-tojik.jsonl | Садриддин Айнӣ (Hg.), Намунаи адабиёти тоҷик (1926; Ausgabe Душанбе 2010) | 662 |
 
 Felder je Zeile: `band`, `nr`, `seite` (PDF-Seite der e-Ausgabe), `titel`, `verfasser` (ein Name je Dichter,
