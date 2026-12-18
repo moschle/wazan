@@ -8,7 +8,7 @@
 
 *wazan* (Persian/Tajik *vazn*, ‘metre’) is a tool for building and analysing a corpus of Tajik poetry. For every poem it determines whether the poem follows a quantitative ʿarūż metre or is written in free verse, and records the metre, form, rhyme (qāfiya), refrain (radīf) and vocabulary. Readings by hand take precedence over the computation, and every poem records where its classification comes from.
 
-The corpus currently holds 20,743 poems from 99 works by 224 poets, from Farzona, Dilorom Soliboeva, Muʾmin Qanoat and Gulnoz, with whom it began, to the public-domain poets of the 1920s. 4,814 of them, in 21 volumes, form a random comparison group drawn from kitobkhon.net (seed 20261219, at most five volumes per decade and one per poet, only poets not otherwise in the corpus; `data/vergleichsgruppe_zufall_2026-12-18/ziehung.tsv`); the works carry `"gruppe": "zufallsvergleich"` and are reported apart. wazan was developed for the study [*stille stürme*](https://www.degruyterbrill.com/document/isbn/9783112284926/html) (De Gruyter Brill, ANOR 28, open access, April 2027) and was formerly called *tajikpoemanalyzer*; old links redirect here.
+The corpus currently holds 24,858 poems from 114 works by 239 poets, from Farzona, Dilorom Soliboeva, Muʾmin Qanoat and Gulnoz, with whom it began, to the public-domain poets of the 1920s. 8,903 of them, in 36 volumes, form a random comparison group drawn from kitobkhon.net (seed 20261219, at most ten volumes per decade and one per poet, only poets not otherwise in the corpus; drawn first with five per decade, `data/vergleichsgruppe_zufall_2026-12-18/ziehung.tsv`, then continued in the same order, `ziehung_10.tsv`; no further suitable volumes exist for the 1960s and 1980s, none at all for the 1950s, 1970s and 1990s); the works carry `"gruppe": "zufallsvergleich"` and are reported apart. wazan was developed for the study [*stille stürme*](https://www.degruyterbrill.com/document/isbn/9783112284926/html) (De Gruyter Brill, ANOR 28, open access, April 2027) and was formerly called *tajikpoemanalyzer*; old links redirect here.
 
 **Public data (no poem texts):** [moschle.github.io/wazan](https://moschle.github.io/wazan/)
 
@@ -207,7 +207,7 @@ External data belong in `data/extern/`, which is git-ignored.
 
 | Version | DOI | Note |
 |---|---|---|
-| 2.5.0 (18 Dec 2026) | see [all versions](https://doi.org/10.5281/zenodo.22807228) | current version: corpus of 20,743 poems with a random comparison group of 21 volumes, syllable division without onset clusters, metre counted over the full line length, 84.8 % right basic measure on the gold set |
+| 2.5.0 (18 Dec 2026) | see [all versions](https://doi.org/10.5281/zenodo.22807228) | current version: corpus of 24,858 poems with a random comparison group of 36 volumes, syllable division without onset clusters, metre counted over the full line length, 84.8 % right basic measure on the gold set |
 | 2.4.0 (18 Dec 2026) | [10.5281/zenodo.25378740](https://doi.org/10.5281/zenodo.25378740) | corpus of 9,088 poems, rules for mustazād, Nimāʾī, refrain and rubāʿī, typography rules, learned choice of pattern, public gold set in CI, results independent of the hash seed |
 | 2.3.0 (15 Dec 2026) | [10.5281/zenodo.25244414](https://doi.org/10.5281/zenodo.25244414) | reprints and versions counted apart, full comparison of printings |
 | 2.2.0 (14 Dec 2026) | [10.5281/zenodo.25210992](https://doi.org/10.5281/zenodo.25210992) | installable package, method checked against readings by hand only, export provenance, confirmed update, revised interface |
