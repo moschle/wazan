@@ -21,3 +21,5 @@ jobs:
       - name: package builds and imports outside the repository folder
         run: pip install --no-deps -e . && cd "$RUNNER_TEMP" && python -c "import wazan.analyzer, wazan.corpus_core, wazan.ansichten"
       - run: python scripts/pruefung/validierung.py
+      - name: public gold set (classics in Cyrillic, metre from Ganjoor) against the stored result
+        run: python scripts/pruefung/goldmenge_pruefen.py --gegen data/goldmenge/stand.json
