@@ -1100,6 +1100,11 @@ class AruzMeterAnalyzer:
                 self._letzte_kandidaten = gelernt
                 return (name, acc, "".join(sym)) if name else None
         self._letzte_kandidaten = alle_metren(sym, 0.85)
+        if os.environ.get("TPA_LERNABGLEICH") == "wahl" and self._letzte_kandidaten:
+            # the 85 % rule decides whether the line has a metre, the learned model which one
+            from wazan.lernabgleich import ordnen
+            self._letzte_kandidaten = ordnen(sym, self._letzte_kandidaten)
+            name, acc = self._letzte_kandidaten[0]
         if name and acc >= 0.85:
             return name, acc, "".join(sym)
         return None

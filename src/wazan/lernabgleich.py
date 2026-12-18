@@ -62,17 +62,17 @@ def _null(silben):
     return sum(p[s] for s in silben if s != "X")
 
 
-def bewerten(silben):
-    """[(name, accuracy)] of all accepted metres, best first; accuracy >= 0.85 means accepted."""
+def _werte(silben, namen=None):
+    """{name: (score, ratio)} of the patterns that can be aligned with the symbols."""
     g = gewichte()
     silben = tuple(silben)
-    if not silben:
-        return []
     fest = sum(1 for x in silben if x != "o")
     opt = len(silben) - fest
     null = _null(silben)
     beste = {}
     for name, m in MUSTER:
+        if namen is not None and name not in namen:
+            continue
         if not fest <= len(m) <= fest + opt:
             continue
         ll = loglik(silben, m)
@@ -80,11 +80,30 @@ def bewerten(silben):
             continue
         verhaeltnis = (ll - null) / len(silben)
         wert = verhaeltnis + g["prior_gewicht"] * g["prior"].get(grundmass(name), g["prior_rest"]) / len(silben)
-        if verhaeltnis >= g["schwelle"] and (name not in beste or wert > beste[name][0]):
+        if name not in beste or wert > beste[name][0]:
             beste[name] = (wert, verhaeltnis)
-    out = [(n, round(min(1.0, 0.85 + 0.15 * (v - g["schwelle"]) / g["spanne"]), 4))
-           for n, (w, v) in sorted(beste.items(), key=lambda x: -x[1][0])]
-    return out
+    return beste
+
+
+def bewerten(silben):
+    """[(name, accuracy)] of all accepted metres, best first; accuracy >= 0.85 means accepted."""
+    g = gewichte()
+    if not silben:
+        return []
+    beste = {n: wv for n, wv in _werte(silben).items() if wv[1] >= g["schwelle"]}
+    return [(n, round(min(1.0, 0.85 + 0.15 * (v - g["schwelle"]) / g["spanne"]), 4))
+            for n, (w, v) in sorted(beste.items(), key=lambda x: -x[1][0])]
+
+
+def ordnen(silben, kandidaten):
+    """The rule's accepted candidates [(name, accuracy)], reordered by the learned score.
+
+    Acceptance stays with the 85 % rule; the learned model only decides which of the accepted
+    patterns fits best (TPA_LERNABGLEICH=wahl)."""
+    if len(kandidaten) < 2:
+        return list(kandidaten)
+    w = _werte(silben, {n for n, _ in kandidaten})
+    return sorted(kandidaten, key=lambda k: -w.get(k[0], (float("-inf"),))[0])
 
 
 def bestes_metrum(silben):
