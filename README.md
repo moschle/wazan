@@ -49,7 +49,7 @@ python3 wazan_app.py
 
 On Linux the window needs GTK or Qt (see the [pywebview documentation](https://pywebview.flowrl.com/guide/installation.html)); without them, `wazan_app.py` opens the app in the browser instead.
 
-**Without the app.** After `pip install -r requirements.txt` (or with `.venv/bin/python`, which `wazan_app.py` sets up on first start), `python examples/analyse.py examples/rudaki.txt` prints the scansion of every line of a poem by Rūdakī and its metre; `examples/free_verse.txt` gives a free-verse poem. Any UTF-8 text file with one line of verse per line can be passed; as in the app, a short first line without final punctuation is read as a title and not scanned. The repository ships without poem texts, so these two files are also the quickest check that an installation works. The analysis can also be used as a library: `pip install -e .` installs the package `wazan` from the repository folder (e.g. `from wazan.analyzer import EnhancedTajikPoemAnalyzer`), which also holds its data and the corpus; run it from the repository folder, where the analyzer finds `data/tajik_lexicon.json`.
+**Without the app.** After `pip install -r requirements.txt` (or with `.venv/bin/python`, which `wazan_app.py` sets up on first start), `python examples/analyse.py examples/rudaki.txt` prints the scansion of every line of a poem by Rūdakī and its metre; `examples/free_verse.txt` gives a free-verse poem. Any UTF-8 text file with one line of verse per line can be passed; as in the app, a short first line without final punctuation is read as a title and not scanned. Apart from the public-domain poems in `data/gemeinfrei/`, the repository ships without poem texts, so these two files are also the quickest check that an installation works. The analysis can also be used as a library: `pip install -e .` installs the package `wazan` from the repository folder (e.g. `from wazan.analyzer import EnhancedTajikPoemAnalyzer`), which also holds its data and the corpus; run it from the repository folder, where the analyzer finds `data/tajik_lexicon.json`.
 
 The interface is available in English, German and Tajik.
 
@@ -78,6 +78,8 @@ The interface is available in English, German and Tajik.
 - *Exception, a pattern of short lines* (mustazād, stanza with a short tail or refrain line): bound if at least 4 short lines (below 65 % of the upper-quartile length, on average at least 4 vowels) recur at a fixed interval of 2 to 6 lines (at least 75 % of the intervals), short and other lines are each of nearly equal length (standard deviation at most 1.2 and 1.7 vowels) and the other lines have the length of a full verse (on average at least 10 vowels).
 - *Exception, refrain strophe*: bound if a metre was found and one short line (below 65 % of the upper-quartile length) recurs word for word at least three times, makes up at most a third of the lines, closes the poem and does not open it, and the other lines are regular (deviation below 20 %, short lines below 15 %). Refrain strophes in a fixed metre count as bound verse (convention decided 17 Dec 2026). Switch off with `TPA_OHNE_KEHRREIM=1`. Neither exception undoes a finding of changing foot counts (Nimāʾī).
 - Line length is the number of vowel letters. A poem of 2 to 4 lines has too few lines for a median and counts as deviating: without a metre it is free verse, with a metre it stays bound. A single line without a metre counts as not found.
+
+**End rhyme.** A feature beside the classification, which it does not change (decided 18 Dec 2026; `src/wazan/endreim.py`, fields `end_rhyme` and `end_rhyme_share`). A radīf (1 to 3 closing words that end at least half of the lines or bayts) is cut off; the rhyme is then the ending of the last word from its last vowel, with the consonant before it if that is a single vowel. A poem is continuously rhymed if at least 80 % of its lines have a rhyme partner within three lines before or after, or 80 % of its bayt ends share one rhyme (monorhyme); partly rhymed from 60 %; poems under 4 lines get no value. Free-verse shares are given in two readings: free = no metre (the classification), and free = no metre and no continuous end rhyme (the definition of free verse in *stille stürme*). On the corpus (9,724 poems) the share falls from 21.4 % to 19.5 % of poems and from 39.3 % to 35.8 % of verse lines; 188 free poems are continuously rhymed. Limits: chance rhymes are rare (1 of 1,643 poems with shuffled line ends), but grammatical endings (-ад, -ам) count as rhyme, so about a quarter of the continuously rhymed free poems are doubtful (15 of 20 in a checked sample are rhymed throughout); and the rule finds continuous rhyme in only 63 % of bound poems (hemistichs printed as lines, stepped lines, OCR), so it misses rhymes more often than it invents them. Some of the rhymed free poems are ghazal-like poems whose metre was not found.
 
 **Foot basis.** Descriptive only, it changes no status: for every line the foot repeated through it (fāʿilātun, mafāʿīlun, mustafʿilun, mufāʿilun, faʿūlun, fāʿilun, mutafāʿilun) is sought without a fixed number of feet, and the poem records the most frequent foot and the share of lines that carry it (`foot_base`, `foot_share`). This is the measure of Nimāʾī verse, which keeps the foot but frees its number. In the hand counts, poems read as free have a median share of 0.29, bound poems 0.75; randomly broken prose reaches 0.5 in 8 % of cases.
 
@@ -139,9 +141,10 @@ Limits: the hand count covers one poet (Dilorom Soliboeva); for Farzona all read
 
 ## Data policy
 
-Poem texts stay on the computer on which they were entered. They are excluded from the repository and are never exported.
+Poem texts stay on the computer on which they were entered. They are excluded from the repository and are never exported; the only exception are public-domain poems (below).
 
 - **Public:** a derived layer per poem (text hash, first line, work, year, metre, form, rhyme, counts) in `tajik_corpus/exports/features_public.json`, published on the [public page](https://moschle.github.io/wazan/). Licence CC BY 4.0.
+- **Public domain:** the full texts of 1,560 poems by poets whose death before 1976 is documented (Ayni, Lohuti, Payrav Sulaymoni and the poets of Ayni's anthology of 1926) in `data/gemeinfrei/`, with the reason and its source for each poem; editors' texts and translations are left out.
 - **Research group only:** the full backup including the texts (`PYTHONPATH=src python -m wazan.knowledge_export snapshot`, or the Data page of the app), cf. § 60d UrhG.
 - **Readings** are stored by text hash only (`data/validierung/`).
 
@@ -162,6 +165,7 @@ What others add does not appear automatically: shared readings and derived data 
 | P3R in Tajik Cyrillic | `python scripts/pruefung/p3r_kyrillisch.py P3R.csv ct2_fatg out.tsv` then `python scripts/pruefung/p3r_pruefen.py out.tsv` | P3R, [ParsTranslit](https://github.com/merchantrayyan/ParsTranslit) model |
 | Scansion line by line | `python scripts/pruefung/skansion_pruefen.py` | lines scanned by hand in the app |
 | Gold set (classics in Cyrillic, Ganjoor metre) | `python scripts/pruefung/goldmenge_pruefen.py --gegen data/goldmenge/stand.json` | public files only |
+| Unseen set (Garshāspnāma of Asadī, for measuring only) | `python scripts/pruefung/goldmenge_pruefen.py --menge data/goldmenge_halteteil` | public files only |
 | All of the above, one report | `python scripts/pruefung/pipeline.py` | what is there |
 
 External data belong in `data/extern/`, which is git-ignored.
@@ -188,6 +192,7 @@ External data belong in `data/extern/`, which is git-ignored.
 | `scripts/import/`, `data/import/` | import chain used for the printed volumes (OCR, table of contents, splitting into poems, reprints, import) and the hand-made corrections for each volume, without poem texts; see [`scripts/import/README.md`](scripts/import/README.md) (German) |
 | `docs/` | public page |
 | `tests/` | syllable rules and thresholds, readings, export schema, update, app pages in three languages |
+| `data/gemeinfrei/` | full texts of public-domain poems (poets who died before 1976), one JSON line per poem |
 | `examples/` | two short poems and a script that analyses a text file without the app |
 | `paper.md`, `paper.bib` | software paper (JOSS) |
 
@@ -216,7 +221,7 @@ Issues and pull requests are welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md) a
 
 ## Licence
 
-Code: MIT ([`LICENSE`](LICENSE)). Derived data: CC BY 4.0 ([`LICENSE-DATA.md`](LICENSE-DATA.md)). Poem texts are not part of this repository, apart from the two examples described there.
+Code: MIT ([`LICENSE`](LICENSE)). Derived data: CC BY 4.0 ([`LICENSE-DATA.md`](LICENSE-DATA.md)). Poem texts are not part of this repository, apart from the two examples and the public-domain poems in `data/gemeinfrei/` described there.
 
 ## Acknowledgements
 

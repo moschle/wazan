@@ -1,14 +1,15 @@
 import difflib
 import html
-
+from collections import Counter
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-from wazan import wortfelder as wf
 from wazan import WURZEL as W
-from wazan.ansichten.daten import abdruck_tabelle, diagramm, korpus
+from wazan import wortfelder as wf
+from wazan.ansichten import verweise
+from wazan.ansichten.daten import SCHRIFT, abdruck_tabelle, diagramm, korpus
 from wazan.corpus_analysis import compare_groups, group_poems, profile_groups
 from wazan.corpus_core import GEAENDERT, Corpus, abdruck_arten
 from wazan.i18n import prozent, t, zahl
@@ -30,21 +31,118 @@ with a_ueb:
     abd = abdruck_tabelle()
     df = abd if alle else abd[abd["first"]]
     st.markdown(f"### {t('timeline')}")
-    z = (df.dropna(subset=["year"]).assign(frei=lambda x: x["status"] == "free_verse")
-         .groupby(["author", "year"]).agg(n=("id", "size"), frei=("frei", "mean")).reset_index())
-    z["pct"] = (z["frei"] * 100).round(1)
-    z["anteil"] = z["frei"].map(lambda x: prozent(x, 1))
-    z["year"] = z["year"].astype(int)
-    tipp = [alt.Tooltip("author:N", title=t("author")), alt.Tooltip("year:O", title=t("year")),
-            alt.Tooltip("n:Q", title=t("poems")), alt.Tooltip("anteil:N", title=t("free_share"))]
-    st.altair_chart(diagramm(
-        alt.Chart(z).mark_line(point=alt.OverlayMarkDef(size=45), strokeWidth=1.5).encode(
-            x=alt.X("year:O", title=t("year"), axis=alt.Axis(labelAngle=0)),
+    ansicht = st.radio(t("tl_view"), ["linien", "baende"], format_func=lambda k: t("tl_" + k),
+                       horizontal=True, key="v_ansicht")
+    # one row per volume: counts and the values that can be compared
+    WERTE = {
+        "frei": (t("free_share"), True), "frei_zeilen": (t("free_share_lines"), True),
+        "nimai": (t("nimai_share"), True), "reim": (t("rhyme_cont_share"), True),
+        "frei_ohne_reim": (t("free_no_rhyme_share"), True),
+        "zeilen": (t("lines_mean"), False), "mtld": ("MTLD (Median)", False)}
+
+    def band_werte(g):
+        frei = g["status"] == "free_verse"
+        z = g["lines"].fillna(0)
+        return pd.Series({
+            "n": len(g), "kurz": bool(g["lines"].median() <= 4) if g["lines"].notna().any() else False,
+            "frei": 100 * frei.mean(), "frei_zeilen": 100 * z[frei].sum() / z.sum() if z.sum() else None,
+            "nimai": 100 * (frei & (g["foot_share"].fillna(0) >= 0.7)).mean(),
+            "reim": 100 * (g["end_rhyme"] == "continuous").mean(),
+            "frei_ohne_reim": 100 * (frei & (g["end_rhyme"] != "continuous")).mean(),
+            "zeilen": g["lines"].mean(), "mtld": g["mtld"].median()})
+    @st.cache_data(show_spinner=False)
+    def baende(alle_abdrucke):
+        quelle = abd if alle_abdrucke else abd[abd["first"]]
+        return (quelle.dropna(subset=["year"]).groupby(["author", "wid", "work", "year"])
+                .apply(band_werte, include_groups=False).reset_index())
+    bd = baende(alle).copy()
+    bd["year"] = bd["year"].astype(int)
+    bd["n"] = bd["n"].astype(int)
+    farbe = alt.Scale(range=["#000", "#888", "#bbb"])
+
+    if ansicht == "linien":
+        massstab = st.checkbox(t("tl_massstab"), key="v_massstab", help=t("tl_massstab_txt"))
+        # volumes of one author in one year are one point, weighed by their poems; a point is hollow
+        # when only volumes of short forms (median at most 4 lines) stand behind it
+        def jahr(g):
+            return pd.Series({"n": g["n"].sum(), "pct": round((g["frei"] * g["n"]).sum() / g["n"].sum(), 1),
+                              "kurz": bool(g["kurz"].all()),
+                              "baende": "; ".join(f"{w} ({n})" for w, n in zip(g["work"], g["n"]))})
+        z = bd.groupby(["author", "year"]).apply(jahr, include_groups=False).reset_index()
+        z["anteil"] = z["pct"].map(lambda x: prozent(x / 100, 1))
+        tipp = [alt.Tooltip("author:N", title=t("author")), alt.Tooltip("year:O", title=t("year")),
+                alt.Tooltip("n:Q", title=t("poems")), alt.Tooltip("anteil:N", title=t("free_share")),
+                alt.Tooltip("baende:N", title=t("volumes"))]
+        basis = alt.Chart(z).encode(
+            x=(alt.X("year:Q", title=t("year"), axis=alt.Axis(format="d", labelAngle=0),
+                     scale=alt.Scale(domain=[int(z["year"].min()) - 1, int(z["year"].max()) + 1]))
+               if massstab else alt.X("year:O", title=t("year"), axis=alt.Axis(labelAngle=0))),
             y=alt.Y("pct:Q", title=t("share_free_pct"), scale=alt.Scale(domain=[0, 100])),
-            color=alt.Color("author:N", title=t("author"), scale=alt.Scale(range=["#000", "#888", "#bbb"])),
-            strokeDash=alt.StrokeDash("author:N", legend=None),
-            tooltip=tipp).properties(height=320)),
-        use_container_width=True)
+            color=alt.Color("author:N", title=t("author"), scale=farbe))
+        linie = basis.mark_line(strokeWidth=1.5).encode(strokeDash=alt.StrokeDash("author:N", title=t("author")))
+        voll = basis.mark_point(size=45, filled=True).encode(tooltip=tipp).transform_filter("!datum.kurz")
+        hohl = basis.mark_point(size=45, fill="white", strokeWidth=1.5).encode(
+            tooltip=tipp).transform_filter("datum.kurz")
+        st.altair_chart(diagramm((linie + voll + hohl).properties(height=320)), use_container_width=True)
+        st.caption(t("tl_linien_txt"))
+    else:
+        c1, c2 = st.columns(2)
+        # one author against all others is the purpose of this view; the small multiples are the option
+        namen_n = bd.groupby("author")["n"].sum().sort_values(ascending=False)
+        dichter = c2.selectbox(t("author"), list(namen_n.index) + [""],
+                               format_func=lambda x: x or t("tl_all_small"), key="v_dichter")
+        wahl = ["alle"] + list(WERTE) if dichter else list(WERTE)
+        wert = c1.selectbox(t("tl_value"), wahl, key="v_wert",
+                            format_func=lambda k: t("tl_alle_werte") if k == "alle" else WERTE[k][0])
+        groesse = alt.Size("n:Q", title=t("poems"), scale=alt.Scale(range=[20, 400]),
+                           legend=alt.Legend(orient="top", direction="horizontal"))
+        jahre = bd.loc[bd["n"] >= 5, "year"]
+        x = alt.X("year:Q", title=t("year"), axis=alt.Axis(format="d", labelAngle=0),
+                  scale=alt.Scale(domain=[int(jahre.min()) - 1, int(jahre.max()) + 1]))
+
+        def mittel(g):
+            return pd.Series({"w": (g["w"] * g["n"]).sum() / g["n"].sum()})
+
+        def feld(eigen, wert, achse=True):
+            """The volumes of one author over the faint volumes of all others, with the line of the
+            yearly means weighed by poems."""
+            titel, prozentwert = WERTE[wert]
+            daten = bd[(bd["n"] >= 5) & bd[wert].notna()].copy()
+            daten["w"] = daten[wert].round(1)
+            y = alt.Y("w:Q", title=(titel + (" (%)" if prozentwert else "")) if achse else None,
+                      scale=alt.Scale(domain=[0, 100]) if prozentwert else alt.Scale(zero=False))
+            tipp = [alt.Tooltip("author:N", title=t("author")), alt.Tooltip("work:N", title=t("work")),
+                    alt.Tooltip("year:Q", title=t("year"), format="d"), alt.Tooltip("n:Q", title=t("poems")),
+                    alt.Tooltip("w:Q", title=titel)]
+            andere = alt.Chart(daten[daten["author"] != eigen]).mark_circle(color="#ddd", opacity=0.7).encode(
+                x=x, y=y, size=groesse)
+            e = daten[daten["author"] == eigen]
+            linie = alt.Chart(e.groupby("year").apply(mittel, include_groups=False).reset_index()).mark_line(
+                color="#000", strokeWidth=1).encode(x=x, y="w:Q")
+            voll = alt.Chart(e[~e["kurz"]]).mark_circle(color="#000", opacity=1).encode(
+                x=x, y=y, size=groesse, tooltip=tipp)
+            hohl = alt.Chart(e[e["kurz"]]).mark_point(color="#000", fill="white", strokeWidth=1.5,
+                                                      opacity=1).encode(x=x, y=y, size=groesse, tooltip=tipp)
+            return andere + linie + voll + hohl
+
+        def raster(felder):
+            reihen = [felder[i:i + 3] for i in range(0, len(felder), 3)]
+            return diagramm(alt.vconcat(*[alt.hconcat(*r, spacing=12) for r in reihen])
+                            .configure_title(font=SCHRIFT, fontSize=14, fontWeight="normal", anchor="start"))
+
+        if dichter and wert == "alle":
+            # an overview of one author: every value at once, each against all others
+            st.markdown(f"**{dichter}**")
+            st.altair_chart(raster([feld(dichter, k, achse=False).properties(width=140, height=140,
+                                                                              title=WERTE[k][0])
+                                    for k in WERTE]), use_container_width=False)
+        elif dichter:
+            st.altair_chart(diagramm(feld(dichter, wert).properties(height=380, title=dichter)),
+                            use_container_width=True)
+        else:
+            st.altair_chart(raster([feld(n, wert).properties(width=140, height=140, title=n)
+                                    for n in namen_n.index]), use_container_width=False)
+        st.caption(t("tl_baende_txt"))
 
     def balken(daten, spalte):
         """Horizontal bars of counts, one row per value, whole numbers on the axis."""
@@ -72,15 +170,18 @@ with a_ueb:
     def frei(x):
         return (x == "free_verse").mean() if len(x) else None
     baende = []
-    for (_, au_, wk_, jahr), g in abd.groupby(["wid", "author", "work", "year"], dropna=False, sort=False):
+    for (wid, aid, au_, wk_, jahr), g in abd.groupby(["wid", "aid", "author", "work", "year"], dropna=False, sort=False):
         teil = {k: g[g["kind"] == k] for k in ("erst", "fassung", "wieder")}
-        baende.append({"author": au_, "work": wk_ + (f" ({t('draft')})" if g["draft"].any() and t("draft") not in wk_ else ""),
+        baende.append({"wid": wid, "aid": aid, "author": au_, "work": wk_ + (f" ({t('draft')})" if g["draft"].any() and t("draft") not in wk_ else ""),
                        "year": jahr, "n": len(g), **{k: len(v) for k, v in teil.items()},
                        **{"frei_" + k: frei(v["status"]) for k, v in teil.items()}})
-    baende = pd.DataFrame(baende).sort_values(["author", "year", "work"], kind="stable")
+    baende = pd.DataFrame(baende).sort_values(["author", "year", "work"], kind="stable").reset_index(drop=True)
     anteil = {"frei_" + k: (lambda x: "" if pd.isna(x) else prozent(x)) for k in ("erst", "fassung", "wieder")}
-    st.dataframe(baende.style.format({**anteil, "year": lambda x: "" if pd.isna(x) else str(int(x))}),
-                 column_config={"author": t("author"), "work": t("work"), "year": t("year"),
+    st.caption(t("click_opens"))
+    verweise.tabelle(baende.drop(columns=["wid", "aid"]).style.format(
+                         {**anteil, "year": lambda x: "" if pd.isna(x) else str(int(x))}),
+                     {"author": lambda i: ("autor", baende.iloc[i]["aid"]), None: lambda i: ("band", baende.iloc[i]["wid"])},
+                 key="v_baende", column_config={"author": t("author"), "work": t("work"), "year": t("year"),
                                 "n": t("poems_in_volume"), "erst": t("first_prints"), "fassung": t("changed_versions"),
                                 "wieder": t("reprints"), "frei_erst": t("free_first"),
                                 "frei_fassung": t("free_versions"), "frei_wieder": t("free_reprints")},
@@ -98,11 +199,18 @@ with a_prof:
                      t("verse_lines"): d["lines_total"], t("parts"): d["parts"],
                      t("radif"): d["radif_share"],
                      "MTLD (Median)": d["numeric"]["mtld"]["median"]})
-    st.caption(t("parts_txt"))
-    st.dataframe(pd.DataFrame(rows).style.format({t("free_share"): prozent, t("radif"): prozent,
+    st.caption(t("parts_txt") + (" " + t("click_opens") if by != "decade" else ""))
+    dd = korpus()
+    # a name links only if it names one volume or author: the profile pools volumes of the same title
+    namen = ([(w.get("title"), k) for k, w in dd["works"].items()] if by == "work" else
+             [(a.get("name"), k) for k, a in dd["authors"].items()] if by == "author" else [])
+    zahl_namen = Counter(n for n, _ in namen)
+    ids = {n: k for n, k in namen if zahl_namen[n] == 1}
+    verweise.tabelle(pd.DataFrame(rows).style.format({t("free_share"): prozent, t("radif"): prozent,
                                                   t("free_share_lines"): lambda x: "" if x is None or pd.isna(x) else prozent(x),
                                                   "MTLD (Median)": lambda x: zahl(x, 1)}),
-                 hide_index=True, use_container_width=True)
+                     {None: lambda i: ({"work": "band", "author": "autor"}.get(by), ids.get(rows[i][GRUPPEN[by]]))},
+                     key="p_tab", hide_index=True, use_container_width=True)
 
 with a_vgl:
     by = st.selectbox(t("group_by"), list(GRUPPEN), format_func=GRUPPEN.get, key="v_by")
@@ -146,9 +254,14 @@ with a_wf:
     WK, AU = d["works"], d["authors"]
 
     def gruppe(p):
+        """Volumes and authors by their id, so that two volumes of the same title stay apart."""
         w = WK.get(p["work_id"], {})
-        return {"work": w.get("title", "?"), "author": AU.get(p["author_id"], {}).get("name", "?"),
+        return {"work": p["work_id"], "author": p["author_id"],
                 "year": w.get("composition_year") or w.get("publication_year") or "?"}[by]
+
+    def gruppen_name(g):
+        return {"work": lambda: WK.get(g, {}).get("title", "?"),
+                "author": lambda: AU.get(g, {}).get("name", "?")}.get(by, lambda: str(g))()
     if aktiv:
         # counted by printing, a poem counts once in every work that carries it
         # (a version kept as an attestation with its own wording); else each poem once, at its first printing
@@ -164,16 +277,28 @@ with a_wf:
                 gedichte.append(dict(p, work_id=w, text=text or p["text"]))
         z = wf.korpus_zaehlung(gedichte, aktiv, gruppe)
         spalten = {f"f{i}": f for i, f in enumerate(aktiv)}  # internal keys: a search may be called like a header
-        st.dataframe(pd.DataFrame([{"gruppe": str(g), **{k: z[g][f]["gesamt"] for k, f in spalten.items()}}
-                                   for g in sorted(z, key=str)]),
-                     column_config={"gruppe": GRUPPEN.get(by, t("year")), **spalten},
-                     hide_index=True, use_container_width=True)
+        reihen = sorted(z, key=lambda g: (gruppen_name(g), str(g)))
+        if by != "year":
+            st.caption(t("click_opens"))
+        verweise.tabelle(pd.DataFrame([{"gruppe": gruppen_name(g), **{k: z[g][f]["gesamt"] for k, f in spalten.items()}}
+                                       for g in reihen]),
+                         {None: lambda i: ({"work": "band", "author": "autor"}.get(by), reihen[i])},
+                         key="wf_tab", column_config={"gruppe": GRUPPEN.get(by, t("year")), **spalten},
+                         hide_index=True, use_container_width=True)
         with st.expander(t("every_hit")):
-            for p in gedichte:
-                for f, r in wf.treffer(p["text"], aktiv).items():
-                    for nr, vers, formen in r["verse"]:
-                        st.markdown(f"{p['title']} \\ {WK.get(p['work_id'], {}).get('title', '')} \\ {nr} \\ *{f}*  \n"
-                                    f"{vers} \\ `{', '.join(formen)}`")
+            treffer = [{"id": p["id"], "wid": p["work_id"], "title": p["title"],
+                        "work": WK.get(p["work_id"], {}).get("title", ""), "nr": nr, "feld": f, "vers": vers,
+                        "formen": ", ".join(formen)}
+                       for p in gedichte for f, r in wf.treffer(p["text"], aktiv).items()
+                       for nr, vers, formen in r["verse"]]
+            if treffer:
+                th = pd.DataFrame(treffer)
+                st.caption(f"{len(th)} {t('hits')} \\ {t('click_opens')}")
+                verweise.tabelle(th.drop(columns=["id", "wid"]),
+                                 {"work": lambda i: ("band", th.iloc[i]["wid"]), None: lambda i: ("gedicht", th.iloc[i]["id"])},
+                                 key="wf_treffer", hide_index=True, use_container_width=True,
+                                 column_config={"title": t("poem"), "work": t("work"), "nr": t("nr"),
+                                                "feld": t("field"), "vers": t("line"), "formen": t("forms_found")})
     with st.expander(t("edit_field")):
         alt = st.selectbox(t("fields"), [""] + namen, format_func=lambda x: x or t("new_field"), key="wf_alt")
         name = st.text_input(t("name"), alt, key="wf_name")
@@ -198,27 +323,31 @@ with a_fas:
             if k not in gesehen and v["poem_id"] in P:
                 gesehen.add(k)
                 o = P[v["poem_id"]]
-                paare.append((p["title"], WK[p["work_id"]]["title"], WK[o["work_id"]]["title"], p["text"], o["text"], v))
+                paare.append((p["title"], WK[p["work_id"]]["title"], WK[o["work_id"]]["title"], p["text"], o["text"], v,
+                              (p["id"], p["work_id"], o["work_id"])))
         for a in p.get("attestations") or []:  # reprints whose wording changed (full comparison)
             if a.get("beziehung") in GEAENDERT and a.get("text"):
                 paare.append((p["title"], WK[p["work_id"]]["title"], WK.get(a["work_id"], {}).get("title", "?"),
-                              p["text"], a["text"], a))
+                              p["text"], a["text"], a, (p["id"], p["work_id"], a["work_id"])))
     if paare:
-        arten = sorted({v["beziehung"] for *_, v in paare})
+        arten = sorted({x[5]["beziehung"] for x in paare})
         wahl = st.multiselect(t("relation"), arten, format_func=lambda k: t("rel_" + k), placeholder=t("all"), key="f_art")
         paare = [x for x in paare if not wahl or x[5]["beziehung"] in wahl]
         paare.sort(key=lambda x: -(x[5].get("geaendert") or 1 - x[5].get("wortuebereinstimmung", 0)))
     if paare:
-        st.dataframe(pd.DataFrame([{
+        st.caption(t("click_opens"))
+        verweise.tabelle(pd.DataFrame([{
             t("poems"): titel, "a": wa, "b": wb,
             t("relation"): t("rel_" + v["beziehung"]),
             "": t("decided") if v.get("entschieden") else t("provisional"),
             t("words_changed"): None if v.get("geaendert") is None else prozent(v["geaendert"], 1),
-            t("matching"): prozent(v.get("wortuebereinstimmung"))} for titel, wa, wb, _, _, v in paare]),
-            hide_index=True, use_container_width=True)
+            t("matching"): prozent(v.get("wortuebereinstimmung"))} for titel, wa, wb, _, _, v, _ in paare]),
+            {"a": lambda i: ("band", paare[i][6][1]), "b": lambda i: ("band", paare[i][6][2]),
+             None: lambda i: ("gedicht", paare[i][6][0])},
+            key="f_tab", hide_index=True, use_container_width=True)
         i = st.selectbox(t("line_by_line"), range(len(paare)),
                          format_func=lambda k: f"{paare[k][0]} \\ {paare[k][1]} \\ {paare[k][2]}")
-        _, wa, wb, ta, tb, _ = paare[i]
+        _, wa, wb, ta, tb, _, _ = paare[i]
         st.markdown(difflib.HtmlDiff(wrapcolumn=60).make_table(
             [z for z in ta.splitlines() if z.strip()], [z for z in tb.splitlines() if z.strip()],
             html.escape(wa), html.escape(wb)), unsafe_allow_html=True)

@@ -1,0 +1,5 @@
+{
+ "_hinweis": "Werk eines Bandes, wenn es nicht der Dichter der Gedichte ist. Ein Band mit Gedichten mehrerer Dichter bleibt EIN Werk; jedes Gedicht behält seinen Verfasser. verfasser: wem das Werk gehört (Herausgeber einer Anthologie); gleiches_werk_wie: der Band ist Teil eines anderen (z. B. ein Anhang).",
+ "sadriddin-ayni__namunai-adabiyoti-tojik": {"verfasser": "Садриддин Айнӣ", "anthologie": true},
+ "payrav-sulaymoni__majmuai-sherho-anhang": {"gleiches_werk_wie": "payrav-sulaymoni__majmuai-sherho"}
+}

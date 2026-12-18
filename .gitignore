@@ -123,3 +123,10 @@ data/validierung/testanteil_2026_12/leseblatt.md
 
 # Prüfläufe (scripts/pruefung/pipeline.py)
 /pruefung/
+
+# Grenzstichprobe: Verstext und Auflösung nur lokal
+data/validierung/grenzstichprobe_2026_12/leseblatt.md
+data/validierung/grenzstichprobe_2026_12/aufloesung.json
+
+# Gemeinfreier Teilkorpus (PDFs, OCR-Volltexte): vorerst nicht ins Repo
+data/gemeinfrei_*/

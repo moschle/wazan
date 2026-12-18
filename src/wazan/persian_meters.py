@@ -83,6 +83,18 @@ METREN += [
 ]
 
 
+# Erweiterung 18.12.2026 nach der großen Prüfmenge (ParsTranslit + P3R, Entwicklungshälfte): fehlende
+# Maße, deren Familie Ganjoor nennt oder die in der Literatur eindeutig sind. Nicht voreingestellt
+# (TPA_MASSE_1812=1 schaltet sie ein): Goldmenge 80,8 → 82,4 %, aber das Nullmodell steigt
+# (Zeilen frei gelesener Gedichte mit Maß 44,3 → 45,2 %, bei 11 Silben 82,8 → 87,1 %).
+if __import__("os").environ.get("TPA_MASSE_1812") == "1":
+    METREN += [
+        ("hazaj musamman makfūf maḥdhūf (mafāʿīlu ×3 faʿūlun)", "SLLS SLLS SLLS SLL"),
+        ("mutaqārib musamman athlam (mustafʿilun faʿ ×2)", "LLSL L LLSL L"),
+        ("muḍāriʿ musamman akhrab makfūf majbūb (mafʿūlu fāʿilātu mafāʿīlu faʿ)", "LLS LSLS SLLS L"),
+        ("madīd musamman sālim (fāʿilātun fāʿilun ×2)", "LSLL LSL LSLL LSL"),
+    ]
+
 def _rubai():
     """Die 24 Rubai-Varianten als Schema: LL SS LL SS LL SS L; jedes SS darf zu L werden,
     das mittlere LSS (mafaʿilu) darf als SLS (mafaʿilun) stehen."""

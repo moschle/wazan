@@ -1,0 +1,16 @@
+{
+ "_hinweis": "Rechtsstatus je Band für den Import (band_importieren.py, Feld 'rechte'). Tadschikistan schützt Werke bis 50 Jahre nach dem Tod; gemeinfrei ist, wer nachweislich vor 1976 gestorben ist. Die Намуна trägt den Status je Gedicht (namuna.py), der Anhang zu Payrav je Seite.",
+ "baende": {
+  "sadriddin-ayni__ashori-muntakhab": {"status": "gemeinfrei", "begruendung": "Садриддин Айнӣ, gest. 1954", "quelle": "allgemein"},
+  "abulqosim-lohuti__kulliyot-1": {"status": "gemeinfrei", "begruendung": "Абулқосим Лоҳутӣ, gest. 1957", "quelle": "allgemein"},
+  "abulqosim-lohuti__ashori-muntakhab-ahtaroni-adab-41": {"status": "gemeinfrei", "begruendung": "Абулқосим Лоҳутӣ, gest. 1957", "quelle": "allgemein"},
+  "payrav-sulaymoni__majmuai-sherho": {"status": "gemeinfrei", "begruendung": "Пайрав Сулаймонӣ, gest. 1933", "quelle": "Sekundärliteratur; Nachrufe im Anhang des Bandes (1941)"}
+ },
+ "seiten": {
+  "payrav-sulaymoni__majmuai-sherho-anhang": {
+   "147": {"verfasser": "Абулқосим Лоҳутӣ", "status": "gemeinfrei", "begruendung": "gest. 1957", "quelle": "Unterschrift im Band"},
+   "149": {"verfasser": "Садриддин Айнӣ", "status": "gemeinfrei", "begruendung": "gest. 1954", "quelle": "Unterschrift im Band"},
+   "150": {"verfasser": "Абдусалом Деҳотӣ", "status": "gemeinfrei", "begruendung": "gest. 1962; unterschrieben „П. Деҳотӣ“ (Пайрави Деҳотӣ), Zuordnung am Seitenbild noch zu prüfen", "quelle": "Unterschrift im Band"}
+  }
+ }
+}
