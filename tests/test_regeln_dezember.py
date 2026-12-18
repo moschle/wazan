@@ -23,3 +23,10 @@ def test_jo_ueberlang_vor_konsonant(monkeypatch):
     assert symbole("назар бар ёр медошт") == symbole("назар бар кор медошт")
     monkeypatch.setenv("TPA_OHNE_JO_UEBERLAENGE", "1")
     assert len(symbole("назар бар ёр медошт")) == len(symbole("назар бар кор медошт")) - 1
+
+
+def test_diphthong_mit_langem_vokal_ueberlang(monkeypatch):
+    # сӯй (sūy) vor Konsonant: lang + kurz wie кор
+    mit = symbole("Ҳар сӯй ҷаҳад, лек баночор бисояд")
+    monkeypatch.setenv("TPA_OHNE_DIPHTHONG_UEBERLAENGE", "1")
+    assert len(mit) == len(symbole("Ҳар сӯй ҷаҳад, лек баночор бисояд")) + 1

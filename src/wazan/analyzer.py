@@ -1088,6 +1088,14 @@ class AruzMeterAnalyzer:
                 sym.append("L")                           # kurzer Vokal, eine Koda: keine Überlänge
             elif w == SyllableType.HEAVY:
                 sym.append("L")
+                if s is not None and s.is_diphthong and os.environ.get("TPA_OHNE_DIPHTHONG_UEBERLAENGE") != "1":
+                    # long vowel + й/в (пой = pāy, рӯй = rūy, ов) before a consonant: overlong like кор;
+                    # уй and ей may stand for ūy and ēy or for short vowels: overlength optional
+                    d = s.nucleus.lower()
+                    if d in ("ой", "ӯй", "ов") and not s.coda:
+                        sym.append("S")
+                    elif d in ("уй", "ей") and not s.coda:
+                        sym.append("o")
                 if s is not None and not s.is_diphthong:
                     long_nuc = s.is_long_vowel or s.nucleus in long_v
                     if os.environ.get("TPA_OHNE_JO_UEBERLAENGE") != "1" and s.nucleus == "ё":
