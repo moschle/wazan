@@ -82,3 +82,18 @@ def test_version_alter_gedichte_nicht_ueberschrieben(tmp_path):
     out = json.loads(export_public_features(p, tmp_path / "out.json").read_text(encoding="utf-8"))
     assert out["metadata"]["software_version"].startswith("mixed")
     assert out["metadata"]["software_version_unstamped"] == "2.1.0"
+
+
+def test_durchsicht_ohne_verswoerter(tmp_path):
+    """The words corrected at the page image are verse text: the export keeps only counts per kind."""
+    from wazan.knowledge_export import export_public_features
+    master = {"poems": [{"text": "x", "typografie": {"datum": "2026-12-18", "berichtigt": {},
+              "durchsicht": [{"alt": "Їаги", "neu": "Таги", "art": "ocr"},
+                             {"alt": "ї", "neu": "", "art": "rauschen"},
+                             {"alt": "мурѓи", "neu": "мурги", "art": "ocr"}]}}]}
+    p = tmp_path / "master.json"
+    p.write_text(json.dumps(master, ensure_ascii=False), encoding="utf-8")
+    roh = export_public_features(p, tmp_path / "out.json").read_text(encoding="utf-8")
+    assert "Таги" not in roh and "мурги" not in roh
+    t = json.loads(roh)["poems"][0]["typografie"]
+    assert t["durchsicht_seitenbild"] == {"ocr": 2, "rauschen": 1} and "durchsicht" not in t

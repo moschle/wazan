@@ -44,9 +44,9 @@ Persische Schrift, kombinierende Akzente und nicht normalisierte Unicode-Zeichen
 - **Verschlossener Testanteil:** nicht ausgewertet. Keines seiner Gedichte enthält й nach Konsonant am Wortende oder lateinische Doppelgänger; ein Gedicht ist von der Textberichtigung (--) berührt.
 - **Gespeicherter Text:** 562 Gedichte berichtigt (1.126 × `--` → —, 15 × ь → ъ, 1 × lateinisch → kyrillisch), Sicherung `tajik_corpus/corpus/corpus_vor_typografie_2026-12-18.json`. Werkzeug: `scripts/import/typografie_berichtigen.py`; neue Importe berichtigt `Corpus.add_poem`.
 
-## Durchsicht am Seitenbild (offen)
+## Durchsicht am Seitenbild (18.12.2026)
 
-Für die Zeichen alter Kodierungen liegt eine Liste aller 348 Stellen in 292 Gedichten vor (lokal, mit Textausschnitten: `data/dushanbe_neu_2026-12-17/altkodierung_durchsicht.json`). Sie ist nach dem Text vorsortiert, nicht entschieden:
+Für die Zeichen alter Kodierungen liegt eine Liste aller 348 Stellen in 292 Gedichten vor (lokal, mit Textausschnitten: `data/dushanbe_neu_2026-12-17/altkodierung_durchsicht.json`). Sie war nach dem Text vorsortiert:
 
 | Vorklasse | Stellen | Bedeutung |
 |---|---:|---|
@@ -57,3 +57,20 @@ Für die Zeichen alter Kodierungen liegt eine Liste aller 348 Stellen in 292 Ged
 | versiegelt | 1 | Gedicht des Testanteils: erst nach der Blindlesung |
 
 Die meisten Stellen stammen aus „То бекаронаҳо“ (57), „Муҳри гули мино“ (38), „Меъроҷи шабнам“ (32), „Варақи санг“ (26) und „Девон. Панҷсад ғазали дилангез“ (25). Entschieden wird je Stelle am Seitenbild; berichtigt wird nach Grundsatz 2.
+
+### Ergebnis
+
+Jede Stelle wurde auf ihrer OCR-Seite gesucht (347 von 348 gefunden) und als ganze Zeile aus dem Seitenbild (200 dpi) neben die Korpuszeile gestellt. Entschieden wurde nur, was im Bild eindeutig zu lesen ist; die Entscheidungen stehen lokal in `data/dushanbe_neu_2026-12-17/altkodierung_entscheid.tsv`.
+
+| Befund | Stellen | Behandlung |
+|---|---:|---|
+| Erkennungsfehler: anderer Buchstabe im Druck (б, г, т, ё, н, к …, auch ! und ? am Versende) | 226 | im Text berichtigt, darunter 19 Fußnotenzeichen (*) am Wort, die gestrichen wurden |
+| Rauschen: Zeichen ohne Entsprechung im Druck (Schmuckinitialen, Flecken, Randnotizen) | 103 | gestrichen, darunter 14 Fundstellen in Zeilen, die ganz aus Rauschen bestehen (Zierrahmen in „Меъроҷи шабнам“, Punktreihen); diese Zeilen fallen weg |
+| echte Ersatzkodierung (ҳ als њ) | 2 | im Text berichtigt |
+| unklar (Bild unleserlich, beschnitten oder Zeile nicht gefunden) | 16 | unverändert |
+| versiegelt | 1 | übersprungen, erst nach der Blindlesung |
+
+- **Die Vorsortierung trog:** Von den 78 Stellen der Vorklasse „Kodierung“ waren nur 2 tatsächlich alte Kodierung; der aus dem Korpuswortschatz vorgeschlagene Ersatz stimmte nur in 21 Fällen mit dem Druck überein. Eine maschinelle Ersetzung hätte also überwiegend falsche Wörter erzeugt. Grundsatz 2 (nur am Bild) hat sich bestätigt; die Zeichen ї, ѓ, њ, ќ, љ im OCR-Text sind fast immer Fehlleistungen der Erkennung, keine Kodierung.
+- **Gespeicherter Text:** 279 Gedichte berichtigt, jede Stelle im Feld `typografie.durchsicht` vermerkt (alt, neu, Art, Datum); die Prüfsumme bleibt die des erfassten Textes. Sicherung `tajik_corpus/corpus/corpus_vor_altkodierung_2026-12-18.json`. Werkzeug: `scripts/import/altkodierung_berichtigen.py`.
+- **Einstufungen (ohne Testanteil):** 2 von 279 ändern sich: P0821 von „Maß nicht gefunden“ zu „frei“ (aus „ї китоби“ wird „Эй китоби“), P6797 von „frei“ zu „gebunden“ (mujtathth musamman makhbūn maḥdhūf), weil ein einzelnes ї am Zeilenanfang wegfällt. Zahl der freien Gedichte außerhalb des Testanteils: 1.882 vorher und nachher.
+- **Offen:** die 16 unklaren Stellen und die Stelle im Testanteil; außerdem Ziffern im Vers (370 Stellen, meist Fußnotenzeichen), die nach demselben Verfahren durchzusehen wären.
