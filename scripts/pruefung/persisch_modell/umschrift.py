@@ -10,6 +10,7 @@ Deshalb getrennt von der echten Kontrollgruppe (data/validierung/persisch_umschr
 über die gedruckte persische Fassung. Braucht ctranslate2, torch, transformers und den lokalen Korpus."""
 import json
 import logging
+import os
 import re
 import sys
 from collections import Counter
@@ -73,11 +74,21 @@ def bericht(rs, a="wazan", b="modell_mass"):
             "kappa": round(pg.kappa([str(r[a]) for r in rs], [str(r[b]) for r in rs]), 3)}
 
 
+def json_pfad(arg):
+    """Eine .json-Datei im Arbeitsordner, im Repository oder im persischen Arbeitsordner (WAZAN_PERSISCH_ORDNER)."""
+    p = os.path.realpath(arg)
+    basen = (os.getcwd(), W, os.environ.get("WAZAN_PERSISCH_ORDNER", os.path.expanduser("~/wazan_persisch")))
+    for basis in map(os.path.realpath, basen):
+        if p.startswith(basis + os.sep) and p.endswith(".json") and os.path.isfile(p):
+            return p
+    sys.exit(f"{arg}: nur .json-Dateien im Arbeitsordner, im Repository oder in WAZAN_PERSISCH_ORDNER")
+
+
 def main():
     ct2, mdir = Path(sys.argv[1]), Path(sys.argv[2])
     liste = json.loads(pg.LISTE.read_text(encoding="utf-8"))
     if "--eichung" in sys.argv:
-        paare = json.load(open(sys.argv[sys.argv.index("--eichung") + 1], encoding="utf-8"))
+        paare = json.load(open(json_pfad(sys.argv[sys.argv.index("--eichung") + 1]), encoding="utf-8"))
         ky = [k for p in paare for k, _ in p["verse"]]; fa = [f for p in paare for _, f in p["verse"]]
         u, e = modell(umschreiben(ky, ct2), mdir), modell(fa, mdir)
         i, rs = 0, []
