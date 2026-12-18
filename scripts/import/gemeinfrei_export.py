@@ -7,7 +7,7 @@ Vorworte, Kommentare, Anmerkungen und Lesartenapparate heutiger Herausgeber sind
 Je Zeile: band, nr, seite(n), titel, verfasser, rechte, nachdruck_von (dubletten.json), text, sha256.
 
 Aufruf: WAZAN_OCR_BASIS=data/gemeinfrei_2026-12-18 gemeinfrei_export.py"""
-import csv, hashlib, json, shutil, sys
+import hashlib, json, shutil, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
