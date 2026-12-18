@@ -47,12 +47,13 @@ _I_ERSATZ = re.compile(r"(?<=[бвгғджзклмнпрстфхҳчҷшқБВГ
 # TPA_OHNE_LATEIN_ANGLEICH=1 switches it off.
 _LATEIN = str.maketrans("aeopcxyAEOPCXYKMHBT", "аеорсхуАЕОРСХУКМНВТ")
 _KYR = re.compile(r"[а-яёӣӯҳқғҷА-ЯЁӢӮҲҚҒҶ]")
-_GEMISCHT = re.compile(r"\w*[a-zA-Z]\w*")
+_WORT = re.compile(r"\w+")  # linear; the Latin test is done per word
+_LAT = re.compile(r"[a-zA-Z]")
 
 
 def _latein_angleichen(m):
     w = m.group(0)
-    return w.translate(_LATEIN) if _KYR.search(w) else w
+    return w.translate(_LATEIN) if _LAT.search(w) and _KYR.search(w) else w
 
 
 def angleichen(text: str) -> str:
@@ -65,7 +66,7 @@ def angleichen(text: str) -> str:
     if os.environ.get("TPA_OHNE_I_ANGLEICH") != "1":
         text = _I_ERSATZ.sub(lambda m: "ӣ" if m.group(1) == "й" else "Ӣ", text)
     if os.environ.get("TPA_OHNE_LATEIN_ANGLEICH") != "1":
-        text = _GEMISCHT.sub(_latein_angleichen, text)
+        text = _WORT.sub(_latein_angleichen, text)
     return text
 
 

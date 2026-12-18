@@ -19,11 +19,12 @@ from typing import Dict, Iterable, Optional, Tuple
 DATUM = "2026-12-18"
 _VOKAL = "аеиоуэюяёӣӯАЕИОУЭЮЯЁӢӮ"
 _B_NACH_VOKAL = re.compile(rf"(?<=[{_VOKAL}])ь(?=\w)")
-_B_NACH_KONS = re.compile(r"\w*[бвгғджзклмнпрстфхҳчҷшқ]ь[аиоуӣӯ]\w*", re.I)
+_B_NACH_KONS = re.compile(r"[бвгғджзклмнпрстфхҳчҷшқ]ь[аиоуӣӯ]", re.I)
+_WORT = re.compile(r"\w+")  # linear; the tests are done per word
+_LAT = re.compile(r"[a-zA-Z]")
 _STRICHE = re.compile(r"-{2,}")
 _LATEIN = str.maketrans("aeopcxyAEOPCXYKMHBT", "аеорсхуАЕОРСХУКМНВТ")
 _KYR = re.compile(r"[а-яёӣӯҳқғҷА-ЯЁӢӮҲҚҒҶ]")
-_GEMISCHT = re.compile(r"\w*[a-zA-Z]\w*")
 
 
 def berichtigen(text: str, belegt: Optional[Iterable[str]] = None) -> Tuple[str, Dict[str, int]]:
@@ -37,8 +38,10 @@ def berichtigen(text: str, belegt: Optional[Iterable[str]] = None) -> Tuple[str,
     if belegt:
         def kons(m):
             w = m.group(0)
-            return w.replace("ь", "ъ") if w.lower().replace("ь", "ъ") in belegt else w
-        neu = _B_NACH_KONS.sub(kons, text)
+            if _B_NACH_KONS.search(w) and w.lower().replace("ь", "ъ") in belegt:
+                return w.replace("ь", "ъ")
+            return w
+        neu = _WORT.sub(kons, text)
         k += sum(a != b for a, b in zip(text, neu))
         text = neu
     if k:
@@ -52,11 +55,11 @@ def berichtigen(text: str, belegt: Optional[Iterable[str]] = None) -> Tuple[str,
 
     def latein(m):
         w = m.group(0)
-        if not _KYR.search(w):
+        if not (_LAT.search(w) and _KYR.search(w)):
             return w
         zaehler[0] += 1
         return w.translate(_LATEIN)
-    text = _GEMISCHT.sub(latein, text)
+    text = _WORT.sub(latein, text)
     if zaehler[0]:
         n["lat→kyr"] = zaehler[0]
     return text, n
