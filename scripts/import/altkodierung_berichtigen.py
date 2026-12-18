@@ -15,7 +15,6 @@ Aufruf: python scripts/import/altkodierung_berichtigen.py [--ausfuehren]
 """
 import collections
 import json
-import re
 import shutil
 import sys
 from dataclasses import asdict
