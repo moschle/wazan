@@ -88,7 +88,7 @@ def software_version() -> str:
 
 
 # the files whose content decides a result: the analysis code and the data it reads
-REGEL_CODE = ("analyzer.py", "persian_meters.py", "lernabgleich.py", "typografie.py", "corpus_core.py")
+REGEL_CODE = ("analyzer.py", "persian_meters.py", "lernabgleich.py", "typografie.py", "corpus_core.py", "endreim.py")
 REGEL_DATEN = ("vokallaengen.json", "tajik_lexicon.json", "abgleich_gewichte.json")
 
 
@@ -306,9 +306,14 @@ def free_verse_shares(poems: List[Dict]) -> Dict:
     status = [(p["features"].get("meter_status"), p["features"].get("lines") or 0) for p in poems]
     n, zeilen = len(status), sum(z for _, z in status)
     frei = [z for s, z in status if s == "free_verse"]
+    # second reading (definition of the book): free = no metre and no continuous end rhyme
+    ohne = [p["features"].get("lines") or 0 for p in poems if p["features"].get("meter_status") == "free_verse"
+            and p["features"].get("end_rhyme") != "continuous"]
     return {"poems": n, "lines": zeilen,
             "by_poems": round(len(frei) / n, 4) if n else None,
-            "by_lines": round(sum(frei) / zeilen, 4) if zeilen else None}
+            "by_lines": round(sum(frei) / zeilen, 4) if zeilen else None,
+            "without_continuous_rhyme_by_poems": round(len(ohne) / n, 4) if n else None,
+            "without_continuous_rhyme_by_lines": round(sum(ohne) / zeilen, 4) if zeilen else None}
 
 class Corpus:
     """Single entry point for reading and writing the corpus."""
@@ -774,6 +779,9 @@ def extract_features(analysis: Dict) -> Dict:
         "meter_status": meter_status,
         "meter_status_auto": meter_status,
         "meter_errors": quality.get("meter_errors"),  # lines whose metre analysis failed with an error
+        # end rhyme: a feature beside meter_status, not part of it (src/wazan/endreim.py)
+        "end_rhyme": (quality.get("end_rhyme") or {}).get("class"),
+        "end_rhyme_share": (quality.get("end_rhyme") or {}).get("share"),
         "meter_share": structural.get("meter_share"),
         "line_deviation": structural.get("line_deviation"),
         "short_lines": structural.get("short_lines"),

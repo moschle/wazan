@@ -13,11 +13,15 @@ def _p(status, zeilen):
 
 def test_anteile_nach_gedichten_und_zeilen():
     s = free_verse_shares([_p("free_verse", 4), _p("identified", 36)])
-    assert s == {"poems": 2, "lines": 40, "by_poems": 0.5, "by_lines": 0.1}
+    # without an end-rhyme field the second reading equals the first
+    assert s == {"poems": 2, "lines": 40, "by_poems": 0.5, "by_lines": 0.1,
+                 "without_continuous_rhyme_by_poems": 0.5, "without_continuous_rhyme_by_lines": 0.1}
 
 
 def test_anteile_leer():
-    assert free_verse_shares([]) == {"poems": 0, "lines": 0, "by_poems": None, "by_lines": None}
+    assert free_verse_shares([]) == {"poems": 0, "lines": 0, "by_poems": None, "by_lines": None,
+                                     "without_continuous_rhyme_by_poems": None,
+                                     "without_continuous_rhyme_by_lines": None}
 
 
 def test_teil_von_bei_abschnitten_und_reihen():

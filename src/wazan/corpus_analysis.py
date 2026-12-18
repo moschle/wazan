@@ -227,6 +227,10 @@ def evolution(corpus: Corpus, by: str = "year",
             row[f] = _mean([x.get(f) for x in feats])
         row["free_verse_share"] = round(
             sum(1 for x in feats if x.get("meter_status") == "free_verse") / len(feats), 3)
+        # second reading: free = no metre and no continuous end rhyme (src/wazan/endreim.py)
+        row["free_verse_share_without_rhyme"] = round(
+            sum(1 for x in feats if x.get("meter_status") == "free_verse"
+                and x.get("end_rhyme") != "continuous") / len(feats), 3)
         rows.append(row)
     rows.sort(key=lambda r: r["bucket"])
     return rows
