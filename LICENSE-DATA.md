@@ -20,6 +20,15 @@ translations. Poets whose death before 1976 is not documented are excluded
 (`namuna_dichter_todesjahre.tsv`). The selection, segmentation and metadata
 of this folder are offered under CC0 1.0.
 
+Outside Tajikistan the term can be longer. Germany applies the comparison of
+terms (Berne Convention, Art. 7(8); EU Term Directive
+2006/116/EC, Art. 7): a work is protected no
+longer than in its country of origin, which is Tajikistan (50 years) for works
+first published there. Lohuti (d. 1957) is the one poet here who died after
+1956; for any of his poems first published in Moscow, the Russian term of 70
+years could run until the end of 2027. If a rights holder objects, the texts
+concerned will be removed.
+
 **Derived data.** The feature layer under `tajik_corpus/exports/` (and its copy
 in `docs/`) is made available under CC BY 4.0. Each record contains the first
 line of its poem, at most 60 characters, as a short quotation to identify it.
