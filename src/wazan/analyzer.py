@@ -644,10 +644,11 @@ class PersianTajikPhonetics:
                 # Determine split point
                 split = self._find_consonant_split_point(consonants, consonants_lower, 
                                                          sonorous_lower, valid_onset_clusters)
-                if consonants and word[next_v_start] in "ёяю" and os.environ.get("TPA_JOTIERT") == "1":
+                if consonants and word[next_v_start] in "ёяю" and os.environ.get("TPA_JOTIERT") != "0":
                     # ё, я, ю after a consonant bring their own onset y (дарё = dar-yā, шаҳрёр = šahr-yār):
-                    # the consonants before them close the syllable before. Not the default (TPA_JOTIERT=1):
-                    # development share 90.5 -> 90.9 %, gold set 84.8 -> 84.9 %, but prose pieces bound 36.0 -> 36.8 %
+                    # the consonants before them close the syllable before. Default since the classical
+                    # syllable weights (TPA_JOTIERT=0 switches it off): development share 91.9 -> 92.2 %,
+                    # prose pieces bound unchanged (before the sharper weights it raised them, 36.0 -> 36.8 %)
                     split = len(consonants)
                 syl_end = v_end + split
                 syllables.append((prev_end, word[prev_end:syl_end]))
@@ -1085,6 +1086,15 @@ class AruzMeterAnalyzer:
                 if lx:
                     long_nuc = lx == "L"
                 sym.append("L" if (long_nuc or len(s.coda) >= 2) else ("S" if (not wortende or lx) else "u"))
+                if wortende and os.environ.get("TPA_OHNE_VASL_UEBERLAENGE") != "1" \
+                        and ((long_nuc and s.coda != "н") or len(s.coda) >= 2):
+                    # the binding is the poet's choice, and a word that begins with ʿayn (ақл, алам) does not
+                    # bind at all: an overlong syllable may keep its extra short before a vowel
+                    # (дошт андар = dāš-t-an-dar beside dāš-tan-dar)
+                    sym.append("o")
+            elif scharf and vok_folgt and wortende and not einsilbig and s is not None and not s.coda \
+                    and s.nucleus == "ӣ" and os.environ.get("TPA_OHNE_I_VOR_VOKAL") != "1":
+                sym.append("u")     # final -ӣ before a vowel is often shortened (гармӣ ар = gar-mi-yar)
             elif regeln and vok_folgt and s is not None and not s.coda and w == SyllableType.LIGHT:
                 # Hiat (verlorenes ʿayn/hamza, Izafa nach -ī): Laenge offen
                 sym.append("L" if lx == "L" else "u")
@@ -1189,6 +1199,9 @@ class AruzMeterAnalyzer:
             line = re.sub(r'(?<![\w])([бвгғджзклмнпрстфхҳчҷшқБВГҒДЖЗКЛМНПРСТФХҲЧҶШҚ])\s*[-–—]\s*(?=\w)', r'\1', line)
         # Remove punctuation except for prosodically relevant marks
         line = re.sub(r'[.,;:!?؟،؛«»()\[\]{}"\'\-]', '', line)
+        if os.environ.get("TPA_JOTIERT") != "0":
+            # the soft sign of the older spelling (дарьё, дуньё, бисьёр) is no sound of its own
+            line = line.replace("ь", "").replace("Ь", "")
         # Normalize whitespace
         line = ' '.join(line.split())
         # Normalize Unicode

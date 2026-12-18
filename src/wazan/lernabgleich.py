@@ -30,7 +30,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from wazan.persian_meters import MUSTER, grundmass
+from wazan.persian_meters import MUSTER, grundmass, zaesur
 
 _DATEI = Path(__file__).resolve().parents[2] / "data" / "abgleich_gewichte.json"
 _G = None
@@ -52,6 +52,7 @@ def loglik(silben, m):
     """Best log-probability of the symbols under pattern m, or None if they cannot be aligned."""
     e = gewichte()["emission"]
     silben, n, k = tuple(silben), len(silben), len(m)
+    z = zaesur(m)
 
     @lru_cache(maxsize=None)
     def f(i, j):
@@ -60,7 +61,7 @@ def loglik(silben, m):
         if i == n:
             return None
         s, best = silben[i], None
-        if s == "o":
+        if s == "o" or (z and j == z and s == "S" and i and silben[i - 1] == "L"):
             r = f(i + 1, j)
             if r is not None:
                 best = r + e[("o", "skip")]
@@ -88,7 +89,7 @@ def _werte(silben, namen=None):
     for name, m in MUSTER:
         if namen is not None and name not in namen:
             continue
-        if not fest <= len(m) <= fest + opt:
+        if not fest - (1 if zaesur(m) else 0) <= len(m) <= fest + opt:
             continue
         ll = loglik(silben, m)
         if ll is None:

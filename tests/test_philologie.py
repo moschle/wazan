@@ -231,3 +231,43 @@ def test_kehrreimstrophe():
     assert E()._kehrreim_strophen(text)
     assert not E()._kehrreim_strophen("\n".join([kehr] + lang + [kehr] + lang + [kehr] + lang))
     assert not E()._kehrreim_strophen("\n".join(lang[:2] + [kehr] + ["Дар"] + lang + [kehr] + ["Ҷӯй", "Об"]))
+
+
+def test_jotiert_und_weichzeichen(monkeypatch):
+    """ё, я, ю after a consonant bring their own onset (дарё = dar-yā); the soft sign of the older
+    spelling is no sound (дарьё like дарё). TPA_JOTIERT=0: as before."""
+    assert symbole("дарё бод") == symbole("дарьё бод") == "LLX"
+    monkeypatch.setenv("TPA_JOTIERT", "0")
+    assert symbole("дарё бод") == "SLX"
+
+
+def test_ueberlaenge_vor_vokal(monkeypatch):
+    """An overlong syllable may keep its extra short before a vowel (дошт андар = dāš-t-an-dar)."""
+    assert symbole("дошт андар ғам") == "LoLLX"
+    monkeypatch.setenv("TPA_OHNE_VASL_UEBERLAENGE", "1")
+    assert symbole("дошт андар ғам") == "LLLX"
+
+
+def test_auslaut_i_vor_vokal(monkeypatch):
+    """Final -ӣ of a longer word before a vowel is short or long (гармӣ ар)."""
+    assert symbole("гармӣ ар бод") == "LuLX"
+    monkeypatch.setenv("TPA_OHNE_I_VOR_VOKAL", "1")
+    assert symbole("гармӣ ар бод") == "LLLX"
+
+
+def test_zaesur_im_doppelmass():
+    """A doubled metre (two equal halves, not one repeated foot) lets an overlong syllable at the end
+    of the first half keep its extra short outside the metre."""
+    from wazan.persian_meters import _passung, zaesur
+    m = "LLSLSLL" * 2
+    assert zaesur(m) == 7 and zaesur("SLLL" * 4) == 0 and zaesur("LLSL" * 4) == 0
+    halb = tuple("LLSLSLL")
+    assert _passung(halb + ("S",) + halb[:-1] + ("X",), m) == 14.0
+    assert _passung(halb + ("S",) + halb[:-1] + ("X",), "SLLL" * 4) is None
+
+
+def test_athlam_ist_eigenes_grundmass():
+    from wazan.persian_meters import grundmass
+    assert grundmass("mutaqārib musamman athlam (faʿlun faʿūlun ×2)") == "mutaqārib musamman athlam"
+    r = AruzMeterAnalyzer().analyze_meter("Рӯд аст коҳил, хуршед хаста")
+    assert grundmass(r.identified_meter) == "mutaqārib musamman athlam"

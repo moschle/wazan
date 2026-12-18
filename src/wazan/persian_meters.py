@@ -87,16 +87,30 @@ METREN += [
 # Maße, deren Familie Ganjoor nennt oder die in der Literatur eindeutig sind. Voreingestellt seit dem
 # klassischen Silbengewicht (TPA_MASSE_1812=0 schaltet sie ab): Goldmenge 85,7 → 87,0 %, Gedichte
 # 94,0 → 94,8 %; Prosa-Pseudogedichte unverändert, Nullmodell 42,8 → 43,5 % (main vorher 44,4 %).
-# mustafʿilun faʿ ×2 (athlam) nur mit TPA_ATHLAM=1: es zieht Gedichte in mafʿūlu mafāʿilun faʿūlun
-# (Loiq, Keldi, Bahori) zu sich.
+# faʿlun faʿūlun ×2 (mutaqārib athlam, bei Ganjoor mustafʿilun faʿ ×2) ist ein eigenes Grundmaß: unter
+# »mutaqārib musamman« erbte es dessen hohes Vorwissen (Šāhnāma) und gewann jede Wahl. Als eigenes Maß
+# benennt es in der Korpusstichprobe 14 von 2.000 Gedichten um, die bisher mafʿūlu mafāʿilun faʿūlun
+# hießen und Zeile für Zeile LLSLL LLSLL sind (Loiq »Рӯд аст коҳил, хуршед хаста«). TPA_ATHLAM=0: ohne.
 if __import__("os").environ.get("TPA_MASSE_1812") != "0":
     METREN += [
         ("hazaj musamman makfūf maḥdhūf (mafāʿīlu ×3 faʿūlun)", "SLLS SLLS SLLS SLL"),
         ("muḍāriʿ musamman akhrab makfūf majbūb (mafʿūlu fāʿilātu mafāʿīlu faʿ)", "LLS LSLS SLLS L"),
         ("madīd musamman sālim (fāʿilātun fāʿilun ×2)", "LSLL LSL LSLL LSL"),
     ]
-if __import__("os").environ.get("TPA_ATHLAM") == "1":
-    METREN += [("mutaqārib musamman athlam (mustafʿilun faʿ ×2)", "LLSL L LLSL L")]
+if __import__("os").environ.get("TPA_ATHLAM") != "0":
+    METREN += [("mutaqārib musamman athlam (faʿlun faʿūlun ×2)", "LL SLL LL SLL")]
+# Drei weitere Maße aus der Entwicklungshälfte, die Ganjoor nach Füßen nennt (die Fußfolge in Klammern
+# ist die Angabe, der Name davor die übliche Zuordnung). TPA_MASSE_KLASSIK=0 schaltet sie ab.
+# Goldmenge 90,3 → 91,3 %, Prosa-Pseudogedichte unverändert, Nullmodell 43,9 → 44,0 %; in der
+# Korpusstichprobe ändert sich ein Name (Farzona »Завлона ба по пар-пар бизанам«, LLSSL LLSSL).
+if __import__("os").environ.get("TPA_MASSE_KLASSIK") != "0":
+    METREN += [
+        ("mutadārik musamman maqṭūʿ makhbūn (faʿlun faʿilun ×2)", "LL SSL LL SSL"),
+        ("munsariḥ musamman maṭwī manḥūr dawrī (muftaʿilun faʿ ×2)", "LSSL L LSSL L"),
+        ("mujtathth musamman makhbūn dawrī (faʿilātun mafāʿilun ×2)", "SSLL SLSL SSLL SLSL"),
+    ]
+
+
 def _rubai():
     """Die 24 Rubai-Varianten als Schema: LL SS LL SS LL SS L; jedes SS darf zu L werden,
     das mittlere LSS (mafaʿilu) darf als SLS (mafaʿilun) stehen."""
@@ -126,10 +140,28 @@ def _treffer(s, soll, letzte=False):
     return 0.0
 
 
+ZAESUR = _os.environ.get("TPA_OHNE_ZAESUR") != "1"
+
+
+def zaesur(m):
+    """Position of the caesura in a doubled (dawrī) metre, else 0: two equal halves of six positions or
+    more that are not themselves a repeated foot (mafʿūlu fāʿilātun ×2, not mafāʿīlun ×4). Each half ends
+    like a line, so an overlong syllable there keeps its extra short outside the metre
+    (… асбоб | хам рехт …). TPA_OHNE_ZAESUR=1 switches it off."""
+    k = len(m)
+    if not ZAESUR or k < 12 or k % 2 or m[:k // 2] != m[k // 2:]:
+        return 0
+    h = m[:k // 2]
+    if any(len(h) % d == 0 and h == h[:d] * (len(h) // d) for d in range(1, len(h))):
+        return 0
+    return k // 2
+
+
 def _passung(silben, m):
     """Beste Summe der Positionstreffer; 'o' = optionale Kurzsilbe (fehlt oder S)."""
     from functools import lru_cache
     n, k = len(silben), len(m)
+    z = zaesur(m)
 
     @lru_cache(maxsize=None)
     def f(i, j):
@@ -139,7 +171,7 @@ def _passung(silben, m):
             return None
         s = silben[i]
         best = None
-        if s == "o":
+        if s == "o" or (z and j == z and s == "S" and i and silben[i - 1] == "L"):
             r = f(i + 1, j)
             best = r
             s = "S"
@@ -157,6 +189,7 @@ def aufloesen(silben, m, mit_soll=False):
     that the metre leaves out. 'u' (i/u open) takes the value the metre asks for. None if no fit."""
     from functools import lru_cache
     silben, n, k = tuple(silben), len(silben), len(m)
+    z = zaesur(m)
 
     @lru_cache(maxsize=None)
     def f(i, j):
@@ -165,7 +198,7 @@ def aufloesen(silben, m, mit_soll=False):
         if i == n:
             return None
         s, best = silben[i], None
-        if s == "o":
+        if s == "o" or (z and j == z and s == "S" and i and silben[i - 1] == "L"):
             r = f(i + 1, j)
             if r is not None:
                 best = (r[0], (("", ""),) + r[1])
@@ -204,7 +237,7 @@ def bestes_metrum(silben):
     opt = len(silben) - fest
     best, acc = None, 0.0
     for name, m in MUSTER:
-        if not fest <= len(m) <= fest + opt:
+        if not fest - (1 if zaesur(m) else 0) <= len(m) <= fest + opt:
             continue
         r = _passung(silben, m)
         if r is None:
@@ -243,7 +276,7 @@ def alle_metren(silben, schwelle=0.85):
     opt = len(silben) - fest
     out = {}
     for name, m in MUSTER:
-        if not fest <= len(m) <= fest + opt:
+        if not fest - (1 if zaesur(m) else 0) <= len(m) <= fest + opt:
             continue
         r = _passung(silben, m)
         if r is not None and r / len(m) >= schwelle:
@@ -266,7 +299,7 @@ def grundmass(name):
     if w[0].startswith("rub"):
         return "rubāʿī"
     basis = " ".join(w[:2])
-    for k in ("akhrab", "ashtar", "mashkūl"):
+    for k in ("akhrab", "ashtar", "mashkūl", "athlam"):
         if k in w:
             basis += " " + k
     return basis
@@ -299,7 +332,7 @@ def fuss_der_zeile(silben, schwelle=0.85):
             for k in range(1, 9):
                 for rest in range(len(fuss)):
                     m = anfang + fuss * (k - 1) + fuss[:rest]
-                    if not fest <= len(m) <= fest + opt:
+                    if not fest - (1 if zaesur(m) else 0) <= len(m) <= fest + opt:
                         continue
                     r = _passung(silben, m)
                     if r is not None and (best is None or r / len(m) > best[1]):
