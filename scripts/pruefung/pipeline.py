@@ -391,15 +391,25 @@ def bericht(e, ergebnis, alt):
     return "\n".join(z) + "\n"
 
 
+def im_arbeitsbereich(arg, endung=None):
+    """A path given on the command line, only inside the working folder or the repository
+    (and with the given ending): results are read and written only there."""
+    p = Path(os.path.realpath(arg))
+    for basis in (Path(os.path.realpath(os.getcwd())), Path(os.path.realpath(W))):
+        if p.is_relative_to(basis) and p != basis and (endung is None or p.suffix == endung):
+            return p
+    sys.exit(f"{arg}: nur {'.json-Dateien' if endung else 'Ordner'} im Arbeitsordner oder im Repository")
+
+
 def main():
     args = sys.argv[1:]
     oeff = "--oeffentlich" in args
     e = {"streng": "--streng" in args}
     alt = None
     if "--gegen" in args:
-        alt = json.loads(Path(args[args.index("--gegen") + 1]).read_text(encoding="utf-8"))
+        alt = json.loads(im_arbeitsbereich(args[args.index("--gegen") + 1], ".json").read_text(encoding="utf-8"))
     from wazan.corpus_core import regelstand
-    ordner = Path(args[args.index("--ausgabe") + 1]) if "--ausgabe" in args else \
+    ordner = im_arbeitsbereich(args[args.index("--ausgabe") + 1]) if "--ausgabe" in args else \
         W / "pruefung" / f"{date.today().isoformat()}_{regelstand()['hash']}"
     ordner.mkdir(parents=True, exist_ok=True)
     e["ordner"] = ordner.resolve()
