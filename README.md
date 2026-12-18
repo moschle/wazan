@@ -2,7 +2,7 @@
 
 **Metre and free verse in Tajik poetry**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22807228.svg)](https://doi.org/10.5281/zenodo.22807228)
+[![DOI 2.4.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25378740.svg)](https://doi.org/10.5281/zenodo.25378740)
 [![tests](https://github.com/moschle/wazan/actions/workflows/tests.yml/badge.svg)](https://github.com/moschle/wazan/actions/workflows/tests.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-black.svg)](LICENSE)
 
@@ -213,7 +213,7 @@ Version 2 removed measures without a stated basis (literary scores, haiku and pr
 
 Please cite the version you used. Metadata are in [`CITATION.cff`](CITATION.cff); GitHub offers them as BibTeX or APA under “Cite this repository”.
 
-> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.4.0, 2026. https://doi.org/10.5281/zenodo.22807228
+> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.4.0, 2026. https://doi.org/10.5281/zenodo.25378740
 
 ## Contributing
 
