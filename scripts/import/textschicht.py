@@ -2,13 +2,19 @@
 """Textschicht eines digital gesetzten PDFs statt Texterkennung: schreibt je Seite pNNNN.tsv
 (Format wie tesseract, Wortebene 5, conf 96) und pNNNN.txt in <ordner>/ocr/.
 Die bisherigen OCR-Dateien werden vorher nach <ordner>/ocr_tesseract/ verschoben.
-Aufruf (mit WAZAN_OCR_BASIS wie die übrige Kette):  textschicht.py ORDNER [--tj8] [--doppelseite]
+Aufruf (mit WAZAN_OCR_BASIS wie die übrige Kette):  textschicht.py ORDNER [--tj8] [--doppelseite] [--klein-weg] [--versnummern]
+
+--klein-weg: Zeilen in kleinerer Schrift als der Grundtext (Höhe unter 80 % des Seitenmedians) sind Fußnoten oder
+Anmerkungen der Herausgeber und entfallen, z. B. im Куллиёт Лоҳутӣ 2010.
+
+--versnummern: Am Rand gezählte Verse („5. Ман зи …“, „10.Тешаи …“) verlieren ihre Zahl, statt als Fußnote zu gelten;
+hochgestellte Fußnotenzeichen am Wortende („Наврӯзия1“) entfallen.
 
 --doppelseite: je PDF-Seite stehen zwei Buchseiten nebeneinander (A4 quer aus zwei A5); jede Hälfte
 wird eine eigene Seite pNNNN, links zuerst.
 
 --tj8: Der Band ist in einer alten 8-Bit-Schrift gesetzt, deren Glyphen für ҳ қ ҷ ӣ ғ ӯ auf
-њ ќ љ ї ѓ ў liegen. Die Zuordnung gilt dann für den ganzen Band und wird vorher an Seitenbildern
+њ ќ љ ї ѓ ў liegen (in manchen Schriften auch ё auf ѐ, z. B. „Times New Roman Tj“ im Куллиёт Лоҳутӣ 2010). Die Zuordnung gilt dann für den ganzen Band und wird vorher an Seitenbildern
 geprüft (data/typografie_regeln.md, Bandkodierung); einzelne Zeichen im OCR-Text sind dagegen
 fast immer Erkennungsfehler und werden nicht so ersetzt.
 
@@ -22,7 +28,7 @@ import basis
 
 DPI = 300 / 72
 ordner = sys.argv[1]
-TJ8 = str.maketrans("њќљїѓўЊЌЉЇЃЎ", "ҳқҷӣғӯҲҚҶӢҒӮ") if "--tj8" in sys.argv else {}
+TJ8 = str.maketrans("њќљїѓўѐЊЌЉЇЃЎЀ", "ҳқҷӣғӯёҲҚҶӢҒӮЁ") if "--tj8" in sys.argv else {}
 for _a in sys.argv:
     if _a.startswith("--zuordnung"):
         _alt, _neu = sys.argv[sys.argv.index(_a) + 1].split("=") if _a == "--zuordnung" else _a.split(" ", 1)[1].split("=")
@@ -37,6 +43,8 @@ ocr.mkdir(exist_ok=True)
 x = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
 x = x.translate(TJ8)
 KOPF = "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
+KLEIN = "--klein-weg" in sys.argv
+VERSNR = "--versnummern" in sys.argv
 HAELFTEN = [(0, 0.5), (0.5, 99)] if "--doppelseite" in sys.argv else [(0, 99)]
 pn = 0
 for seite in re.findall(r"<page .*?</page>", x, re.S):
@@ -44,14 +52,27 @@ for seite in re.findall(r"<page .*?</page>", x, re.S):
     for von, bis in HAELFTEN:
         pn += 1
         rows, txt = [KOPF], []
+        hoehen = sorted(float(y1) - float(y0) for y0, y1 in re.findall(r'<line xMin="[\d.]+" yMin="([\d.]+)" xMax="[\d.]+" yMax="([\d.]+)"', seite))
+        grund = hoehen[len(hoehen) // 2] if hoehen else 0
         for bn, block in enumerate(re.findall(r"<block .*?</block>", seite, re.S), 1):
             fussnote = False
             for ln, line in enumerate(re.findall(r"<line .*?</line>", block, re.S), 1):
                 ws = re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</word>', line)
+                if KLEIN and grund:
+                    lh = re.search(r'yMin="([\d.]+)" xMax="[\d.]+" yMax="([\d.]+)"', line)
+                    if lh and float(lh.group(2)) - float(lh.group(1)) < 0.8 * grund:
+                        continue                  # kleinere Schrift: Fussnote/Anmerkung
+                if VERSNR and ws:
+                    m = re.fullmatch(r"\d{1,3}\.(.*)", html.unescape(ws[0][4]))
+                    if m:
+                        ws = ([(ws[0][0], ws[0][1], ws[0][2], ws[0][3], m.group(1))] if m.group(1) else []) + ws[1:]
+                    ws = [(a, b, c, e, re.sub(r"(?<=[^\W\d_])\d{1,2}$", "", w)) for a, b, c, e, w in ws]
+                    if not ws:
+                        continue
                 if ws and not von * breite <= float(ws[0][0]) < bis * breite:
                     continue                      # die Zeile gehört zur anderen Buchseite (nach ihrem ersten Wort)
                 erstes = html.unescape(ws[0][4]) if ws else ""
-                if re.fullmatch(r"_{3,}", erstes) or (re.fullmatch(r"\d{1,2}\.", erstes) and len(ws) > 1):
+                if re.fullmatch(r"_{3,}", erstes) or (not VERSNR and re.fullmatch(r"\d{1,2}\.", erstes) and len(ws) > 1):
                     fussnote = True               # Fussnote (Strich oder "1. ...") bis zum Ende des Blocks
                 if fussnote:
                     continue
