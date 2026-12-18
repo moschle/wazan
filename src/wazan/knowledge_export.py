@@ -241,6 +241,9 @@ def export_public_features(master_path: Path = MASTER,
             for d in durchsicht:
                 arten[d.get("art", "")] = arten.get(d.get("art", ""), 0) + 1
             clean["typografie"]["durchsicht_seitenbild"] = arten
+        if clean.get("textkorrektur"):  # joined word pieces are verse text: publish the number only
+            clean["textkorrektur"] = [{k: (len(v) if k == "paare" else v) for k, v in d.items()}
+                                      for d in clean["textkorrektur"]]
         poems_out.append(clean)
 
     # Authors and works travel with the data: without them the feature rows
