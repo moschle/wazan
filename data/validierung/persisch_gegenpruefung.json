@@ -1,13 +1,13 @@
 {
- "beschreibung": "Unabhängige Gegenprüfung der Maßbenennung: Urteil eines persischen Maßmodells (GPT2-FA, nachtrainiert auf Ganjoor-Daten, 10 Maße) über die persische Fassung, je Gedicht die Mehrheit der Halbverse mit Sicherheit ≥ 0,5. Nur gebundene Gedichte, deren Maß zu den 10 Klassen gehört. Keine Gedichttexte; die persischen Fassungen und das Modell liegen nur lokal.",
- "stand": "2026-12-17",
+ "beschreibung": "Unabhängige Gegenprüfung der Maßbenennung: Urteil eines persischen Maßmodells (GPT2-FA, nachtrainiert auf Ganjoor-Daten, 10 Maße) über die persische Fassung, je Gedicht die Mehrheit der Halbverse mit Sicherheit ≥ 0,5. Feld wazan_17_12: wazan-Urteil bei Aufnahme (Farzona und Gulnoz Stand 17.12., Surush, Bozor Sobir und Lohuti Stand 18.12.; Feldname beibehalten). Nur gebundene Gedichte, deren Maß zu den 10 Klassen gehört. Keine Gedichttexte; die persischen Fassungen und das Modell liegen nur lokal.",
+ "stand": "2026-12-18",
  "modell": {
   "basis": "HooshvareLab/gpt2-fa (Apache-2.0)",
   "daten": "kasraSMD/Persian-Poetry-Rhythm-Detection, VersesRhythm_DataFrame.csv (MIT), Labels aus Ganjoor",
   "training": "scripts/pruefung/persisch_modell/feintunen.py, 3 Epochen, Teilung nach Gedicht",
   "test_genauigkeit": 0.8329
  },
- "auswahl": "alle zweischriftigen Paare (Farzona Devon 2014/15, Farzona Iran/USA, Gulnoz „Парвози дунё“) mit mindestens 4 wortgleichen Versen, ohne den verschlossenen Testanteil; stichprobe=true: die 100 Gedichte der geschichteten Stichprobe (Seed 20261218)",
+ "auswahl": "alle zweischriftigen Paare (Farzona Devon 2014/15, Farzona Iran/USA, Gulnoz „Парвози дунё“; seit 18.12. auch Surush „Дарахт, сапеда ва оина“ (persische Schrift, Texterkennung Tesseract fas), Bozor Sobir „Баргузидаи ашъор“ (archive.org) und Lohuti auf fa.wikisource.org (Ghaselen, Rubāʿīs, Dubaitīs, Qiṭʿas)) mit mindestens 4 wortgleichen Versen, ohne den verschlossenen Testanteil, je Gedicht das längste Paar; stichprobe=true: die 100 Gedichte der geschichteten Stichprobe (Seed 20261218)",
  "klassen": {
   "0": "ramal musamman maḥdhūf",
   "1": "ramal musaddas maḥdhūf",
@@ -2364,6 +2364,1656 @@
    "modell_anteil": 1.0,
    "wazan_17_12": 3,
    "stichprobe": true
+  },
+  {
+   "id": "P7045",
+   "quelle": "surush_persisch",
+   "ort": "S. 453",
+   "verse": 47,
+   "modell_mass": 3,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P6801",
+   "quelle": "surush_persisch",
+   "ort": "S. 429",
+   "verse": 20,
+   "modell_mass": 3,
+   "modell_anteil": 0.85,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P6971",
+   "quelle": "surush_persisch",
+   "ort": "S. 290",
+   "verse": 16,
+   "modell_mass": 3,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P6799",
+   "quelle": "surush_persisch",
+   "ort": "S. 472",
+   "verse": 16,
+   "modell_mass": 3,
+   "modell_anteil": 0.875,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P5923",
+   "quelle": "surush_persisch",
+   "ort": "S. 269",
+   "verse": 14,
+   "modell_mass": 8,
+   "modell_anteil": 0.571,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P6039",
+   "quelle": "surush_persisch",
+   "ort": "S. 383",
+   "verse": 14,
+   "modell_mass": 5,
+   "modell_anteil": 0.857,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P6125",
+   "quelle": "surush_persisch",
+   "ort": "S. 296",
+   "verse": 13,
+   "modell_mass": 5,
+   "modell_anteil": 0.692,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P6751",
+   "quelle": "surush_persisch",
+   "ort": "S. 378",
+   "verse": 13,
+   "modell_mass": 8,
+   "modell_anteil": 0.538,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P6676",
+   "quelle": "surush_persisch",
+   "ort": "S. 285",
+   "verse": 12,
+   "modell_mass": 8,
+   "modell_anteil": 0.417,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P6781",
+   "quelle": "surush_persisch",
+   "ort": "S. 366",
+   "verse": 12,
+   "modell_mass": 7,
+   "modell_anteil": 0.833,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P7025",
+   "quelle": "surush_persisch",
+   "ort": "S. 468",
+   "verse": 12,
+   "modell_mass": 5,
+   "modell_anteil": 0.583,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P6874",
+   "quelle": "surush_persisch",
+   "ort": "S. 270",
+   "verse": 11,
+   "modell_mass": 3,
+   "modell_anteil": 0.636,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P6678",
+   "quelle": "surush_persisch",
+   "ort": "S. 284",
+   "verse": 11,
+   "modell_mass": 8,
+   "modell_anteil": 0.545,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P6025",
+   "quelle": "surush_persisch",
+   "ort": "S. 377",
+   "verse": 11,
+   "modell_mass": 3,
+   "modell_anteil": 0.818,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P6027",
+   "quelle": "surush_persisch",
+   "ort": "S. 392",
+   "verse": 11,
+   "modell_mass": 5,
+   "modell_anteil": 0.909,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P6043",
+   "quelle": "surush_persisch",
+   "ort": "S. 395",
+   "verse": 11,
+   "modell_mass": 8,
+   "modell_anteil": 0.818,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P6033",
+   "quelle": "surush_persisch",
+   "ort": "S. 404",
+   "verse": 11,
+   "modell_mass": 5,
+   "modell_anteil": 0.909,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P6718",
+   "quelle": "surush_persisch",
+   "ort": "S. 461",
+   "verse": 11,
+   "modell_mass": 2,
+   "modell_anteil": 0.909,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P6034",
+   "quelle": "surush_persisch",
+   "ort": "S. 376",
+   "verse": 10,
+   "modell_mass": 8,
+   "modell_anteil": 0.3,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P6783",
+   "quelle": "surush_persisch",
+   "ort": "S. 386",
+   "verse": 10,
+   "modell_mass": 8,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P6051",
+   "quelle": "surush_persisch",
+   "ort": "S. 450",
+   "verse": 10,
+   "modell_mass": 7,
+   "modell_anteil": 0.9,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P6796",
+   "quelle": "surush_persisch",
+   "ort": "S. 460",
+   "verse": 10,
+   "modell_mass": 7,
+   "modell_anteil": 0.4,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P5997",
+   "quelle": "surush_persisch",
+   "ort": "S. 374",
+   "verse": 9,
+   "modell_mass": 3,
+   "modell_anteil": 0.778,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P6032",
+   "quelle": "surush_persisch",
+   "ort": "S. 385",
+   "verse": 9,
+   "modell_mass": 8,
+   "modell_anteil": 0.889,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P5926",
+   "quelle": "surush_persisch",
+   "ort": "S. 408",
+   "verse": 9,
+   "modell_mass": 8,
+   "modell_anteil": 0.778,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P6018",
+   "quelle": "surush_persisch",
+   "ort": "S. 418",
+   "verse": 9,
+   "modell_mass": 5,
+   "modell_anteil": 0.778,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P6057",
+   "quelle": "surush_persisch",
+   "ort": "S. 440",
+   "verse": 9,
+   "modell_mass": 5,
+   "modell_anteil": 0.556,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P5990",
+   "quelle": "surush_persisch",
+   "ort": "S. 448",
+   "verse": 9,
+   "modell_mass": 2,
+   "modell_anteil": 0.333,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P5987",
+   "quelle": "surush_persisch",
+   "ort": "S. 451",
+   "verse": 9,
+   "modell_mass": 3,
+   "modell_anteil": 0.889,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P6699",
+   "quelle": "surush_persisch",
+   "ort": "S. 387",
+   "verse": 8,
+   "modell_mass": 5,
+   "modell_anteil": 0.625,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P6049",
+   "quelle": "surush_persisch",
+   "ort": "S. 373",
+   "verse": 7,
+   "modell_mass": 7,
+   "modell_anteil": 0.857,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P6007",
+   "quelle": "surush_persisch",
+   "ort": "S. 412",
+   "verse": 7,
+   "modell_mass": 4,
+   "modell_anteil": 0.714,
+   "wazan_17_12": 4,
+   "stichprobe": false
+  },
+  {
+   "id": "P6041",
+   "quelle": "surush_persisch",
+   "ort": "S. 423",
+   "verse": 7,
+   "modell_mass": 8,
+   "modell_anteil": 0.571,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P6079",
+   "quelle": "surush_persisch",
+   "ort": "S. 452",
+   "verse": 7,
+   "modell_mass": 5,
+   "modell_anteil": 0.429,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P6704",
+   "quelle": "surush_persisch",
+   "ort": "S. 458",
+   "verse": 7,
+   "modell_mass": 5,
+   "modell_anteil": 0.857,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P6073",
+   "quelle": "surush_persisch",
+   "ort": "S. 466",
+   "verse": 7,
+   "modell_mass": 5,
+   "modell_anteil": 0.857,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P5982",
+   "quelle": "surush_persisch",
+   "ort": "S. 365",
+   "verse": 6,
+   "modell_mass": 8,
+   "modell_anteil": 0.833,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P6715",
+   "quelle": "surush_persisch",
+   "ort": "S. 401",
+   "verse": 6,
+   "modell_mass": 0,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P6770",
+   "quelle": "surush_persisch",
+   "ort": "S. 406",
+   "verse": 6,
+   "modell_mass": 7,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P6708",
+   "quelle": "surush_persisch",
+   "ort": "S. 463",
+   "verse": 6,
+   "modell_mass": 0,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P6688",
+   "quelle": "surush_persisch",
+   "ort": "S. 288",
+   "verse": 5,
+   "modell_mass": 8,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P6143",
+   "quelle": "surush_persisch",
+   "ort": "S. 359",
+   "verse": 5,
+   "modell_mass": 5,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P6744",
+   "quelle": "surush_persisch",
+   "ort": "S. 389",
+   "verse": 5,
+   "modell_mass": 8,
+   "modell_anteil": 0.4,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P5988",
+   "quelle": "surush_persisch",
+   "ort": "S. 398",
+   "verse": 5,
+   "modell_mass": 5,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P6080",
+   "quelle": "surush_persisch",
+   "ort": "S. 407",
+   "verse": 5,
+   "modell_mass": 8,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P6022",
+   "quelle": "surush_persisch",
+   "ort": "S. 427",
+   "verse": 5,
+   "modell_mass": 0,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P6075",
+   "quelle": "surush_persisch",
+   "ort": "S. 471",
+   "verse": 5,
+   "modell_mass": 8,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P6698",
+   "quelle": "surush_persisch",
+   "ort": "S. 438",
+   "verse": 4,
+   "modell_mass": 0,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P4374",
+   "quelle": "bozor_sobir_archive",
+   "ort": "S. 26",
+   "verse": 24,
+   "modell_mass": 2,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P14988",
+   "quelle": "bozor_sobir_archive",
+   "ort": "S. 55",
+   "verse": 20,
+   "modell_mass": 8,
+   "modell_anteil": 0.4,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P4377",
+   "quelle": "bozor_sobir_archive",
+   "ort": "S. 29",
+   "verse": 14,
+   "modell_mass": 5,
+   "modell_anteil": 0.571,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P4622",
+   "quelle": "bozor_sobir_archive",
+   "ort": "S. 7",
+   "verse": 4,
+   "modell_mass": 0,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P4634",
+   "quelle": "bozor_sobir_archive",
+   "ort": "S. 38",
+   "verse": 4,
+   "modell_mass": 2,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P11082",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=32708 (Qiṭʿas)",
+   "verse": 56,
+   "modell_mass": 2,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P11260",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31398 (Qiṭʿas)",
+   "verse": 41,
+   "modell_mass": 4,
+   "modell_anteil": 0.512,
+   "wazan_17_12": 4,
+   "stichprobe": false
+  },
+  {
+   "id": "P10111",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=36231 (Qiṭʿas)",
+   "verse": 41,
+   "modell_mass": 6,
+   "modell_anteil": 0.732,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P11079",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=32709 (Qiṭʿas)",
+   "verse": 36,
+   "modell_mass": 2,
+   "modell_anteil": 0.861,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P10173",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31214 (Ghaselen)",
+   "verse": 23,
+   "modell_mass": 8,
+   "modell_anteil": 0.652,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P10103",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31287 (Ghaselen)",
+   "verse": 22,
+   "modell_mass": 7,
+   "modell_anteil": 0.818,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P11192",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31439 (Qiṭʿas)",
+   "verse": 22,
+   "modell_mass": 8,
+   "modell_anteil": 0.682,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P11084",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31445 (Qiṭʿas)",
+   "verse": 20,
+   "modell_mass": 5,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P10104",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31442 (Qiṭʿas)",
+   "verse": 20,
+   "modell_mass": 9,
+   "modell_anteil": 0.4,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11067",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31448 (Qiṭʿas)",
+   "verse": 19,
+   "modell_mass": 3,
+   "modell_anteil": 0.579,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P11170",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31416 (Qiṭʿas)",
+   "verse": 18,
+   "modell_mass": 1,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P10185",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31224 (Ghaselen)",
+   "verse": 17,
+   "modell_mass": 6,
+   "modell_anteil": 0.706,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P10300",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31227 (Ghaselen)",
+   "verse": 16,
+   "modell_mass": 0,
+   "modell_anteil": 0.438,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P11113",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31174 (Ghaselen)",
+   "verse": 15,
+   "modell_mass": 3,
+   "modell_anteil": 0.933,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P11070",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31250 (Ghaselen)",
+   "verse": 15,
+   "modell_mass": 8,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P10127",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31184 (Ghaselen)",
+   "verse": 15,
+   "modell_mass": 6,
+   "modell_anteil": 0.867,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P10356",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31242 (Ghaselen)",
+   "verse": 15,
+   "modell_mass": 8,
+   "modell_anteil": 0.733,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P11172",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31425 (Qiṭʿas)",
+   "verse": 15,
+   "modell_mass": 8,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P10124",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31154 (Ghaselen)",
+   "verse": 14,
+   "modell_mass": 6,
+   "modell_anteil": 0.929,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P11054",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31245 (Ghaselen)",
+   "verse": 14,
+   "modell_mass": 8,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P11163",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31275 (Ghaselen)",
+   "verse": 14,
+   "modell_mass": 6,
+   "modell_anteil": 0.929,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P11144",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31262 (Ghaselen)",
+   "verse": 13,
+   "modell_mass": 6,
+   "modell_anteil": 0.769,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P10327",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31234 (Ghaselen)",
+   "verse": 13,
+   "modell_mass": 5,
+   "modell_anteil": 0.923,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P11235",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31164 (Ghaselen)",
+   "verse": 13,
+   "modell_mass": 8,
+   "modell_anteil": 0.769,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P10146",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31208 (Ghaselen)",
+   "verse": 13,
+   "modell_mass": 5,
+   "modell_anteil": 0.846,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P11074",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31430 (Qiṭʿas)",
+   "verse": 13,
+   "modell_mass": 6,
+   "modell_anteil": 0.769,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P11143",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31157 (Ghaselen)",
+   "verse": 12,
+   "modell_mass": 9,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P10128",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31185 (Ghaselen)",
+   "verse": 12,
+   "modell_mass": 7,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P10305",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31229 (Ghaselen)",
+   "verse": 12,
+   "modell_mass": 9,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P10312",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31232 (Ghaselen)",
+   "verse": 12,
+   "modell_mass": 0,
+   "modell_anteil": 0.833,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P11145",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31265 (Ghaselen)",
+   "verse": 12,
+   "modell_mass": 2,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P11166",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31278 (Ghaselen)",
+   "verse": 12,
+   "modell_mass": 7,
+   "modell_anteil": 0.917,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P11220",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31285 (Ghaselen)",
+   "verse": 12,
+   "modell_mass": 0,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P10132",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31187 (Ghaselen)",
+   "verse": 12,
+   "modell_mass": 8,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P11161",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31273 (Ghaselen)",
+   "verse": 12,
+   "modell_mass": 6,
+   "modell_anteil": 0.917,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P11195",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31433 (Qiṭʿas)",
+   "verse": 12,
+   "modell_mass": 0,
+   "modell_anteil": 0.583,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P11125",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31168 (Ghaselen)",
+   "verse": 11,
+   "modell_mass": 9,
+   "modell_anteil": 0.455,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11127",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31173 (Ghaselen)",
+   "verse": 11,
+   "modell_mass": 9,
+   "modell_anteil": 0.455,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11068",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31248 (Ghaselen)",
+   "verse": 11,
+   "modell_mass": 5,
+   "modell_anteil": 0.727,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P11178",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31282 (Ghaselen)",
+   "verse": 11,
+   "modell_mass": 0,
+   "modell_anteil": 0.727,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P10125",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31183 (Ghaselen)",
+   "verse": 11,
+   "modell_mass": 7,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P10372",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31195 (Ghaselen)",
+   "verse": 11,
+   "modell_mass": 7,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P11176",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31170 (Ghaselen)",
+   "verse": 11,
+   "modell_mass": 7,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P11167",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31171 (Ghaselen)",
+   "verse": 11,
+   "modell_mass": 9,
+   "modell_anteil": 0.636,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11243",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31194 (Ghaselen)",
+   "verse": 11,
+   "modell_mass": 7,
+   "modell_anteil": 0.818,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P11055",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31246 (Ghaselen)",
+   "verse": 11,
+   "modell_mass": 9,
+   "modell_anteil": 0.636,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11150",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31267 (Ghaselen)",
+   "verse": 11,
+   "modell_mass": 5,
+   "modell_anteil": 0.909,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P11208",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31444 (Qiṭʿas)",
+   "verse": 11,
+   "modell_mass": 0,
+   "modell_anteil": 0.818,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P10150",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31203 (Ghaselen)",
+   "verse": 10,
+   "modell_mass": 7,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P10179",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31221 (Ghaselen)",
+   "verse": 10,
+   "modell_mass": 5,
+   "modell_anteil": 0.7,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P10371",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31244 (Ghaselen)",
+   "verse": 10,
+   "modell_mass": 0,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P11221",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31284 (Ghaselen)",
+   "verse": 10,
+   "modell_mass": 0,
+   "modell_anteil": 0.9,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P11245",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31165 (Ghaselen)",
+   "verse": 10,
+   "modell_mass": 9,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11246",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31166 (Ghaselen)",
+   "verse": 10,
+   "modell_mass": 2,
+   "modell_anteil": 0.9,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P11185",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31169 (Ghaselen)",
+   "verse": 10,
+   "modell_mass": 0,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P10170",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31213 (Ghaselen)",
+   "verse": 10,
+   "modell_mass": 2,
+   "modell_anteil": 0.7,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P10186",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31222 (Ghaselen)",
+   "verse": 10,
+   "modell_mass": 9,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11062",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31247 (Ghaselen)",
+   "verse": 10,
+   "modell_mass": 7,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P11212",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31396 (Qiṭʿas)",
+   "verse": 10,
+   "modell_mass": 8,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P11197",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31441 (Qiṭʿas)",
+   "verse": 10,
+   "modell_mass": 0,
+   "modell_anteil": 0.4,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P11248",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31159 (Ghaselen)",
+   "verse": 9,
+   "modell_mass": 9,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11071",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31179 (Ghaselen)",
+   "verse": 9,
+   "modell_mass": 0,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P10351",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31241 (Ghaselen)",
+   "verse": 9,
+   "modell_mass": 5,
+   "modell_anteil": 0.778,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P10366",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31180 (Ghaselen)",
+   "verse": 9,
+   "modell_mass": 2,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P10175",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31217 (Ghaselen)",
+   "verse": 9,
+   "modell_mass": 7,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P10183",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31220 (Ghaselen)",
+   "verse": 9,
+   "modell_mass": 7,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P10298",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31228 (Ghaselen)",
+   "verse": 9,
+   "modell_mass": 0,
+   "modell_anteil": 0.444,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P11089",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31251 (Ghaselen)",
+   "verse": 9,
+   "modell_mass": 6,
+   "modell_anteil": 0.778,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P11132",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31257 (Ghaselen)",
+   "verse": 9,
+   "modell_mass": 9,
+   "modell_anteil": 0.444,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11177",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31281 (Ghaselen)",
+   "verse": 9,
+   "modell_mass": 9,
+   "modell_anteil": 0.556,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11141",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31266 (Ghaselen)",
+   "verse": 9,
+   "modell_mass": 9,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11222",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31283 (Ghaselen)",
+   "verse": 9,
+   "modell_mass": 8,
+   "modell_anteil": 0.444,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11187",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31324 (Qiṭʿas)",
+   "verse": 9,
+   "modell_mass": 6,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P11087",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31161 (Ghaselen)",
+   "verse": 8,
+   "modell_mass": 7,
+   "modell_anteil": 0.875,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P11227",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31162 (Ghaselen)",
+   "verse": 8,
+   "modell_mass": 7,
+   "modell_anteil": 0.875,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P11251",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31167 (Ghaselen)",
+   "verse": 8,
+   "modell_mass": 7,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P10176",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31216 (Ghaselen)",
+   "verse": 8,
+   "modell_mass": 0,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P11128",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31256 (Ghaselen)",
+   "verse": 8,
+   "modell_mass": 9,
+   "modell_anteil": 0.625,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11250",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31160 (Ghaselen)",
+   "verse": 8,
+   "modell_mass": 7,
+   "modell_anteil": 0.75,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P11189",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31198 (Ghaselen)",
+   "verse": 8,
+   "modell_mass": 0,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P11130",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31199 (Ghaselen)",
+   "verse": 8,
+   "modell_mass": 7,
+   "modell_anteil": 0.625,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P10178",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31218 (Ghaselen)",
+   "verse": 8,
+   "modell_mass": 0,
+   "modell_anteil": 0.375,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P10181",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31219 (Ghaselen)",
+   "verse": 8,
+   "modell_mass": 2,
+   "modell_anteil": 0.875,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P10339",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31240 (Ghaselen)",
+   "verse": 8,
+   "modell_mass": 0,
+   "modell_anteil": 0.625,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P11188",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31158 (Ghaselen)",
+   "verse": 7,
+   "modell_mass": 7,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P11134",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31286 (Ghaselen)",
+   "verse": 7,
+   "modell_mass": 6,
+   "modell_anteil": 0.429,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P11186",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31155 (Ghaselen)",
+   "verse": 7,
+   "modell_mass": 8,
+   "modell_anteil": 0.571,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P11247",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31156 (Ghaselen)",
+   "verse": 7,
+   "modell_mass": 8,
+   "modell_anteil": 0.571,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11154",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31268 (Ghaselen)",
+   "verse": 7,
+   "modell_mass": 8,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P10348",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31200 (Ghaselen)",
+   "verse": 7,
+   "modell_mass": 2,
+   "modell_anteil": 0.571,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P11158",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31272 (Ghaselen)",
+   "verse": 7,
+   "modell_mass": 7,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P10296",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31341 (Qiṭʿas)",
+   "verse": 7,
+   "modell_mass": 7,
+   "modell_anteil": 0.857,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P11174",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31345 (Qiṭʿas)",
+   "verse": 7,
+   "modell_mass": 9,
+   "modell_anteil": 0.571,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P10308",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31230 (Ghaselen)",
+   "verse": 6,
+   "modell_mass": 8,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P10331",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31235 (Ghaselen)",
+   "verse": 6,
+   "modell_mass": 7,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P10142",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31186 (Ghaselen)",
+   "verse": 6,
+   "modell_mass": 5,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 5,
+   "stichprobe": false
+  },
+  {
+   "id": "P10152",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31209 (Ghaselen)",
+   "verse": 6,
+   "modell_mass": 7,
+   "modell_anteil": 0.833,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P11160",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31274 (Ghaselen)",
+   "verse": 6,
+   "modell_mass": 8,
+   "modell_anteil": 0.333,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11164",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31344 (Qiṭʿas)",
+   "verse": 6,
+   "modell_mass": 8,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P11206",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31390 (Qiṭʿas)",
+   "verse": 6,
+   "modell_mass": 0,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P11107",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31343 (Qiṭʿas)",
+   "verse": 6,
+   "modell_mass": 8,
+   "modell_anteil": 0.833,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P11210",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31395 (Qiṭʿas)",
+   "verse": 6,
+   "modell_mass": 0,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P10153",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31210 (Ghaselen)",
+   "verse": 5,
+   "modell_mass": 0,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P11078",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31178 (Ghaselen)",
+   "verse": 5,
+   "modell_mass": 3,
+   "modell_anteil": 0.4,
+   "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P10129",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31201 (Ghaselen)",
+   "verse": 5,
+   "modell_mass": 7,
+   "modell_anteil": 0.8,
+   "wazan_17_12": 7,
+   "stichprobe": false
+  },
+  {
+   "id": "P10167",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31212 (Ghaselen)",
+   "verse": 5,
+   "modell_mass": 8,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 8,
+   "stichprobe": false
+  },
+  {
+   "id": "P10310",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31231 (Ghaselen)",
+   "verse": 5,
+   "modell_mass": 0,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 0,
+   "stichprobe": false
+  },
+  {
+   "id": "P11204",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31389 (Qiṭʿas)",
+   "verse": 5,
+   "modell_mass": 5,
+   "modell_anteil": 0.2,
+   "wazan_17_12": 9,
+   "stichprobe": false
+  },
+  {
+   "id": "P11106",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31362 (Qiṭʿas)",
+   "verse": 5,
+   "modell_mass": 6,
+   "modell_anteil": 1.0,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P11151",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31300 (Dubaitīs, Gedicht 3)",
+   "verse": 4,
+   "modell_mass": 4,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P10362",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31429 (Qiṭʿas)",
+   "verse": 4,
+   "modell_mass": 3,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P11223",
+   "quelle": "lohuti_wikisource",
+   "ort": "fa.wikisource curid=31318 (Qiṭʿas)",
+   "verse": 4,
+   "modell_mass": 2,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 2,
+   "stichprobe": false
   }
  ]
 }
