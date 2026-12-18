@@ -91,15 +91,42 @@ def test_hiat(monkeypatch):
     """Open short syllable before a vowel (lost ʿayn/hamza, izafat): its length stays open."""
     assert symbole("ҳама ӯ") == "SuX"
     monkeypatch.setenv("TPA_OHNE_VASL", "1")
+    monkeypatch.setenv("TPA_OHNE_AUSLAUT_A", "1")
     assert symbole("ҳама ӯ") == "SSX"
 
 
 def test_auslaut_a(monkeypatch):
-    """Final -a of a word of two or more syllables is short or long (ҳама, тоза); ба, на stay short."""
-    assert symbole("ҳама бод") == "SSX"
+    """Final -a of a word of two or more syllables is mostly short, may be long (ҳама, тоза: 'a');
+    ба, на stay short. With the lexicon open ('u') as before."""
+    assert symbole("ҳама бод") == "SaX"
+    assert symbole("ба бод") == "SX"
     monkeypatch.setenv("TPA_LEXIKON", "1")
     assert symbole("ҳама бод") == "SuX"
-    assert symbole("ба бод") == "SX"
+    monkeypatch.delenv("TPA_LEXIKON")
+    monkeypatch.setenv("TPA_OHNE_AUSLAUT_A", "1")
+    assert symbole("ҳама бод") == "SSX"
+
+
+def test_a_zaehlt_kurz_voll_lang_teilweise():
+    """'a' scores 1 on a short and TPA_A_LANG (0.5) on a long position of the metre."""
+    from wazan.persian_meters import _passung
+    assert _passung(("L", "a", "X"), "LSL") == 3.0
+    assert _passung(("L", "a", "X"), "LLL") == 2.5
+
+
+def test_kurze_partikeln(monkeypatch):
+    """ки, чу, ба are short in verse, also before a consonant; TPA_OHNE_SCHAERFUNG=1: open as before."""
+    assert symbole("ки бод") == "SX"
+    assert symbole("чу бод") == "SX"
+    monkeypatch.setenv("TPA_OHNE_SCHAERFUNG", "1")
+    assert symbole("ки бод") == "uX"
+
+
+def test_offenes_e_lang(monkeypatch):
+    """Open э inside a word is long (Эрон = Ērān); TPA_OHNE_E_LANG=1: short as before."""
+    assert symbole("Эрон бод")[0] == "L"
+    monkeypatch.setenv("TPA_OHNE_E_LANG", "1")
+    assert symbole("Эрон бод")[0] == "S"
 
 
 def test_ki_chi(monkeypatch):
