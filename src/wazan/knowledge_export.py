@@ -233,6 +233,12 @@ def export_public_features(master_path: Path = MASTER,
         clean["incipit"] = poem.get("incipit") or _incipit(full_text)
         if "analysis" in clean:
             clean["analysis"] = _public_analysis(clean["analysis"])
+        durchsicht = (clean.get("typografie") or {}).pop("durchsicht", None)
+        if durchsicht:  # the corrected words are verse text: publish only counts per kind
+            arten = {}
+            for d in durchsicht:
+                arten[d.get("art", "")] = arten.get(d.get("art", ""), 0) + 1
+            clean["typografie"]["durchsicht_seitenbild"] = arten
         poems_out.append(clean)
 
     # Authors and works travel with the data: without them the feature rows
