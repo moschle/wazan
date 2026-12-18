@@ -1075,9 +1075,11 @@ class AruzMeterAnalyzer:
                 sym.append("L")
                 if s.coda and s.coda != "н":
                     sym.append("S")
-            elif w == SyllableType.HEAVY and neu and s is not None and not s.coda \
+            elif w == SyllableType.HEAVY and (neu or os.environ.get("TPA_OHNE_KICHI_OFFEN") != "1") and s is not None and not s.coda \
                     and syl.strip().lower() in ("кӣ", "чӣ") and wortende and (i == 0 or syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) != pos):
-                sym.append("u")     # one-syllable кӣ, чӣ: ki, či, short or long by the metre
+                # one-syllable кӣ, чӣ: ki, či, short or long by the metre (default since 18 Dec 2026,
+                # TPA_OHNE_KICHI_OFFEN=1: only with the lexicon, as before)
+                sym.append("u")
             elif w == SyllableType.LIGHT and neu and s is not None \
                     and not s.coda and s.nucleus == "а" and wortende \
                     and i > 0 and syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) == pos:

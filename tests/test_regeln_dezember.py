@@ -30,3 +30,9 @@ def test_diphthong_mit_langem_vokal_ueberlang(monkeypatch):
     mit = symbole("Ҳар сӯй ҷаҳад, лек баночор бисояд")
     monkeypatch.setenv("TPA_OHNE_DIPHTHONG_UEBERLAENGE", "1")
     assert len(mit) == len(symbole("Ҳар сӯй ҷаҳад, лек баночор бисояд")) + 1
+
+
+def test_ki_chi_einsilbig_offen(monkeypatch):
+    assert symbole("баҳри чӣ бисёр")[2] == "u"
+    monkeypatch.setenv("TPA_OHNE_KICHI_OFFEN", "1")
+    assert symbole("баҳри чӣ бисёр")[2] == "L"
