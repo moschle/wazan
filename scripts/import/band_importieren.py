@@ -56,7 +56,8 @@ for k,pm in jl(V).items():
     if pid_alt:
         rec=next((p for p in c.data['poems'] if p['id']==pid_alt),None)
         if rec:
-            wid=c.upsert_work(c.upsert_author(autor(V)[0]),title,source_type="printed",publication_year=year,city=city,publisher=pub,notes=f"eigenstaendiger Band; Auflage {run}; OCR tgk")
+            wt,wa,wkw=werk(V)
+            wid=c.upsert_work(c.find_author_by_name(wa) or c.upsert_author(wa),wt,**wkw)
             rec['attestations'].append({"work_id":wid,"title_as_given":pm['title'] or pm['lines'][0][:50],"page":pm['page'],"match":"fuzzy_incipit_korpus"}); bel+=1; continue
     e=erst.get(k)
     if e and e!=k:
