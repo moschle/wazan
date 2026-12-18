@@ -1,8 +1,7 @@
 """Baut den Wortindex (data/wortindex/) aus dem lokalen Korpus. corpus.json wird nur gelesen.
 
-    python scripts/wortindex_bauen.py [--ziel ORDNER]
+    python scripts/wortindex_bauen.py
 """
-import argparse
 import logging
 import sys
 from pathlib import Path
@@ -16,15 +15,12 @@ from wazan.corpus_core import Corpus  # noqa: E402
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--ziel", type=Path, default=wi.ORDNER)
-    a = ap.parse_args()
     korpus = WURZEL / "tajik_corpus" / "corpus" / "corpus.json"
     if not korpus.exists():
         sys.exit(f"kein Korpus: {korpus}")
-    stand = wi.schreiben(Corpus(WURZEL / "tajik_corpus").data, a.ziel)
+    stand = wi.schreiben(Corpus(WURZEL / "tajik_corpus").data)
     print(f"{stand['gedichte']} Gedichte, {stand['woerter']} Wörter, {stand['wortformen']} Wortformen, "
-          f"{stand['zeilen']} Zeilen -> {a.ziel}")
+          f"{stand['zeilen']} Zeilen -> {wi.ORDNER}")
 
 
 if __name__ == "__main__":
