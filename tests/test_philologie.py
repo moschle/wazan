@@ -271,3 +271,16 @@ def test_athlam_ist_eigenes_grundmass():
     assert grundmass("mutaqārib musamman athlam (faʿlun faʿūlun ×2)") == "mutaqārib musamman athlam"
     r = AruzMeterAnalyzer().analyze_meter("Рӯд аст коҳил, хуршед хаста")
     assert grundmass(r.identified_meter) == "mutaqārib musamman athlam"
+
+
+def test_lexikon_ordnet_nur(monkeypatch):
+    """Default: the vowel-length lexicon only orders the candidates of the reading without it; the set of
+    accepted metres and the symbols stay the same (TPA_LEXIKON=0: no lexicon at all)."""
+    zeile = "Чу он нома бар шоҳи Эрон бихонд"
+    a = AruzMeterAnalyzer()
+    r = a.analyze_meter(zeile)
+    mit, sym = {n for n, _ in r.alternative_meters}, list(a._letzte_symbole)
+    monkeypatch.setenv("TPA_LEXIKON", "0")
+    b = AruzMeterAnalyzer()
+    r0 = b.analyze_meter(zeile)
+    assert {n for n, _ in r0.alternative_meters} == mit and list(b._letzte_symbole) == sym

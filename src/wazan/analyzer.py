@@ -1021,7 +1021,33 @@ class AruzMeterAnalyzer:
         first; only if that reading has a metre is the lexicon reading tried, and it replaces the
         first only if it has a metre too. So the lexicon never takes a metre away from a line and
         never gives one to a line that has none."""
-        if os.environ.get("TPA_LEXIKON") != "auto":
+        modus = os.environ.get("TPA_LEXIKON", "ordnen")
+        if modus == "ordnen":
+            # default: the reading without the lexicon stands, with all its candidates; the lexicon reading
+            # only says which of them comes first. So the poem's count of lines per basic measure is the
+            # same as without the lexicon, and a wrong length in the lexicon cannot take a metre away.
+            r1 = self._match_persian_einmal(syllable_tuples, weights)
+            if r1 is None or len(self._letzte_kandidaten) < 2:
+                return r1
+            stand = (self._letzte_silben, self._letzte_symbole, self._letzte_kandidaten)
+            try:
+                self._lexikon_jetzt = True
+                r2 = self._match_persian_einmal(syllable_tuples, weights)
+                mit = list(self._letzte_kandidaten)
+            except Exception as e:   # lexicon missing or broken: keep the reading without it
+                self.logger.warning("Lexikon nicht nutzbar (%s)", e)
+                r2, mit = None, []
+            finally:
+                self._lexikon_jetzt = None
+            self._letzte_silben, self._letzte_symbole, self._letzte_kandidaten = stand
+            ohne = dict(stand[2])
+            vorn = [n for n, _ in mit if n in ohne]
+            if r2 is None or not vorn:
+                return r1
+            self._letzte_kandidaten = [(n, ohne[n]) for n in vorn] + [k for k in stand[2] if k[0] not in vorn]
+            name, acc = self._letzte_kandidaten[0]
+            return name, acc, r1[2]
+        if modus != "auto":
             return self._match_persian_einmal(syllable_tuples, weights)
         try:
             self._lexikon_jetzt = False
