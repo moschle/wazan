@@ -1,26 +1,80 @@
 """Bereinigt die getrennten Stücke einer Basis nach trennen.py, vor nachdrucke.py.
 
 1. Leerzeichen vor Satzzeichen ("шавам ," -> "шавам,"), wie es die Textschicht einiger PDFs liefert.
-2. Stücke, die Impressum oder Druckvermerk sind (ББК, ISBN, Andozai, Muharrir, Verlag mit Adresse), fallen weg.
+2. Stücke mit weniger als zwei Zeilen (Zwischentitel, Ländernamen unter Gedichten, Abschnittsköpfe) und
+   Stücke, die Impressum oder Druckvermerk sind (ББК, ISBN, Andozai, Muharrir, Verlag mit Adresse), fallen weg.
    Weggefallene Stücke stehen mit Seite in <basis>/bereinigt_weg.json, damit man sie am Bild prüfen kann.
-Aufruf: WAZAN_OCR_BASIS=<basis> python3 bereinigen.py"""
-import json, re, sys
+3. Mit --wortluecken ORDNER [ORDNER ...]: Wörter, die die Textschicht mit einem Leerzeichen zerrissen hat
+   ("ҳушё риям", "ду шмани"), werden zusammengefügt, wenn das zusammengefügte Wort im übrigen Korpus mindestens
+   dreimal vorkommt und eines der beiden Stücke dort höchstens einmal (also kein eigenes Wort ist).
+   Liste aller Zusammenfügungen: <basis>/wortluecken.json.
+Aufruf: WAZAN_OCR_BASIS=<basis> python3 bereinigen.py [--wortluecken ORDNER ...]"""
+import collections, json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import basis
 
 IMPRESSUM = re.compile(r"ББК|ISBN|ЅВМ|УДК|Андозаи \d|Гарнитураи|Ба чоп .*имзо|Муҳаррир|Мураттиб|734\d{3}|"
                        r"Нашриёти «|Муассисаи нашриявӣ|Матбааи «|Хуҷанд\s*[–-]\s*\d{4}|Душанбе\s*[–:-]\s*\d{4}")
-weg = []
-for f in sorted((basis.OUT / "gedichte").glob("*.jsonl")):
-    neu = []
-    for pm in map(json.loads, open(f, encoding="utf-8")):
-        pm["lines"] = [re.sub(r"\s+([,.!?;:])", r"\1", z) for z in pm["lines"]]
-        verse = [z for z in pm["lines"] if z.strip()]
-        if IMPRESSUM.search("\n".join(verse[:4])) and len(verse) <= 30:   # Vermerk am Anfang, nicht im Gedicht
-            weg.append({"stueck": f"{f.stem}#{pm['nr']}", "seite": pm["page"], "anfang": verse[0][:60] if verse else ""})
-            continue
-        neu.append(pm)
-    f.write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in neu), encoding="utf-8")
-json.dump(weg, open(basis.OUT / "bereinigt_weg.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("Impressum-Stücke entfernt:", len(weg))
+WORT = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
+
+
+def wortschatz(ohne):
+    """Wortzählung des Korpus ohne die Gedichte aus den Ordnern `ohne`."""
+    d = json.load(open(basis.ROOT / "tajik_corpus" / "corpus" / "corpus.json", encoding="utf-8"))
+    voc = collections.Counter()
+    for p in d["poems"]:
+        if (p.get("contributor") or {}).get("source_filename") not in ohne:
+            voc.update(w.lower() for w in WORT.findall(p["text"]))
+    return voc
+
+
+def luecken_schliessen(zeile, voc):
+    toks, out, i, paare = zeile.split(" "), [], 0, []
+    while i < len(toks):
+        a = toks[i]
+        if i + 1 < len(toks):
+            am = re.fullmatch(r"[^\W\d_]+", a)
+            bm = re.fullmatch(r"([^\W\d_]+)([,.!?;:…]*)", toks[i + 1])
+            if am and bm:
+                j = (a + bm.group(1)).lower()
+                if voc[j] >= 3 and (voc[a.lower()] < 2 or voc[bm.group(1).lower()] < 2):
+                    out.append(a + toks[i + 1]); paare.append(f"{a} {bm.group(1)}"); i += 2
+                    continue
+        out.append(a); i += 1
+    return " ".join(out), paare
+
+
+def main():
+    luecken = sys.argv[sys.argv.index("--wortluecken") + 1:] if "--wortluecken" in sys.argv else []
+    voc = wortschatz(set(luecken)) if luecken else None
+    weg, gefuegt = [], {}
+    for f in sorted((basis.OUT / "gedichte").glob("*.jsonl")):
+        neu = []
+        for pm in map(json.loads, open(f, encoding="utf-8")):
+            pm["lines"] = [re.sub(r"\s+([,.!?;:])", r"\1", z) for z in pm["lines"]]
+            if f.stem in luecken:
+                zs = []
+                for z in pm["lines"]:
+                    z, paare = luecken_schliessen(z, voc)
+                    zs.append(z)
+                    if paare:
+                        gefuegt.setdefault(f"{f.stem}#{pm['nr']}", []).extend(paare)
+                pm["lines"] = zs
+            verse = [z for z in pm["lines"] if z.strip()]
+            if sum(len(z.strip()) >= 3 for z in verse) < 2:
+                weg.append({"stueck": f"{f.stem}#{pm['nr']}", "seite": pm["page"], "anfang": verse[0][:60] if verse else ""})
+                continue
+            if IMPRESSUM.search("\n".join(verse[:4])) and len(verse) <= 30:   # Vermerk am Anfang, nicht im Gedicht
+                weg.append({"stueck": f"{f.stem}#{pm['nr']}", "seite": pm["page"], "anfang": verse[0][:60] if verse else ""})
+                continue
+            neu.append(pm)
+        f.write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in neu), encoding="utf-8")
+    json.dump(weg, open(basis.OUT / "bereinigt_weg.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if luecken:
+        json.dump(gefuegt, open(basis.OUT / "wortluecken.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("Impressum-Stücke entfernt:", len(weg), "| Wortlücken geschlossen:", sum(map(len, gefuegt.values())))
+
+
+if __name__ == "__main__":
+    main()

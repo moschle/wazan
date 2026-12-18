@@ -15,6 +15,8 @@ Zeilen links und rechts der Mitte, höchstens zwei Zeilen darüber hinweg) und a
 linke, dann die rechte, deren Zeilen eine Zeilenhöhe unter der letzten linken Zeile weitergehen. Einspaltige Seiten
 bleiben, wie sie sind.
 
+--trotz-bild: Textschicht auch dann lesen, wenn die Seiten Scanbilder sind (nur nach Prüfung am Bild).
+
 --doppelseite: je PDF-Seite stehen zwei Buchseiten nebeneinander (A4 quer aus zwei A5); jede Hälfte
 wird eine eigene Seite pNNNN, links zuerst.
 
@@ -45,6 +47,14 @@ ocr = d / "ocr"
 if ocr.exists() and not (d / "ocr_tesseract").exists():
     shutil.move(str(ocr), str(d / "ocr_tesseract"))
 ocr.mkdir(exist_ok=True)
+# Regel: Die Textschicht taugt nur bei gesetztem Text. Liegt auf den Seiten ein seitenfuellendes Bild (Scan mit
+# unsichtbarer OCR, z. B. ABBYY-MRC; bei kitobkhon oft russisch erkannt), bricht das Skript ab: dann Tesseract.
+_bilder = subprocess.run(["pdfimages", "-list", str(pdf)], capture_output=True, text=True).stdout.splitlines()[2:]
+_seiten = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout).group(1))
+_gross = {int(z.split()[0]) for z in _bilder if len(z.split()) > 4 and int(z.split()[3]) * int(z.split()[4]) > 1_000_000}
+if len(_gross) > 0.3 * _seiten and "--trotz-bild" not in sys.argv:
+    sys.exit(f"{ordner}: {len(_gross)} von {_seiten} Seiten sind Scanbilder; die Textschicht ist eine fremde OCR. "
+             "Mit Tesseract erkennen (oder --trotz-bild, wenn am Bild geprüft).")
 x = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
 x = x.translate(TJ8)
 KOPF = "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
