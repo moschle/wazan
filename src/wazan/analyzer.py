@@ -1033,15 +1033,24 @@ class AruzMeterAnalyzer:
             try:
                 self._lexikon_jetzt = True
                 r2 = self._match_persian_einmal(syllable_tuples, weights)
-                mit = list(self._letzte_kandidaten)
+                mit, sym2 = list(self._letzte_kandidaten), list(self._letzte_symbole)
             except Exception as e:   # lexicon missing or broken: keep the reading without it
                 self.logger.warning("Lexikon nicht nutzbar (%s)", e)
-                r2, mit = None, []
+                r2, mit, sym2 = None, [], []
             finally:
                 self._lexikon_jetzt = None
             self._letzte_silben, self._letzte_symbole, self._letzte_kandidaten = stand
             ohne = dict(stand[2])
             vorn = [n for n, _ in mit if n in ohne]
+            if r2 is not None and vorn and os.environ.get("TPA_LEXIKON_SUMME") != "0":
+                # both readings vote: learned score without the lexicon plus learned score with it; a
+                # metre the lexicon reading cannot align at all falls behind by a fixed step
+                from wazan.lernabgleich import _werte
+                w1, w2 = _werte(stand[1], set(ohne)), _werte(sym2, set(ohne))
+                schritt = float(os.environ.get("TPA_LEXIKON_SCHRITT", "0.5"))
+                tief = -9.0
+                vorn = sorted(ohne, key=lambda n: -(w1.get(n, (tief,))[0]
+                                                    + (w2[n][0] if n in w2 else w1.get(n, (tief,))[0] - schritt)))
             if r2 is None or not vorn:
                 return r1
             self._letzte_kandidaten = [(n, ohne[n]) for n in vorn] + [k for k in stand[2] if k[0] not in vorn]
