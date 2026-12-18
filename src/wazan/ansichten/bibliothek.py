@@ -314,7 +314,7 @@ def autor_seite(aid):
 
 def gedicht_seite(pid):
     p = next((x for x in d.get("poems", []) if x["id"] == pid), None)
-    if not p:
+    if not p or not (df["id"] == pid).any():
         st.title(t("nav_library"))
         st.info(t("not_found"))
         return
