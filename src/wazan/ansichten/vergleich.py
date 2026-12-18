@@ -141,7 +141,7 @@ with a_ueb:
         farbe = alt.Scale(range=["#000", "#888", "#bbb"])
 
         if ansicht == "linien":
-            c1, c2 = st.columns([3, 1])
+            c1, c2 = st.columns([3, 1], vertical_alignment="bottom")
             # with many poets the lines run together: choose who is shown, or click a name in the legend
             alle_namen = list(bd.groupby("author")["n"].sum().sort_values(ascending=False).index)
             gezeigt = c1.multiselect(t("authors_cap"), alle_namen, placeholder=t("tl_alle_dichter"),
@@ -176,6 +176,7 @@ with a_ueb:
             voll = basis.mark_point(size=45, filled=True).encode(tooltip=tipp).transform_filter("!datum.kurz")
             hohl = basis.mark_point(size=45, fill="white", strokeWidth=1.5).encode(
                 tooltip=tipp).transform_filter("datum.kurz")
+            st.space("small")
             st.altair_chart(diagramm((linie + voll + hohl).properties(height=400 + 22 * -(-len(set(z["author"])) // 4))), use_container_width=True)
             st.caption(t("tl_linien_txt"))
         else:
