@@ -106,7 +106,12 @@ def zeige(text: str, p: dict = None, weiter=None):
     """Show the analysis of a text; with a corpus poem p also its stored status and the reading form."""
     from wazan.analyzer import PoemPreprocessor
     from wazan.corpus_core import certainty, extract_features
-    ana = analysator().analyze_poem(text)
+    try:
+        ana = analysator().analyze_poem(text)
+    except ValueError:  # too short: show the text instead of breaking the whole view
+        st.warning(t("too_short"))
+        st.text(text)
+        return
     f = extract_features(json.loads(json.dumps(asdict(ana), default=str)))
     f["meter_status_auto"] = f["meter_status"]
     quelle = "automatic"

@@ -243,6 +243,9 @@ T = {
     'kurz_starke_ueberarbeitung': {'en': 'heavily revised', 'de': 'stark überarbeitet', 'tg': 'таҳрири ҷиддӣ'},
     'kurz_neufassung': {'en': 'new version', 'de': 'Neufassung', 'tg': 'таҳрири нав'},
     'hand_share': {'en': 'Read by hand', 'de': 'Von Hand gelesen', 'tg': 'Дастӣ хондашуда'},
+    'too_short': {'en': 'This text is too short to analyse (probably a piece cut off when the volume was split).',
+                  'de': 'Dieser Text ist zu kurz für eine Analyse (vermutlich ein beim Trennen des Bandes abgeschnittenes Stück).',
+                  'tg': 'Ин матн барои таҳлил хеле кӯтоҳ аст.'},
 }
 
 
