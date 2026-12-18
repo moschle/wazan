@@ -1,5 +1,5 @@
 {
- "beschreibung": "Unabhängige Gegenprüfung der Maßbenennung: Urteil eines persischen Maßmodells (GPT2-FA, nachtrainiert auf Ganjoor-Daten, 10 Maße) über die persische Fassung, je Gedicht die Mehrheit der Halbverse mit Sicherheit ≥ 0,5. Feld wazan_17_12: wazan-Urteil bei Aufnahme (Farzona und Gulnoz Stand 17.12., Surush, Bozor Sobir, Lohuti und web Stand 18.12.; Feldname beibehalten). Nur gebundene Gedichte, deren Maß zu den 10 Klassen gehört. Keine Gedichttexte; die persischen Fassungen und das Modell liegen nur lokal.",
+ "beschreibung": "Unabhängige Gegenprüfung der Maßbenennung: Urteil eines persischen Maßmodells (GPT2-FA, nachtrainiert auf Ganjoor-Daten, 10 Maße) über die persische Fassung, je Gedicht die Mehrheit der Halbverse mit Sicherheit ≥ 0,5. Feld wazan_17_12: wazan-Urteil bei Aufnahme (Farzona und Gulnoz Stand 17.12., Surush, Bozor Sobir, Lohuti, web und lohuti_archive Stand 18.12.; Feldname beibehalten). Nur gebundene Gedichte, deren Maß zu den 10 Klassen gehört. Keine Gedichttexte; die persischen Fassungen und das Modell liegen nur lokal.",
  "stand": "2026-12-18",
  "modell": {
   "basis": "HooshvareLab/gpt2-fa (Apache-2.0)",
@@ -7,7 +7,7 @@
   "training": "scripts/pruefung/persisch_modell/feintunen.py, 3 Epochen, Teilung nach Gedicht",
   "test_genauigkeit": 0.8329
  },
- "auswahl": "alle zweischriftigen Paare (Farzona Devon 2014/15, Farzona Iran/USA, Gulnoz „Парвози дунё“; seit 18.12. auch Surush „Дарахт, сапеда ва оина“ (persische Schrift, Texterkennung Tesseract fas), Bozor Sobir „Баргузидаи ашъор“ (archive.org) und Lohuti auf fa.wikisource.org (Ghaselen, Rubāʿīs, Dubaitīs, Qiṭʿas), dazu frei zugängliche persische Webtexte (Quelle „web“: wfarsi.ir, poempersian.ir, sherepaak.com; ort = Adresse)) mit mindestens 4 wortgleichen Versen, ohne den verschlossenen Testanteil, je Gedicht das längste Paar; stichprobe=true: die 100 Gedichte der geschichteten Stichprobe (Seed 20261218)",
+ "auswahl": "alle zweischriftigen Paare (Farzona Devon 2014/15, Farzona Iran/USA, Gulnoz „Парвози дунё“; seit 18.12. auch Surush „Дарахт, сапеда ва оина“ (persische Schrift, Texterkennung Tesseract fas), Bozor Sobir „Баргузидаи ашъор“ (archive.org) und Lohuti auf fa.wikisource.org (Ghaselen, Rubāʿīs, Dubaitīs, Qiṭʿas), Lohutis Dīvān (Moskau 1957), Ashʿār-e muntakhab (1959) und Dīvān (DLI) von archive.org (Texterkennung von archive.org; Quelle lohuti_archive, nur Gedichte, die nicht schon über Wikisource in der Liste stehen), dazu frei zugängliche persische Webtexte (Quelle „web“: wfarsi.ir, poempersian.ir, sherepaak.com; ort = Adresse)) mit mindestens 4 wortgleichen Versen, ohne den verschlossenen Testanteil, je Gedicht das längste Paar; stichprobe=true: die 100 Gedichte der geschichteten Stichprobe (Seed 20261218)",
  "klassen": {
   "0": "ramal musamman maḥdhūf",
   "1": "ramal musaddas maḥdhūf",
@@ -4083,6 +4083,86 @@
    "modell_mass": 3,
    "modell_anteil": 0.75,
    "wazan_17_12": 1,
+   "stichprobe": false
+  },
+  {
+   "id": "P11263",
+   "quelle": "lohuti_archive",
+   "ort": "archive.org Lahooti (Dīvān, Moskau 1957)",
+   "verse": 48,
+   "modell_mass": 3,
+   "modell_anteil": 0.792,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P11264",
+   "quelle": "lohuti_archive",
+   "ort": "archive.org Lahooti (Dīvān, Moskau 1957)",
+   "verse": 35,
+   "modell_mass": 3,
+   "modell_anteil": 0.714,
+   "wazan_17_12": 3,
+   "stichprobe": false
+  },
+  {
+   "id": "P11265",
+   "quelle": "lohuti_archive",
+   "ort": "archive.org Lahooti (Dīvān, Moskau 1957)",
+   "verse": 24,
+   "modell_mass": 6,
+   "modell_anteil": 0.667,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P11162",
+   "quelle": "lohuti_archive",
+   "ort": "archive.org Lahooti (Dīvān, Moskau 1957)",
+   "verse": 15,
+   "modell_mass": 2,
+   "modell_anteil": 0.6,
+   "wazan_17_12": 2,
+   "stichprobe": false
+  },
+  {
+   "id": "P11262",
+   "quelle": "lohuti_archive",
+   "ort": "archive.org Lahooti (Dīvān, Moskau 1957)",
+   "verse": 14,
+   "modell_mass": 6,
+   "modell_anteil": 0.643,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P11261",
+   "quelle": "lohuti_archive",
+   "ort": "archive.org Lahooti (Dīvān, Moskau 1957)",
+   "verse": 12,
+   "modell_mass": 3,
+   "modell_anteil": 0.5,
+   "wazan_17_12": 4,
+   "stichprobe": false
+  },
+  {
+   "id": "P11254",
+   "quelle": "lohuti_archive",
+   "ort": "archive.org Lahooti (Dīvān, Moskau 1957)",
+   "verse": 12,
+   "modell_mass": 6,
+   "modell_anteil": 0.583,
+   "wazan_17_12": 6,
+   "stichprobe": false
+  },
+  {
+   "id": "P11242",
+   "quelle": "lohuti_archive",
+   "ort": "archive.org Lahooti (Dīvān, Moskau 1957)",
+   "verse": 9,
+   "modell_mass": 6,
+   "modell_anteil": 0.333,
+   "wazan_17_12": 6,
    "stichprobe": false
   }
  ]
