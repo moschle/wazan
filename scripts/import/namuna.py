@@ -122,6 +122,8 @@ def main():
     vorgabe = {(r["teil"], r["nr"]): r for r in csv.DictReader(
         open(eingabe("namuna_verfasser.tsv"), encoding="utf-8"), delimiter="\t") if r.get("teil")}
     keys = schluessel()
+    nf = eingabe("namuna_namen.tsv")
+    namen = {r["roh"]: r["name"] for r in csv.DictReader(open(nf, encoding="utf-8"), delimiter="\t")} if nf.exists() else {}
     zeilen_v = {r["verfasser"]: r for r in csv.DictReader(open(eingabe("namuna_verfasser.tsv"), encoding="utf-8"),
                                                           delimiter="\t")}
     wort = wortschatz()
@@ -228,6 +230,8 @@ def main():
             key = v[0] if v else f"unbekannt ({s['teil']} {s['nr']})"
             weg[key] = weg.get(key, 0) + 1
             continue
+        if pm.get("verfasser") in namen:      # ein Dichter, ein Name (namuna_namen.tsv)
+            pm["verfasser_wie_gedruckt"], pm["verfasser"] = pm["verfasser"], namen[pm["verfasser"]]
         pm["nr"] = len(out) + 1
         out.append(pm)
     ziel = OUT / "gedichte" / f"{ORDNER}.jsonl"

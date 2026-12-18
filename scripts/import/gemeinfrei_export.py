@@ -40,7 +40,9 @@ def main():
                 f.write(json.dumps({
                     "band": f"{b['titel']} ({b['jahr']})", "nr": pm["nr"],
                     "seite": seiten[0] if len(seiten) == 1 else f"{seiten[0]}–{seiten[-1]}",
-                    "titel": pm.get("title"), "verfasser": verfasser, "rechte": rechte,
+                    "titel": pm.get("title"), "verfasser": verfasser,
+                    **({"verfasser_wie_gedruckt": pm["verfasser_wie_gedruckt"]} if pm.get("verfasser_wie_gedruckt") else {}),
+                    "rechte": rechte,
                     "nachdruck_von": erst.get(k) if erst.get(k) not in (None, k) else None,
                     **({"ergaenzt": pm["ergaenzt"]} if pm.get("ergaenzt") else {}),
                     "text": text, "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),

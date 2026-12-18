@@ -31,6 +31,7 @@ def rechte(pm):
     s=_r.get('seiten',{}).get(V,{}).get(str(pm['page']))
     if s: return s.get('verfasser'),{k:v for k,v in s.items() if k!='verfasser'}
     return pm.get('verfasser'),pm.get('rechte') or _r.get('baende',{}).get(V)
+from werke import werk
 c=Corpus(R/'tajik_corpus')
 def jl(v): return {f"{v}#{p['nr']}":p for p in (json.loads(l) for l in open(G/f'{v}.jsonl'))}
 cache={}
@@ -43,7 +44,6 @@ def find(k):
         if cb.get('source_filename')==v and cb.get('page')==pm['page'] and norm(p['text'])[:200].find(head[:30])>=0:
             return p
     return None
-title,year,city,pub,run=ALLE[V]
 an=EnhancedTajikPoemAnalyzer(enable_corpus=False)
 new=bel=miss=0
 for k,pm in jl(V).items():
@@ -52,15 +52,20 @@ for k,pm in jl(V).items():
     if e and e!=k:
         rec=find(e)
         if rec:
-            wid=c.upsert_work(c.upsert_author(rechte(pm)[0] or autor(V)[0]),title,source_type="printed",publication_year=year,city=city,publisher=pub,notes=f"eigenstaendiger Band; Auflage {run}; OCR tgk")
+            wt,wa,wkw=werk(V)
+            wid=c.upsert_work(c.find_author_by_name(wa) or c.upsert_author(wa),wt,**wkw)
             rec['attestations'].append({"work_id":wid,"title_as_given":pm['title'] or pm['lines'][0][:50],"page":pm['page'],"match":"fassung_hand" if k in fassungen else "fuzzy_incipit"}); bel+=1; continue
         miss+=1
     text="\n".join(pm['lines']).strip()
     try: analysis=json.loads(json.dumps(asdict(an.analyze_poem(text)),default=str))
     except Exception as ex: analysis={"error":str(ex)[:200]}
     vf,rs=rechte(pm)
-    pid=c.add_poem(title=pm['title'] or pm['lines'][0][:50],text=text,author=vf or autor(V)[0],author_kw={"name_variants":[] if vf else autor(V)[1]},work_title=title,
-      work_kw={"source_type":"printed","publication_year":year,"city":city,"publisher":pub,"notes":f"eigenstaendiger Band; Auflage {run}; OCR tgk"},
+    if vf:   # Verfasser je Gedicht: an einen vorhandenen Dichter anschliessen (Namensvarianten), sonst neu
+        a0=c.find_author_by_name(vf); vf=c.data['authors'][a0]['name'] if a0 else vf
+    wt,wa,wkw=werk(V)
+    a0=c.find_author_by_name(wa); wa=c.data['authors'][a0]['name'] if a0 else wa
+    pid=c.add_poem(title=pm['title'] or pm['lines'][0][:50],text=text,author=vf or autor(V)[0],author_kw={"name_variants":[] if vf else autor(V)[1]},work_title=wt,
+      work_author=wa if wa!=(vf or autor(V)[0]) else None,work_kw=wkw,
       analysis=analysis,contributor={"anonymous":True,"source_filename":V,"batch_id":f"ocr_{V}","page":pm['page'],"datierung":datierung(k,pm)})
     if rs:   # gemeinfrei: Grund und Beleg (data/import/<basis>/rechte.json bzw. je Gedicht)
         next(p for p in c.data['poems'] if p['id']==pid)['rechte']=rs

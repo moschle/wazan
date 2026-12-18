@@ -284,6 +284,7 @@ class Work:
     collected_from: Optional[str] = None         # archive, person, fieldwork
     collected_date: Optional[str] = None
     notes: Optional[str] = None
+    anthology: bool = False                      # poems by several poets; author_id is the editor
 
     @property
     def period(self) -> Optional[str]:
@@ -418,14 +419,18 @@ class Corpus:
     def add_poem(self, *, title: str, text: str, author: str, work_title: str,
                  analysis: Optional[Dict] = None, author_kw: Optional[Dict] = None,
                  work_kw: Optional[Dict] = None, contributor: Optional[Dict] = None,
-                 poem_id: Optional[str] = None) -> Optional[str]:
+                 poem_id: Optional[str] = None, work_author: Optional[str] = None) -> Optional[str]:
         """Single ingestion path. Every poem gets an author and a work.
+        work_author: who the work belongs to when it is not the poet -- the editor of an anthology,
+        or the poet of a volume that also prints poems by others. The work stays one work; the
+        poem keeps its own author, so statistics per poet count by poem, per work by work.
         text_sha256 is the hash of the text as captured; the stored text gets the typographic
         corrections of wazan.typografie, recorded in the field typografie."""
         h = text_hash(text)
         text, typo = berichtigen(text)
         aid = self.upsert_author(author, **(author_kw or {}))
-        wid = self.upsert_work(aid, work_title, **(work_kw or {}))
+        wid = self.upsert_work(self.upsert_author(work_author) if work_author else aid,
+                               work_title, **(work_kw or {}))
 
         # The same text attested in a second work is NOT a duplicate to be
         # dropped: for textual criticism, which witnesses carry a poem is
@@ -537,7 +542,10 @@ class Corpus:
                     if any(a["work_id"] == wid for a in p.get("attestations",
                                                               [{"work_id": p["work_id"]}])))
             b["poem_count"] += n
-            b["authors"].add(self.data["authors"].get(w["author_id"], {}).get("name", "?"))
+            dichter = {p["author_id"] for p in self.data["poems"]
+                       if any(a["work_id"] == wid for a in p.get("attestations", [{"work_id": p["work_id"]}]))}
+            for aid in dichter or {w["author_id"]}:   # an anthology counts its poets, not its editor
+                b["authors"].add(self.data["authors"].get(aid, {}).get("name", "?"))
         out = []
         for year in sorted(buckets):
             b = buckets[year]
