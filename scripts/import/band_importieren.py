@@ -1,5 +1,6 @@
 """Importiert einen zerlegten Band (gedichte/<ordner>.jsonl) ins Korpus; Nachdrucke werden als Beleg beim Erstdruck
-eingetragen (dubletten.json). Aufruf: WAZAN_OCR_BASIS=<basis> python3 band_importieren.py ORDNER"""
+eingetragen (dubletten.json), ebenso Stücke, die korpus_abgleich.py schon unter den Korpusgedichten gefunden hat
+(korpus_treffer.json). Aufruf: WAZAN_OCR_BASIS=<basis> python3 band_importieren.py ORDNER"""
 import json,sys,logging
 from dataclasses import asdict
 from pathlib import Path
@@ -14,6 +15,8 @@ from importieren import autor
 from trennen import norm
 G=basis.OUT/'gedichte'
 erst=json.load(open(basis.OUT/'dubletten.json'))
+_kt=basis.OUT/'korpus_treffer.json'
+im_korpus=json.load(open(_kt,encoding='utf-8')) if _kt.exists() else {}   # Erstbeleg der Basis -> Gedicht-ID im Korpus
 _fs=basis.eingabe('fassungen.json')
 fassungen=json.load(open(_fs,encoding='utf-8')) if _fs.exists() else {}   # am Bild bestaetigte ueberarbeitete Fassungen
 _df=basis.OUT/'datierung.json'
@@ -48,6 +51,13 @@ an=EnhancedTajikPoemAnalyzer(enable_corpus=False)
 new=bel=miss=0
 for k,pm in jl(V).items():
     if pm.get('uebersetzung'): continue
+    e=erst.get(k)
+    pid_alt=im_korpus.get(e or k)
+    if pid_alt:
+        rec=next((p for p in c.data['poems'] if p['id']==pid_alt),None)
+        if rec:
+            wid=c.upsert_work(c.upsert_author(autor(V)[0]),title,source_type="printed",publication_year=year,city=city,publisher=pub,notes=f"eigenstaendiger Band; Auflage {run}; OCR tgk")
+            rec['attestations'].append({"work_id":wid,"title_as_given":pm['title'] or pm['lines'][0][:50],"page":pm['page'],"match":"fuzzy_incipit_korpus"}); bel+=1; continue
     e=erst.get(k)
     if e and e!=k:
         rec=find(e)

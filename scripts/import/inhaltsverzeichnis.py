@@ -65,6 +65,10 @@ def main():
                         region.append(p)
                 elif ls and lead >= 4 and lead >= 0.3 * len(ls):
                     region.append(p)
+            if r.get("toc_ab"):                   # am Bild bestimmte erste Verzeichnisseite (baende.csv)
+                head = int(r["toc_ab"])
+                region = [p for p in range(head, n + 1)
+                          if sum(bool(LEAD.search(l)) for l in (d / f"p{p:04d}.txt").read_text(encoding="utf-8").splitlines()) >= 2]
             if head is not None:
                 region = [p for p in region if p >= head]
             entries = []
