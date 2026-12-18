@@ -1,13 +1,13 @@
 """GPT2-FA (HooshvareLab, Apache-2.0) auf dem Halbvers-Datensatz feintunen, wie Persian-Poetry-Rhythm-Detection,
 aber mit Teilung nach Gedicht und wenigen Epochen. Ausgabe: modell/ und test_genauigkeit.txt"""
-import sys, time, random, torch
+import sys, time, torch
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from daten import ARBEIT, laden
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 OUT = ARBEIT / "modell"
 EPOCHEN = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 torch.manual_seed(1)
-mischer = random.Random(1)  # nur Reihenfolge der Trainingsbeispiele, reproduzierbar; nicht sicherheitsrelevant
+mischer = torch.Generator().manual_seed(1)  # nur Reihenfolge der Trainingsbeispiele, reproduzierbar
 dev = "mps" if torch.backends.mps.is_available() else "cpu"
 tok = AutoTokenizer.from_pretrained("HooshvareLab/gpt2-fa"); tok.pad_token = tok.eos_token
 m = AutoModelForSequenceClassification.from_pretrained("HooshvareLab/gpt2-fa", num_labels=10)
@@ -27,7 +27,7 @@ def pruefen():
     m.train(); return ok / len(te)
 t0 = time.time(); s = 0
 for ep in range(EPOCHEN):
-    mischer.shuffle(tr)  # NOSONAR: Mischen für das Training, kein Sicherheitszweck
+    tr = [tr[i] for i in torch.randperm(len(tr), generator=mischer).tolist()]
     for i in range(0, len(tr) - B + 1, B):
         x, y = batch(tr[i:i + B]); loss = m(**x, labels=y).loss
         loss.backward(); torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step(); sch.step(); opt.zero_grad(); s += 1
