@@ -1,0 +1,73 @@
+"""The check pipeline (scripts/pruefung/pipeline.py) and the provenance it relies on."""
+import importlib.util
+from pathlib import Path
+
+from wazan.corpus_core import analyse_eintragen, extract_features, regelstand
+
+W = Path(__file__).resolve().parent.parent
+
+
+def _pipeline():
+    spec = importlib.util.spec_from_file_location("pipeline", W / "scripts" / "pruefung" / "pipeline.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_regelstand_haengt_nicht_am_commit(monkeypatch):
+    """Same code, data and switches give the same hash, whatever the commit or version."""
+    from wazan import corpus_core
+    a = regelstand()
+    corpus_core._regelstand.cache_clear()
+    monkeypatch.setattr(corpus_core, "software_commit", lambda: "0000000")
+    monkeypatch.setattr(corpus_core, "__version__", "9.9.9")
+    b = regelstand()
+    corpus_core._regelstand.cache_clear()
+    assert a["hash"] == b["hash"] and b["commit"] == "0000000"
+    assert set(a["code"]) >= {"analyzer.py", "persian_meters.py", "lernabgleich.py"}
+
+
+def test_regelstand_haengt_an_schaltern(monkeypatch):
+    a = regelstand()["hash"]
+    monkeypatch.setenv("TPA_LEXIKON", "1")
+    assert regelstand()["hash"] != a
+
+
+def test_analyse_eintragen_schreibt_herkunft():
+    from wazan.analyzer import EnhancedTajikPoemAnalyzer
+    p = {"text": "Ман ба кӯҳсор рафтам, дар он ҷо гулҳо буд,\nДилам аз шодӣ пур шуд, ки ёрам он ҷо буд."}
+    analyse_eintragen(p, EnhancedTajikPoemAnalyzer(enable_corpus=False))
+    assert p["analysed_rules"] == regelstand()["hash"]
+    assert p["features"]["meter_errors"] == 0
+    kurz = {"text": "ОҲ"}
+    analyse_eintragen(kurz, EnhancedTajikPoemAnalyzer(enable_corpus=False))
+    assert "error" in kurz["analysis"] and kurz["features"]["meter_status"] == "detection_failed"
+
+
+def test_fehlerzaehlung_im_metrum(monkeypatch):
+    """A program error in the metre analysis of a line is counted, not passed off as 'no metre'."""
+    from wazan.analyzer import EnhancedTajikPoemAnalyzer, AruzMeterAnalyzer
+
+    def kaputt(*a, **k):
+        raise RuntimeError("test")
+    an = EnhancedTajikPoemAnalyzer(enable_corpus=False)
+    monkeypatch.setattr(AruzMeterAnalyzer, "_match_persian", kaputt)
+    r = an.analyze_poem("Ман ба кӯҳсор рафтам, дар он ҷо гулҳо буд,\nДилам аз шодӣ пур шуд, ки ёрам он ҷо буд.")
+    assert r.quality_metrics["meter_errors"] >= 2
+    assert extract_features({"quality_metrics": r.quality_metrics})["meter_errors"] >= 2
+
+
+def test_wilson():
+    m = _pipeline()
+    assert m.wilson(107, 107) == (96.5, 100.0)
+    assert m.wilson(0, 0) is None
+    lo, hi = m.wilson(1, 80)
+    assert lo < 1.25 < hi
+
+
+def test_versiegelt_liest_schluessel():
+    m = _pipeline()
+    ids = m.versiegelt()
+    schluessel = list((W / "data" / "validierung").glob("testanteil_*/schluessel.json"))
+    if schluessel:
+        assert ids and all(i.startswith("P") for i in ids)

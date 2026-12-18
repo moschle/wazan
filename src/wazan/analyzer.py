@@ -904,6 +904,7 @@ class AruzMeterAnalyzer:
 
     def __init__(self, config: Optional[AnalysisConfig] = None):
         self.config = config or AnalysisConfig()
+        self.fehler = 0  # lines whose metre analysis raised an error (counted per poem, see analyze_poem)
         self.phonetics = PersianTajikPhonetics()
         self.phonology = ClassicalPhonology()
         self.logger = logging.getLogger(f"{__name__}.AruzMeterAnalyzer")
@@ -950,6 +951,7 @@ class AruzMeterAnalyzer:
 
         except Exception as e:
             self.logger.error("Meter analysis failed for line %s: %s", _einzeilig(line[:50]), e, exc_info=True)
+            self.fehler += 1
             return self._create_empty_analysis(f"Analysis error: {str(e)}")
 
     _LAENGEN = None
@@ -2492,6 +2494,7 @@ class EnhancedTajikPoemAnalyzer:
         clean_content = processed_data['body']  # This excludes titles/dedications
         
         # Perform basic analysis on cleaned content
+        fehler_vorher = self.structural_analyzer.aruz_analyzer.fehler
         structural = self.structural_analyzer.analyze(clean_content)
         content = self.content_analyzer.analyze(clean_content)
 
@@ -2564,6 +2567,8 @@ class EnhancedTajikPoemAnalyzer:
             modern_metrics
         )
         analysis.quality_metrics = validation
+        # a program error in the metre analysis reads like 'no metre': count it, so it cannot pass as free verse unseen
+        analysis.quality_metrics["meter_errors"] = self.structural_analyzer.aruz_analyzer.fehler - fehler_vorher
 
         return analysis
 

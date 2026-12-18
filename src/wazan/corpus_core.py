@@ -32,6 +32,7 @@ Design rules
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import os
 import json
@@ -86,17 +87,30 @@ def software_version() -> str:
     return v + "".join(f" {k}={w}" for k, w in regelschalter().items())
 
 
+# the files whose content decides a result: the analysis code and the data it reads
+REGEL_CODE = ("analyzer.py", "persian_meters.py", "lernabgleich.py", "typografie.py", "corpus_core.py")
+REGEL_DATEN = ("vokallaengen.json", "tajik_lexicon.json", "abgleich_gewichte.json")
+
+
 def regelstand() -> Dict[str, Any]:
-    """The rules a result was computed with: version, commit, switches and the data files the analyzer
-    reads (SHA-256, first 12 hex), with one hash over all of it. Two results with the same hash come
-    from the same rules; the hash does not depend on the machine or on PYTHONHASHSEED."""
-    daten = {}
-    for name in ("vokallaengen.json", "tajik_lexicon.json", "abgleich_gewichte.json"):
-        f = WURZEL / "data" / name
-        daten[name] = hashlib.sha256(f.read_bytes()).hexdigest()[:12] if f.exists() else None
-    d = {"version": __version__, "commit": software_commit(), "schalter": regelschalter(), "daten": daten}
-    d["hash"] = hashlib.sha256(json.dumps(d, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
-    return d
+    """The rules a result was computed with: switches, the analysis code and the data files it reads
+    (SHA-256, first 12 hex each), and one hash over these. Two results with the same hash come from the
+    same rules, whatever the version or commit (which are recorded beside it, outside the hash); the
+    hash does not depend on the machine or on PYTHONHASHSEED. Line endings are normalised."""
+    return dict(_regelstand(tuple(regelschalter().items())))
+
+
+def _kurz(f: Path) -> Optional[str]:
+    return hashlib.sha256(f.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:12] if f.exists() else None
+
+
+@functools.lru_cache(maxsize=None)
+def _regelstand(schalter) -> Dict[str, Any]:
+    code = {n: _kurz(Path(__file__).with_name(n)) for n in REGEL_CODE}
+    daten = {n: _kurz(WURZEL / "data" / n) for n in REGEL_DATEN}
+    kern = {"schalter": dict(schalter), "code": code, "daten": daten}
+    h = hashlib.sha256(json.dumps(kern, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+    return {"version": __version__, "commit": software_commit(), **kern, "hash": h}
 
 
 def form_label(form: Optional[str]) -> Optional[str]:
@@ -437,6 +451,7 @@ class Corpus:
             "features": extract_features(analysis or {}),
             "analysis": analysis or {},
             "analysed_with": software_version() if analysis else None,  # no analysis, no credit
+            "analysed_rules": regelstand()["hash"] if analysis else None,  # same hash = same rules
         }
         vermerk(entry, typo)
         self.data["poems"].append(entry)
@@ -758,6 +773,7 @@ def extract_features(analysis: Dict) -> Dict:
         "meter": meter,
         "meter_status": meter_status,
         "meter_status_auto": meter_status,
+        "meter_errors": quality.get("meter_errors"),  # lines whose metre analysis failed with an error
         "meter_share": structural.get("meter_share"),
         "line_deviation": structural.get("line_deviation"),
         "short_lines": structural.get("short_lines"),
@@ -773,3 +789,16 @@ def extract_features(analysis: Dict) -> Dict:
         "enjambment_score": fv.get("enjambement_score"),
         "line_variation_score": fv.get("line_variation_score"),
     }
+
+
+def analyse_eintragen(poem: Dict[str, Any], analyzer) -> None:
+    """Analyse poem['text'] anew and store analysis, features and provenance (version and rules hash).
+    An error is stored as {'error': ...} and leaves the poem with status detection_failed."""
+    from dataclasses import asdict
+    try:
+        poem["analysis"] = json.loads(json.dumps(asdict(analyzer.analyze_poem(poem["text"])), default=str))
+    except Exception as ex:  # noqa: BLE001 - kept in the poem, counted by the check pipeline
+        poem["analysis"] = {"error": str(ex)[:200]}
+    poem["features"] = extract_features(poem["analysis"])
+    poem["analysed_with"] = software_version()
+    poem["analysed_rules"] = regelstand()["hash"]

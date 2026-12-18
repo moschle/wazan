@@ -120,3 +120,6 @@ data/dushanbe_neu_*/
 
 # Testanteil 2026-12: Leseblatt mit Gedichttexten nur lokal
 data/validierung/testanteil_2026_12/leseblatt.md
+
+# Prüfläufe (scripts/pruefung/pipeline.py)
+/pruefung/

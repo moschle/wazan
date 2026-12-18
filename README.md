@@ -149,6 +149,10 @@ What others add does not appear automatically: shared readings and derived data 
 
 ## Reproducing the figures
 
+**All checks in one run.** `python scripts/pruefung/pipeline.py` runs every check below that its data allow and writes one report without verse text (`pruefung/<date>_<rules hash>/bericht.md` and `zusammenfassung.json`): the rules hash, the tests, the agreement with the readings with 95 % Wilson intervals, the gold set, a null model from lines of poems read by hand as free verse, the development and test share, the scansion check, the Persian cross-check, the external sets where their path is given (`WAZAN_PARSTRANSLIT`, `WAZAN_SHAHNAME`, `WAZAN_P3R_TSV`), the size of the sealed test share (counted, not evaluated) and the poems whose analysis failed. A stage whose data are missing is reported as skipped, never left out. `--neu-rechnen` first backs up the local corpus, analyses every poem again with the current rules, applies the readings and writes the public export and page anew; `--oeffentlich` runs only what needs no corpus; `--gegen OLD/zusammenfassung.json` sets the numbers beside an earlier run's.
+
+**Rules hash.** Every analysed poem records the version it was computed with (`analysed_with`) and a hash of the rules (`analysed_rules`): the `TPA_*` switches, the analysis code (`analyzer.py`, `persian_meters.py`, `lernabgleich.py`, `typografie.py`, `corpus_core.py`) and the data files it reads. The hash does not depend on the commit, so a change elsewhere leaves it alone, and every change of a rule changes it. The export records the rules it was written with (`metadata.exported_with_rules`); the pipeline reports how many poems of the corpus and of the public data were computed with other rules, and CI warns when the public data are not computed with the rules of the commit.
+
 | Figure | Command | Needs |
 |---|---|---|
 | Agreement with the hand counts | `python scripts/pruefung/validierung.py` | public files only |
@@ -157,6 +161,8 @@ What others add does not appear automatically: shared readings and derived data 
 | Tajik Shahnameh | `python scripts/pruefung/shahname_pruefen.py aligned_verse_and_chapters.json` | [Tajiki-Shahname](https://github.com/language-ml/Tajiki-Shahname) |
 | P3R in Tajik Cyrillic | `python scripts/pruefung/p3r_kyrillisch.py P3R.csv ct2_fatg out.tsv` then `python scripts/pruefung/p3r_pruefen.py out.tsv` | P3R, [ParsTranslit](https://github.com/merchantrayyan/ParsTranslit) model |
 | Scansion line by line | `python scripts/pruefung/skansion_pruefen.py` | lines scanned by hand in the app |
+| Gold set (classics in Cyrillic, Ganjoor metre) | `python scripts/pruefung/goldmenge_pruefen.py --gegen data/goldmenge/stand.json` | public files only |
+| All of the above, one report | `python scripts/pruefung/pipeline.py` | what is there |
 
 External data belong in `data/extern/`, which is git-ignored.
 
