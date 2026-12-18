@@ -1,6 +1,7 @@
 """Werk eines Bandes. Ein Band mit Gedichten mehrerer Dichter bleibt EIN Werk: Bei einer Anthologie gehört es dem
 Herausgeber, ein Anhang gehört zum Werk seines Bandes (data/import/<basis>/werke.json). Jedes Gedicht behält
-seinen eigenen Verfasser; Statistiken je Dichter zählen nach Gedicht, je Werk nach Werk."""
+seinen eigenen Verfasser; Statistiken je Dichter zählen nach Gedicht, je Werk nach Werk.
+"gruppe" (z. B. "zufallsvergleich") kennzeichnet Bände einer Stichprobe, die Statistiken getrennt ausweisen."""
 import json
 
 import basis
@@ -20,4 +21,6 @@ def werk(v):
           "notes": f"eigenstaendiger Band; Auflage {aufl}; OCR tgk"}
     if e.get("anthologie"):
         kw["anthology"] = True
+    if e.get("gruppe"):
+        kw["gruppe"] = e["gruppe"]
     return t, e.get("verfasser") or autor(v)[0], kw
