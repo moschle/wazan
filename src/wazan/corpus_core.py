@@ -44,6 +44,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from wazan import WURZEL
+from wazan.typografie import berichtigen, vermerk
 
 __version__ = "2.3.0"
 
@@ -399,8 +400,11 @@ class Corpus:
                  analysis: Optional[Dict] = None, author_kw: Optional[Dict] = None,
                  work_kw: Optional[Dict] = None, contributor: Optional[Dict] = None,
                  poem_id: Optional[str] = None) -> Optional[str]:
-        """Single ingestion path. Every poem gets an author and a work."""
+        """Single ingestion path. Every poem gets an author and a work.
+        text_sha256 is the hash of the text as captured; the stored text gets the typographic
+        corrections of wazan.typografie, recorded in the field typografie."""
         h = text_hash(text)
+        text, typo = berichtigen(text)
         aid = self.upsert_author(author, **(author_kw or {}))
         wid = self.upsert_work(aid, work_title, **(work_kw or {}))
 
@@ -434,6 +438,7 @@ class Corpus:
             "analysis": analysis or {},
             "analysed_with": software_version() if analysis else None,  # no analysis, no credit
         }
+        vermerk(entry, typo)
         self.data["poems"].append(entry)
         self._update_vocabulary(text)
         return pid
