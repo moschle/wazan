@@ -2244,6 +2244,19 @@ class StructuralAnalyzer:
                         gewicht[b] += acc - 0.8      # sichere Zeilen zaehlen mehr als knappe
                 schwelle = max(2, 0.4 * len(meters))
                 moeglich = [b for b, _ in gewicht.most_common(1) if zaehl[b] >= schwelle]
+                if moeglich and os.environ.get("TPA_ZEILENLAENGE") != "0":
+                    # The 40 % holds in syllables too: the lines that carry the measure must make up 40 % of
+                    # the poem's syllables, so that short chance matches between long or uneven lines do not
+                    # bind a poem (DT15). Even-length poems are unaffected. TPA_ZEILENLAENGE=0 switches it off.
+                    def _hat(m, b):
+                        if m.identified_meter != "unknown" and m.pattern_accuracy >= 0.85 and grundmass(m.identified_meter) == b:
+                            return True
+                        return any(isinstance(a, (list, tuple)) and len(a) == 2 and isinstance(a[1], float)
+                                   and a[1] >= 0.85 and grundmass(a[0]) == b for a in (m.alternative_meters or []))
+                    alle = sum(len(m.line_scansion or []) for m in meters) or 1
+                    mit = sum(len(m.line_scansion or []) for m in meters if _hat(m, moeglich[0]))
+                    if mit / alle < 0.4:
+                        moeglich = []
                 if moeglich:
                     basis = moeglich[0]
                     # das Rubai-Schema ist dehnbar; passt das feste Dubaiti-Mass (hazaj musaddas)

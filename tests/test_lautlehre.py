@@ -34,3 +34,25 @@ def test_elision_mit_bindestrich(monkeypatch):
     monkeypatch.setenv("TPA_OHNE_BINDESTRICH_ELISION", "1")
     s, _ = silben("рав, к - он ёр")
     assert "кон" not in s
+
+
+def _zeile(mass, silben, acc=0.95):
+    from wazan.analyzer import AruzAnalysis, MeterConfidence
+    return AruzAnalysis(identified_meter=mass, meter_arabic="", pattern_match="", full_pattern="",
+                        confidence=MeterConfidence.MEDIUM, pattern_accuracy=acc, variations_detected=[],
+                        line_scansion=[None] * silben, caesura_positions=[], feet_breakdown=[],
+                        alternative_meters=[])
+
+
+def test_zeilenlaenge_kurze_zufallstreffer(monkeypatch):
+    """40 % der Zeilen, aber nur kurze: kein Maß; gleich lange Zeilen bleiben gebunden."""
+    from wazan.analyzer import StructuralAnalyzer
+    monkeypatch.delenv("TPA_ZEILENLAENGE", raising=False)
+    s = StructuralAnalyzer.__new__(StructuralAnalyzer)
+    raj = "rajaz musamman makhbūn"
+    kurz = [_zeile(raj, 8), _zeile(raj, 8), _zeile("unknown", 30, 0.0), _zeile("unknown", 30, 0.0), _zeile("unknown", 20, 0.0)]
+    assert s._determine_overall_meter(kurz).identified_meter == "unknown"
+    gleich = [_zeile(raj, 16), _zeile(raj, 16), _zeile("unknown", 16, 0.0), _zeile("unknown", 16, 0.0), _zeile("unknown", 16, 0.0)]
+    assert s._determine_overall_meter(gleich).identified_meter == raj
+    monkeypatch.setenv("TPA_ZEILENLAENGE", "0")
+    assert s._determine_overall_meter(kurz).identified_meter == raj

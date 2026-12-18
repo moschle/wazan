@@ -1,7 +1,13 @@
 {
  "beschreibung": "Bekannte Grenzfälle: Rechnung und Handlesung weichen ab, die Handlesung bleibt stehen. Ohne Verstext.",
  "faelle": [
-  {"id": "DT15", "lesung": "frei", "rechnung": "gebunden (rajaz musamman makhbūn, 7 von 14 Zeilen)", "seit": "Silbentrennung ohne Anlautcluster, 18.12.2026",
-   "grund": "kurze zweifüßige Zeilen im häufigsten Sprechrhythmus, verstreut, ohne Endreim; frei mit rhythmischen Strecken. Die Rechnung irrt an der 40-%-Schwelle, nicht an der Silbentrennung."}
+  {
+   "id": "DT15",
+   "lesung": "frei",
+   "rechnung": "frei (seit der Silbenregel); vorher kurz gebunden (rajaz, 7 von 14 Zeilen)",
+   "seit": "Silbentrennung ohne Anlautcluster, 18.12.2026",
+   "grund": "kurze zweifüßige Zeilen im häufigsten Sprechrhythmus, verstreut, ohne Endreim; frei mit rhythmischen Strecken. Die Rechnung irrt an der 40-%-Schwelle, nicht an der Silbentrennung.",
+   "geloest": "Die 40 % gelten auch in Silben (TPA_ZEILENLAENGE), 18.12.2026"
+  }
  ]
 }
