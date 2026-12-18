@@ -99,6 +99,9 @@ data/tajik_corpus.txt
 tajik_corpus/corpus/master.json
 tajik_corpus/corpus/corpus.json
 tajik_corpus/corpus/*.tmp
+# Wortindex: jedes Vorkommen jedes Wortes, stellt den Wortlaut wieder her
+tajik_corpus/wortindex.sqlite
+tajik_corpus/wortindex.tmp
 tajik_poetry_library/
 snapshots/
 /exports/

@@ -123,6 +123,7 @@ seiten = [
     st.Page("src/wazan/ansichten/bibliothek.py", title=t("nav_library"), url_path="bibliothek"),
     st.Page("src/wazan/ansichten/pruefen.py", title=t("nav_review"), url_path="pruefen"),
     st.Page("src/wazan/ansichten/vergleich.py", title=t("nav_compare"), url_path="vergleich"),
+    st.Page("src/wazan/ansichten/woerter.py", title=t("nav_words"), url_path="woerter"),
     st.Page("src/wazan/ansichten/erklaerung.py", title=t("nav_help"), url_path="erklaerung"),
     st.Page("src/wazan/ansichten/daten_seite.py", title=t("nav_data"), url_path="daten"),
 ]
