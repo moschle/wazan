@@ -10,7 +10,7 @@ import html
 
 import streamlit as st
 
-from wazan.ansichten.daten import korpus
+from wazan.ansichten.daten import korpus, stand
 from wazan.corpus_core import GEAENDERT
 from wazan.i18n import prozent, t
 
@@ -24,9 +24,13 @@ def _jahr(w):
     return w.get("publication_year") or w.get("composition_year")
 
 
-@st.cache_data(show_spinner=False)
 def familien() -> dict:
     """poem id -> sorted tuple of the poem ids of its family (itself alone if it has no versions)."""
+    return _familien(stand())
+
+
+@st.cache_resource(show_spinner=False, max_entries=1)
+def _familien(zeitpunkt: float) -> dict:
     d, _ = _daten()
     ids = {p["id"] for p in d.get("poems", [])}
     eltern = {i: i for i in ids}
@@ -46,17 +50,14 @@ def familien() -> dict:
     return {i: tuple(sorted(g)) for g in gruppen.values() for i in g}
 
 
-@st.cache_resource(show_spinner=False)
-def _geladen(_stand):
-    """The corpus once per state, shared and read only (korpus() hands out a fresh copy on every call)."""
-    d = korpus()
-    return d, {p["id"]: p for p in d.get("poems", [])}
+@st.cache_resource(show_spinner=False, max_entries=1)
+def _index(zeitpunkt: float):
+    return {p["id"]: p for p in korpus().get("poems", [])}
 
 
 def _daten():
-    from wazan import WURZEL
-    pfad = WURZEL / "tajik_corpus" / "corpus" / "corpus.json"
-    return _geladen(pfad.stat().st_mtime if pfad.exists() else 0)
+    """The shared corpus and its poems by id (both read only)."""
+    return korpus(), _index(stand())
 
 
 def graph(familie):
@@ -192,9 +193,13 @@ def kennzahlen(familie) -> dict:
             "von": min(jahre) if jahre else None, "bis": max(jahre) if jahre else None}
 
 
-@st.cache_data(show_spinner=False)
-def uebersicht(_sprache: str = "") -> list:
+def uebersicht() -> list:
     """One row per family with more than one printing, the most branched first."""
+    return _uebersicht(stand())
+
+
+@st.cache_data(show_spinner=False, max_entries=1)
+def _uebersicht(zeitpunkt: float) -> list:
     d, P = _daten()
     W, A = d.get("works", {}), d.get("authors", {})
     zeilen = []

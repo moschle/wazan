@@ -72,6 +72,8 @@ def lesung_formular(p: dict, weiter=None):
             apply_reading_check(c.data)
             c.save()
             st.cache_data.clear()
+            from wazan.ansichten.daten import neu_lesen
+            neu_lesen()
             if weiter:
                 weiter()
             st.rerun()

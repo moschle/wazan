@@ -35,6 +35,8 @@ with c2:
             st.error(str(e))
         else:
             st.cache_data.clear()
+            from wazan.ansichten.daten import neu_lesen
+            neu_lesen()
             st.write(t("done"))
         finally:
             os.unlink(name)
