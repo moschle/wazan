@@ -40,13 +40,34 @@ logger = logging.getLogger(__name__)
 # mostly recognition noise, not encoded letters. й is a letter of its own in Tajik and is left alone.
 # TPA_OHNE_U_ANGLEICH=1 switches this off (earlier behaviour).
 _ERSATZZEICHEN = str.maketrans("ўЎ", "ӯӮ")
+# й for ӣ: the same substitution, at the end of a word after a consonant, where Tajik has no й
+# (чй, ҳастй). TPA_OHNE_I_ANGLEICH=1 switches it off. Typography rules of 18 Dec 2026.
+_I_ERSATZ = re.compile(r"(?<=[бвгғджзклмнпрстфхҳчҷшқБВГҒДЖЗКЛМНПРСТФХҲЧҶШҚ])([йЙ])(?![\w])")
+# Latin letters that look like Cyrillic ones, inside a word with Cyrillic letters (OCR, typing).
+# TPA_OHNE_LATEIN_ANGLEICH=1 switches it off.
+_LATEIN = str.maketrans("aeopcxyAEOPCXYKMHBT", "аеорсхуАЕОРСХУКМНВТ")
+_KYR = re.compile(r"[а-яёӣӯҳқғҷА-ЯЁӢӮҲҚҒҶ]")
+_WORT = re.compile(r"\w+")  # linear; the Latin test is done per word
+_LAT = re.compile(r"[a-zA-Z]")
+
+
+def _latein_angleichen(m):
+    w = m.group(0)
+    return w.translate(_LATEIN) if _LAT.search(w) and _KYR.search(w) else w
 
 
 def angleichen(text: str) -> str:
-    """Read the substitute letter ў as the Tajik ӯ."""
-    if os.environ.get("TPA_OHNE_U_ANGLEICH") == "1" or not isinstance(text, str):
+    """Read substitute letters as the Tajik ones: ў as ӯ, final й after a consonant as ӣ,
+    Latin look-alikes inside Cyrillic words as Cyrillic. The stored text is not changed."""
+    if not isinstance(text, str):
         return text
-    return text.translate(_ERSATZZEICHEN)
+    if os.environ.get("TPA_OHNE_U_ANGLEICH") != "1":
+        text = text.translate(_ERSATZZEICHEN)
+    if os.environ.get("TPA_OHNE_I_ANGLEICH") != "1":
+        text = _I_ERSATZ.sub(lambda m: "ӣ" if m.group(1) == "й" else "Ӣ", text)
+    if os.environ.get("TPA_OHNE_LATEIN_ANGLEICH") != "1":
+        text = _WORT.sub(_latein_angleichen, text)
+    return text
 
 
 def _einzeilig(text) -> str:
