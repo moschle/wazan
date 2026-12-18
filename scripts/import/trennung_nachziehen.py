@@ -17,6 +17,7 @@ Erstdruck war ja nicht zu finden), wird er Beleg beim neuen Gedicht und sein Ein
 Aufruf: WAZAN_OCR_BASIS=<basis> trennung_nachziehen.py ORDNER... --alt DIR [--korpus DIR] [--ausfuehren]"""
 import json
 import logging
+import os
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -34,6 +35,22 @@ from wazan.corpus_core import (Corpus, apply_reading_check, berichtigen, extract
 
 def wert(schalter, vorgabe=None):
     return sys.argv[sys.argv.index(schalter) + 1] if schalter in sys.argv else vorgabe
+
+
+def ordner(arg):
+    """Ein Ordner im Repository oder im Arbeitsordner; anderes wird abgelehnt."""
+    p = os.path.realpath(str(arg))
+    for b in (os.path.realpath(os.getcwd()), os.path.realpath(str(basis.ROOT))):
+        if (p == b or p.startswith(b + os.sep)) and os.path.isdir(p):
+            return Path(p)
+    sys.exit(f"{arg}: nur Ordner im Repository oder im Arbeitsordner")
+
+
+def bandname(arg):
+    """Ein Bandkürzel ohne Pfadanteile."""
+    if os.path.basename(arg) != arg or arg in ("", ".", ".."):
+        sys.exit(f"{arg}: kein Bandkürzel")
+    return arg
 
 
 def roh(pm):
@@ -63,12 +80,12 @@ def zuordnung(alt, neu):
 
 
 def main():
-    args, alt_dir = [], Path(wert("--alt"))
+    args, alt_dir = [], ordner(wert("--alt"))
     for i, a in enumerate(sys.argv[1:], 1):
         if not a.startswith("--") and sys.argv[i - 1] not in ("--alt", "--korpus"):
-            args.append(a)
+            args.append(bandname(a))
     ausfuehren = "--ausfuehren" in sys.argv
-    c = Corpus(Path(wert("--korpus", basis.ROOT / "tajik_corpus")))
+    c = Corpus(ordner(wert("--korpus", basis.ROOT / "tajik_corpus")))
     erst_neu = json.load(open(basis.OUT / "dubletten.json", encoding="utf-8"))
     an = EnhancedTajikPoemAnalyzer(enable_corpus=False)
     nach_hash = {p["text_sha256"]: p for p in c.data["poems"]}
