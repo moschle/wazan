@@ -6,7 +6,8 @@ from daten import ARBEIT, laden
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 OUT = ARBEIT / "modell"
 EPOCHEN = int(sys.argv[1]) if len(sys.argv) > 1 else 2
-torch.manual_seed(1); random.seed(1)
+torch.manual_seed(1)
+mischer = random.Random(1)  # nur Reihenfolge der Trainingsbeispiele, reproduzierbar; nicht sicherheitsrelevant
 dev = "mps" if torch.backends.mps.is_available() else "cpu"
 tok = AutoTokenizer.from_pretrained("HooshvareLab/gpt2-fa"); tok.pad_token = tok.eos_token
 m = AutoModelForSequenceClassification.from_pretrained("HooshvareLab/gpt2-fa", num_labels=10)
@@ -26,7 +27,7 @@ def pruefen():
     m.train(); return ok / len(te)
 t0 = time.time(); s = 0
 for ep in range(EPOCHEN):
-    random.shuffle(tr)
+    mischer.shuffle(tr)  # NOSONAR: Mischen für das Training, kein Sicherheitszweck
     for i in range(0, len(tr) - B + 1, B):
         x, y = batch(tr[i:i + B]); loss = m(**x, labels=y).loss
         loss.backward(); torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step(); sch.step(); opt.zero_grad(); s += 1
