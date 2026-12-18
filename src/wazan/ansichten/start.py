@@ -71,6 +71,8 @@ with a_datei:
             apply_reading_check(c.data)
             c.save()
             st.cache_data.clear()
+            from wazan.ansichten.daten import neu_lesen
+            neu_lesen()
             st.markdown(f"{ok} {t('poems')} {t('added')}.")
             if fehler:
                 st.warning(f"{len(fehler)} {t('not_added')}")

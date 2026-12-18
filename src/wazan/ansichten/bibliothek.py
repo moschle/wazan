@@ -141,78 +141,84 @@ GEDICHT_SPALTEN = {"id": t("nr"), "title": t("title"), "author": t("author"), "w
 def uebersicht():
     st.title(t("nav_library"))
     st.markdown(f"{len(AU)} {t('authors')} \\ {len(WK)} {t('volumes')} \\ {len(df)} {t('poems')}")
-    a_b, a_a, a_g, a_f = st.tabs([t("volumes"), t("authors_cap"), t("poems_cap"), t("versions_tab")])
+    # only the open tab runs
+    a_b, a_a, a_g, a_f = st.tabs([t("volumes"), t("authors_cap"), t("poems_cap"), t("versions_tab")],
+                                 key="b_reiter", on_change="rerun")
 
     with a_b:
-        c = st.columns([2, 3])
-        au = c[0].multiselect(t("author"), sorted(B["author"].unique()), placeholder=t("all"), key="k_b_au")
-        such = c[1].text_input(t("search_volume"), key="k_b_q")
-        b = B[B["author"].isin(au)] if au else B
-        if such.strip():
-            b = b[b["work"].str.contains(such.strip(), case=False, regex=False)]
-        st.caption(f"{len(b)} {t('volumes')} \\ {t('click_opens')}")
-        band_liste(b.reset_index(drop=True), "k_baende")
+        if a_b.open:
+            c = st.columns([2, 3])
+            au = c[0].multiselect(t("author"), sorted(B["author"].unique()), placeholder=t("all"), key="k_b_au")
+            such = c[1].text_input(t("search_volume"), key="k_b_q")
+            b = B[B["author"].isin(au)] if au else B
+            if such.strip():
+                b = b[b["work"].str.contains(such.strip(), case=False, regex=False)]
+            st.caption(f"{len(b)} {t('volumes')} \\ {t('click_opens')}")
+            band_liste(b.reset_index(drop=True), "k_baende")
 
     with a_a:  # each author introduced in a few lines, the name leads to the page
-        bloecke = []
-        for aid in sorted(AU, key=lambda k: AU[k].get("name", k)):
-            a = person(aid)
-            b, g = B[B["aid"] == aid], df[df["aid"] == aid]
-            zahlen = [lebensdaten(a), f"{len(b)} {t('volume_one') if len(b) == 1 else t('volumes')}", f"{len(g)} {t('poems')}",
-                      f"{t('free_share')} {anteil((g['status'] == 'free_verse').mean() if len(g) else None)}"]
-            satz = re.split(r"(?<=[a-zäöüʼ“”)])\. ", a["text"], maxsplit=1)[0].rstrip(".") + "." if a["text"] else ""
-            zeile = " \\ ".join(html.escape(z) for z in zahlen if z)
-            bloecke.append(f"<div class='person'><h3>{v.link(a.get('name', aid), 'autor', aid)}</h3>"
-                           f"<p class='klein'>{zeile}</p>"
-                           + (f"<p>{html.escape(satz)}</p>" if satz else "") + "</div>")
-        st.markdown("<div class='personen'>" + "".join(bloecke) + "</div>", unsafe_allow_html=True)
+        if a_a.open:
+            bloecke = []
+            for aid in sorted(AU, key=lambda k: AU[k].get("name", k)):
+                a = person(aid)
+                b, g = B[B["aid"] == aid], df[df["aid"] == aid]
+                zahlen = [lebensdaten(a), f"{len(b)} {t('volume_one') if len(b) == 1 else t('volumes')}", f"{len(g)} {t('poems')}",
+                          f"{t('free_share')} {anteil((g['status'] == 'free_verse').mean() if len(g) else None)}"]
+                satz = re.split(r"(?<=[a-zäöüʼ“”)])\. ", a["text"], maxsplit=1)[0].rstrip(".") + "." if a["text"] else ""
+                zeile = " \\ ".join(html.escape(z) for z in zahlen if z)
+                bloecke.append(f"<div class='person'><h3>{v.link(a.get('name', aid), 'autor', aid)}</h3>"
+                               f"<p class='klein'>{zeile}</p>"
+                               + (f"<p>{html.escape(satz)}</p>" if satz else "") + "</div>")
+            st.markdown("<div class='personen'>" + "".join(bloecke) + "</div>", unsafe_allow_html=True)
 
     with a_g:
-        c = st.columns([2, 2, 2, 3])
-        au = c[0].multiselect(t("author"), sorted(df["author"].unique()), placeholder=t("all"), key="k_au")
-        werke = df[df["author"].isin(au)]["works"] if au else df["works"]
-        wk = c[1].multiselect(t("work"), sorted({w for ws in werke for w in ws}), placeholder=t("all"), key="k_wk")
-        stt = c[2].multiselect(t("status"), ["identified", "free_verse", "detection_failed"],
-                               format_func=lambda s: t("status_" + s), placeholder=t("all"), key="k_st")
-        such = c[3].text_input(t("search_title"), key="k_q")
-        f = df
-        if au:
-            f = f[f["author"].isin(au)]
-        if wk:  # a volume shows every poem it prints, reprints included
-            f = f[f["works"].map(lambda ws: any(w in wk for w in ws))]
-        if stt:
-            f = f[f["status"].isin(stt)]
-        if such.strip():
-            f = f[f["title"].str.contains(such.strip(), case=False, regex=False)
-                  | f["incipit"].str.contains(such.strip(), case=False, regex=False)]
-        st.caption(f"{len(f)} {t('poems')} \\ {t('click_poem')}")
-        gedicht_liste(f.reset_index(drop=True), "k_tab", list(GEDICHT_SPALTEN), GEDICHT_SPALTEN)
+        if a_g.open:
+            c = st.columns([2, 2, 2, 3])
+            au = c[0].multiselect(t("author"), sorted(df["author"].unique()), placeholder=t("all"), key="k_au")
+            werke = df[df["author"].isin(au)]["works"] if au else df["works"]
+            wk = c[1].multiselect(t("work"), sorted({w for ws in werke for w in ws}), placeholder=t("all"), key="k_wk")
+            stt = c[2].multiselect(t("status"), ["identified", "free_verse", "detection_failed"],
+                                   format_func=lambda s: t("status_" + s), placeholder=t("all"), key="k_st")
+            such = c[3].text_input(t("search_title"), key="k_q")
+            f = df
+            if au:
+                f = f[f["author"].isin(au)]
+            if wk:  # a volume shows every poem it prints, reprints included
+                f = f[f["works"].map(lambda ws: any(w in wk for w in ws))]
+            if stt:
+                f = f[f["status"].isin(stt)]
+            if such.strip():
+                f = f[f["title"].str.contains(such.strip(), case=False, regex=False)
+                      | f["incipit"].str.contains(such.strip(), case=False, regex=False)]
+            st.caption(f"{len(f)} {t('poems')} \\ {t('click_poem')}")
+            gedicht_liste(f.reset_index(drop=True), "k_tab", list(GEDICHT_SPALTEN), GEDICHT_SPALTEN)
 
 
     with a_f:
-        st.write(t("tree_txt"))
-        f = pd.DataFrame(fb.uebersicht(sprache()))
-        if f.empty:
-            st.info(t("no_versions"))
-            return
-        c = st.columns([2, 2])
-        au = c[0].multiselect(t("author"), sorted(f["author"].unique()), placeholder=t("all"), key="k_f_au")
-        nur = c[1].checkbox(t("only_changed"), value=True, key="k_f_nur")
-        if au:
-            f = f[f["author"].isin(au)]
-        if nur:
-            f = f[f["ueberarbeitung"] + f["starke_ueberarbeitung"] + f["neufassung"] > 0]
-        f = f.reset_index(drop=True)
-        st.caption(f"{len(f)} {t('families')} \\ {t('click_tree')}")
-        zeige_f = f.rename(columns={"wieder": "wiederabdruck"}).assign(span=[f"{jahr(a)}–{jahr(b)}" if jahr(a) != jahr(b) else jahr(a) for a, b in zip(f["von"], f["bis"])])[
-            ["title", "author", "drucke", "gedichte", "ueberarbeitung", "starke_ueberarbeitung", "neufassung", "wiederabdruck", "span"]]
-        v.tabelle(zeige_f, {"author": lambda i: ("autor", f.iloc[i]["aid"]), None: lambda i: ("gedicht", f.iloc[i]["id"])},
-                  key="k_familien", hide_index=True, use_container_width=True, height=min(38 + 35 * len(zeige_f), 600),
-                  column_config={"title": st.column_config.TextColumn(t("poem"), width="large"),
-                                 "author": t("author"), "drucke": t("printings"), "gedichte": t("poems_cap"),
-                                 **{k: t("kurz_" + k) for k in ("ueberarbeitung", "starke_ueberarbeitung",
-                                                                 "neufassung", "wiederabdruck")},
-                                 "span": t("span")})
+        if a_f.open:
+            st.write(t("tree_txt"))
+            f = pd.DataFrame(fb.uebersicht())
+            if f.empty:
+                st.info(t("no_versions"))
+                return
+            c = st.columns([2, 2])
+            au = c[0].multiselect(t("author"), sorted(f["author"].unique()), placeholder=t("all"), key="k_f_au")
+            nur = c[1].checkbox(t("only_changed"), value=True, key="k_f_nur")
+            if au:
+                f = f[f["author"].isin(au)]
+            if nur:
+                f = f[f["ueberarbeitung"] + f["starke_ueberarbeitung"] + f["neufassung"] > 0]
+            f = f.reset_index(drop=True)
+            st.caption(f"{len(f)} {t('families')} \\ {t('click_tree')}")
+            zeige_f = f.rename(columns={"wieder": "wiederabdruck"}).assign(span=[f"{jahr(a)}–{jahr(b)}" if jahr(a) != jahr(b) else jahr(a) for a, b in zip(f["von"], f["bis"])])[
+                ["title", "author", "drucke", "gedichte", "ueberarbeitung", "starke_ueberarbeitung", "neufassung", "wiederabdruck", "span"]]
+            v.tabelle(zeige_f, {"author": lambda i: ("autor", f.iloc[i]["aid"]), None: lambda i: ("gedicht", f.iloc[i]["id"])},
+                      key="k_familien", hide_index=True, use_container_width=True, height=min(38 + 35 * len(zeige_f), 600),
+                      column_config={"title": st.column_config.TextColumn(t("poem"), width="large"),
+                                     "author": t("author"), "drucke": t("printings"), "gedichte": t("poems_cap"),
+                                     **{k: t("kurz_" + k) for k in ("ueberarbeitung", "starke_ueberarbeitung",
+                                                                     "neufassung", "wiederabdruck")},
+                                     "span": t("span")})
 
 
 def baum(pid):

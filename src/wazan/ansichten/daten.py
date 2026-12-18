@@ -1,5 +1,6 @@
 """Shared, cached access to the local corpus for the views."""
-
+import gc
+import time
 
 import pandas as pd
 import streamlit as st
@@ -8,12 +9,51 @@ from wazan import WURZEL as W
 from wazan.corpus_core import abdrucke, form_label
 
 
-@st.cache_data(show_spinner=False)
-def korpus() -> dict:
+_STAND = [float("-inf"), 0.0]  # when last looked, what was found
+
+
+def neu_lesen():
+    """After a view wrote the corpus or a reading: look again at once."""
+    _STAND[0] = float("-inf")
+
+
+def stand() -> float:
+    """When the corpus or a reading last changed: the key of every cache built from the corpus.
+
+    Looked up at most once a second: views ask for it many times in one run.
+    """
+    jetzt = time.monotonic()
+    if jetzt - _STAND[0] > 1:
+        from wazan.corpus_core import VALIDIERUNG
+        pfade = [W / "tajik_corpus" / "corpus" / "corpus.json", *VALIDIERUNG.glob("*.json*")]
+        _STAND[:] = [jetzt, max((q.stat().st_mtime for q in pfade if q.exists()), default=0.0)]
+    return _STAND[1]
+
+
+@st.cache_resource(show_spinner=False, max_entries=1)
+def _korpus(zeitpunkt: float):
     from wazan.corpus_core import Corpus, apply_reading_check
-    d = Corpus(W / "tajik_corpus").data
-    apply_reading_check(d)  # readings that arrived by git pull count at once
-    return d
+    # hundreds of megabytes of objects that live as long as the app: the garbage collector would walk
+    # all of them again and again, while they are read and later while the views compute; so it rests
+    # while they are read, and afterwards they are frozen out of its reach
+    gc.disable()
+    try:
+        c = Corpus(W / "tajik_corpus")
+        apply_reading_check(c.data)  # readings that arrived by git pull count at once
+    finally:
+        gc.freeze()
+        gc.enable()
+    return c
+
+
+def korpus_objekt():
+    """The corpus, read once per state and shared by all views: read it, never change it."""
+    return _korpus(stand())
+
+
+def korpus() -> dict:
+    """The data of the corpus, shared and read only (see korpus_objekt)."""
+    return korpus_objekt().data
 
 
 def _sicherheit(f):
@@ -21,8 +61,12 @@ def _sicherheit(f):
     return certainty(f)
 
 
-@st.cache_data(show_spinner=False)
 def tabelle() -> pd.DataFrame:
+    return _tabelle(stand())
+
+
+@st.cache_data(show_spinner=False, max_entries=1)
+def _tabelle(zeitpunkt: float) -> pd.DataFrame:
     d = korpus()
     W_, A = d.get("works", {}), d.get("authors", {})
     rows = []
@@ -47,8 +91,12 @@ def tabelle() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-@st.cache_data(show_spinner=False)
 def abdruck_tabelle() -> pd.DataFrame:
+    return _abdruck_tabelle(stand())
+
+
+@st.cache_data(show_spinner=False, max_entries=1)
+def _abdruck_tabelle(zeitpunkt: float) -> pd.DataFrame:
     """One row per printing: a poem in three volumes gives three rows.
 
     kind: 'erst' first printing, 'fassung' wording changed against an earlier printing,
@@ -59,10 +107,10 @@ def abdruck_tabelle() -> pd.DataFrame:
     d = korpus()
     W_ = d.get("works", {})
     index = {p["id"]: p for p in d.get("poems", [])}
-    basis = tabelle().set_index("id")
+    basis = {r["id"]: r for r in tabelle().to_dict("records")}
     rows = []
     for p in d.get("poems", []):
-        b = basis.loc[p["id"]]
+        b = basis[p["id"]]
         for i, (wid, art) in enumerate(abdruck_arten(p, d, index)):
             w = W_.get(wid, {})
             rows.append({"id": p["id"], "wid": wid, "aid": b["aid"], "title": b["title"],
@@ -75,8 +123,12 @@ def abdruck_tabelle() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-@st.cache_data(show_spinner=False)
 def baende() -> pd.DataFrame:
+    return _baende(stand())
+
+
+@st.cache_data(show_spinner=False, max_entries=1)
+def _baende(zeitpunkt: float) -> pd.DataFrame:
     """One row per volume: its imprint, what it prints and the share of each status among its poems.
 
     The shares count every poem the volume prints, reprints included, with the status of the poem.
