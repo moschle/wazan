@@ -254,3 +254,19 @@ def test_einstellungen_und_server():
     assert e["server"].startswith("https://") and e["eingang"].endswith("eingang.php")
     php = (Path(fz.WURZEL) / "server" / "eingang.php").read_text(encoding="utf-8")
     assert "age-encryption.org/v1" in php and "random_bytes" in php
+
+
+def test_nur_https():
+    with pytest.raises(ValueError):
+        fz._https("file:///etc/passwd")
+    assert fz._https("https://moritzschlenstedt.de/x") == "https://moritzschlenstedt.de/x"
+
+
+def test_fingerabdruck_aus_datei_wird_geprueft(umgebung, monkeypatch, tmp_path):
+    a, d, u = antrag_von(monkeypatch, umgebung[0], "x")
+    falsch = tmp_path / "falsch.json"
+    falsch.write_text(json.dumps({**a, "fingerabdruck": "../../etc"}), encoding="utf-8")
+    with pytest.raises(ValueError):
+        zv.aufnehmen(falsch, "voll", "geprüft", u, heute=HEUTE)
+    zv.ablehnen(falsch, "Test")  # the fingerprint is computed from the key, not taken from the file
+    assert (zv.ordner() / "belege" / a["fingerabdruck"]).is_dir()

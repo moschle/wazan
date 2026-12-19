@@ -13,6 +13,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set
@@ -80,8 +81,15 @@ def protokoll() -> List[Dict]:
     return _lesen("protokoll", [])
 
 
+def _fp(fp: str) -> str:
+    """A key fingerprint as fingerabdruck() makes it; anything else (from a sent file) is refused."""
+    if not re.fullmatch(r"[0-9a-f]{16}", fp or ""):
+        raise ValueError("kein gültiger Fingerabdruck")
+    return fp
+
+
 def _beleg(fp: str, quelle: Path) -> str:
-    ziel = ordner() / "belege" / fp / (quelle.name + ".age")
+    ziel = ordner() / "belege" / _fp(fp) / (Path(quelle).name + ".age")
     _verschluesselt_schreiben(ziel, quelle.read_bytes())
     return str(ziel.relative_to(ordner()))
 
@@ -121,6 +129,7 @@ def aufnehmen(antrag_datei: Path, umfang: str, pruefvermerk: str, unterschrift: 
 def ablehnen(antrag_datei: Path, grund: str, heute: Optional[dt.date] = None) -> None:
     heute = heute or dt.date.today()
     a = json.loads(Path(antrag_datei).read_text(encoding="utf-8"))
+    a["fingerabdruck"] = fz.fingerabdruck(a["kennung"])
     ab = _lesen("abgelehnt", [])
     ab.append({"fingerabdruck": a["fingerabdruck"], "datum": heute.isoformat(), "grund": grund,
                "beleg": _beleg(a["fingerabdruck"], Path(antrag_datei))})
@@ -171,7 +180,7 @@ def faellige_loeschen(heute: Optional[dt.date] = None) -> List[Dict]:
     _schreiben("mitglieder", [m for m in mitglieder() if ("mitglied", m["fingerabdruck"]) not in weg])
     _schreiben("abgelehnt", [a for a in _lesen("abgelehnt", []) if ("abgelehnt", a["fingerabdruck"]) not in weg])
     for art, fp in weg:
-        shutil.rmtree(ordner() / "belege" / fp, ignore_errors=True)
+        shutil.rmtree(ordner() / "belege" / _fp(fp), ignore_errors=True)
         _protokoll({"art": f"gelöscht ({art})", "fingerabdruck": fp})
     return faellig
 

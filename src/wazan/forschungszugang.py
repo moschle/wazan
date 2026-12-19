@@ -15,7 +15,6 @@ import hashlib
 import io
 import json
 import os
-import shutil
 import tempfile
 import urllib.error
 import urllib.parse
@@ -272,12 +271,17 @@ def _server() -> str:
     return (os.environ.get("WAZAN_FORSCHUNG_SERVER") or einstellungen()["server"]).rstrip("/") + "/"
 
 
+def _https(url: str) -> str:
+    """Only https addresses reach urllib (no file:// or other schemes)."""
+    if urllib.parse.urlsplit(url).scheme != "https":
+        raise ValueError(f"nur https: {url}")
+    return url
+
+
 def _holen(url: str, zeit: int = 30) -> Optional[bytes]:
     """Bytes at an https address; None if it is not there."""
-    if not url.startswith("https://"):
-        raise ValueError("nur https")
     try:
-        with urllib.request.urlopen(url, timeout=zeit) as r:  # noqa: S310 (https only, checked above)
+        with urllib.request.urlopen(_https(url), timeout=zeit) as r:  # nosemgrep: dynamic-urllib-use-detected (https only)
             return r.read()
     except urllib.error.HTTPError as e:
         if e.code in (403, 404):
@@ -498,10 +502,10 @@ def senden() -> int:
             continue
         roh = verschluesseln_bytes(json.dumps({k: v for k, v in m.items() if k != "gesendet"},
                                               ensure_ascii=False).encode(), [kennung_leitung])
-        anfrage = urllib.request.Request(ziel, data=roh, method="POST",
+        anfrage = urllib.request.Request(_https(ziel), data=roh, method="POST",
                                          headers={"Content-Type": "application/octet-stream"})
         try:
-            with urllib.request.urlopen(anfrage, timeout=20) as r:  # noqa: S310 (address from the settings)
+            with urllib.request.urlopen(anfrage, timeout=20) as r:  # nosemgrep: dynamic-urllib-use-detected (https only)
                 if r.status not in (200, 201):
                     break
         except OSError:
@@ -546,10 +550,10 @@ def scan_einreichen(datei: Path, notiz: str, werk_id: Optional[str] = None, tite
         with open(verschl, "rb") as f:
             for i in range(n):
                 anfrage = urllib.request.Request(
-                    e["eingang"], data=f.read(TEIL), method="POST",
+                    _https(e["eingang"]), data=f.read(TEIL), method="POST",
                     headers={"Content-Type": "application/octet-stream", "X-Einreichung": kennzeichen,
                              "X-Teil": f"{i}/{n}"})
-                with urllib.request.urlopen(anfrage, timeout=300) as r:  # noqa: S310 (address from the settings)
+                with urllib.request.urlopen(anfrage, timeout=300) as r:  # nosemgrep: dynamic-urllib-use-detected (https only)
                     if r.status not in (200, 201):
                         raise OSError(f"Teil {i + 1} von {n}: {r.status}")
                 if fortschritt:
