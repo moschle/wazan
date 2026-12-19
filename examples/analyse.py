@@ -73,4 +73,5 @@ def main(pfad: str) -> None:
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows writes cp1252 into a pipe or file otherwise
     main(sys.argv[1])
