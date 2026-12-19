@@ -1,6 +1,9 @@
 <?php
 // wazan inbox: takes reports and scan parts that the app encrypted for the project lead (age).
 // It stores ciphertext only and lists nothing; the lead fetches the files with scp and decrypts them.
+// A short notice without content goes to the project mailbox: at once for an application (at most
+// every 10 minutes), for reports and scans at most once a day.
+const HINWEIS_AN = 'wazan@moritzschlenstedt.de';
 header('Content-Type: text/plain; charset=utf-8');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit; }
 $basis = __DIR__ . '/eingang';
@@ -32,5 +35,27 @@ if ($id !== '') {
     if (count(glob("$basis/*.age")) > 5000) { http_response_code(503); exit; }
     file_put_contents("$basis/$name.age", $daten, LOCK_EX);
 }
+$art = $_SERVER['HTTP_X_ART'] ?? 'meldung';
+if (!in_array($art, ['antrag', 'meldung', 'scan'], true)) { $art = 'meldung'; }
+if ($id === '' || (int)$t[1] === (int)$t[2] - 1) { hinweis($basis, $art); }
 http_response_code(201);
 echo "ok";
+
+function hinweis(string $basis, string $art): void {
+    $datei = "$basis/.hinweis.json";
+    $stand = is_file($datei) ? (json_decode((string)file_get_contents($datei), true) ?: []) : [];
+    $pause = $art === 'antrag' ? 600 : 86400;
+    if (time() - (int)($stand[$art] ?? 0) < $pause) { return; }
+    $n = count(glob("$basis/*.age")) + count(glob("$basis/scans/*", GLOB_ONLYDIR));
+    $was = ['antrag' => 'Neuer Antrag auf Forschungszugang', 'meldung' => 'Neue Meldungen', 'scan' => 'Neuer eingereichter Scan'][$art];
+    $text = "$was im Eingang (insgesamt $n Einträge, alle verschlüsselt).\n\n"
+          . "Abholen und lesen: in der App auf der Seite Verwaltung, Knopf \"Eingang vom Server abholen\".\n";
+    // the pause starts only once the mail was accepted, so a failed delivery is tried again
+    if (mail(HINWEIS_AN, "wazan: $was", $text,
+             "From: wazan <" . HINWEIS_AN . ">\r\nContent-Type: text/plain; charset=utf-8")) {
+        $stand[$art] = time();
+        file_put_contents($datei, json_encode($stand), LOCK_EX);
+    } else {
+        error_log("wazan eingang: Hinweismail ($art) wurde nicht angenommen");
+    }
+}

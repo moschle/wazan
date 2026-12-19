@@ -1,6 +1,6 @@
 # Forschungszugang
 
-Forschende im gemeinsamen Vorhaben wazan rufen Texte einzelner Gedichte und einzelne Seitenbilder in der App ab (Seite „Forschungszugang“). Grundlage ist § 60d UrhG (Text und Data Mining für die wissenschaftliche Forschung, abgegrenzter Kreis für gemeinsame Forschung) und eine unterschriebene Nutzungsvereinbarung (`data/forschungszugang/vereinbarung_de.md`). Die Texte erscheinen in der App als Zitate; Lesungen und Meldungen dienen der Prüfung der automatischen Analyse.
+Forschende im gemeinsamen Vorhaben wazan rufen Texte einzelner Gedichte und einzelne Seitenbilder in der App ab (Seite „Forschungszugang“). Grundlage ist § 60d UrhG (Text und Data Mining für die wissenschaftliche Forschung, abgegrenzter Kreis für gemeinsame Forschung) und eine Nutzungsvereinbarung (`data/forschungszugang/vereinbarung_de.md`), die in der App elektronisch unterschrieben wird: Name erneut eingetippt, Zeitpunkt, Prüfsumme des angenommenen Textes und Kennung der Installation. Der Antrag geht verschlüsselt über den Eingang an die Projektleitung, eine E-Mail ist nicht nötig. Ein auf Papier unterschriebener Antrag lässt sich weiter mit `aufnehmen ANTRAG.json --unterschrift FORMULAR.pdf` aufnehmen. Die Texte erscheinen in der App als Zitate; Lesungen und Meldungen dienen der Prüfung der automatischen Analyse.
 
 ## Wie es funktioniert
 
@@ -13,15 +13,18 @@ Forschende im gemeinsamen Vorhaben wazan rufen Texte einzelner Gedichte und einz
 
 ## Ablauf für die Projektleitung
 
+**In der App.** Auf dem Rechner, in dessen Schlüsselbund der Schlüssel der Projektleitung liegt, zeigt die App zusätzlich die Seite „Verwaltung“: Eingang vom Server abholen, Anträge annehmen oder ablehnen, Meldungen entscheiden, Mitglieder und Widerruf, Sperren, Ablage bauen und hochladen, Fristen und Protokoll. Auf jedem anderen Rechner gibt es die Seite nicht, und ohne den Schlüssel lässt sich keine Akte lesen und keine Ablage bauen. Die Akten liegen verschlüsselt in `~/wazan-zugang`, außerhalb der App, eine Aktualisierung der App berührt sie nicht. Für das Abholen und Hochladen braucht der Rechner einen SSH-Zugang zum Server (Reiter „Einstellungen“, Vorgabe: Alias `netcup`). Dieselben Schritte gibt es weiter auf der Kommandozeile:
+
 ```sh
 python scripts/forschungszugang/verwaltung.py kennung            # einmalig: eigener Schlüssel; Ausgabe in einstellungen.json als verwaltung_kennung
-# Antrag kommt per E-Mail: unterschriebenes PDF + JSON
-python scripts/forschungszugang/verwaltung.py aufnehmen antrag.json antrag.pdf --umfang voll --vermerk "Personalseite Univ. Chudschand"
-python scripts/forschungszugang/verwaltung.py ablage tajik_corpus/corpus/corpus.json PAKET/scans ablage/
-rsync -a --delete --exclude eingang --exclude eingang.php --exclude .htaccess ablage/ netcup:/moritzschlenstedt.de/httpdocs/forschungsdaten/
-# Meldungen und eingereichte Scans
+# Anträge, Meldungen und eingereichte Scans kommen verschlüsselt im Eingang an
 scp -r netcup:/moritzschlenstedt.de/httpdocs/forschungsdaten/eingang ~/wazan-eingang && ssh netcup 'rm -rf /moritzschlenstedt.de/httpdocs/forschungsdaten/eingang/*'
 python scripts/forschungszugang/verwaltung.py eingang ~/wazan-eingang
+python scripts/forschungszugang/verwaltung.py antraege            # offene Anträge mit Nummer (bei neuem Antrag kommt eine Mail ohne Inhalt an wazan@)
+python scripts/forschungszugang/verwaltung.py aufnehmen 1 --umfang voll --vermerk "Personalseite Univ. Chudschand"
+python scripts/forschungszugang/verwaltung.py ablage tajik_corpus/corpus/corpus.json PAKET/scans ablage/
+python scripts/forschungszugang/verwaltung.py hochladen ablage/   # ssh und tar, Eingang bleibt unberührt
+# Meldungen prüfen
 python scripts/forschungszugang/verwaltung.py meldungen
 python scripts/forschungszugang/verwaltung.py entscheiden 3 geprüft --korpus tajik_corpus/corpus/corpus.json
 # Rechteinhaber: sofort sperren, dann Ablage neu bauen und hochladen
@@ -35,7 +38,7 @@ Einmalig auf dem Server: `server/eingang.php` nach `forschungsdaten/eingang.php`
 
 ## Belege und Fristen
 
-Alle Unterlagen liegen verschlüsselt mit dem Schlüssel der Projektleitung in `~/wazan-zugang/` (nie im Repository): Mitgliederliste, Antrag und unterschriebenes Formular je Mitglied, abgelehnte Anträge, Meldungen, Sperrliste, Protokoll. Der Nachweis der Zugehörigkeit wird nicht gespeichert, nur ein Prüfvermerk. Fristen: Antrag und Vereinbarung bis drei Jahre nach Ende des Jahres, in dem der Zugang endet; abgelehnte Anträge sechs Monate. `fristen --loeschen` löscht Fälliges und schreibt ein Protokoll ohne Inhalt.
+Alle Unterlagen liegen verschlüsselt mit dem Schlüssel der Projektleitung in `~/wazan-zugang/` (nie im Repository): Mitgliederliste, Antrag mit elektronischer Unterschrift (oder unterschriebenes Formular) je Mitglied, offene Anträge, abgelehnte Anträge, Meldungen, Sperrliste, Protokoll. Der Nachweis der Zugehörigkeit wird nicht gespeichert, nur ein Prüfvermerk. Fristen: Antrag und Vereinbarung bis drei Jahre nach Ende des Jahres, in dem der Zugang endet; abgelehnte Anträge sechs Monate. `fristen --loeschen` löscht Fälliges und schreibt ein Protokoll ohne Inhalt.
 
 Die Rechtslage (deutsches und tadschikisches Recht, Grenzen von § 60d) ist im Entwurf „wazan: Forschungszugang zu den Gesamtdaten“ zusammengefasst; sie ist recherchiert, nicht anwaltlich geprüft.
 
@@ -46,4 +49,4 @@ Die Rechtslage (deutsches und tadschikisches Recht, Grenzen von § 60d) ist im E
 - Scans: scans@moritzschlenstedt.de
 - Allgemein: wazan@moritzschlenstedt.de
 
-Alle Adressen landen im selben Postfach. Antrag und Unterschrift werden nach Eingang verschlüsselt abgelegt (`verwaltung.py aufnehmen`), die Mail danach gelöscht.
+Alle Adressen landen im selben Postfach. Anträge kommen in der Regel über die App; kommt einer per Mail, werden Antrag und Unterschrift verschlüsselt abgelegt (`verwaltung.py aufnehmen`) und die Mail danach gelöscht.

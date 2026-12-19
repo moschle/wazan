@@ -128,4 +128,7 @@ seiten = [
     st.Page("src/wazan/ansichten/daten_seite.py", title=t("nav_data"), url_path="daten"),
     st.Page("src/wazan/ansichten/forschungszugang.py", title=t("nav_access"), url_path="forschungszugang"),
 ]
+from wazan import zugangsverwaltung  # noqa: E402
+if zugangsverwaltung.admin_vorhanden():  # only on the project lead's computer
+    seiten.append(st.Page("src/wazan/ansichten/verwaltung.py", title="Verwaltung", url_path="verwaltung"))
 st.navigation(seiten).run()

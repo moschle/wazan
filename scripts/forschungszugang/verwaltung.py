@@ -2,9 +2,11 @@
 """Research access, the lead's side. Run from the repository folder.
 
   verwaltung.py kennung                          the lead's own key (for the encrypted records)
-  verwaltung.py aufnehmen ANTRAG.json UNTERSCHRIFT.pdf --umfang voll|gemeinfrei|auszug \
-                --vermerk "how the affiliation was checked" [--bis 2027-12-31] [--gedichte P0001,P0002]
-  verwaltung.py ablehnen ANTRAG.json --grund "…"
+  verwaltung.py antraege                         applications sent from the app (after "eingang")
+  verwaltung.py aufnehmen NR|ANTRAG.json --umfang voll|gemeinfrei|auszug \
+                --vermerk "how the affiliation was checked" [--bis 2027-12-31] [--gedichte P0001,P0002] \
+                [--unterschrift FORMULAR.pdf]   (only for an application from a file without e-signature)
+  verwaltung.py ablehnen NR|ANTRAG.json --grund "…"
   verwaltung.py widerrufen FINGERABDRUCK
   verwaltung.py liste                            members, scope, until when
   verwaltung.py fristen [--loeschen]             what is due for deletion; deletes with a log entry
@@ -16,8 +18,8 @@
   verwaltung.py entscheiden NR geprüft|verworfen [--notiz "…"] [--korpus tajik_corpus/corpus/corpus.json]
 
 Records lie encrypted in ~/wazan-zugang (WAZAN_ZUGANG_BELEGE). Upload AUSGABE to the server named in
-data/forschungszugang/einstellungen.json: rsync -a --delete --exclude eingang --exclude eingang.php
---exclude .htaccess AUSGABE/ netcup:/…/forschungsdaten/ (server/ holds eingang.php and htaccess).
+data/forschungszugang/einstellungen.json: verwaltung.py hochladen AUSGABE
+(ssh and tar; the inbox, eingang.php and .htaccess on the server stay; server/ holds both files).
 After a block, rebuild the store and upload at once, or remove the file on the server by hand.
 """
 import argparse
@@ -33,15 +35,16 @@ def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = a.add_subparsers(dest="befehl", required=True)
     s.add_parser("kennung")
+    s.add_parser("antraege")
     x = s.add_parser("aufnehmen")
-    x.add_argument("antrag", type=Path)
-    x.add_argument("unterschrift", type=Path)
+    x.add_argument("antrag")
+    x.add_argument("--unterschrift", type=Path)
     x.add_argument("--umfang", required=True, choices=["voll", "gemeinfrei", "auszug"])
     x.add_argument("--vermerk", required=True)
     x.add_argument("--bis")
     x.add_argument("--gedichte", default="")
     x = s.add_parser("ablehnen")
-    x.add_argument("antrag", type=Path)
+    x.add_argument("antrag")
     x.add_argument("--grund", required=True)
     x = s.add_parser("widerrufen")
     x.add_argument("fingerabdruck")
@@ -52,6 +55,8 @@ def main(argv=None):
     x = s.add_parser("ablage")
     x.add_argument("korpus", type=Path)
     x.add_argument("scans", type=Path)
+    x.add_argument("ausgabe", type=Path)
+    x = s.add_parser("hochladen")
     x.add_argument("ausgabe", type=Path)
     x = s.add_parser("sperren")
     x.add_argument("pfad")
@@ -69,6 +74,13 @@ def main(argv=None):
 
     if o.befehl == "kennung":
         print(zv.admin_kennung())
+    elif o.befehl == "antraege":
+        for e in zv.antraege():
+            a = e["antrag"]
+            u = a.get("unterschrift") or {}
+            print(f"#{e['nr']} {e['eingang']} {a['name']}, {a['institution']} ({a.get('land') or '—'}), "
+                  f"bis {a['bis']}, Nachweis: {a['nachweis']}, unterschrieben: {u.get('name', '—')} {u.get('zeitpunkt', '')}")
+            print(f"    Vorhaben: {a['vorhaben']}  Bezug: {a['bezug']}")
     elif o.befehl == "aufnehmen":
         m = zv.aufnehmen(o.antrag, o.umfang, o.vermerk, o.unterschrift, bis=o.bis,
                          gedichte=[g for g in o.gedichte.split(",") if g])
@@ -94,6 +106,9 @@ def main(argv=None):
     elif o.befehl == "ablage":
         i = zv.ablage_bauen(o.korpus, o.scans, o.ausgabe)
         print(f"{i['texte']} Texte, {i['seiten']} Seiten für {len(i['mitglieder'])} Mitglieder, gesperrt: {len(i['gesperrt'])}")
+    elif o.befehl == "hochladen":
+        zv.ablage_hochladen(o.ausgabe)
+        print("hochgeladen")
     elif o.befehl == "sperren":
         zv.sperren(o.pfad, o.grund)
         print("gesperrt; jetzt Ablage neu bauen und hochladen (oder die Datei auf dem Server löschen).")
