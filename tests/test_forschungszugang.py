@@ -81,7 +81,9 @@ def test_kennung_bleibt_und_ist_geheim(umgebung, monkeypatch):
     k = fz.kennung()
     assert k.startswith("age1") and fz.kennung() == k
     geheim = tmp / "a" / ".kennung"
-    assert geheim.exists() and oct(geheim.stat().st_mode & 0o777) == "0o600"
+    assert geheim.exists()
+    if os.name != "nt":  # Windows has no POSIX modes; the file lies in the user's own profile there
+        assert oct(geheim.stat().st_mode & 0o777) == "0o600"
     als(monkeypatch, tmp, "b")
     assert fz.kennung() != k  # another installation, another key
 
@@ -367,6 +369,7 @@ def test_seite_verwaltung(umgebung, monkeypatch):
     assert [m["name"] for m in zv.mitglieder()] == ["Ahrory"] and zv.antraege() == []
 
 
+@pytest.mark.skipif(os.name == "nt", reason="the fake ssh is a POSIX shell script; the administration runs on the lead's Mac")
 def test_ablage_hochladen_ersetzt_nur_die_ablage(umgebung, monkeypatch, tmp_path):
     """The upload needs ssh and tar only; inbox, eingang.php and .htaccess on the server stay."""
     tmp, _ = umgebung
