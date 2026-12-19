@@ -1,6 +1,7 @@
 """Research access: key, application, encrypted store, fetch on request, own scans, reports."""
 import datetime as dt
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -365,3 +366,39 @@ def test_seite_verwaltung(umgebung, monkeypatch):
     at.button(key="vw_auf_1").click().run()
     assert not at.exception
     assert [m["name"] for m in zv.mitglieder()] == ["Ahrory"] and zv.antraege() == []
+
+
+def test_ablage_hochladen_ersetzt_nur_die_ablage(umgebung, monkeypatch, tmp_path):
+    """The upload needs ssh and tar only; inbox, eingang.php and .htaccess on the server stay."""
+    tmp, _ = umgebung
+    als(monkeypatch, tmp, "leitung")
+    zv.admin_kennung()
+    server = tmp_path / "srv" / "forschungsdaten"
+    (server / "eingang").mkdir(parents=True)
+    (server / "eingang" / "x.age").write_bytes(b"e")
+    (server / "eingang.php").write_text("<?php")
+    (server / ".htaccess").write_text("#")
+    (server / "texte").mkdir()
+    (server / "texte" / "alt.json.age").write_bytes(b"alt")
+    (server / "seiten" / "w").mkdir(parents=True)
+    (server / "seiten" / "w" / "0001.jpg.age").write_bytes(b"alt")
+    (server / "forschungsdaten.json").write_text("{}")
+    werkzeuge = tmp_path / "bin"
+    werkzeuge.mkdir()
+    ssh = werkzeuge / "ssh"  # runs the remote command here: ssh -o BatchMode=yes HOST COMMAND
+    ssh.write_text('#!/bin/sh\nexec sh -c "$4"\n')
+    ssh.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{werkzeuge}{os.pathsep}{os.environ['PATH']}")
+    zv.server_setzen("netcup", str(server))
+    with pytest.raises(RuntimeError):
+        zv.ablage_hochladen()  # nothing built yet
+    ablage = zv.ablage_ordner()
+    (ablage / "texte").mkdir(parents=True)
+    (ablage / "texte" / "neu.json.age").write_bytes(b"neu")
+    (ablage / "forschungsdaten.json").write_text('{"version": 1}')
+    zv.ablage_hochladen()
+    assert sorted(f.name for f in (server / "texte").iterdir()) == ["neu.json.age"]
+    assert not (server / "seiten").exists()  # the built store has no pages, so the old ones are gone
+    assert json.loads((server / "forschungsdaten.json").read_text()) == {"version": 1}
+    assert (server / "eingang" / "x.age").exists() and (server / "eingang.php").exists() and (server / ".htaccess").exists()
+    assert not (server / ".neu").exists() and not (server / ".alt").exists()
