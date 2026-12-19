@@ -68,7 +68,7 @@ Eine Schnittstelle für alle Aufgaben am Seitenbild, damit Prompts und Anbindung
 - `seite_ordnen(bild, zeilen, vorseite=None)` → Seitenart, Anfänge, Verzeichniseinträge (nur Nummern)
 - `lesart_waehlen(zeilenbild, kandidaten)` → Nummer der Lesart, die das Zeilenbild zeigt, oder `None` für
   „unklar“; gedacht für die Gegenkontrolle des Wortlauts, wenn zwei Lesungen einer Zeile vorliegen.
-  Dieser Aufruf ist gebaut und getestet, aber noch an keinem Scan gemessen.
+  Gemessen mit Qwen3.5-9B: für Buchstabenentscheidungen an Scans nicht geeignet (siehe unten).
 - `erreichbar()`, `zeilen_aus_tsv(tsv)`, `prompt(name)`
 
 Die Prompts liegen als Dateien in `src/wazan/ki_prompts/`. Temperatur 0, Antwort per JSON-Schema erzwungen.
@@ -116,6 +116,34 @@ Was die Skripte auffangen mussten:
   Modell sie am Bild zuordnen. Es verrutscht dabei gelegentlich um eine Zeile, etwa wenn eine Abschnittszeile
   (ШЕЪРҲО) keine Seitenzahl hat. Der Abgleich läuft deshalb über den Titel und meldet abweichende Seitenzahlen.
 
+## Messung von `lesart_waehlen` (19.12.2026): nicht bestanden
+
+Gemessen von der Gegenkontrolle des Korpus mit Qwen3.5-9B in Bonsai (Apple M1 Pro). Aufgabe: Bild einer
+Zeile, zwei Lesarten, die sich in einem Buchstaben unterscheiden; die richtige ist aus am Seitenbild
+entschiedenen Probezeilen bekannt. Jede Frage wurde in beiden Reihenfolgen gestellt und zählt nur bei
+gleicher Antwort. Die Grenze für den Einsatz war höchstens 2 % falsche Entscheidungen.
+
+Ergebnis: 445 Vergleiche, 315 richtig, 27 falsch (6,1 %), 103 unentschieden (23 %); 3,5 Sekunden je Vergleich.
+
+| richtig ist … statt | richtig | falsch | unentschieden |
+|---|---|---|---|
+| ҳ statt х | 24 | 1 | 8 |
+| х statt ҳ | 24 | 7 | 25 |
+| ӣ statt и | 80 | 1 | 5 |
+| и statt ӣ | 13 | 2 | 5 |
+| ӯ statt у | 41 | 7 | 21 |
+| у statt ӯ | 24 | 0 | 2 |
+| қ statt к | 38 | 2 | 11 |
+| к statt қ | 10 | 1 | 3 |
+| ҷ statt ч | 19 | 0 | 3 |
+| ч statt ҷ | 3 | 6 | 8 |
+| ғ statt г | 31 | 0 | 6 |
+| г statt ғ | 8 | 0 | 6 |
+
+Größere Zeilenbilder und Ausschnitte einzelner Wörter waren schlechter (8 und 21 Fehler auf 150 Vergleiche
+gegenüber 6). Der Aufruf bleibt in der Schnittstelle, wird aber für keine Entscheidung am Wortlaut benutzt;
+die Gegenkontrolle mit diesem Modell ist nicht gestartet. Qwen3-VL 4B wurde hierfür nicht gemessen.
+
 ## Grenzen
 
 - Das Modell kann nur Zeilen nennen, die die Texterkennung gefunden hat. Eine übersehene Titelzeile fehlt.
@@ -132,6 +160,6 @@ Was die Skripte auffangen mussten:
   die Ränder fehlen. Gemessen wurde nur mit Zeilen aus Tesseract.
 - Bände, deren Texterkennung Doppelseiten geteilt hat (`textschicht.py --doppelseite`), liest die Vorarbeit
   nicht: Seitenbild und Zeilen passen nicht zusammen, das Skript bricht mit einem Hinweis ab.
-- Nicht gemessen: persische Schrift, Sammelbände, `lesart_waehlen`, weitere Modelle.
+- Nicht gemessen: persische Schrift, Sammelbände, weitere Modelle.
 - Für kein kleines Bildmodell gibt es veröffentlichte Messungen zu tadschikischen Buchseiten. Deshalb liest das
   Modell keine Wörter, und deshalb ersetzt die Vorarbeit keine Prüfung.
