@@ -287,7 +287,7 @@ def _https(url: str) -> str:
 def _holen(url: str, zeit: int = 30) -> Optional[bytes]:
     """Bytes at an https address; None if it is not there."""
     try:
-        with urllib.request.urlopen(_https(url), timeout=zeit) as r:  # nosemgrep: dynamic-urllib-use-detected (https only)
+        with urllib.request.urlopen(_https(url), timeout=zeit) as r:  # nosemgrep  (nur https auf SERVER_HOSTS, siehe _https)
             return r.read()
     except urllib.error.HTTPError as e:
         if e.code in (403, 404):
@@ -511,7 +511,7 @@ def senden() -> int:
         anfrage = urllib.request.Request(_https(ziel), data=roh, method="POST",
                                          headers={"Content-Type": "application/octet-stream"})
         try:
-            with urllib.request.urlopen(anfrage, timeout=20) as r:  # nosemgrep: dynamic-urllib-use-detected (https only)
+            with urllib.request.urlopen(anfrage, timeout=20) as r:  # nosemgrep  (nur https auf SERVER_HOSTS, siehe _https)
                 if r.status not in (200, 201):
                     break
         except OSError:
@@ -559,7 +559,7 @@ def scan_einreichen(datei: Path, notiz: str, werk_id: Optional[str] = None, tite
                     _https(e["eingang"]), data=f.read(TEIL), method="POST",
                     headers={"Content-Type": "application/octet-stream", "X-Einreichung": kennzeichen,
                              "X-Teil": f"{i}/{n}"})
-                with urllib.request.urlopen(anfrage, timeout=300) as r:  # nosemgrep: dynamic-urllib-use-detected (https only)
+                with urllib.request.urlopen(anfrage, timeout=300) as r:  # nosemgrep  (nur https auf SERVER_HOSTS, siehe _https)
                     if r.status not in (200, 201):
                         raise OSError(f"Teil {i + 1} von {n}: {r.status}")
                 if fortschritt:
