@@ -226,6 +226,14 @@ def gemeinfrei(korpus: Dict, heute: Optional[dt.date] = None) -> Set[str]:
     return {p["id"] for p in korpus["poems"] if p.get("author_id") in tot}
 
 
+def _dateiname(wert) -> str:
+    """An id from the corpus as a file name: one path component, never a way out of the store."""
+    name = str(wert)
+    if not re.fullmatch(r"[^/\\\x00]+", name) or name.startswith("."):
+        raise ValueError(f"Kennung taugt nicht als Dateiname: {name!r}")
+    return name
+
+
 def seiten_von(p: Dict) -> List[tuple]:
     """(work, pdf page) of every page a poem stands on (attestations[i].seiten, else contributor.page)."""
     out = []
@@ -294,7 +302,7 @@ def ablage_bauen(korpus_datei: Path, scans: Optional[Path], ausgabe: Path, heute
             continue
         for s in seiten_von(p):
             seiten_empf.setdefault(s, set()).update(empf)
-        pfad = f"texte/{p['id']}.json"
+        pfad = f"texte/{_dateiname(p['id'])}.json"
         if frei(pfad):
             roh = json.dumps(_gedicht_daten(p, korpus), ensure_ascii=False).encode()
             (ausgabe / f"{pfad}.age").write_bytes(fz.verschluesseln_bytes(roh, sorted(empf)))
@@ -305,6 +313,7 @@ def ablage_bauen(korpus_datei: Path, scans: Optional[Path], ausgabe: Path, heute
             seiten_empf.setdefault((f.parent.name, int(f.stem)), set()).update(voll)
     n_seiten = 0
     for (w, n), empf in sorted(seiten_empf.items()):
+        w, n = _dateiname(w), int(n)
         quelle = scans / w / f"{n:04d}.jpg" if scans else None
         pfad = f"seiten/{w}/{n:04d}.jpg"
         if quelle is None or not quelle.exists() or not frei(pfad):
@@ -392,3 +401,89 @@ def entscheiden(nr: int, status: str, notiz: str = "", korpus_datei: Optional[Pa
         tmp.replace(korpus_datei)
     _protokoll({"art": f"meldung {status}", "nr": nr})
     return m
+
+
+# ------------------------------------------------- the server, from the lead's computer
+
+SERVER_VORGABE = {"ssh": "netcup", "pfad": "/moritzschlenstedt.de/httpdocs/forschungsdaten", "scans": ""}
+_MELDUNG_NAME = re.compile(r"^[0-9]{8}T[0-9]{6}-[0-9a-f]{12}\.age$")
+_SCAN_NAME = re.compile(r"^[0-9a-f]{16}$")
+
+
+def server() -> Dict:
+    """Where the store lies, as the lead's computer reaches it: ssh host (alias from ~/.ssh/config),
+    path of the folder forschungsdaten, local folder with the page images. Kept with the records,
+    not in the repository."""
+    f = ordner() / "server.json"
+    eigen = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    return {**SERVER_VORGABE, **eigen}
+
+
+def server_setzen(ssh: str, pfad: str, scans: str = "") -> None:
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._@-]*", ssh) or not re.fullmatch(r"/[A-Za-z0-9._/-]+", pfad) or ".." in pfad:
+        raise ValueError("ssh oder pfad ungültig")
+    ordner().mkdir(parents=True, exist_ok=True)
+    (ordner() / "server.json").write_text(
+        json.dumps({"ssh": ssh, "pfad": pfad.rstrip("/"), "scans": scans}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _lauf(befehl: List[str], zeit: int = 600) -> str:
+    """Run ssh/scp/rsync without a prompt; raises RuntimeError with the tool's own message."""
+    import subprocess
+    try:
+        r = subprocess.run(befehl, capture_output=True, text=True, timeout=zeit)
+    except (OSError, subprocess.TimeoutExpired) as err:
+        raise RuntimeError(f"{befehl[0]}: {err}") from err
+    if r.returncode != 0:
+        raise RuntimeError(f"{befehl[0]}: {(r.stderr or r.stdout).strip()[:400]}")
+    return r.stdout
+
+
+def eingang_abholen() -> List[Dict]:
+    """Fetch the inbox from the server, read it into the records and remove from the server exactly
+    what was read. Scans that are not complete yet stay on the server for the next fetch."""
+    s = server()
+    ziel, fern = f"{s['ssh']}:{s['pfad']}/eingang/", f"{s['pfad']}/eingang"
+    tmp = ordner() / "eingang-abholung"
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    try:
+        _lauf(["scp", "-q", "-r", "-o", "BatchMode=yes", ziel + ".", str(tmp)])
+        geholt = [f.name for f in tmp.glob("*.age") if _MELDUNG_NAME.match(f.name)]
+        scans_vorher = [d.name for d in (tmp / "scans").glob("*") if _SCAN_NAME.match(d.name)] if (tmp / "scans").is_dir() else []
+        for f in tmp.glob("*.age"):
+            if f.name not in geholt:
+                f.unlink()  # not written by eingang.php
+        neu = eingang_einlesen(tmp)
+        fertig = [n for n in scans_vorher if not (tmp / "scans" / n).exists()]
+        weg = [f"{fern}/{n}" for n in geholt] + [f"{fern}/scans/{n}" for n in fertig]
+        for i in range(0, len(weg), 200):
+            _lauf(["ssh", "-o", "BatchMode=yes", s["ssh"], "rm", "-rf", "--"] + weg[i:i + 200])
+        _protokoll({"art": "eingang abgeholt", "eintraege": len(geholt), "scans": len(fertig)})
+        return neu + [{"art": "scan", "einreichung": n} for n in fertig]
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def ablage_ordner() -> Path:
+    return ordner() / "ablage"
+
+
+def ablage_hochladen() -> None:
+    """Mirror the built store to the server; the inbox, eingang.php and .htaccess stay untouched."""
+    s = server()
+    if not (ablage_ordner() / "forschungsdaten.json").exists():
+        raise RuntimeError("Ablage noch nicht gebaut")
+    _lauf(["rsync", "-a", "--delete", "--exclude", "/eingang", "--exclude", "/eingang.php", "--exclude", "/.htaccess",
+           "-e", "ssh -o BatchMode=yes", f"{ablage_ordner()}/", f"{s['ssh']}:{s['pfad']}/"], zeit=3600)
+    _protokoll({"art": "ablage hochgeladen"})
+
+
+def eingereichte_scans() -> List[Path]:
+    d = ordner() / "eingereicht"
+    return sorted(d.glob("*")) if d.is_dir() else []
+
+
+def uebersicht(heute: Optional[dt.date] = None) -> Dict:
+    return {"antraege": len(antraege()), "meldungen": len(meldungen()), "mitglieder": len(aktiv(heute)),
+            "faellig": len(fristen(heute)), "scans": len(eingereichte_scans())}

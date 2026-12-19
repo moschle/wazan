@@ -5,17 +5,20 @@ from pathlib import Path
 import streamlit as st
 
 from wazan import forschungszugang as fz
-from wazan import zugangsverwaltung as zv
 from wazan.i18n import sprache, t
 
 st.title(t("nav_access"))
+fehlt = fz.fehlende_pakete()
+if fehlt:
+    st.warning(t("fz_pakete_fehlen").format(pakete=", ".join(fehlt)))
+    st.code("python -m pip install -r requirements.txt", language="bash")
+    st.stop()
 st.write(t("fz_intro"))
 e = fz.einstellungen()
 if e.get("meldeadresse"):
     st.caption(t("fz_rechte").format(adresse=e["meldeadresse"]))
 
-reiter = st.tabs([t("fz_t_zugang"), t("fz_t_antrag"), t("fz_t_abruf"), t("fz_t_scans"), t("fz_t_meldungen")]
-                 + ([t("fz_t_leitung")] if zv.admin_vorhanden() else []))
+reiter = st.tabs([t("fz_t_zugang"), t("fz_t_antrag"), t("fz_t_abruf"), t("fz_t_scans"), t("fz_t_meldungen")])
 
 # ------------------------------------------------------------ access
 with reiter[0]:
@@ -183,29 +186,3 @@ with reiter[4]:
     for m in reversed(v[-50:]):
         st.markdown(f"{m['datum']} \\ {t('fz_art_' + m['art'])} \\ {m.get('poem_id') or m.get('werk_id')} \\ "
                     f"{m.get('notiz', '')[:80]} \\ {t('fz_gesendet') if m.get('gesendet') else t('fz_wartet')}")
-
-# ------------------------------------------------------ for the project lead
-if len(reiter) > 5:
-    with reiter[5]:
-        from wazan import WURZEL
-        st.write(t("fz_leitung_txt"))
-        ordner = st.text_input(t("fz_eingang_ordner"), value=str(Path.home() / "wazan-eingang"))
-        if st.button(t("fz_eingang_lesen")) and Path(ordner).is_dir():
-            st.success(t("fz_neu").format(n=len(zv.eingang_einlesen(Path(ordner)))))
-        korpus_datei = WURZEL / "tajik_corpus" / "corpus" / "corpus.json"
-        for m in zv.meldungen():
-            with st.container(border=True):
-                ort = f"{t('fz_zeile')} {m['zeile']}" + (f", {t('fz_wort')} {m['wort']}" if m.get("wort") else "") if m.get("zeile") else ""
-                st.markdown(f"#{m['nr']} \\ {m['datum']} \\ {t('fz_art_' + m['art'])} \\ "
-                            f"{m.get('poem_id') or m.get('werk_id')} \\ {ort}")
-                st.write(m.get("notiz", ""))
-                if m.get("link"):
-                    st.markdown(f"[{m['link']}]({m['link']})")
-                c = st.columns([3, 1, 1])
-                notiz = c[0].text_input(t("fz_notiz"), key=f"fz_n_{m['nr']}", label_visibility="collapsed")
-                for spalte, status in ((c[1], "geprüft"), (c[2], "verworfen")):
-                    if spalte.button(t(f"fz_{'bestaetigen' if status == 'geprüft' else 'verwerfen'}"), key=f"fz_{status}_{m['nr']}"):
-                        zv.entscheiden(m["nr"], status, notiz, korpus_datei if korpus_datei.exists() else None)
-                        from wazan.ansichten.daten import neu_lesen
-                        neu_lesen()
-                        st.rerun()

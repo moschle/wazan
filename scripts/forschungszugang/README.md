@@ -13,6 +13,8 @@ Forschende im gemeinsamen Vorhaben wazan rufen Texte einzelner Gedichte und einz
 
 ## Ablauf für die Projektleitung
 
+**In der App.** Auf dem Rechner, in dessen Schlüsselbund der Schlüssel der Projektleitung liegt, zeigt die App zusätzlich die Seite „Verwaltung“: Eingang vom Server abholen, Anträge annehmen oder ablehnen, Meldungen entscheiden, Mitglieder und Widerruf, Sperren, Ablage bauen und hochladen, Fristen und Protokoll. Auf jedem anderen Rechner gibt es die Seite nicht, und ohne den Schlüssel lässt sich keine Akte lesen und keine Ablage bauen. Die Akten liegen verschlüsselt in `~/wazan-zugang`, außerhalb der App, eine Aktualisierung der App berührt sie nicht. Für das Abholen und Hochladen braucht der Rechner einen SSH-Zugang zum Server (Reiter „Einstellungen“, Vorgabe: Alias `netcup`). Dieselben Schritte gibt es weiter auf der Kommandozeile:
+
 ```sh
 python scripts/forschungszugang/verwaltung.py kennung            # einmalig: eigener Schlüssel; Ausgabe in einstellungen.json als verwaltung_kennung
 # Anträge, Meldungen und eingereichte Scans kommen verschlüsselt im Eingang an

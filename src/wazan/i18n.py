@@ -350,6 +350,9 @@ T = {
 # research access (page Forschungszugang); tajik wording to be proofread
 T.update({
     'nav_access': {'en': 'Research access', 'de': 'Forschungszugang', 'tg': 'Дастрасии илмӣ'},
+    'fz_pakete_fehlen': {'en': 'Packages are missing here: {pakete}. Start wazan with wazan_app.py (it installs them), or run this in the folder of the app and restart:',
+                         'de': 'Hier fehlen Pakete: {pakete}. Starte wazan über wazan_app.py (das installiert sie) oder führe im Ordner der App diesen Befehl aus und starte neu:',
+                         'tg': 'Дар ин ҷо бастаҳо намерасанд: {pakete}. wazan-ро бо wazan_app.py оғоз кунед (он онҳоро насб мекунад) ё дар ҷузвдони барнома ин фармонро иҷро карда, аз нав оғоз кунед:'},
     'fz_intro': {'en': 'Researchers who work with wazan can fetch the texts of single poems and single pages of the scanned volumes. Each lies encrypted on the project server and opens only for an admitted installation of the app. Admission: application with signed use agreement.',
                  'de': 'Forschende, die mit wazan arbeiten, können die Texte einzelner Gedichte und einzelne Seiten der gescannten Bände abrufen. Jedes liegt verschlüsselt auf dem Projektserver und öffnet sich nur für eine freigeschaltete Installation der App. Freischaltung: Antrag mit unterschriebener Nutzungsvereinbarung.',
                  'tg': 'Муҳаққиқоне, ки бо wazan кор мекунанд, метавонанд матни шеърҳои алоҳида ва саҳифаҳои алоҳидаи китобҳоро гиранд. Ҳар кадом дар сервер рамзгузорӣ шудааст ва танҳо барои барномаи иҷозатдодашуда кушода мешавад. Иҷозат: ариза бо созишномаи имзошуда.'},
