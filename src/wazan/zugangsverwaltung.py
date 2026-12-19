@@ -484,7 +484,9 @@ def ablage_hochladen(quelle: Optional[Path] = None) -> None:
             " && for n in texte seiten; do if [ -e .neu/$n ]; then mv .neu/$n .; fi; done"
             " && mv .neu/forschungsdaten.json . && rm -rf .neu .alt")
     try:
-        tar = subprocess.Popen(["tar", "-C", str(quelle), "-cf", "-"] + teile, stdout=subprocess.PIPE)
+        # macOS tar would add a hidden companion file (._name) for every file with extended attributes
+        tar = subprocess.Popen(["tar", "--no-xattrs", "-C", str(quelle), "-cf", "-"] + teile, stdout=subprocess.PIPE,
+                               env={**os.environ, "COPYFILE_DISABLE": "1"})
         r = subprocess.run(["ssh", "-o", "BatchMode=yes", s["ssh"], fern], stdin=tar.stdout,
                            capture_output=True, text=True, timeout=3600)
         tar.stdout.close()
