@@ -28,6 +28,7 @@ def main():
     for stichprobe in gold["stichproben"].values():
         for d in stichprobe:
             if d["sha256"] in um:
+                d["sha_vorher"] = d.get("sha_vorher", d["sha256"])  # decides about the held-out share
                 d["sha256"], n = um[d["sha256"]][1], n + 1
     print(f"{len(um)} Gedichte mit neuem Text, {len(dazu)} Lesungen und {n} Stichprobeneinträge umgebunden")
     if "--ausfuehren" in sys.argv:

@@ -7,7 +7,7 @@ and reports agreement on free verse vs. bound verse:
     scanned by a language model and not checked by a person; Dilorom hand count (Stille Stürme,
     appendix B; the only count by a person); readings by hand entered in the app
   - all human readings (without the Farzona samples), split into the development and the
-    held-out share: held-out = text hash beginning with e or f; rules are tuned on the
+    held-out share: held-out = hash of the text as first read beginning with e or f; rules are tuned on the
     development share only
   - LLM readings (review.jsonl and the Farzona samples, not checked by a person) against the human readings where both exist
 Unclear labels ('?', 'ocr') are left out. A reading whose hash is missing from the export, or a poem
@@ -18,6 +18,8 @@ from pathlib import Path
 
 W = Path(__file__).resolve().parent.parent.parent
 V = W / "data" / "validierung"
+sys.path.insert(0, str(W / "src"))
+from wazan.testanteil import held_out  # noqa: E402
 exp = json.loads((W / "tajik_corpus/exports/features_public.json").read_text(encoding="utf-8"))
 auto = {p["text_sha256"]: p["features"].get("meter_status_auto") for p in exp["poems"]}
 UNKLAR = {"?", "ocr"}
@@ -70,7 +72,7 @@ for name, rows in sets.items():
         paar = (auto[r["sha256"]] == "free_verse", r["label"] == "frei")
         p.append(paar)
         if name not in MASCHINE:
-            (test if r["sha256"][0] in "ef" else dev).append(paar)
+            (test if held_out(r["sha256"]) else dev).append(paar)
     if name not in MASCHINE:
         alle += p
     zeile(name, p)
