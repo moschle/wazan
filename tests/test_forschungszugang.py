@@ -1,6 +1,7 @@
 """Research access: key, application, encrypted store, fetch on request, own scans, reports."""
 import datetime as dt
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -39,7 +40,8 @@ def als(monkeypatch, tmp_path, wer):
 def felder(**k):
     f = {"name": "Ahrory", "institution": "Univ. Chudschand", "stellung": "Mitarbeiter", "email": "a@uni.tj",
          "nachweis": "https://uni.tj/staff", "vorhaben": "Skansion", "bezug": "Lesungen prüfen",
-         "bis": "2027-12-31", "land": "TJ", "nicht_kommerziell": True, "vereinbarung": True}
+         "bis": "2027-12-31", "land": "TJ", "nicht_kommerziell": True, "vereinbarung": True,
+         "unterschrift": "ahrory "}
     f.update(k)
     return f
 
@@ -65,7 +67,7 @@ def korpus(tmp_path):
 
 def antrag_von(monkeypatch, tmp_path, wer, **k):
     als(monkeypatch, tmp_path, wer)
-    a = fz.antrag(felder(name=wer, **k), heute=HEUTE)
+    a = fz.antrag(felder(name=wer, unterschrift=wer, **k), heute=HEUTE)
     d = tmp_path / f"{wer}.json"
     d.write_text(json.dumps(a), encoding="utf-8")
     u = tmp_path / f"{wer}.pdf"
@@ -273,3 +275,130 @@ def test_fingerabdruck_aus_datei_wird_geprueft(umgebung, monkeypatch, tmp_path):
         zv.aufnehmen(falsch, "voll", "geprüft", u, heute=HEUTE)
     zv.ablehnen(falsch, "Test")  # the fingerprint is computed from the key, not taken from the file
     assert (zv.ordner() / "belege" / a["fingerabdruck"]).is_dir()
+
+
+def test_antrag_aus_der_app_ohne_mail(umgebung, monkeypatch, tmp_path):
+    """Typed-name signature, sent through the inbox, read and admitted by number."""
+    tmp, _ = umgebung
+    als(monkeypatch, tmp, "leitung")
+    leitung = zv.admin_kennung()
+    eingang = tmp_path / "eingang"
+    eingang.mkdir()
+    monkeypatch.setattr(fz, "einstellungen", lambda: {"eingang": "https://test/eingang.php",
+                                                      "verwaltung_kennung": leitung, "server": "https://test/"})
+
+    def urlopen(anfrage, timeout=0):
+        (eingang / f"{len(list(eingang.glob('*.age'))):04d}.age").write_bytes(anfrage.data)
+        return Antwort()
+
+    monkeypatch.setattr(fz.urllib.request, "urlopen", urlopen)
+    als(monkeypatch, tmp, "leser")
+    with pytest.raises(ValueError):
+        fz.antrag(felder(unterschrift=""), heute=HEUTE)
+    with pytest.raises(ValueError):
+        fz.antrag(felder(unterschrift="Jemand anderes"), heute=HEUTE)
+    a = fz.antrag(felder(), heute=HEUTE)
+    assert a["unterschrift"]["name"] == "ahrory" and len(a["unterschrift"]["vereinbarung_sha256"]) == 64
+    assert fz.antrag_pdf(a).startswith(b"%PDF")
+    assert fz.antrag_senden(a) == 1
+    assert fz.antrag_status()["gesendet"]
+    als(monkeypatch, tmp, "leitung")
+    neu = zv.eingang_einlesen(eingang)
+    assert [n["art"] for n in neu] == ["antrag"] and zv.meldungen() == []
+    nr = zv.antraege()[0]["nr"]
+    m = zv.aufnehmen(nr, "voll", "Personalseite geprüft", heute=HEUTE)
+    assert m["fingerabdruck"] == a["fingerabdruck"] and m["unterschrift"]["name"] == "ahrory"
+    assert zv.antraege() == []
+    assert (zv.ordner() / m["belege"][0]).exists()
+
+
+def test_eingang_abholen_loescht_nur_gelesenes(umgebung, monkeypatch, tmp_path):
+    """The fetch reads what eingang.php wrote and removes exactly that from the server."""
+    tmp, _ = umgebung
+    als(monkeypatch, tmp, "leitung")
+    leitung = zv.admin_kennung()
+    als(monkeypatch, tmp, "leser")
+    a = fz.antrag(felder(), heute=HEUTE)
+    roh = fz.verschluesseln_bytes(json.dumps({"art": "antrag", "antrag": a, "datum": "2026-12-19"}).encode(), [leitung])
+    als(monkeypatch, tmp, "leitung")
+    befehle = []
+
+    def lauf(befehl, zeit=600):
+        befehle.append(befehl)
+        if befehl[0] == "scp":
+            ziel = Path(befehl[-1])
+            (ziel / "20261219T120000-0123456789ab.age").write_bytes(roh)
+            (ziel / "fremd.age").write_bytes(b"x")
+            (ziel / ".hinweis.json").write_text("{}")
+            (ziel / "scans" / "0123456789abcdef").mkdir(parents=True)
+            (ziel / "scans" / "0123456789abcdef" / "0000-0002.teil").write_bytes(b"halb")
+        return ""
+
+    monkeypatch.setattr(zv, "_lauf", lauf)
+    neu = zv.eingang_abholen()
+    assert [n["art"] for n in neu] == ["antrag"] and len(zv.antraege()) == 1
+    rm = [b for b in befehle if b[0] == "ssh"]
+    assert len(rm) == 1 and rm[0][-1].endswith("/eingang/20261219T120000-0123456789ab.age")
+    assert not any("scans" in x or "fremd" in x for x in rm[0])  # unfinished scan and foreign file stay
+    with pytest.raises(ValueError):
+        zv.server_setzen("netcup; rm -rf /", "/x")
+    zv.server_setzen("netcup", "/moritzschlenstedt.de/httpdocs/forschungsdaten/", "")
+    assert zv.server()["pfad"].endswith("forschungsdaten")
+
+
+def test_seite_verwaltung(umgebung, monkeypatch):
+    """The lead's page: hidden without the key, and with it an application can be admitted by click."""
+    from streamlit.testing.v1 import AppTest
+    tmp, _ = umgebung
+    seite = str(Path(zv.__file__).parent / "ansichten" / "verwaltung.py")
+    als(monkeypatch, tmp, "leser")
+    at = AppTest.from_file(seite, default_timeout=60).run()
+    assert not at.exception and not at.button
+    als(monkeypatch, tmp, "leitung")
+    zv.admin_kennung()
+    als(monkeypatch, tmp, "leser")
+    a = fz.antrag(felder(), heute=HEUTE)
+    als(monkeypatch, tmp, "leitung")
+    zv._schreiben("antraege", [{"nr": 1, "eingang": "2026-12-19", "status": "offen", "antrag": a}])
+    at = AppTest.from_file(seite, default_timeout=60).run()
+    assert not at.exception
+    at.text_input(key="vw_v_1").set_value("Personalseite gesehen")
+    at.button(key="vw_auf_1").click().run()
+    assert not at.exception
+    assert [m["name"] for m in zv.mitglieder()] == ["Ahrory"] and zv.antraege() == []
+
+
+def test_ablage_hochladen_ersetzt_nur_die_ablage(umgebung, monkeypatch, tmp_path):
+    """The upload needs ssh and tar only; inbox, eingang.php and .htaccess on the server stay."""
+    tmp, _ = umgebung
+    als(monkeypatch, tmp, "leitung")
+    zv.admin_kennung()
+    server = tmp_path / "srv" / "forschungsdaten"
+    (server / "eingang").mkdir(parents=True)
+    (server / "eingang" / "x.age").write_bytes(b"e")
+    (server / "eingang.php").write_text("<?php")
+    (server / ".htaccess").write_text("#")
+    (server / "texte").mkdir()
+    (server / "texte" / "alt.json.age").write_bytes(b"alt")
+    (server / "seiten" / "w").mkdir(parents=True)
+    (server / "seiten" / "w" / "0001.jpg.age").write_bytes(b"alt")
+    (server / "forschungsdaten.json").write_text("{}")
+    werkzeuge = tmp_path / "bin"
+    werkzeuge.mkdir()
+    ssh = werkzeuge / "ssh"  # runs the remote command here: ssh -o BatchMode=yes HOST COMMAND
+    ssh.write_text('#!/bin/sh\nexec sh -c "$4"\n')
+    ssh.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{werkzeuge}{os.pathsep}{os.environ['PATH']}")
+    zv.server_setzen("netcup", str(server))
+    with pytest.raises(RuntimeError):
+        zv.ablage_hochladen()  # nothing built yet
+    ablage = zv.ablage_ordner()
+    (ablage / "texte").mkdir(parents=True)
+    (ablage / "texte" / "neu.json.age").write_bytes(b"neu")
+    (ablage / "forschungsdaten.json").write_text('{"version": 1}')
+    zv.ablage_hochladen()
+    assert sorted(f.name for f in (server / "texte").iterdir()) == ["neu.json.age"]
+    assert not (server / "seiten").exists()  # the built store has no pages, so the old ones are gone
+    assert json.loads((server / "forschungsdaten.json").read_text()) == {"version": 1}
+    assert (server / "eingang" / "x.age").exists() and (server / "eingang.php").exists() and (server / ".htaccess").exists()
+    assert not (server / ".neu").exists() and not (server / ".alt").exists()
