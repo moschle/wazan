@@ -1,7 +1,8 @@
 """Trägt Gedichte nach, die der zeilenweise Abgleich (zeilen_abdeckung.py) als fehlend gezeigt hat (19.12.2026).
 
 Die Stellen stehen unten nur als Band, Seite und Zeilennummer; der Text kommt aus den Seiten des Bandes. Stücke, die
-schon im Korpus stehen, werden nur als Fundstelle eingetragen. Ohne --ausfuehren wird nur gezeigt, was geschähe."""
+schon im Korpus stehen, werden nur als Fundstelle eingetragen. Ohne --ausfuehren wird nur gezeigt, was geschähe.
+Mit --salom nur die Einzelverse („муфрадот“) aus dem „Салом“ von Рустами Ваҳҳоб; sie bekommen das Feld form = einzelvers."""
 import json
 import logging
 import re
@@ -21,6 +22,7 @@ JOV, SHOKH = "gulrukhsor-safieva__jovidona", "bozor-sobir__shokhi-kalam"
 LOIQ, YAK = "loik-sherali__kulliyot-ustod-loik", "mumin-kanoat__yak-chaman-sukhan"
 OINA, KARIM = "mumin-kanoat__oinai-beghubori-man", "karim-devona__satrhoi-otashin"
 BEIWERK = re.compile(r"^(\(.*\)|\W*(19|20)\d\d(\W*(19|20)\d\d)?\W*|\W+|\*\s*\w.*|\d\s*\.\s*\w.*)$")
+SALOM = "rustami-vahhob__salom"
 STERN = re.compile(r"^\W*\*[\s*]*$")
 
 
@@ -137,6 +139,25 @@ def plan():
     return P
 
 
+def salom():
+    """S. 226–249: je zwei Zeilen ein Einzelvers; nur die ersten vier Zeilen gehören durch Sinn und Reim zusammen."""
+    S, out = zeilen(SALOM), []
+    for s in range(226, 250):
+        L = []
+        for z in S[s]:
+            if KOPF.match(z) or "(Сохтаи муаллиф)" in z or s == 226 and (gross(z) or z.startswith(("«", "("))):
+                continue
+            if L and z[0].islower():
+                L[-1] += " " + z
+            else:
+                L.append(z)
+        if len(L) % 2:
+            print("ungerade Zeilenzahl, S.", s, len(L))
+        out += [{"titel": None, "reihe": "ҲАЗОР БАДЕҲА", "seite": s, "zeilen": L[i:i + 2]} for i in range(0, len(L), 2)]
+    out[0]["zeilen"] += out.pop(1)["zeilen"]
+    return {SALOM: out}
+
+
 def abgleich(K, P):
     """Zu jedem Stück das ähnlichste Gedicht im Korpus und der Anteil gemeinsamer Fünf-Zeichen-Folgen."""
     f5 = lambda t: {t[i:i + 5] for i in range(len(t) - 4)}  # noqa: E731
@@ -152,12 +173,23 @@ def abgleich(K, P):
             g["nah"], g["anteil"] = K[n]["id"], k / max(1, len(q))
 
 
+def verlaengern(p):
+    """P11502 hatte nur die ersten acht Verse."""
+    from wazan.corpus_core import text_hash
+    z = [re.sub(r"\s+([,.!?;:])", r"\1", t) for t in stueck(zeilen("loik-sherali__kulliyoti-ashor"), "", (270, 0), (272, 19))["zeilen"]]
+    print("P11502:", len(p["text"].split("\n")), "->", len(z))
+    if len(z) > len(p["text"].split("\n")):
+        p["text"] = "\n".join(z)
+        p["text_sha256"] = text_hash(p["text"])
+
+
 def main():
     from wazan.analyzer import EnhancedTajikPoemAnalyzer
     from wazan.corpus_core import Corpus
     c = Corpus(A.W / "tajik_corpus")
     K = c.data["poems"]
-    P = plan()
+    nur_salom = "--salom" in sys.argv
+    P = salom() if nur_salom else plan()
     abgleich(K, P)
     werk = {}
     for p in K:
@@ -184,6 +216,12 @@ def main():
                 continue
             text = "\n".join(g["zeilen"])
             n = len(K)
+            try:
+                an.analyze_poem(text)
+            except ValueError:                                   # ein Einzelvers, dessen erste Zeile als Titel gilt
+                bericht[v, "ausgelassen, nicht analysierbar"] += 1
+                print("ausgelassen: S.", g["seite"])
+                continue
             pid = c.add_poem(title=titel, text=text, author=c.data["authors"][dichter]["name"], work_title=w["title"],
                              analysis=json.loads(json.dumps(asdict(an.analyze_poem(text)), default=str)),
                              contributor={"anonymous": True, "source_filename": v, "batch_id": f"ocr_{v}", "page": g["seite"],
@@ -192,23 +230,20 @@ def main():
             q["attestations"][0]["page"] = g["seite"]
             if g["reihe"]:
                 q["teil_von"] = g["reihe"]
+            if len(g["zeilen"]) == 2:
+                q["form"] = "einzelvers"
             assert q["work_id"] == werk[v], (v, q["work_id"])
             bericht[v, "neu" if len(K) > n else "gleicher Text"] += 1
             spur.append({"id": pid, "band": v, "seite": g["seite"], "zeilen": len(g["zeilen"]), "reihe": g["reihe"]})
-    S = zeilen("loik-sherali__kulliyoti-ashor")                      # P11502: bisher nur die ersten acht Verse
-    z = [re.sub(r"\s+([,.!?;:])", r"\1", t) for t in stueck(S, "", (270, 0), (272, 19))["zeilen"]]
-    p = nach["P11502"]
-    print("P11502:", len(p["text"].split("\n")), "->", len(z))
-    if len(z) > len(p["text"].split("\n")):
-        from wazan.corpus_core import text_hash
-        p["text"] = "\n".join(z)
-        p["text_sha256"] = text_hash(p["text"])
+    if not nur_salom:
+        verlaengern(nach["P11502"])
     for k, n in sorted(bericht.items()):
         print(*k, n)
     if "--ausfuehren" in sys.argv:
         c.save()
-        (A.W / "data/import/nachtrag_2026-12-19.json").write_text(
-            json.dumps({"quelle": "scripts/import/nachtrag_luecken.py", "verlaengert": ["P11502"], "neu": spur},
+        name, lang = ("nachtrag_2026-12-19_salom.json", []) if nur_salom else ("nachtrag_2026-12-19.json", ["P11502"])
+        (A.W / "data/import" / name).write_text(
+            json.dumps({"quelle": "scripts/import/nachtrag_luecken.py", "verlaengert": lang, "neu": spur},
                        ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 

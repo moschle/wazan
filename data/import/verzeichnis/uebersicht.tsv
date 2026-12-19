@@ -22,7 +22,7 @@ mumin-kanoat__otashi-ishq	Hand	31	21	10	30	0	1	0	0	1
 mumin-kanoat__oinai-beghubori-man	Textschicht	54	91	29	46	0	5	3	0	56
 gulnoz__az-nigoh-to-sher	Hand	31	63	0	30	0	0	1	0	33
 gulnoz__parvozi-dunyo	Textschicht	6	58	12	3	0	2	1	0	55
-loik-sherali__varaki-sang	Hand	128	367	2	122	0	2	4	0	247
+loik-sherali__varaki-sang	Hand	128	367	2	123	0	1	4	0	246
 loik-sherali__oftobboron	Hand	215	1095	26	215	0	0	0	0	902
 bozor-sobir__simkhor	Hand	38	38	0	38	0	0	0	0	0
 bozor-sobir__az-guli-khor-to-simkhor	Hand	27	16	11	27	0	0	0	0	0
@@ -45,7 +45,7 @@ surush__salibi-safed	Hand	61	80	0	61	0	0	0	0	19
 surush__faryodi-yodho	Textschicht	100	103	10	97	0	2	1	0	15
 surush__ishq-az-sui-khudost	Hand	128	132	1	123	0	1	4	0	10
 surush__sheri-man-shirin	Hand	151	129	21	149	1	0	1	0	1
-surush__jazirai-tanhoi	Hand	294	313	7	292	0	1	1	0	21
+surush__jazirai-tanhoi	Hand	294	314	7	293	0	0	1	0	21
 surush__korvon-rah-marghzor-ohu	Textschicht	146	188	46	135	0	4	6	1	70
 zulfiya-atoi__soyai-zulf	Textschicht	84	245	0	76	0	3	5	0	169
 zulfiya-atoi__devoni-zulf	Textschicht	401	176	243	354	4	19	23	1	28
@@ -56,11 +56,11 @@ loik-sherali__bargi-sabz	Textschicht	4	25	91	0	0	3	1	0	25
 gulnazar-keldi__oghushi-sarshor	Textschicht	5	55	90	1	0	1	3	0	54
 gulrukhsor-safieva__digar-ishq	Hand	186	485	1	182	1	1	2	0	304
 abulqosim-lohuti__kulliyot-1	Hand	323	398	8	305	1	15	2	0	100
-abulqosim-lohuti__ashori-muntakhab-ahtaroni-adab-41	Hand	514	264	327	494	4	16	0	0	32
-loik-sherali__kulliyoti-ashor	kein Verzeichnis	0	1258	1463	0	0	0	0	0	1258
+abulqosim-lohuti__ashori-muntakhab-ahtaroni-adab-41	Hand	514	264	327	493	5	16	0	0	33
+loik-sherali__kulliyoti-ashor	kein Verzeichnis	0	1257	1463	0	0	0	0	0	1257
 gulnazar-keldi__boroni-besaranjom	kein Verzeichnis	0	9	0	0	0	0	0	0	9
-loik-sherali__kulliyot-ustod-loik	toc	1148	747	2669	1038	6	33	71	0	584
-gulnazar-keldi__daryoi-kucha	toc	19	20	0	8	3	1	7	0	12
+loik-sherali__kulliyot-ustod-loik	toc	1148	752	2669	1038	6	33	71	0	589
+gulnazar-keldi__daryoi-kucha	toc	19	22	0	9	3	0	7	0	13
 farzona__devoni-farzona-1	toc	248	1	240	237	1	5	5	0	0
 gulnazar-keldi__dar-chodari-safedi-mahtobi-1	toc	17	665	363	7	0	5	5	0	663
 gulnazar-keldi__dar-chodari-safedi-mahtobi-2	Hand	2	326	210	1	0	1	0	0	325
@@ -69,20 +69,20 @@ mumin-kanoat__yak-chaman-sukhan	Hand	27	8	42	26	0	1	0	0	5
 askar-hakim__majmuai-ashor-a-hakim-1	toc	589	193	397	537	5	17	30	0	31
 askar-hakim__majmuai-ashor-a-hakim-2	toc	45	452	1331	17	1	17	10	0	450
 karim-devona__satrhoi-otashin	toc	38	35	0	29	1	5	3	0	6
-kirom__yor-meoyad	toc	66	97	0	56	1	5	4	0	41
+kirom__yor-meoyad	toc	66	97	0	55	1	6	4	0	42
 gulruxsor-safieva__shula-dar-sang	toc	331	378	306	319	5	5	2	0	312
 abdullohi-rahnamo__dust-dor-zistan	Textschicht	115	112	0	104	1	9	1	0	8
-abdumalik-bahori__davlati-man-sher-va-dostonhoi-muntakhab	Hand	187	251	0	175	1	6	5	0	76
+abdumalik-bahori__davlati-man-sher-va-dostonhoi-muntakhab	Hand	187	254	0	180	0	6	1	0	74
 abdurahim-mutalzodi-farkhori__ashki-modar	Textschicht	11	10	0	9	0	1	0	1	1
-abdusalom-dehoti__kulliyoti-dehoti-1	Hand	160	159	0	115	3	35	7	0	44
-ashur-safar__samari-umr	Textschicht	101	195	0	66	9	8	17	1	129
+abdusalom-dehoti__kulliyoti-dehoti-1	Hand	160	160	0	119	2	33	6	0	41
+ashur-safar__samari-umr	Textschicht	101	196	0	66	9	8	17	1	130
 bahrom-firuz__rozhoi-mahtobshab	Textschicht	49	87	0	48	0	1	0	0	39
-bobo-hoji__karsak-az-du-dast	Textschicht	90	137	0	66	2	3	19	0	71
+bobo-hoji__karsak-az-du-dast	Textschicht	90	143	0	67	2	3	18	0	76
 boki-rahimzoda__kulliyot-1-b-rahimzoda	Hand	196	183	0	151	2	36	7	0	32
 firuzai-abduqodir__ashki-modar-f-abduqodir	Textschicht	93	139	0	87	0	6	0	0	52
 gurez-safar__ravzani-roz	Textschicht	229	434	0	215	0	10	3	1	219
 ibodullohi-soleh__ishqi-zakhmin	Textschicht	212	511	0	180	1	21	0	10	331
-khovari-abulhay__paymon-dar-andesha	Hand	70	81	0	66	1	2	1	0	15
+khovari-abulhay__paymon-dar-andesha	Hand	70	81	0	67	1	2	0	0	14
 kuybek-sharifzoda__taronahoi-daryo	Textschicht	65	77	0	58	0	7	0	0	19
 mufazzali-ajamrod__parniyoni-sabz	kein Verzeichnis	0	101	0	0	0	0	0	0	101
 muhtaram-hotam__surushi-sukhan	Textschicht	80	773	0	65	0	14	1	0	708
@@ -91,16 +91,16 @@ odina-mirak__chashmai-oftob	Textschicht	8	573	0	5	0	2	0	1	568
 qumriniso-sodiqzoda__mehri-sodiq	Textschicht	104	106	0	104	0	0	0	0	2
 safar-ayyubzodai-mahzun__davlati-ishq	Textschicht	71	445	0	57	1	4	4	5	388
 saidjon-uroki__chamani-khayol	Textschicht	73	290	0	69	1	3	0	0	221
-alimuhammad-murodi__sunbulkon	Textschicht	4	1533	0	3	0	1	0	0	1530
+alimuhammad-murodi__sunbulkon	Textschicht	4	1534	0	3	0	1	0	0	1531
 aminjon-shukuhi__shokhai-rayhon	Textschicht	88	88	0	76	10	2	0	0	12
-anisa-manonova__anisi-dilho	Textschicht	75	392	0	58	0	9	0	8	334
+anisa-manonova__anisi-dilho	Textschicht	75	393	0	58	0	9	0	8	335
 ismoil-zarifi__zamini-merosi	Textschicht	299	345	0	275	2	18	0	4	70
 khayrandesh__khayrobod	Textschicht	3	178	0	0	0	0	3	0	178
 maksud-orif__suhbatnoma-1	kein Verzeichnis	0	149	0	0	0	0	0	0	149
 murod-niyozi__nazari-nek	Textschicht	22	43	0	20	0	0	0	2	23
 odina-nuriddin__harfi-dil	Textschicht	48	60	0	43	0	5	0	0	17
-rustami-vahhob__salom	Textschicht	258	464	0	244	0	11	3	0	220
-sardor-rahdor__tolibi-didor	Textschicht	180	171	0	144	2	5	29	0	27
+rustami-vahhob__salom	Textschicht	258	792	0	244	0	11	3	0	548
+sardor-rahdor__tolibi-didor	Textschicht	180	173	0	146	2	4	28	0	27
 subhon-jalilov__az-kalai-dil-to-kalai-sangin	kein Verzeichnis	0	84	0	0	0	0	0	0	84
 sultonmurodi-odina__mehrobi-umed	Textschicht	25	59	0	23	0	2	0	0	36
 zikrullohi-fayzulloh__rozi-musofir	Textschicht	8	273	0	2	0	6	0	0	271

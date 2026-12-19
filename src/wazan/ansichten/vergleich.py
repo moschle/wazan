@@ -115,7 +115,7 @@ with a_ueb:
                            horizontal=True, key="v_ansicht")
         # one row per volume: counts and the values that can be compared
         WERTE = {
-            "frei": (t("free_share"), True), "frei_zeilen": (t("free_share_lines"), True),
+            "frei": (t("free_share"), True), "frei_ohne": (t("free_share_single"), True), "frei_zeilen": (t("free_share_lines"), True),
             "nimai": (t("nimai_share"), True), "reim": (t("rhyme_cont_share"), True),
             "frei_ohne_reim": (t("free_no_rhyme_share"), True),
             "zeilen": (t("lines_mean"), False), "mtld": ("MTLD (Median)", False)}
@@ -125,7 +125,8 @@ with a_ueb:
             z = g["lines"].fillna(0)
             return pd.Series({
                 "n": len(g), "kurz": bool(g["lines"].median() <= 4) if g["lines"].notna().any() else False,
-                "frei": 100 * frei.mean(), "frei_zeilen": 100 * z[frei].sum() / z.sum() if z.sum() else None,
+                "frei": 100 * frei.mean(),
+                "frei_ohne": 100 * frei[~g["single"].astype(bool)].mean() if not g["single"].all() else None, "frei_zeilen": 100 * z[frei].sum() / z.sum() if z.sum() else None,
                 "nimai": 100 * (frei & (g["foot_share"].fillna(0) >= 0.7)).mean(),
                 "reim": 100 * (g["end_rhyme"] == "continuous").mean(),
                 "frei_ohne_reim": 100 * (frei & (g["end_rhyme"] != "continuous")).mean(),
@@ -292,6 +293,7 @@ with a_prof:
             n = d["n_poems"]
             rows.append({GRUPPEN[by]: str(name), t("poems"): n,
                          t("free_share"): d["meter_status"].get("free_verse", 0) / n if n else None,
+                         t("free_share_single"): d["free_share_without_single"],
                          t("free_share_lines"): d["free_lines_share"],
                          t("verse_lines"): d["lines_total"], t("parts"): d["parts"],
                          t("radif"): d["radif_share"],
@@ -304,6 +306,7 @@ with a_prof:
         zahl_namen = Counter(n for n, _ in namen)
         ids = {n: k for n, k in namen if zahl_namen[n] == 1}
         verweise.tabelle(pd.DataFrame(rows).style.format({t("free_share"): prozent, t("radif"): prozent,
+                                                      t("free_share_single"): lambda x: "" if x is None or pd.isna(x) else prozent(x),
                                                       t("free_share_lines"): lambda x: "" if x is None or pd.isna(x) else prozent(x),
                                                       "MTLD (Median)": lambda x: zahl(x, 1)}),
                          {None: lambda i: ({"work": "band", "author": "autor"}.get(by), ids.get(rows[i][GRUPPEN[by]]))},

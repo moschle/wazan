@@ -97,3 +97,6 @@ for k,pm in jl(V).items():
         next(p for p in c.data['poems'] if p['id']==pid)['teil_von']=pm['teil_von']
     new+=1
 c.save(); print('neu',new,'Belege',bel,'Erstbeleg nicht gefunden (als neu)',miss,'ohne Verszeile übergangen',leer,'Korpus',len(c.data['poems']))
+from unsicherheiten_liste import melden
+_n,_g=melden(V)   # zweiter Scan eines Werks: zuerst die vermerkten unsicheren Stellen der ersten Lesung dagegenhalten
+if _n: print(f'{_n} unsichere Stellen desselben Werks, {_g} in diesem Scan gefunden: tajik_corpus/corpus/gegenpruefung_{V}.tsv durchsehen')

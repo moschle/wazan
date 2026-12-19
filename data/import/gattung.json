@@ -242,7 +242,13 @@
   "gattung": "lyrik",
   "beleg": "(Маҷмӯаи шеърҳо)",
   "beleg_seite": 4,
-  "fremdteile": []
+  "fremdteile": [
+   {
+    "art": "Druckseiten 3–6 fehlen im Scan",
+    "seiten": "3–6",
+    "umgang": "nicht im Korpus, besserer Scan gesucht"
+   }
+  ]
  },
  "gulrukhsor-safieva__otashi-sughd": {
   "gattung": "lyrik",
@@ -810,14 +816,7 @@
   "gattung": "lyrik",
   "beleg": "(маҷмӯаи ашъор)",
   "beleg_seite": 2,
-  "fremdteile": [
-   {
-    "art": "„Ҳазор бадеҳа“: rund 340 Einzelverse des Dichters ohne Trennzeichen (Lücke, kein Fremdtext)",
-    "seiten": "226–249",
-    "anzahl": null,
-    "umgang": "nicht im Korpus"
-   }
-  ]
+  "fremdteile": []
  },
  "sardor-rahdor__tolibi-didor": {
   "gattung": "lyrik",
