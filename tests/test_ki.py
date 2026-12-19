@@ -222,7 +222,10 @@ def test_titel_ueber_dem_ersten_vers_wenn_das_modell_keine_titelzeile_nennt():
     s["anfaenge"] = [{"titelzeile": None, "erste_verszeile": 3}]
     f = seite(2, ["13", "вожаи севум ин ҷо", "вожаи чорум ин ҷо"])
     f["anfaenge"] = [{"titelzeile": None, "erste_verszeile": 2}]       # continuation: only the page number above
-    sv.anfaenge_pruefen([s, f])
+    r = seite(3, ["XIV", "вожаи панҷум ин ҷо", "вожаи шашум ин ҷо"])
+    r["anfaenge"] = [{"titelzeile": None, "erste_verszeile": 2}]       # Roman page number above
+    sv.anfaenge_pruefen([s, f, r])
+    assert r["anfaenge_geprueft"] == []
     assert s["anfaenge_geprueft"] == [{"titelzeile": 2, "titel": "ОБИ РАВОН"}]
     assert f["anfaenge_geprueft"] == [] and f["anfaenge_verworfen"][0]["grund"] == "ohne Titelzeile"
 
