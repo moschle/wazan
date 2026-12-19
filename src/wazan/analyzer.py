@@ -2702,8 +2702,9 @@ class EnhancedTajikPoemAnalyzer:
 
 
     @staticmethod
-    def _kurzzeilen(text: str) -> float:
-        """Share of (re-joined) lines with fewer than 60 % of the median vowel count."""
+    def _vokalzahlen(text: str) -> list:
+        """Vowel count of every line, lowercase continuation lines joined to the line before; empty
+        lines left out."""
         vok = set("аеиоуӯӣяюёэ")
         joined = []
         for l in (x.strip() for x in text.split("\n")):
@@ -2715,7 +2716,12 @@ class EnhancedTajikPoemAnalyzer:
             else:
                 joined.append(l)
         n = [sum(c in vok for c in l.lower()) for l in joined]
-        n = [x for x in n if x]
+        return [x for x in n if x]
+
+    @staticmethod
+    def _kurzzeilen(text: str) -> float:
+        """Share of (re-joined) lines with fewer than 60 % of the median vowel count."""
+        n = EnhancedTajikPoemAnalyzer._vokalzahlen(text)
         if len(n) < 5:
             return 0.0
         med = sorted(n)[len(n) // 2]
@@ -2726,18 +2732,7 @@ class EnhancedTajikPoemAnalyzer:
         """3 or 4 lines (continuation lines joined) of which at least one deviates > 30 % from the median
         vowel count. Not if long and short lines alternate with equal lengths (a b a b, mustazād): that
         is a bound form, with the limits of _kurzzeilen_im_muster."""
-        vok = set("аеиоуӯӣяюёэ")
-        joined = []
-        for l in (x.strip() for x in text.split("\n")):
-            if not l:
-                continue
-            f = next((c for c in l if c.isalpha()), "")
-            if joined and f and f.islower():
-                joined[-1] += " " + l
-            else:
-                joined.append(l)
-        n = [sum(c in vok for c in l.lower()) for l in joined]
-        n = [x for x in n if x]
+        n = EnhancedTajikPoemAnalyzer._vokalzahlen(text)
         if len(n) not in (3, 4):
             return False
         med = statistics.median(n)
