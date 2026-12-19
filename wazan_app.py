@@ -196,9 +196,10 @@ def main():
         os.environ["WAZAN_BEREIT"] = "1"
         if WINDOWS:
             # os.execv does not quote arguments on Windows (paths with spaces break); start the
-            # app's Python as a child instead, windowless if this one is
+            # app's Python as a child instead, windowless if this one is (wazan_app.py takes no
+            # arguments there, so none are passed on)
             ziel = PY.with_name("pythonw.exe") if FENSTERLOS else PY
-            sys.exit(subprocess.call([str(ziel), __file__, *sys.argv[1:]], **STILL))
+            sys.exit(subprocess.call([str(ziel), __file__], **STILL))
         os.execv(str(PY), [str(PY), __file__, *sys.argv[1:]])
     import webview
     port = freier_port()
