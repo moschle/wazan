@@ -13,7 +13,7 @@ reinstalled when requirements.txt changed.
 
 On Windows the installer (windows/wazan.iss) puts Python, Git and, if chosen, Tesseract and Poppler
 beside this folder; they are found there without being on PATH. Started with pythonw.exe (the
-start menu entry), no console window opens and the output goes to %LOCALAPPDATA%\wazan\wazan.log.
+start menu entry), no console window opens and the output goes to wazan.log in %LOCALAPPDATA%/wazan.
 """
 import hashlib
 import json
