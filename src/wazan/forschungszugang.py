@@ -271,11 +271,17 @@ def _server() -> str:
     return (os.environ.get("WAZAN_FORSCHUNG_SERVER") or einstellungen()["server"]).rstrip("/") + "/"
 
 
+# The only hosts the app talks to; a fork running its own server adds its host here.
+SERVER_HOSTS = ("moritzschlenstedt.de",)
+
+
 def _https(url: str) -> str:
-    """Only https addresses reach urllib (no file:// or other schemes)."""
-    if urllib.parse.urlsplit(url).scheme != "https":
-        raise ValueError(f"nur https: {url}")
-    return url
+    """Only https addresses on the project's own server reach urllib."""
+    teile = urllib.parse.urlsplit(url)
+    erlaubt = SERVER_HOSTS + tuple(h for h in os.environ.get("WAZAN_FORSCHUNG_HOSTS", "").split(",") if h)
+    if teile.scheme != "https" or teile.hostname not in erlaubt:
+        raise ValueError(f"nur https auf dem Projektserver: {url}")
+    return urllib.parse.urlunsplit(("https", teile.netloc, teile.path, teile.query, ""))
 
 
 def _holen(url: str, zeit: int = 30) -> Optional[bytes]:

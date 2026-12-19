@@ -27,6 +27,7 @@ def umgebung(tmp_path, monkeypatch):
 
     monkeypatch.setattr(fz, "_holen", holen)
     monkeypatch.setenv("WAZAN_FORSCHUNG_SERVER", "https://test/")
+    monkeypatch.setenv("WAZAN_FORSCHUNG_HOSTS", "test")
     return tmp_path, server
 
 
@@ -259,6 +260,8 @@ def test_einstellungen_und_server():
 def test_nur_https():
     with pytest.raises(ValueError):
         fz._https("file:///etc/passwd")
+    with pytest.raises(ValueError):
+        fz._https("https://example.org/x")
     assert fz._https("https://moritzschlenstedt.de/x") == "https://moritzschlenstedt.de/x"
 
 
