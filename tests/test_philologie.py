@@ -107,6 +107,17 @@ def test_auslaut_a(monkeypatch):
     assert symbole("ҳама бод") == "SSX"
 
 
+def test_auslaut_ja_ju_schalter(monkeypatch):
+    """Final -я/-ю follow the switch of final -а (TPA_OHNE_AUSLAUT_A), not the one of open э/ю inside
+    a word (TPA_OHNE_E_LANG)."""
+    assert symbole("соя бод") == "LaX"
+    monkeypatch.setenv("TPA_OHNE_E_LANG", "1")
+    assert symbole("соя бод") == "LaX"
+    monkeypatch.delenv("TPA_OHNE_E_LANG")
+    monkeypatch.setenv("TPA_OHNE_AUSLAUT_A", "1")
+    assert symbole("соя бод") == "LSX"
+
+
 def test_a_zaehlt_kurz_voll_lang_teilweise():
     """'a' scores 1 on a short and TPA_A_LANG (0.5) on a long position of the metre."""
     from wazan.persian_meters import _passung
@@ -292,3 +303,15 @@ def test_diphthong_mit_koda(monkeypatch):
     assert symbole("ғайр аз ғам") == "LoLX"
     monkeypatch.setenv("TPA_OHNE_DIPHTHONG_KODA", "1")
     assert symbole("ҳавз гаштам") == "LLX"
+
+
+def test_lexikon_ordnung_ohne_lernabgleich(monkeypatch):
+    """TPA_LERNABGLEICH=0 keeps learned scores out of the lexicon ordering too."""
+    import wazan.lernabgleich as la
+    monkeypatch.setenv("TPA_LERNABGLEICH", "0")
+
+    def nie(*a, **k):
+        raise AssertionError("gelernte Werte trotz TPA_LERNABGLEICH=0")
+    monkeypatch.setattr(la, "_werte", nie)
+    r = AruzMeterAnalyzer().analyze_meter("Чу он нома бар шоҳи Эрон бихонд")
+    assert r.alternative_meters

@@ -1042,9 +1042,11 @@ class AruzMeterAnalyzer:
             self._letzte_silben, self._letzte_symbole, self._letzte_kandidaten = stand
             ohne = dict(stand[2])
             vorn = [n for n, _ in mit if n in ohne]
-            if r2 is not None and vorn and os.environ.get("TPA_LEXIKON_SUMME") != "0":
+            if r2 is not None and vorn and os.environ.get("TPA_LEXIKON_SUMME") != "0" \
+                    and os.environ.get("TPA_LERNABGLEICH") != "0":
                 # both readings vote: learned score without the lexicon plus learned score with it; a
                 # metre the lexicon reading cannot align at all falls behind by a fixed step
+                # (TPA_LERNABGLEICH=0: no learned score anywhere, the order of the lexicon reading holds)
                 from wazan.lernabgleich import _werte
                 w1, w2 = _werte(stand[1], set(ohne)), _werte(sym2, set(ohne))
                 schritt = float(os.environ.get("TPA_LEXIKON_SCHRITT", "0.5"))
@@ -1139,7 +1141,7 @@ class AruzMeterAnalyzer:
                 # 442 of 442 on a long position). TPA_OHNE_E_LANG=1: short as before
                 sym.append("L")
             elif scharf and w == SyllableType.LIGHT and s is not None and not s.coda and wortende \
-                    and s.nucleus in "яю" and not einsilbig and os.environ.get("TPA_OHNE_E_LANG") != "1":
+                    and s.nucleus in "яю" and not einsilbig and os.environ.get("TPA_OHNE_AUSLAUT_A") != "1":
                 sym.append("a")     # final -я/-ю (соя, рӯю): like final -а mostly short, may be long
             elif w == SyllableType.LIGHT and lx == "L" and s.nucleus == "э":
                 # э long by the lexicon (Эрон = Ērān)
