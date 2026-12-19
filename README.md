@@ -152,7 +152,9 @@ Poem texts stay on the computer on which they were entered. They are excluded fr
 
 - **Public:** a derived layer per poem (text hash, first line, work, year, metre, form, rhyme, counts) in `tajik_corpus/exports/features_public.json`, published on the [public page](https://moschle.github.io/wazan/). Licence CC BY 4.0.
 - **Public domain:** the full texts of 1,669 poems by poets whose death before 1976 is documented (Ayni, Lohuti, Payrav Sulaymoni and the poets of Ayni's anthology of 1926) in `data/gemeinfrei/`, with the reason and its source for each poem; editors' texts and translations are left out.
-- **Research group only:** the full backup including the texts (`PYTHONPATH=src python -m wazan.knowledge_export snapshot`, or the Data page of the app), cf. § 60d UrhG.
+- **Research group only:** researchers admitted to the joint project (application with signed use agreement, § 60d UrhG) fetch single poems and single page images in the app, page *Research access*. Each lies on the project server as its own file, encrypted for the keys of the admitted installations; the key stays in the keychain of the computer, so a copied app opens nothing. The app shows texts as quotations. Procedure, retention and the lead's tools: [`scripts/forschungszugang/README.md`](scripts/forschungszugang/README.md) (German). The full backup including the texts (`PYTHONPATH=src python -m wazan.knowledge_export snapshot`) stays within the research group as well.
+- **Rights holders:** a page, a volume or a poem is blocked at once on request to the address given in `data/forschungszugang/einstellungen.json` (`meldeadresse`).
+- **Reports:** anyone can doubt a poem, report a wrong word or link and submit a better scan in the app; reports reach the lead encrypted and are each checked before they enter the uncertainty field of the poem.
 - **Readings** are stored by text hash only (`data/validierung/`).
 
 What others add does not appear automatically: shared readings and derived data arrive through the repository (`git pull`), texts only through a backup exchanged within the research group.
@@ -199,6 +201,7 @@ External data belong in `data/extern/`, which is git-ignored.
 | `scripts/import/`, `data/import/` | import chain used for the printed volumes (OCR, table of contents, splitting into poems, reprints, import) and the hand-made corrections for each volume, without poem texts; see [`scripts/import/README.md`](scripts/import/README.md) (German) |
 | `docs/` | public page |
 | `tests/` | syllable rules and thresholds, readings, export schema, update, app pages in three languages |
+| `src/wazan/forschungszugang.py`, `src/wazan/zugangsverwaltung.py`, `scripts/forschungszugang/`, `server/` | research access: key per installation, application, encrypted store, fetching on request, own scans, reports; the lead's tools; the inbox on the server |
 | `data/gemeinfrei/` | full texts of public-domain poems (poets who died before 1976), one JSON line per poem |
 | `examples/` | two short poems and a script that analyses a text file without the app |
 | `paper.md`, `paper.bib` | software paper (JOSS) |

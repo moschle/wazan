@@ -1,0 +1,256 @@
+"""Research access: key, application, encrypted store, fetch on request, own scans, reports."""
+import datetime as dt
+import json
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("pyrage")
+
+from wazan import forschungszugang as fz  # noqa: E402
+from wazan import zugangsverwaltung as zv  # noqa: E402
+
+HEUTE = dt.date(2026, 12, 19)
+
+
+@pytest.fixture
+def umgebung(tmp_path, monkeypatch):
+    """Own folders, no keychain (secrets in files), and a 'server' that is a local folder."""
+    monkeypatch.setenv("PYTHON_KEYRING_BACKEND", "keyring.backends.fail.Keyring")
+    monkeypatch.setenv("WAZAN_ZUGANG_BELEGE", str(tmp_path / "belege"))
+    server = tmp_path / "server"
+    server.mkdir()
+
+    def holen(url, zeit=30):
+        f = server / url.removeprefix("https://test/").replace("%20", " ")
+        return f.read_bytes() if f.exists() else None
+
+    monkeypatch.setattr(fz, "_holen", holen)
+    monkeypatch.setenv("WAZAN_FORSCHUNG_SERVER", "https://test/")
+    return tmp_path, server
+
+
+def als(monkeypatch, tmp_path, wer):
+    """Switch to the installation (secrets folder) of one person."""
+    monkeypatch.setenv("WAZAN_FORSCHUNG", str(tmp_path / wer))
+
+
+def felder(**k):
+    f = {"name": "Ahrory", "institution": "Univ. Chudschand", "stellung": "Mitarbeiter", "email": "a@uni.tj",
+         "nachweis": "https://uni.tj/staff", "vorhaben": "Skansion", "bezug": "Lesungen prüfen",
+         "bis": "2027-12-31", "land": "TJ", "nicht_kommerziell": True, "vereinbarung": True}
+    f.update(k)
+    return f
+
+
+def korpus(tmp_path):
+    k = {"authors": {"A_alt": {"name": "Alt", "death_year": 1950}, "A_neu": {"name": "Neu", "death_year": None}},
+         "works": {"W_alt": {"title": "Alt", "author_id": "A_alt"}, "W_neu": {"title": "Neu", "author_id": "A_neu"}},
+         "poems": [
+             {"id": "P0001", "title": "Eins", "text": "a\nb", "author_id": "A_alt", "work_id": "W_alt",
+              "attestations": [{"work_id": "W_alt", "seiten": {"pdf_von": 3, "pdf_bis": 4}}]},
+             {"id": "P0002", "title": "Zwei", "text": "c\nd", "author_id": "A_neu", "work_id": "W_neu",
+              "attestations": [{"work_id": "W_neu"}], "contributor": {"page": 7}},
+             {"id": "P0003", "title": "Drei", "text": "e", "author_id": "A_neu", "work_id": "W_neu",
+              "attestations": [{"work_id": "W_neu"}], "contributor": {"page": 9}}]}
+    f = tmp_path / "korpus.json"
+    f.write_text(json.dumps(k, ensure_ascii=False), encoding="utf-8")
+    scans = tmp_path / "scans"
+    for w, n in (("W_alt", 3), ("W_alt", 4), ("W_neu", 7), ("W_neu", 9), ("W_neu", 10)):
+        (scans / w).mkdir(parents=True, exist_ok=True)
+        (scans / w / f"{n:04d}.jpg").write_bytes(f"{w}-{n}".encode())
+    return f, scans
+
+
+def antrag_von(monkeypatch, tmp_path, wer, **k):
+    als(monkeypatch, tmp_path, wer)
+    a = fz.antrag(felder(name=wer, **k), heute=HEUTE)
+    d = tmp_path / f"{wer}.json"
+    d.write_text(json.dumps(a), encoding="utf-8")
+    u = tmp_path / f"{wer}.pdf"
+    u.write_bytes(fz.antrag_pdf(a))
+    return a, d, u
+
+
+def test_kennung_bleibt_und_ist_geheim(umgebung, monkeypatch):
+    tmp, _ = umgebung
+    als(monkeypatch, tmp, "a")
+    assert fz.kennung(anlegen=False) is None
+    k = fz.kennung()
+    assert k.startswith("age1") and fz.kennung() == k
+    geheim = tmp / "a" / ".kennung"
+    assert geheim.exists() and oct(geheim.stat().st_mode & 0o777) == "0o600"
+    als(monkeypatch, tmp, "b")
+    assert fz.kennung() != k  # another installation, another key
+
+
+def test_antrag_prueft_und_pdf(umgebung, monkeypatch):
+    tmp, _ = umgebung
+    als(monkeypatch, tmp, "a")
+    with pytest.raises(ValueError, match="vereinbarung"):
+        fz.antrag(felder(vereinbarung=False), heute=HEUTE)
+    with pytest.raises(ValueError, match="bis"):
+        fz.antrag(felder(bis="2026-01-01"), heute=HEUTE)
+    a = fz.antrag(felder(), heute=HEUTE)
+    assert a["fingerabdruck"] == fz.fingerabdruck(a["kennung"]) and a["form"] == fz.FORMULAR
+    assert fz.antrag_pdf(a).startswith(b"%PDF")
+    assert fz.antrag_pdf(a, "en").startswith(b"%PDF")
+
+
+def test_abruf_je_umfang(umgebung, monkeypatch):
+    tmp, server = umgebung
+    kf, scans = korpus(tmp)
+    a_voll, d1, u1 = antrag_von(monkeypatch, tmp, "voll")
+    a_pd, d2, u2 = antrag_von(monkeypatch, tmp, "pd")
+    a_aus, d3, u3 = antrag_von(monkeypatch, tmp, "aus")
+    zv.aufnehmen(d1, "voll", "Personalseite geprüft", u1, heute=HEUTE)
+    zv.aufnehmen(d2, "gemeinfrei", "Betreuung bestätigt", u2, heute=HEUTE)
+    zv.aufnehmen(d3, "auszug", "Personalseite", u3, gedichte=["P0002"], heute=HEUTE)
+    assert len(zv.aktiv(HEUTE)) == 3
+    i = zv.ablage_bauen(kf, scans, server, heute=HEUTE)
+    assert i["texte"] == 3 and set(i["mitglieder"]) == {a_voll["fingerabdruck"], a_pd["fingerabdruck"], a_aus["fingerabdruck"]}
+    # nothing on the server is readable without a key
+    assert b"Eins" not in (server / "texte" / "P0001.json.age").read_bytes()
+
+    als(monkeypatch, tmp, "voll")
+    assert fz.zulassung(heute=HEUTE)["umfang"] == "voll"
+    assert fz.gedicht("P0003")["text"] == "e"
+    assert fz.seitenbild("W_neu", 10).read_bytes() == b"W_neu-10"  # every page, also without a poem
+
+    als(monkeypatch, tmp, "pd")
+    assert fz.gedicht("P0001")["seiten"] == [["W_alt", 3], ["W_alt", 4]]
+    assert fz.gedicht("P0002") is None and fz.seitenbild("W_neu", 7) is None
+
+    als(monkeypatch, tmp, "aus")
+    assert fz.gedicht("P0002")["title"] == "Zwei" and fz.gedicht("P0003") is None
+    assert fz.seitenbild("W_neu", 7).read_bytes() == b"W_neu-7"
+    assert fz.seitenbild("W_neu", 9) is None
+
+    als(monkeypatch, tmp, "fremd")  # a copied app without the admitted key
+    fz.kennung()
+    assert fz.zulassung(heute=HEUTE) is None and fz.gedicht("P0001") is None
+
+
+def test_widerruf_sperre_und_aufraeumen(umgebung, monkeypatch):
+    tmp, server = umgebung
+    kf, scans = korpus(tmp)
+    a, d, u = antrag_von(monkeypatch, tmp, "voll")
+    zv.aufnehmen(d, "voll", "geprüft", u, heute=HEUTE)
+    zv.ablage_bauen(kf, scans, server, heute=HEUTE)
+    assert fz.seitenbild("W_neu", 7) is not None
+    zv.sperren("seiten/W_neu", "Hinweis der Erben")
+    i = zv.ablage_bauen(kf, scans, server, heute=HEUTE)
+    assert not (server / "seiten" / "W_neu").exists() and i["gesperrt"] == ["seiten/W_neu"]
+    assert fz.aufraeumen({"umfang": "voll"}, i) == 1  # the page fetched before goes too
+    zv.widerrufen(a["fingerabdruck"], heute=HEUTE + dt.timedelta(days=1))
+    i = zv.ablage_bauen(kf, scans, server, heute=HEUTE + dt.timedelta(days=2))
+    assert i["mitglieder"] == {} and i["texte"] == 0
+    assert fz.zulassung(i) is None
+
+
+def test_fristen():
+    m = {"fingerabdruck": "x", "bis": "2027-06-30", "widerrufen": None}
+    assert zv.ende(m) == "2027-06-30"
+    assert zv.ende({**m, "widerrufen": "2027-01-02"}) == "2027-01-02"
+
+
+def test_fristen_loeschen(umgebung, monkeypatch):
+    tmp, _ = umgebung
+    a, d, u = antrag_von(monkeypatch, tmp, "x")
+    zv.aufnehmen(d, "voll", "geprüft", u, heute=HEUTE)
+    assert zv.fristen(dt.date(2030, 12, 31)) == []
+    assert [f["art"] for f in zv.fristen(dt.date(2031, 1, 1))] == ["mitglied"]
+    zv.faellige_loeschen(dt.date(2031, 1, 1))
+    assert zv.mitglieder() == [] and not (zv.ordner() / "belege" / a["fingerabdruck"]).exists()
+    assert any(p["art"].startswith("gelöscht") for p in zv.protokoll())
+
+
+def test_eigene_scans(umgebung, monkeypatch, tmp_path):
+    tmp, _ = umgebung
+    als(monkeypatch, tmp, "a")
+    ordner = tmp_path / "meinscan"
+    ordner.mkdir()
+    for i in range(1, 6):
+        (ordner / f"s{i:03d}.png").write_bytes(b"x")
+    fz.scan_verlinken("W_neu", str(ordner), versatz=2)
+    assert fz.seitenbild("W_neu", 3, abrufen=False).name == "s005.png"
+    assert fz.seitenbild("W_neu", 4, abrufen=False) is None
+    fz.scan_verlinken("W_alt", "https://kitobkhon.net/x.pdf", versatz=-1)
+    assert fz.scan_link("W_alt", 10) == "https://kitobkhon.net/x.pdf#page=9"
+    m = fz.meldung_scan("W_alt")
+    assert m["art"] == "besserer_scan" and m["link"].startswith("https://") and m["status"] == "offen"
+    fz.scan_entfernen("W_alt")
+    assert "W_alt" not in fz.eigene_scans()
+    with pytest.raises(FileNotFoundError):
+        fz.scan_verlinken("W_x", str(tmp_path / "fehlt.pdf"))
+
+
+class Antwort:
+    status = 201
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def test_meldungen_und_scan_einreichen(umgebung, monkeypatch, tmp_path):
+    tmp, _ = umgebung
+    kf, _ = korpus(tmp)
+    leitung = zv.admin_kennung()
+    eingang = tmp_path / "eingang"
+    monkeypatch.setattr(fz, "einstellungen", lambda: {"eingang": "https://test/eingang.php",
+                                                      "verwaltung_kennung": leitung, "server": "https://test/"})
+
+    def urlopen(anfrage, timeout=0):  # what eingang.php does with a POST
+        id_, teil = anfrage.get_header("X-einreichung"), anfrage.get_header("X-teil")
+        if id_:
+            i, n = (int(x) for x in teil.split("/"))
+            d = eingang / "scans" / id_
+            d.mkdir(parents=True, exist_ok=True)
+            (d / f"{i:04d}-{n:04d}.teil").write_bytes(anfrage.data)
+        else:
+            assert anfrage.data.startswith(b"age-encryption.org/v1\n")
+            eingang.mkdir(exist_ok=True)
+            (eingang / f"{len(list(eingang.glob('*.age'))):04d}.age").write_bytes(anfrage.data)
+        return Antwort()
+
+    monkeypatch.setattr(fz.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(fz, "TEIL", 1000)
+    als(monkeypatch, tmp, "leser")
+    with pytest.raises(ValueError):
+        fz.meldung("text", "", poem_id="P0002")
+    fz.vormerken(fz.meldung("text", "Wort 3 falsch: ҳ statt х", poem_id="P0002", zeile=2, wort=3))
+    assert fz.senden() == 1 and fz.senden() == 0
+    scan = tmp_path / "band.pdf"
+    scan.write_bytes(bytes(range(256)) * 20)
+    m = fz.scan_einreichen(scan, "bessere Auflösung", werk_id="W_neu")
+    assert m["teile"] > 1
+
+    neu = zv.eingang_einlesen(eingang)
+    assert [x["art"] for x in neu] == ["text", "besserer_scan"]
+    assert (zv.ordner() / "eingereicht" / m["einreichung"]).read_bytes() == scan.read_bytes()
+    assert not list(eingang.glob("*.age"))
+    nr = neu[0]["nr"]
+    zv.entscheiden(nr, "geprüft", "am Seitenbild bestätigt", kf, heute=HEUTE)
+    p = next(x for x in json.loads(kf.read_text(encoding="utf-8"))["poems"] if x["id"] == "P0002")
+    u = p["unsicherheiten"][0]
+    assert (u["zeile"], u["wort"], u["status"], u["herkunft"]["art"]) == (2, 3, "geprüft", "gemeldet")
+    assert [x["nr"] for x in zv.meldungen()] == [neu[1]["nr"]]
+
+
+def test_mailto_und_vereinbarung(umgebung, monkeypatch):
+    tmp, _ = umgebung
+    als(monkeypatch, tmp, "a")
+    monkeypatch.setattr(fz, "einstellungen", lambda: {"adresse": "leitung@example.org"})
+    a = fz.antrag(felder(), heute=HEUTE)
+    assert fz.mailto(a).startswith("mailto:leitung@example.org?subject=")
+    assert "§ 60d" in fz.vereinbarung("de") and "60d" in fz.vereinbarung("tg")
+
+
+def test_einstellungen_und_server():
+    e = json.loads((Path(fz.EINSTELLUNGEN)).read_text(encoding="utf-8"))
+    assert e["server"].startswith("https://") and e["eingang"].endswith("eingang.php")
+    php = (Path(fz.WURZEL) / "server" / "eingang.php").read_text(encoding="utf-8")
+    assert "age-encryption.org/v1" in php and "random_bytes" in php

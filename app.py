@@ -126,5 +126,6 @@ seiten = [
     st.Page("src/wazan/ansichten/woerter.py", title=t("nav_words"), url_path="woerter"),
     st.Page("src/wazan/ansichten/erklaerung.py", title=t("nav_help"), url_path="erklaerung"),
     st.Page("src/wazan/ansichten/daten_seite.py", title=t("nav_data"), url_path="daten"),
+    st.Page("src/wazan/ansichten/forschungszugang.py", title=t("nav_access"), url_path="forschungszugang"),
 ]
 st.navigation(seiten).run()
