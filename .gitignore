@@ -130,3 +130,7 @@ data/validierung/grenzstichprobe_2026_12/aufloesung.json
 
 # Gemeinfreier Teilkorpus (PDFs, OCR-Volltexte): vorerst nicht ins Repo
 data/gemeinfrei_*/
+
+# Windows installer build (windows/bauen.ps1)
+windows/bau/
+windows/dist/

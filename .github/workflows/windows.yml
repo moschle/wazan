@@ -1,0 +1,81 @@
+name: windows
+# Builds the Windows installer, installs it on a fresh runner and starts the app once.
+# On a published release the installer is attached to that release.
+on:
+  release:
+    types: [published]
+  pull_request:
+    paths: ["windows/**", "wazan_app.py", "requirements.txt", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      # LF as in the repository: the installed checkout must show no changes, or the self-update stops
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: build
+        shell: pwsh
+        run: windows/bauen.ps1
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: install silently
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem windows\dist\wazan-setup-*.exe).FullName
+          $ziel = "$env:RUNNER_TEMP\wazan inst"   # a space in the path, as in many user folders
+          Start-Process $setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=`"$ziel`"", "/LOG=`"$env:RUNNER_TEMP\setup.log`"" -Wait
+          if (-not (Test-Path "$ziel\wazan\.venv\Scripts\pythonw.exe")) { Get-Content "$env:RUNNER_TEMP\setup.log" -Tail 40; Get-Content "$env:LOCALAPPDATA\wazan\wazan.log" -ErrorAction SilentlyContinue; throw "no .venv" }
+          "ZIEL=$ziel" >> $env:GITHUB_ENV
+      - name: check the installation
+        shell: pwsh
+        run: |
+          $py = "$env:ZIEL\wazan\.venv\Scripts\python.exe"
+          Set-Location "$env:ZIEL\wazan"
+          & $py examples\analyse.py examples\rudaki.txt | Select-Object -Last 5
+          if ($LASTEXITCODE) { throw "analyse.py" }
+          # clean checkout on main, git found beside the app, update check runs
+          & $py -c "import wazan_app as w; print(w.git_programm()); r = w.git('status', '--porcelain', '--untracked-files=no'); assert r.returncode == 0 and not r.stdout.strip(), r.stdout[:500]; print('update:', repr(w.aktualisieren(nur_pruefen=True)))"
+          if ($LASTEXITCODE) { throw "git/update" }
+          & $py -c "import pytesseract, pdf2image; import os, sys; sys.path.insert(0, '.'); import wazan_app as w; w.umgebung_einrichten(); print(pytesseract.get_tesseract_version()); assert 'tgk' in pytesseract.get_languages()"
+          if ($LASTEXITCODE) { throw "OCR" }
+          & $py -c "import keyring, pyrage; print(keyring.get_keyring())"
+          if ($LASTEXITCODE) { throw "keyring/pyrage" }
+      - name: start the server once
+        shell: pwsh
+        run: |
+          $py = "$env:ZIEL\wazan\.venv\Scripts\python.exe"
+          $env:PYTHONUTF8 = "1"
+          $p = Start-Process $py -ArgumentList "-m", "streamlit", "run", "app.py", "--server.headless=true", "--server.port=8599" -WorkingDirectory "$env:ZIEL\wazan" -PassThru
+          $ok = $false
+          foreach ($i in 1..60) { Start-Sleep 2; try { if ((Invoke-WebRequest http://127.0.0.1:8599/_stcore/health -UseBasicParsing).Content -eq "ok") { $ok = $true; break } } catch {} }
+          Stop-Process $p -Force
+          if (-not $ok) { throw "streamlit did not answer" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wazan-setup
+          path: windows/dist/*.exe
+          retention-days: 14
+
+  release:
+    needs: installer
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wazan-setup
+      - run: gh release upload "$TAG" wazan-setup-*.exe --clobber --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}

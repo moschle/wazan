@@ -40,6 +40,8 @@ python3 wazan_app.py
 
 `wazan_app.py` sets up a virtual environment on first start and opens the app in its own window. On every start it looks for the newest published release; if there is one, the sidebar offers it, and nothing changes until you confirm (only on the branch `main`, only without local changes to tracked files, and never over a local file such as your corpus). The sidebar shows the version in use; exports and readings record it. `WAZAN_UPDATE=1` updates on start without asking, `WAZAN_KEIN_UPDATE=1` switches the check off.
 
+**Windows.** Each release from 2.5.1 on carries `wazan-setup-<version>.exe` under [Releases](https://github.com/moschle/wazan/releases). It installs wazan for the current user without administrator rights (into `%LOCALAPPDATA%\Programs\wazan`) together with its own Python, Git and all packages, so the first start needs no internet; text recognition for scanned PDFs (Tesseract with Tajik, Poppler) can be ticked during setup. wazan then appears in the Start menu and updates itself like the other installations. The installer is not yet signed: Windows warns on first opening it ("More info", then "Run anyway"). The window needs Microsoft Edge WebView2, which Windows 10 and 11 normally have; without it wazan opens in the browser. Uninstalling leaves the corpus in the app folder. Signing: [code signing policy](docs/code-signing-policy.md).
+
 | Other ways to run it | Command |
 |---|---|
 | macOS app in `~/Applications` | `bash scripts/mac_app_bauen.sh` |
@@ -205,6 +207,7 @@ External data belong in `data/extern/`, which is git-ignored.
 | `wazan_app.py` | starts the interface in its own window, sets up `.venv`, offers updates |
 | `data/` | lexicon, word fields, validation data |
 | `docker/` | container image, compose file, start script |
+| `windows/` | Windows installer: build script and Inno Setup script (built by `.github/workflows/windows.yml`) |
 | `data/validierung/` | readings by hand and by machine (hashes only) |
 | `scripts/pruefung/` | validation and external checks (see the table above) |
 | `scripts/ocr_tesseract.py` | local OCR for Tajik Cyrillic PDFs |

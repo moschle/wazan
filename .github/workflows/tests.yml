@@ -25,3 +25,18 @@ jobs:
         run: python scripts/pruefung/goldmenge_pruefen.py --gegen data/goldmenge/stand.json
       - name: rules of the public data (warns if the export was not computed with the current rules)
         run: python scripts/pruefung/pipeline.py --oeffentlich --nur regelstand --ausgabe pruefung/ci && cat pruefung/ci/bericht.md >> "$GITHUB_STEP_SUMMARY"
+
+  pytest-windows:
+    # the analysis and the app's own code on Windows (paths, encodings, keychain); the checks above
+    # with the corpus and gold set run on Linux only
+    runs-on: windows-latest
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt # NOSONAR
+      - run: python -m pytest -q
+        env:
+          PYTHONUTF8: "1"

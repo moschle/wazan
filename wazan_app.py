@@ -10,10 +10,15 @@ files and a newer published release exists, the app offers it in the sidebar; no
 until the user confirms, and only the confirmed release is applied; wazan then has to be restarted (never over a local file). WAZAN_UPDATE=1 applies it on start without
 asking (the behaviour of 2.1.1 and 2.1.2); WAZAN_KEIN_UPDATE=1 switches the check off. Packages are
 reinstalled when requirements.txt changed.
+
+On Windows the installer (windows/wazan.iss) puts Python, Git and, if chosen, Tesseract and Poppler
+beside this folder; they are found there without being on PATH. Started with pythonw.exe (the
+start menu entry), no console window opens and the output goes to %LOCALAPPDATA%\wazan\wazan.log.
 """
 import hashlib
 import json
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -24,6 +29,40 @@ from pathlib import Path
 W = Path(__file__).resolve().parent
 VENV = W / ".venv"
 PY = VENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+WINDOWS = os.name == "nt"
+# started without a console (pythonw.exe): no child process may open a console window either
+FENSTERLOS = WINDOWS and Path(sys.executable).name.lower() == "pythonw.exe"
+STILL = {"creationflags": subprocess.CREATE_NO_WINDOW} if FENSTERLOS else {}
+BEIGABEN = W.parent  # on Windows: the installation folder with python/, git/ and ocr/
+
+
+def git_programm() -> str:
+    """git on PATH, else the MinGit the Windows installer ships beside the app folder."""
+    mitgeliefert = BEIGABEN / "git" / "cmd" / "git.exe"
+    return os.environ.get("WAZAN_GIT") or shutil.which("git") or (str(mitgeliefert) if mitgeliefert.exists() else "git")
+
+
+def umgebung_einrichten():
+    """Windows only: UTF-8 everywhere (files would be read as cp1252 otherwise) and the OCR tools of the
+    Windows installer, if it installed them."""
+    if not WINDOWS:
+        return
+    os.environ.setdefault("PYTHONUTF8", "1")
+    ocr = BEIGABEN / "ocr"
+    if (ocr / "bin" / "tesseract.exe").exists():
+        os.environ["PATH"] = str(ocr / "bin") + os.pathsep + os.environ.get("PATH", "")
+        os.environ.setdefault("TESSDATA_PREFIX", str(ocr / "tessdata"))
+
+
+def protokoll_umleiten():
+    """pythonw.exe has no stdout/stderr: write them to a log file instead of losing them."""
+    if sys.stdout is not None and sys.stderr is not None:
+        return
+    ordner = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "wazan"
+    ordner.mkdir(parents=True, exist_ok=True)
+    log = open(ordner / "wazan.log", "a", encoding="utf-8", buffering=1)  # noqa: SIM115 (open for the whole run)
+    sys.stdout = sys.stdout or log
+    sys.stderr = sys.stderr or log
 
 
 RELEASES = "https://api.github.com/repos/moschle/wazan/releases/latest"
@@ -31,8 +70,8 @@ MARKE = VENV / ".wazan-requirements"  # fingerprint of the last successful insta
 
 
 def git(*args, timeout: int = 10):
-    return subprocess.run(["git", "-C", str(W), *args], capture_output=True, text=True,
-                          timeout=timeout, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    return subprocess.run([git_programm(), "-C", str(W), *args], capture_output=True, text=True,
+                          timeout=timeout, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"}, **STILL)
 
 
 def neuestes_release() -> str:
@@ -106,25 +145,28 @@ def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "", nur_commit: str 
         return ""
 
 
-def einrichten():
-    """Create .venv and install requirements.txt whenever it differs from the last successful installation."""
+def einrichten(pakete: str = ""):
+    """Create .venv and install requirements.txt whenever it differs from the last successful installation.
+
+    pakete: a folder of wheels (the Windows installer's); then nothing is fetched from the internet."""
     if not PY.exists():
-        subprocess.check_call([sys.executable, "-m", "venv", str(VENV)])
+        subprocess.check_call([sys.executable, "-m", "venv", str(VENV)], **STILL)
+    quelle = ["--no-index", "--find-links", pakete] if pakete else []
     stand = hashlib.sha256((W / "requirements.txt").read_bytes()).hexdigest()
     try:
         bereit = MARKE.read_text().strip() == stand
     except OSError:
         bereit = False
     if bereit and subprocess.run([str(PY), "-c", "import streamlit, webview, altair"],
-                                 stderr=subprocess.DEVNULL).returncode == 0:
+                                 stderr=subprocess.DEVNULL, **STILL).returncode == 0:
         return
     anforderungen = str(W / "requirements.txt")
-    if subprocess.run([str(PY), "-m", "pip", "install", "-q", "-r", anforderungen]).returncode:
+    if subprocess.run([str(PY), "-m", "pip", "install", "-q", *quelle, "-r", anforderungen], **STILL).returncode:
         # offline? go on only if everything in requirements.txt is already installed
         vorhanden = subprocess.run([str(PY), "-m", "pip", "install", "-q", "--no-index", "-r", anforderungen],
-                                   stderr=subprocess.DEVNULL).returncode == 0
+                                   stderr=subprocess.DEVNULL, **STILL).returncode == 0
         if not vorhanden or subprocess.run([str(PY), "-c", "import streamlit, webview, altair, openpyxl"],
-                                           stderr=subprocess.DEVNULL).returncode:
+                                           stderr=subprocess.DEVNULL, **STILL).returncode:
             raise SystemExit("wazan: the packages in requirements.txt could not be installed (see above).")
         print("wazan: packages could not be updated (see above); starting with the installed ones.")
     MARKE.write_text(stand)  # only once every package is installed
@@ -137,6 +179,12 @@ def freier_port() -> int:
 
 
 def main():
+    protokoll_umleiten()
+    umgebung_einrichten()
+    if "--nur-einrichten" in sys.argv:  # the Windows installer: set up .venv from its wheels, then stop
+        i = sys.argv.index("--nur-einrichten")
+        einrichten(sys.argv[i + 1] if len(sys.argv) > i + 1 else "")
+        return
     if not (os.environ.get("WAZAN_BEREIT") and Path(sys.prefix).resolve() == VENV.resolve()):
         if os.environ.get("WAZAN_UPDATE") == "1":
             aktualisieren()
@@ -145,13 +193,18 @@ def main():
             os.environ["WAZAN_NEUES_COMMIT"] = ZIEL
         einrichten()
         os.environ["WAZAN_BEREIT"] = "1"
+        if WINDOWS:
+            # os.execv does not quote arguments on Windows (paths with spaces break); start the
+            # app's Python as a child instead, windowless if this one is
+            ziel = PY.with_name("pythonw.exe") if FENSTERLOS else PY
+            sys.exit(subprocess.call([str(ziel), __file__, *sys.argv[1:]], **STILL))
         os.execv(str(PY), [str(PY), __file__, *sys.argv[1:]])
     import webview
     port = freier_port()
     server = subprocess.Popen(
         [str(PY), "-m", "streamlit", "run", str(W / "app.py"), "--server.headless=true",
          f"--server.port={port}", "--server.address=127.0.0.1", "--browser.gatherUsageStats=false"],
-        cwd=str(W))
+        cwd=str(W), **STILL)
     url = f"http://127.0.0.1:{port}"
     for _ in range(120):
         try:
@@ -162,7 +215,9 @@ def main():
     try:
         webview.create_window("wazan", url, width=1280, height=860, min_size=(900, 600))
         try:
-            webview.start(icon=str(W / "assets" / "wazan_1024.png"))
+            # Windows: only Edge WebView2; the old Internet Explorer engine cannot show Streamlit,
+            # so without WebView2 the app opens in the browser (below)
+            webview.start(icon=str(W / "assets" / "wazan_1024.png"), **({"gui": "edgechromium"} if WINDOWS else {}))
         except TypeError:  # pywebview < 5.3 has no icon argument
             webview.start()
     except Exception as fehler:  # no GTK/Qt (Linux without GUI libraries): use the browser
