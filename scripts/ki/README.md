@@ -90,11 +90,19 @@ Skript gegen diese Wahrheit.
 | Band | Modell, Rechner | Anfänge gefunden | Anfang gemeldet, wo keiner ist | Inhaltsverzeichnis | bleibt für die Durchsicht | Rechenzeit |
 |---|---|---|---|---|---|---|
 | A | Qwen3-VL 4B (der Download), 4 Kerne ohne Grafikkarte | 17 von 17 | 0 (13 Meldungen im Vorwort fallen in die Paratext-Zone, 13 weitere verwirft die Satzprüfung) | 16 der 17 Anfänge einem Eintrag zugeordnet, bei 8 Seitenzahl um eins verrutscht | 1 Anfang ohne Eintrag und 1 Eintrag ohne Anfang (dasselbe Gedicht), 8 Seitenzahlen | 24,5 min |
-| A | Qwen3.5-9B in Bonsai, Apple M1 Pro | 17 von 17 | 0 (das Vorwort erkennt das Modell selbst als Prosa; 9 Meldungen verwirft die Satzprüfung) | alle 17 zugeordnet, alle Seitenzahlen richtig | nichts offen | 6,6 min |
-| B | Qwen3-VL 4B (der Download), 4 Kerne ohne Grafikkarte | 30 von 31 auf der richtigen Seite, davon 3 mit falscher Zeile als Titel (zweite Titelzeile, Seitenzahl, verlesene Zeile); 1 übersehen | 0 (34 Meldungen verwirft die Satzprüfung) | 25 von 31 Einträgen zugeordnet | 6 Einträge ohne Anfang, 5 Anfänge ohne Eintrag; darunter alle 4 Fehler | 48 min |
-Der übersehene Anfang in Band B („Иди бахт“) ist ein Titel in gewöhnlicher Schrift: Das Modell meldete den
+| A | Qwen3.5-9B in Bonsai, Apple M1 Pro | 17 von 17 | 0 (das Vorwort erkennt das Modell meist selbst als Prosa; 2 Meldungen dort fallen in die Paratext-Zone, 7 weitere verwirft die Satzprüfung) | alle 17 zugeordnet, alle Seitenzahlen richtig | nichts offen | 6,6 min |
+| B | Qwen3-VL 4B (der Download), 4 Kerne ohne Grafikkarte | 30 von 31 auf der richtigen Seite, davon 3 mit falscher Zeile als Titel (zweite Titelzeile, Seitenzahl, verlesene Zeile); 1 übersehen | 0 (34 Meldungen verwirft die Satzprüfung) | 25 von 31 Einträgen zugeordnet | 6 Einträge ohne Anfang, 5 Anfänge ohne Eintrag; darunter alle 4 Fehler | 48 min || B | Qwen3.5-9B in Bonsai, Apple M1 Pro | 29 von 31 auf der richtigen Seite, davon 2 mit falscher Zeile als Titel; 2 übersehen (das Modell meldet dort keinen Anfang) | 0 (2 Meldungen verwirft die Satzprüfung) | 24 von 31 Einträgen zugeordnet | 6 Einträge ohne Anfang, 5 Anfänge ohne Eintrag; darunter alle 4 Fehler | 20,5 min |
+
+Das größere Modell ist nicht in allem besser. Es nennt bei vielen Anfängen nur den ersten Vers und keine
+Titelzeile; mit der ersten Fassung der Satzprüfung blieben in Band B deshalb nur 20 von 31 Anfängen stehen.
+Die Regel „steht über dem ersten Vers eine abgesetzte Zeile, ist sie der Titel“ kam nach diesem Lauf hinzu und
+ist an denselben beiden Bänden geprüft, nicht an einem dritten. Die Zahlen der Tabelle gelten mit dieser Regel;
+für Qwen3-VL 4B ändert sie nichts.
+
+Der übersehene Anfang in Band B bei Qwen3-VL 4B („Иди бахт“) ist ein Titel in gewöhnlicher Schrift: Das Modell meldete den
 ersten Vers statt der Titelzeile, die Satzprüfung verwarf ihn. Er steht zweimal auf der Prüfliste, als Eintrag
-ohne Anfang und als verworfene Meldung mit Seite und Zeile.
+ohne Anfang und als verworfene Meldung mit Seite und Zeile. Die zwei von Qwen3.5-9B übersehenen Anfänge stehen
+als Einträge ohne Anfang darauf.
 
 Was die Skripte auffangen mussten:
 
