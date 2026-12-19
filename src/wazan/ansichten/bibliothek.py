@@ -353,7 +353,7 @@ def unsichere_stellen(p):
     o = us.offen(p)
     if o:
         st.markdown(f"**{t('uncertain')}**")
-        st.caption("  \n".join((f"{t('uncertain_line')} {e['zeile']}: „{us.stelle(p, e)}“, " if e["zeile"] else "") + e["art"]
+        st.caption("  \n".join((f"{t('uncertain_line')} {e['zeile']}: „{us.stelle(p, e)}“, " if e["zeile"] else "") + (e["notiz"] or e["art"])
                                for e in o))
 
 

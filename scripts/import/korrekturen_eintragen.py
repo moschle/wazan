@@ -2,13 +2,14 @@
 
 Aufruf: korrekturen_eintragen.py PLAN.json [--ausfuehren]      (ohne --ausfuehren nur Prüfung und Zählung)
 
-Die Plandatei enthält Verstext und bleibt in tajik_corpus/corpus/. Teile, in dieser Reihenfolge ausgeführt:
+Die Plandatei enthält Verstext und liegt in tajik_corpus/corpus/; angegeben wird nur ihr Name. Teile, in dieser Reihenfolge ausgeführt:
   zeilen     [{id, zeile, alt, neu, worte, beleg}]   alt muss genau dastehen; neu = null streicht die Zeile
   worte      [{id, zeile, alt, neu, beleg}]          Ersetzung innerhalb der (schon korrigierten) Zeile
   vermerke   [{id, zeile, wort, art}]                unsichere Stellen, gezählt am Text vor der Korrektur
   texte      [{id, art, anker, zeilen, beleg}]       ganze Zeilen ergänzen: vorn, ende, alles, nach (Anker),
                                                      ersetzt_ab (Anker), danach_ersetzen (Anker bleibt); wahlweise titel und
                                                      vermerke [{zeile, wort, art}], gezählt an den neuen Zeilen
+  beitext    [{id, zeile, art}]                      Widmung, Motto oder Fußnote: zum Gedicht vermerkt, kein Vers
   streichen  [{id, ersetzt_durch}]                   Bruchstück, dessen Text jetzt in einem anderen Gedicht steht
   neu        [{band, seite, titel, text, form}]      fehlende Gedichte
 Ins Repo kommt nur data/import/textkorrekturen_DATUM.tsv: Band, Gedicht, Zeile, Art, Wortzahl, Beleg, kein Verstext."""
@@ -47,7 +48,15 @@ def ergaenzen(zeilen, e):
             "danach_ersetzen": zeilen[:n[0] + 1] + dazu}[e["art"]]
 
 
-def eintragen(c, plan, tag, wer):
+def plandatei(name):
+    """The plan of this name from tajik_corpus/corpus/; nothing else is read."""
+    for p in (W / "tajik_corpus" / "corpus").glob("*.json"):
+        if p.name == name:
+            return p
+    sys.exit("PLAN.json ist der Name einer Datei in tajik_corpus/corpus/")
+
+
+def eintragen(c, plan, tag):
     """Changes the corpus object; returns (rows of the log, problems)."""
     from wazan.corpus_core import text_hash
     ps = {p["id"]: p for p in c.data["poems"]}
@@ -75,20 +84,21 @@ def eintragen(c, plan, tag, wer):
         z[1] = z[1].replace(e["alt"], e["neu"])
         log.append([band(ps[e["id"]]), e["id"], e["zeile"], "Wort", 1, e["beleg"]])
     for e in plan.get("vermerke", []):
-        U.vermerken(ps[e["id"]], U.eintrag(e["zeile"], e["art"], tag, wer, wort=e.get("wort")))
+        U.vermerken(ps[e["id"]], U.eintrag(e["zeile"], e["art"], tag, wort=e.get("wort")))
         log.append([band(ps[e["id"]]), e["id"], e["zeile"] or "", "Vermerk: " + e["art"], "", ""])
     for i, n in weg.items():
         zeilen[i] = [z for z in zeilen[i] if z[0] not in n]
     for e in plan.get("texte", []):
         zeilen[e["id"]] = ergaenzen(zeilen[e["id"]], e)
         for v in e.get("vermerke", []):
-            U.vermerken(ps[e["id"]], U.eintrag(-v["zeile"], v["art"], tag, wer, wort=v.get("wort")))
+            U.vermerken(ps[e["id"]], U.eintrag(-v["zeile"], v["art"], tag, wort=v.get("wort")))
             log.append([band(ps[e["id"]]), e["id"], "", "Vermerk: " + v["art"], "", ""])
         log.append([band(ps[e["id"]]), e["id"], "", "Zeilen ergänzt", sum(bool(x.strip()) for x in e["zeilen"]), e["beleg"]])
     titel = {e["id"]: e["titel"] for e in plan.get("texte", []) if e.get("titel")}
     for i, z in zeilen.items():
         p = ps[i]
         erste = next(x for x in p["text"].split("\n") if x.strip()).strip()
+        z = [[n if k == 0 else None, x] for n, y in z for k, x in enumerate(y.split("\n"))]   # eine Zeile kann zu mehreren werden
         while z and not z[-1][1].strip():
             z.pop()
         while z and not z[0][1].strip():
@@ -107,6 +117,9 @@ def eintragen(c, plan, tag, wer):
             p["title"] = neu_erste if t == erste else neu_erste[:len(t)]
         p["incipit"] = c._incipit(p["text"])
         p["text_sha256"] = text_hash(p["text"])
+    for e in plan.get("beitext", []):
+        ps[e["id"]].setdefault("beitext", []).append({"art": e["art"], "zeile": e["zeile"]})
+        log.append([band(ps[e["id"]]), e["id"], "", "Beitext: " + e["art"], "", ""])
     for e in plan.get("streichen", []):
         p, ziel = ps[e["id"]], ps[e["ersetzt_durch"]]
         hat = {a["work_id"] for a in ziel["attestations"]}
@@ -137,16 +150,16 @@ def einfuegen(c, stuecke, tag, log, fehler):
         if e.get("form"):
             p["form"] = e["form"]
         for v in e.get("vermerke", []):
-            U.vermerken(p, U.eintrag(v["zeile"], v["art"], tag, "Claude", wort=v.get("wort")))
+            U.vermerken(p, U.eintrag(v["zeile"], v["art"], tag, wort=v.get("wort")))
         log.append([e["band"], pid, "", "Gedicht ergänzt", sum(bool(z.strip()) for z in e["text"].split("\n")), f"Seite {e['seite']}"])
 
 
 def main():
     from wazan.corpus_core import Corpus
-    plan = json.load(open(sys.argv[1], encoding="utf-8"))
+    plan = json.loads(plandatei(sys.argv[1]).read_text(encoding="utf-8"))
     tag = plan.get("datum") or date.today().isoformat()
     c = Corpus(W / "tajik_corpus")
-    log, fehler = eintragen(c, plan, tag, plan.get("geprueft_von", "Claude"))
+    log, fehler = eintragen(c, plan, tag)
     for k, n in Counter(x[3] if not x[3].startswith("Bruch") else "Bruchstück gestrichen" for x in log).most_common():
         print(f"{n:6} {k}", sum(int(x[4] or 0) for x in log if x[3] == k) or "")
     print(len(fehler), "nicht eingetragen")

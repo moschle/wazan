@@ -1,4 +1,4 @@
-"""Liste der unsicheren Textstellen, erzeugt aus dem Feld "unsicher" der Gedichte im lokalen Korpus.
+"""Liste der unsicheren Textstellen, erzeugt aus dem Feld "unsicherheiten" der Gedichte im lokalen Korpus.
 
 Aufruf:
   unsicherheiten_liste.py            schreibt data/import/unsicherheiten.tsv (Band, Gedicht-ID, Zeile, Wort, Art, kein
@@ -22,6 +22,7 @@ from wazan import unsicherheiten as U  # noqa: E402
 
 IMPORT = W / "data" / "import"
 KORPUS = W / "tajik_corpus" / "corpus"
+FELDER = ("zeile", "wort", "art", "notiz", "herkunft", "status", "datum", "geprueft")
 
 
 def aehnlich(a, b):
@@ -48,7 +49,7 @@ def baende(gedichte, guete, werke):
         w = next(p["work_id"] for p in gedichte if (p.get("contributor") or {}).get("source_filename") == o)
         g = guete.get(o, {})
         z.append([o, werke.get(w, {}).get("title", ""), werke.get(w, {}).get("publication_year") or "", b["stellen"], b["gedichte"],
-                  round(1000 * b["stellen"] / max(1, woerter[o]), 1), *[b["arten"].get(a, 0) for a in U.ARTEN],
+                  round(1000 * b["stellen"] / max(1, woerter[o]), 1), *[b["arten"].get(a, 0) for a in U.BEFUND],
                   g.get("dpi", ""), g.get("quelle", ""), "bei besserem Scan gegenprüfen"])
     return sorted(z, key=lambda x: (-x[5], -x[3], x[0]))
 
@@ -71,7 +72,7 @@ def melden(ordner, quelle=None):
         return 0, 0
     r = U.gegenpruefen(ps, zeilen, aehnlich)
     schreiben(KORPUS / f"gegenpruefung_{ordner}.tsv", ["gedicht", "zeile", "wort", "art", "bei_uns", "neuer_scan"],
-              [[i, e["zeile"], e["wort"], e["art"], t, n or ""] for i, e, t, n in r])
+              [[i, e["zeile"], e["wort"], e["notiz"] or e["art"], t, n or ""] for i, e, t, n in r])
     return len(r), sum(n is not None for *_, n in r)
 
 
@@ -84,11 +85,11 @@ def main():
     c = json.load(open(KORPUS / "corpus.json", encoding="utf-8"))
     q = IMPORT / "scanguete.tsv"
     guete = {r["band"]: r for r in csv.DictReader(open(q, encoding="utf-8"), delimiter="\t")} if q.exists() else {}
-    schreiben(IMPORT / "unsicherheiten.tsv", ["band", "gedicht", *(k for k in U.eintrag(1, U.ARTEN[0], "", ""))],
-              sorted([(p["contributor"].get("source_filename"), p["id"], *("" if v is None else v for v in e.values()))
+    schreiben(IMPORT / "unsicherheiten.tsv", ["band", "gedicht", *FELDER],
+              sorted([(p["contributor"].get("source_filename"), p["id"], *("" if v is None else v for v in (*(e[k] for k in FELDER[:4]), e["herkunft"]["art"], *(e[k] for k in FELDER[5:]))))
                       for p in c["poems"] for e in p.get(U.FELD) or []], key=lambda x: tuple(map(str, x))))
     z = baende(c["poems"], guete, c["works"])
-    schreiben(IMPORT / "besserer_scan_gesucht.tsv", ["band", "titel", "jahr", "stellen", "gedichte", "je_1000_woerter", *U.ARTEN,
+    schreiben(IMPORT / "besserer_scan_gesucht.tsv", ["band", "titel", "jahr", "stellen", "gedichte", "je_1000_woerter", *U.BEFUND,
                                                      "dpi", "quelle", "vermerk"], z)
     print(len(z), "Bände mit offenen Stellen,", sum(x[3] for x in z), "Stellen")
 

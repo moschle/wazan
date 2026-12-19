@@ -17,16 +17,16 @@ def gedicht():
 
 def test_eintrag_nur_bekannte_arten():
     with pytest.raises(ValueError):
-        U.eintrag(1, "vielleicht", "2026-12-19", "x")
+        U.eintrag(1, "vielleicht", "2026-12-19")
     with pytest.raises(ValueError):
-        U.eintrag(1, U.ARTEN[0], "2026-12-19", "x", herkunft="Leser")
+        U.eintrag(1, "text", "2026-12-19", gemeldet="Leser")
 
 
 def test_gleiche_stelle_nur_einmal():
     p = gedicht()
     for wer in ("a", "b"):
-        U.vermerken(p, U.eintrag(2, U.ARTEN[2], "2026-12-19", wer, wort=2))
-    assert len(p[U.FELD]) == 1 and p[U.FELD][0]["geprueft_von"] == "b"
+        U.vermerken(p, U.eintrag(2, "Lesung strittig", "2026-12-19", wer, wort=2))
+    assert len(p[U.FELD]) == 1 and p[U.FELD][0]["notiz"] == "b" and p[U.FELD][0]["art"] == "lesung"
     assert U.stelle(p, p[U.FELD][0]) == "панҷ"
     assert U.je_band([p, gedicht()])["a"]["stellen"] == 1
 
@@ -34,7 +34,7 @@ def test_gleiche_stelle_nur_einmal():
 def test_liste_ohne_verstext():
     import unsicherheiten_liste as L
     p = gedicht()
-    U.vermerken(p, U.eintrag(1, U.ARTEN[2], "2026-12-19", "x", wort=1))
+    U.vermerken(p, U.eintrag(1, "Lesung strittig", "2026-12-19", wort=1))
     z = L.baende([p, gedicht()], {"a": {"dpi": "300", "quelle": "a.pdf"}}, {"W1": {"title": "T"}})
     assert z[0][:6] == ["a", "T", "", 1, 1, 100.0] and "як" not in str(z)
 
@@ -42,7 +42,7 @@ def test_liste_ohne_verstext():
 def test_gegenpruefung_findet_die_zeile():
     import unsicherheiten_liste as L
     p = gedicht()
-    U.vermerken(p, U.eintrag(1, U.ARTEN[2], "2026-12-19", "x", wort=1))
+    U.vermerken(p, U.eintrag(1, "Lesung strittig", "2026-12-19", wort=1))
     assert U.gegenpruefen([p], ["чор панҷ", "йак ду се"], L.aehnlich)[0][3] == "йак ду се"
     assert U.gegenpruefen([p], ["чизи дигар"], L.aehnlich)[0][3] is None
 

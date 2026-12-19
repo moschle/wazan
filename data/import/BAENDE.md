@@ -17,10 +17,10 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 
 - Quelle: `abdumalik-bahori__davlati-man-sher-va-dostonhoi-muntakhab`
 - Als Gedichtband erschienen laut Band: „(Шеър ва достонҳои мунтахаб)“, S. 3
-- Inhaltsverzeichnis: 187 Einträge; bei 180 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 7 ohne Stück im Korpus. Stücke ohne Eintrag: 74 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 7055 von 7067 gedruckten Verszeilen im Korpus (99.8 %); Stellen in `abdeckung.tsv`.
-- Stücke im Korpus: 254
-- Prüfung: 125 Grenzen vom stärkeren Modell neu gesetzt, 66 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 60 von Sonnet gelesen, 3 nachgetragen, einmal am Seitenbild gelesen
+- Inhaltsverzeichnis: 187 Einträge; bei 181 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 6 ohne Stück im Korpus. Stücke ohne Eintrag: 74 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Zeilenabgleich: 7058 von 7070 gedruckten Verszeilen im Korpus (99.8 %); Stellen in `abdeckung.tsv`.
+- Stücke im Korpus: 255
+- Prüfung: 125 Grenzen vom stärkeren Modell neu gesetzt, 66 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 60 von Sonnet gelesen, 4 nachgetragen, einmal am Seitenbild gelesen
 
 ## Abdurahim Mutalzodi Farkhori: Ашки модар (шеърҳо) (2009)
 
@@ -35,13 +35,13 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 
 - Quelle: `abdusalom-dehoti__kulliyoti-dehoti-1`
 - Als Gedichtband erschienen laut Band: „Куллиёт, Ҷилди 1 – назм“, S. 2
-- Inhaltsverzeichnis: 160 Einträge; bei 119 beginnt ein Stück, 2 stehen in einem Stück, 0 sind Abteilungen, 39 ohne Stück im Korpus. Stücke ohne Eintrag: 41 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 5446 von 5491 gedruckten Verszeilen im Korpus (99.2 %); Stellen in `abdeckung.tsv`.
-- Stücke im Korpus: 160
+- Inhaltsverzeichnis: 160 Einträge; bei 121 beginnt ein Stück, 1 stehen in einem Stück, 0 sind Abteilungen, 38 ohne Stück im Korpus. Stücke ohne Eintrag: 40 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Zeilenabgleich: 5454 von 5491 gedruckten Verszeilen im Korpus (99.3 %); Stellen in `abdeckung.tsv`.
+- Stücke im Korpus: 161
 - Nicht im Korpus: Vorwort, S. 6–45
 - Nicht im Korpus: fremde Druckseiten (Soziologie), S. 332–333
 - Nicht im Korpus: Übersetzungen („Тарҷимаҳо“), S. 307–342
-- Prüfung: 83 von Sonnet gelesen, 63 Grenzen vom stärkeren Modell neu gesetzt, 12 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 2 nachgetragen, einmal am Seitenbild gelesen
+- Prüfung: 83 von Sonnet gelesen, 63 Grenzen vom stärkeren Modell neu gesetzt, 12 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 3 nachgetragen, einmal am Seitenbild gelesen
 
 ## Abulqosim Lohuti: Ашъори мунтахаб (Ахтарони адаб 41) (2020)
 
@@ -67,11 +67,11 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 
 - Quelle: `alimuhammad-murodi__sunbulkon`
 - Als Gedichtband erschienen laut Band: „(гулчини ашъор)“, S. 2
-- Inhaltsverzeichnis: 4 Einträge; bei 3 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 1 ohne Stück im Korpus. Stücke ohne Eintrag: 1531 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Inhaltsverzeichnis: 4 Einträge; bei 3 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 1 ohne Stück im Korpus. Stücke ohne Eintrag: 1538 (titellose Gedichte, Ghaselen, Vierzeiler).
 - Im Verzeichnis hat das Skript nur wenige Einträge erkannt, oder die meisten Stücke sind titellos; die Vollständigkeit belegt hier allein der Zeilenabgleich.
-- Zeilenabgleich: 9256 von 9275 gedruckten Verszeilen im Korpus (99.8 %); Stellen in `abdeckung.tsv`.
-- Stücke im Korpus: 1534
-- Prüfung: 768 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 756 von Sonnet gelesen, 9 Grenzen vom stärkeren Modell neu gesetzt, 1 nachgetragen, einmal am Seitenbild gelesen
+- Zeilenabgleich: 9264 von 9283 gedruckten Verszeilen im Korpus (99.8 %); Stellen in `abdeckung.tsv`.
+- Stücke im Korpus: 1541
+- Prüfung: 768 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 756 von Sonnet gelesen, 9 Grenzen vom stärkeren Modell neu gesetzt, 8 nachgetragen, einmal am Seitenbild gelesen
 
 ## Aminjon Shukuhi: Шохаи райҳон. Шеърҳо (2003)
 
@@ -97,11 +97,11 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 
 - Quelle: `ashur-safar__samari-umr`
 - Als Gedichtband erschienen laut Band: „Маҷмӯаи ашъори шоир, ки бо номи «Самари умр» …“, S. 3
-- Inhaltsverzeichnis: 101 Einträge; bei 66 beginnt ein Stück, 9 stehen in einem Stück, 1 sind Abteilungen, 25 ohne Stück im Korpus. Stücke ohne Eintrag: 130 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 5125 von 5132 gedruckten Verszeilen im Korpus (99.9 %); Stellen in `abdeckung.tsv`.
-- Stücke im Korpus: 196
+- Inhaltsverzeichnis: 101 Einträge; bei 70 beginnt ein Stück, 8 stehen in einem Stück, 1 sind Abteilungen, 22 ohne Stück im Korpus. Stücke ohne Eintrag: 135 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Zeilenabgleich: 5216 von 5223 gedruckten Verszeilen im Korpus (99.9 %); Stellen in `abdeckung.tsv`.
+- Stücke im Korpus: 205
 - Nicht im Korpus: fünf Gedichte, deren Zeilen im Scan abgeschnitten sind (Lücke, kein Fremdtext), S. 225–233
-- Prüfung: 98 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 85 von Sonnet gelesen, 12 Grenzen vom stärkeren Modell neu gesetzt, 1 nachgetragen, einmal am Seitenbild gelesen
+- Prüfung: 98 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 85 von Sonnet gelesen, 12 Grenzen vom stärkeren Modell neu gesetzt, 10 nachgetragen, einmal am Seitenbild gelesen
 
 ## Askar Hakim: Ба саломи шукуфаҳо (маҷмӯаи ашъор) (2012)
 
@@ -116,10 +116,10 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 
 - Quelle: `askar-hakim__majmuai-ashor-a-hakim-1`
 - Als Gedichtband erschienen laut Band: „Маҷмӯаи ашъор“, S. 1
-- Inhaltsverzeichnis: 589 Einträge; bei 537 beginnt ein Stück, 5 stehen in einem Stück, 0 sind Abteilungen, 47 ohne Stück im Korpus. Stücke ohne Eintrag: 31 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 10989 von 11030 gedruckten Verszeilen im Korpus (99.6 %); Stellen in `abdeckung.tsv`.
-- Stücke im Korpus: 193
-- Prüfung: 150 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 39 von Sonnet gelesen, 4 Grenzen vom stärkeren Modell neu gesetzt
+- Inhaltsverzeichnis: 589 Einträge; bei 538 beginnt ein Stück, 5 stehen in einem Stück, 0 sind Abteilungen, 46 ohne Stück im Korpus. Stücke ohne Eintrag: 31 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Zeilenabgleich: 10992 von 11033 gedruckten Verszeilen im Korpus (99.6 %); Stellen in `abdeckung.tsv`.
+- Stücke im Korpus: 194
+- Prüfung: 150 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 39 von Sonnet gelesen, 4 Grenzen vom stärkeren Modell neu gesetzt, 1 nachgetragen, einmal am Seitenbild gelesen
 
 ## Askar Hakim: Маҷмӯаи ашъор. Чамани ишқу андеша (рубоиёт, дубайтиҳо, байтҳо) (ҷилди 2) (2021)
 
@@ -127,7 +127,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Als Gedichtband erschienen laut Band: „Маҷмӯаи ашъор (рубоиёт, дубайтиҳо, байтҳо)“, S. 1
 - Inhaltsverzeichnis: 45 Einträge; bei 17 beginnt ein Stück, 1 stehen in einem Stück, 0 sind Abteilungen, 27 ohne Stück im Korpus. Stücke ohne Eintrag: 450 (titellose Gedichte, Ghaselen, Vierzeiler).
 - Im Verzeichnis hat das Skript nur wenige Einträge erkannt, oder die meisten Stücke sind titellos; die Vollständigkeit belegt hier allein der Zeilenabgleich.
-- Zeilenabgleich: 9766 von 9775 gedruckten Verszeilen im Korpus (99.9 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 9767 von 9776 gedruckten Verszeilen im Korpus (99.9 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 452
 - Nicht im Korpus: Erinnerungen in Prosa, S. 401–470
 - Prüfung: 386 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 61 von Sonnet gelesen, 5 Grenzen vom stärkeren Modell neu gesetzt
@@ -167,7 +167,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Quelle: `boki-rahimzoda__kulliyot-1-b-rahimzoda`
 - Als Gedichtband erschienen laut Band: „Шеърҳои солҳои гуногун“, S. 2
 - Inhaltsverzeichnis: 196 Einträge; bei 151 beginnt ein Stück, 2 stehen in einem Stück, 0 sind Abteilungen, 43 ohne Stück im Korpus. Stücke ohne Eintrag: 32 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 5523 von 5546 gedruckten Verszeilen im Korpus (99.6 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 5525 von 5548 gedruckten Verszeilen im Korpus (99.6 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 183
 - Nicht im Korpus: Übersetzungen (Trennblatt ПАРЧАҲО-ТАРҶУМАҲО; Lermontow), S. 336–380
 - Prüfung: 86 von Sonnet gelesen, 56 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 41 Grenzen vom stärkeren Modell neu gesetzt
@@ -177,10 +177,10 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Quelle: `bozor-sobir__az-guli-khor-to-simkhor`
 - Als Gedichtband erschienen laut Band: „(ГУЛЧИНИ ШЕЪР)“, S. 2
 - Inhaltsverzeichnis: 27 Einträge; bei 27 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 0 ohne Stück im Korpus. Stücke ohne Eintrag: 0 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 1015 von 1052 gedruckten Verszeilen im Korpus (96.5 %); Stellen in `abdeckung.tsv`.
-- Stücke im Korpus: 16
+- Zeilenabgleich: 1026 von 1063 gedruckten Verszeilen im Korpus (96.5 %); Stellen in `abdeckung.tsv`.
+- Stücke im Korpus: 17
 - Hinweis: Einzelne Stücke (P4369–P4371) haben viele Lesefehler der Texterkennung.
-- Prüfung: 8 von Sonnet gelesen, 7 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 1 Grenzen vom stärkeren Modell neu gesetzt
+- Prüfung: 8 von Sonnet gelesen, 7 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 1 Grenzen vom stärkeren Modell neu gesetzt, 1 nachgetragen, einmal am Seitenbild gelesen
 
 ## Bozor Sobir: Лолаи сиёҳ (маҷмӯаи шеърҳо) (2013)
 
@@ -241,7 +241,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Quelle: `farzona__devoni-farzona-1`
 - Als Gedichtband erschienen laut Band: „Девон“, S. 1
 - Inhaltsverzeichnis: 248 Einträge; bei 237 beginnt ein Stück, 1 stehen in einem Stück, 0 sind Abteilungen, 10 ohne Stück im Korpus. Stücke ohne Eintrag: 0 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 3791 von 3801 gedruckten Verszeilen im Korpus (99.7 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 3794 von 3804 gedruckten Verszeilen im Korpus (99.7 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 1
 - Prüfung: 1 von Sonnet gelesen
 
@@ -250,7 +250,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Quelle: `ФАРЗОНА_АРҒУНУНИ_ОФТОБ`
 - Als Gedichtband erschienen laut Band: „Маҷмӯаи нави шеърҳои шоираи …“, S. 2
 - Inhaltsverzeichnis: 231 Einträge; bei 227 beginnt ein Stück, 2 stehen in einem Stück, 0 sind Abteilungen, 2 ohne Stück im Korpus. Stücke ohne Eintrag: 0 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 3827 von 3838 gedruckten Verszeilen im Korpus (99.7 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 3828 von 3839 gedruckten Verszeilen im Korpus (99.7 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 50
 - Prüfung: 35 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 13 von Sonnet gelesen, 2 Grenzen vom stärkeren Modell neu gesetzt
 
@@ -277,8 +277,8 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 
 - Quelle: `ФАРЗОНА_МӮҲРИ_ГУЛИ_МИНО`
 - Im Band steht kein Gattungswort; Einstufung nach dem Inhalt.
-- Inhaltsverzeichnis: 224 Einträge; bei 198 beginnt ein Stück, 2 stehen in einem Stück, 0 sind Abteilungen, 24 ohne Stück im Korpus. Stücke ohne Eintrag: 255 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 7560 von 7568 gedruckten Verszeilen im Korpus (99.9 %); Stellen in `abdeckung.tsv`.
+- Inhaltsverzeichnis: 224 Einträge; bei 199 beginnt ein Stück, 2 stehen in einem Stück, 0 sind Abteilungen, 23 ohne Stück im Korpus. Stücke ohne Eintrag: 254 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Zeilenabgleich: 7561 von 7569 gedruckten Verszeilen im Korpus (99.9 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 390
 - Prüfung: 264 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 119 von Sonnet gelesen, 7 Grenzen vom stärkeren Modell neu gesetzt
 
@@ -306,11 +306,11 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 
 - Quelle: `ФАРЗОНА_ОЯТИ_ИШҚ`
 - Als Gedichtband erschienen laut Band: „(Шеърҳо)“, S. 3
-- Inhaltsverzeichnis: 16 Einträge; bei 14 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 2 ohne Stück im Korpus. Stücke ohne Eintrag: 197 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Inhaltsverzeichnis: 16 Einträge; bei 14 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 2 ohne Stück im Korpus. Stücke ohne Eintrag: 198 (titellose Gedichte, Ghaselen, Vierzeiler).
 - Im Verzeichnis hat das Skript nur wenige Einträge erkannt, oder die meisten Stücke sind titellos; die Vollständigkeit belegt hier allein der Zeilenabgleich.
-- Zeilenabgleich: 4408 von 4418 gedruckten Verszeilen im Korpus (99.8 %); Stellen in `abdeckung.tsv`.
-- Stücke im Korpus: 211
-- Prüfung: 145 von Sonnet gelesen, 56 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 10 Grenzen vom stärkeren Modell neu gesetzt
+- Zeilenabgleich: 4430 von 4440 gedruckten Verszeilen im Korpus (99.8 %); Stellen in `abdeckung.tsv`.
+- Stücke im Korpus: 212
+- Prüfung: 145 von Sonnet gelesen, 56 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 10 Grenzen vom stärkeren Modell neu gesetzt, 1 nachgetragen, einmal am Seitenbild gelesen
 
 ## Farzona: Сад барги ғазал (2008)
 
@@ -345,7 +345,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Quelle: `ФАРЗОНА_ТО_БЕКАРОНАҲО`
 - Als Gedichtband erschienen laut Band: „Ашъори маҷмӯаи «Шабохуни барқ» …“
 - Inhaltsverzeichnis: 86 Einträge; bei 76 beginnt ein Stück, 0 stehen in einem Stück, 1 sind Abteilungen, 9 ohne Stück im Korpus. Stücke ohne Eintrag: 65 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 3667 von 3667 gedruckten Verszeilen im Korpus (100.0 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 3668 von 3668 gedruckten Verszeilen im Korpus (100.0 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 141
 - Prüfung: 69 von Sonnet gelesen, 69 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 3 Grenzen vom stärkeren Modell neu gesetzt
 
@@ -354,7 +354,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Quelle: `ФАРЗОНА_ЯК_ҒУНЧА_РОЗ`
 - Als Gedichtband erschienen laut Band: „(гулчини ашъор)“, S. 2
 - Inhaltsverzeichnis: 138 Einträge; bei 138 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 0 ohne Stück im Korpus. Stücke ohne Eintrag: 0 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 2950 von 2958 gedruckten Verszeilen im Korpus (99.7 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 2951 von 2959 gedruckten Verszeilen im Korpus (99.7 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 66
 - Prüfung: 45 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 18 von Sonnet gelesen, 3 Grenzen vom stärkeren Modell neu gesetzt
 
@@ -363,7 +363,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Quelle: `ФАРЗОНА_ҲАМА_ГУЛ_ҲАМА_ТАРОНА_Ҷ_1`
 - Als Gedichtband erschienen laut Band: „Шеърҳое, ки дар ин гулчин …“, S. 3
 - Inhaltsverzeichnis: 376 Einträge; bei 356 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 20 ohne Stück im Korpus. Stücke ohne Eintrag: 14 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 10231 von 10254 gedruckten Verszeilen im Korpus (99.8 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 10233 von 10256 gedruckten Verszeilen im Korpus (99.8 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 119
 - Prüfung: 79 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 39 von Sonnet gelesen, 1 Grenzen vom stärkeren Modell neu gesetzt
 
@@ -380,8 +380,8 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 
 - Quelle: `ФАРЗОНАИ_ХУҶАНДӢ_ДЕВОН_Панҷсад_ғазали_дилангез`
 - Als Gedichtband erschienen laut Band: „Девон. Панҷсад ғазали дилангез“, S. 2
-- Inhaltsverzeichnis: 436 Einträge; bei 402 beginnt ein Stück, 3 stehen in einem Stück, 0 sind Abteilungen, 31 ohne Stück im Korpus. Stücke ohne Eintrag: 30 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 7436 von 7456 gedruckten Verszeilen im Korpus (99.7 %); Stellen in `abdeckung.tsv`.
+- Inhaltsverzeichnis: 436 Einträge; bei 404 beginnt ein Stück, 4 stehen in einem Stück, 0 sind Abteilungen, 28 ohne Stück im Korpus. Stücke ohne Eintrag: 28 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Zeilenabgleich: 7440 von 7460 gedruckten Verszeilen im Korpus (99.7 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 119
 - Prüfung: 59 von Sonnet gelesen, 58 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 2 Grenzen vom stärkeren Modell neu gesetzt
 
@@ -400,7 +400,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Quelle: `gulnazar-keldi__boroni-besaranjom`
 - Als Gedichtband erschienen laut Band: „(маҷмӯаи шеърҳо барои хурдсолон)“, S. 12
 - Kein Inhaltsverzeichnis im Band.
-- Zeilenabgleich: 152 von 152 gedruckten Verszeilen im Korpus (100.0 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 154 von 154 gedruckten Verszeilen im Korpus (100.0 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 9
 - Prüfung: 5 von Sonnet gelesen, 3 Grenzen vom stärkeren Modell neu gesetzt, 1 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen)
 
@@ -428,7 +428,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 
 - Quelle: `gulnazar-keldi__daryoi-kucha`
 - Im Band steht kein Gattungswort; Einstufung nach dem Inhalt.
-- Inhaltsverzeichnis: 19 Einträge; bei 9 beginnt ein Stück, 3 stehen in einem Stück, 0 sind Abteilungen, 7 ohne Stück im Korpus. Stücke ohne Eintrag: 13 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Inhaltsverzeichnis: 19 Einträge; bei 10 beginnt ein Stück, 3 stehen in einem Stück, 0 sind Abteilungen, 6 ohne Stück im Korpus. Stücke ohne Eintrag: 12 (titellose Gedichte, Ghaselen, Vierzeiler).
 - Zeilenabgleich: 327 von 327 gedruckten Verszeilen im Korpus (100.0 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 22
 - Prüfung: 10 von Sonnet gelesen, 7 Grenzen vom stärkeren Modell neu gesetzt, 3 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 2 nachgetragen, einmal am Seitenbild gelesen
@@ -450,7 +450,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Als Gedichtband erschienen laut Band: „(гулчини ашъор)“, S. 2
 - Inhaltsverzeichnis: 9 Einträge; bei 3 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 6 ohne Stück im Korpus. Stücke ohne Eintrag: 600 (titellose Gedichte, Ghaselen, Vierzeiler).
 - Im Verzeichnis hat das Skript nur wenige Einträge erkannt, oder die meisten Stücke sind titellos; die Vollständigkeit belegt hier allein der Zeilenabgleich.
-- Zeilenabgleich: 10070 von 10070 gedruckten Verszeilen im Korpus (100.0 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 10255 von 10255 gedruckten Verszeilen im Korpus (100.0 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 603
 - Nicht im Korpus: Libretto „Субҳи бедорӣ“, S. 373–415
 - Nicht im Korpus: Übersetzungen (Schewtschenko, Jewtuschenko), S. 184–193
@@ -507,17 +507,17 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 
 - Quelle: `gulrukhsor-safieva__digar-ishq`
 - Als Gedichtband erschienen laut Band: „Китоби шеър“, S. 1
-- Inhaltsverzeichnis: 186 Einträge; bei 182 beginnt ein Stück, 1 stehen in einem Stück, 0 sind Abteilungen, 3 ohne Stück im Korpus. Stücke ohne Eintrag: 304 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 5404 von 5425 gedruckten Verszeilen im Korpus (99.6 %); Stellen in `abdeckung.tsv`.
-- Stücke im Korpus: 485
-- Prüfung: 274 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 209 von Sonnet gelesen, 2 Grenzen vom stärkeren Modell neu gesetzt
+- Inhaltsverzeichnis: 186 Einträge; bei 182 beginnt ein Stück, 1 stehen in einem Stück, 0 sind Abteilungen, 3 ohne Stück im Korpus. Stücke ohne Eintrag: 306 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Zeilenabgleich: 5408 von 5425 gedruckten Verszeilen im Korpus (99.7 %); Stellen in `abdeckung.tsv`.
+- Stücke im Korpus: 487
+- Prüfung: 274 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 209 von Sonnet gelesen, 2 Grenzen vom stärkeren Modell neu gesetzt, 2 nachgetragen, einmal am Seitenbild gelesen
 
 ## Gulruxsor Safieva: Дуньёи дил (1977)
 
 - Quelle: `gulrukhsor-safieva__dunyoi-dil`
 - Als Gedichtband erschienen laut Band: „(Маҷмӯаи шеърҳо)“, S. 4
 - Inhaltsverzeichnis: 95 Einträge; bei 93 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 2 ohne Stück im Korpus. Stücke ohne Eintrag: 63 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 2739 von 2753 gedruckten Verszeilen im Korpus (99.5 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 2740 von 2754 gedruckten Verszeilen im Korpus (99.5 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 154
 - Nicht im Korpus: Druckseiten 3–6 fehlen im Scan, S. 3–6
 - Prüfung: 124 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 28 von Sonnet gelesen, 2 Grenzen vom stärkeren Modell neu gesetzt
@@ -610,11 +610,11 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 
 - Quelle: `karim-devona__satrhoi-otashin`
 - Als Gedichtband erschienen laut Band: „порчаҳои шеърҳоест, ки шоир … бадеҳатан гуфтааст“, S. 4
-- Inhaltsverzeichnis: 38 Einträge; bei 29 beginnt ein Stück, 1 stehen in einem Stück, 0 sind Abteilungen, 8 ohne Stück im Korpus. Stücke ohne Eintrag: 6 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 969 von 1018 gedruckten Verszeilen im Korpus (95.2 %); Stellen in `abdeckung.tsv`.
-- Stücke im Korpus: 35
+- Inhaltsverzeichnis: 38 Einträge; bei 29 beginnt ein Stück, 1 stehen in einem Stück, 0 sind Abteilungen, 8 ohne Stück im Korpus. Stücke ohne Eintrag: 9 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Zeilenabgleich: 990 von 1006 gedruckten Verszeilen im Korpus (98.4 %); Stellen in `abdeckung.tsv`.
+- Stücke im Korpus: 38
 - Nicht im Korpus: Gedichte anderer Dichter über Karim-Devona („Ёднома“), S. 55–61
-- Prüfung: 14 von Sonnet gelesen, 10 Grenzen vom stärkeren Modell neu gesetzt, 9 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 2 nachgetragen und durch Skript geteilt, nicht einzeln gelesen
+- Prüfung: 14 von Sonnet gelesen, 10 Grenzen vom stärkeren Modell neu gesetzt, 9 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 3 nachgetragen, einmal am Seitenbild gelesen, 2 nachgetragen und durch Skript geteilt, nicht einzeln gelesen
 
 ## Khayrandesh: Хайробод. Маҷмӯаи ашъор (2004)
 
@@ -661,7 +661,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Quelle: `loik-sherali__dasti-duoi-modar`
 - Als Gedichtband erschienen laut Band: „шеърҳо (Барои наврасон ва ҷавонон)“, S. 112
 - Inhaltsverzeichnis: 44 Einträge; bei 43 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 1 ohne Stück im Korpus. Stücke ohne Eintrag: 2 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 1520 von 1520 gedruckten Verszeilen im Korpus (100.0 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 1521 von 1521 gedruckten Verszeilen im Korpus (100.0 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 26
 - Prüfung: 13 von Sonnet gelesen, 13 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen)
 
@@ -670,7 +670,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Quelle: `loik-sherali__kulliyot-ustod-loik`
 - Als Gedichtband erschienen laut Band: „Куллиёт. Иборат аз ду ҷилд. Ҷилди 1. Ашъор.“, S. 2
 - Inhaltsverzeichnis: 1148 Einträge; bei 1038 beginnt ein Stück, 6 stehen in einem Stück, 0 sind Abteilungen, 104 ohne Stück im Korpus. Stücke ohne Eintrag: 589 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 38641 von 38709 gedruckten Verszeilen im Korpus (99.8 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 38645 von 38713 gedruckten Verszeilen im Korpus (99.8 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 752
 - Prüfung: 382 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 232 nachgetragen und durch Skript geteilt, nicht einzeln gelesen, 122 von Sonnet gelesen, 11 Grenzen vom stärkeren Modell neu gesetzt, 5 nachgetragen, einmal am Seitenbild gelesen
 
@@ -679,7 +679,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Quelle: `loik-sherali__kulliyoti-ashor`
 - Als Gedichtband erschienen laut Band: „Куллиёти ашъор“, S. 1
 - Kein Inhaltsverzeichnis im Band.
-- Zeilenabgleich: 31297 von 31335 gedruckten Verszeilen im Korpus (99.9 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 31301 von 31339 gedruckten Verszeilen im Korpus (99.9 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 1257
 - Prüfung: 736 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 472 von Sonnet gelesen, 49 Grenzen vom stärkeren Modell neu gesetzt
 
@@ -689,7 +689,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Als Gedichtband erschienen laut Band: „Шеърҳо ва тарҷумаҳо“, S. 3
 - Inhaltsverzeichnis: 215 Einträge; bei 215 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 0 ohne Stück im Korpus. Stücke ohne Eintrag: 902 (titellose Gedichte, Ghaselen, Vierzeiler).
 - Im Verzeichnis hat das Skript nur wenige Einträge erkannt, oder die meisten Stücke sind titellos; die Vollständigkeit belegt hier allein der Zeilenabgleich.
-- Zeilenabgleich: 8314 von 8317 gedruckten Verszeilen im Korpus (100.0 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 8316 von 8319 gedruckten Verszeilen im Korpus (100.0 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 1095
 - Nicht im Korpus: übersetztes Versdrama „Хусрав ва Ширин“ (G. Ptizyn), S. 432–515
 - Nicht im Korpus: Übersetzungen, S. 393–431
@@ -700,7 +700,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Quelle: `loik-sherali__varaki-sang`
 - Im Band steht kein Gattungswort; Einstufung nach dem Inhalt.
 - Inhaltsverzeichnis: 128 Einträge; bei 123 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 5 ohne Stück im Korpus. Stücke ohne Eintrag: 246 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 5459 von 5465 gedruckten Verszeilen im Korpus (99.9 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 5460 von 5466 gedruckten Verszeilen im Korpus (99.9 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 367
 - Prüfung: 293 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 72 von Sonnet gelesen, 2 Grenzen vom stärkeren Modell neu gesetzt
 
@@ -794,11 +794,11 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 
 - Quelle: `odina-mirak__chashmai-oftob`
 - Als Gedichtband erschienen laut Band: „(маҷмӯъаи шеърҳо)“, S. 296
-- Inhaltsverzeichnis: 8 Einträge; bei 5 beginnt ein Stück, 0 stehen in einem Stück, 1 sind Abteilungen, 2 ohne Stück im Korpus. Stücke ohne Eintrag: 568 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Inhaltsverzeichnis: 8 Einträge; bei 5 beginnt ein Stück, 0 stehen in einem Stück, 1 sind Abteilungen, 2 ohne Stück im Korpus. Stücke ohne Eintrag: 569 (titellose Gedichte, Ghaselen, Vierzeiler).
 - Im Verzeichnis hat das Skript nur wenige Einträge erkannt, oder die meisten Stücke sind titellos; die Vollständigkeit belegt hier allein der Zeilenabgleich.
-- Zeilenabgleich: 8309 von 8322 gedruckten Verszeilen im Korpus (99.8 %); Stellen in `abdeckung.tsv`.
-- Stücke im Korpus: 573
-- Prüfung: 454 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 87 von Sonnet gelesen, 32 Grenzen vom stärkeren Modell neu gesetzt
+- Zeilenabgleich: 8311 von 8324 gedruckten Verszeilen im Korpus (99.8 %); Stellen in `abdeckung.tsv`.
+- Stücke im Korpus: 574
+- Prüfung: 454 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 87 von Sonnet gelesen, 32 Grenzen vom stärkeren Modell neu gesetzt, 1 nachgetragen, einmal am Seitenbild gelesen
 
 ## Odina Nuriddin: Ҳарфи дил (маҷмӯаи шеърҳо) (2016)
 
@@ -851,7 +851,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Als Gedichtband erschienen laut Band: „(ашъори мунтахаб)“, S. 3
 - Inhaltsverzeichnis: 71 Einträge; bei 57 beginnt ein Stück, 1 stehen in einem Stück, 5 sind Abteilungen, 8 ohne Stück im Korpus. Stücke ohne Eintrag: 388 (titellose Gedichte, Ghaselen, Vierzeiler).
 - Im Verzeichnis hat das Skript nur wenige Einträge erkannt, oder die meisten Stücke sind titellos; die Vollständigkeit belegt hier allein der Zeilenabgleich.
-- Zeilenabgleich: 4522 von 4525 gedruckten Verszeilen im Korpus (99.9 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 4528 von 4531 gedruckten Verszeilen im Korpus (99.9 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 445
 - Prüfung: 350 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 74 von Sonnet gelesen, 21 Grenzen vom stärkeren Modell neu gesetzt
 
@@ -890,7 +890,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Quelle: `subhon-jalilov__az-kalai-dil-to-kalai-sangin`
 - Im Band steht kein Gattungswort; Einstufung nach dem Inhalt.
 - Kein Inhaltsverzeichnis im Band.
-- Zeilenabgleich: 342 von 362 gedruckten Verszeilen im Korpus (94.5 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 345 von 365 gedruckten Verszeilen im Korpus (94.5 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 84
 - Nicht im Korpus: Erinnerungen in Prosa, S. 96–137
 - Prüfung: 61 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 14 Grenzen vom stärkeren Modell neu gesetzt, 9 von Sonnet gelesen
@@ -944,17 +944,17 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 
 - Quelle: `surush__jazirai-tanhoi`
 - Als Gedichtband erschienen laut Band: „Маҷмӯаи тозаи ашъори Суруш“, S. 3
-- Inhaltsverzeichnis: 294 Einträge; bei 293 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 1 ohne Stück im Korpus. Stücke ohne Eintrag: 21 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 6578 von 6600 gedruckten Verszeilen im Korpus (99.7 %); Stellen in `abdeckung.tsv`.
-- Stücke im Korpus: 314
-- Prüfung: 155 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 151 von Sonnet gelesen, 7 Grenzen vom stärkeren Modell neu gesetzt, 1 nachgetragen, einmal am Seitenbild gelesen
+- Inhaltsverzeichnis: 294 Einträge; bei 294 beginnt ein Stück, 0 stehen in einem Stück, 0 sind Abteilungen, 0 ohne Stück im Korpus. Stücke ohne Eintrag: 21 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Zeilenabgleich: 6590 von 6612 gedruckten Verszeilen im Korpus (99.7 %); Stellen in `abdeckung.tsv`.
+- Stücke im Korpus: 315
+- Prüfung: 155 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 151 von Sonnet gelesen, 7 Grenzen vom stärkeren Modell neu gesetzt, 2 nachgetragen, einmal am Seitenbild gelesen
 
 ## Surush: Корвон... Раҳ... Марғзор... Оҳу... (2020)
 
 - Quelle: `surush__korvon-rah-marghzor-ohu`
 - Als Gedichtband erschienen laut Band: „Ин дафтаи ашъор“, S. 2
 - Inhaltsverzeichnis: 146 Einträge; bei 135 beginnt ein Stück, 0 stehen in einem Stück, 1 sind Abteilungen, 10 ohne Stück im Korpus. Stücke ohne Eintrag: 70 (titellose Gedichte, Ghaselen, Vierzeiler).
-- Zeilenabgleich: 6376 von 6393 gedruckten Verszeilen im Korpus (99.7 %); Stellen in `abdeckung.tsv`.
+- Zeilenabgleich: 6378 von 6395 gedruckten Verszeilen im Korpus (99.7 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 188
 - Prüfung: 125 von Sonnet gelesen, 58 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 5 Grenzen vom stärkeren Modell neu gesetzt
 

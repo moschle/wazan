@@ -1,24 +1,30 @@
-"""Places in a poem whose wording is not certain. Stored with the poem in the local corpus (field "unsicher"), shown in
+"""Places in a poem whose wording is not certain. Stored with the poem in the local corpus (field "unsicherheiten"), shown in
 the app, and listed per volume so that a better scan can be checked against them. No entry quotes the text: a place is
 the line and the word in it, both counted from 1. An entry reported by a reader has the same form, with
-herkunft "gemeldet:<hash>"."""
+herkunft {"art": "gemeldet", "hash": ...}; "geprueft" is the date on which an entry was settled."""
 import re
 from collections import Counter
 
-ARTEN = ("unscharfer Druck", "Scanlücke", "Lesung strittig", "verdächtig, nicht am Bild geklärt", "Seite fehlt")
+ARTEN = ("text", "lesung", "metrum", "scan", "zuschreibung", "kein_gedicht")
+BEFUND = {"unscharfer Druck": "scan", "Scanlücke": "scan", "Seite fehlt": "scan", "Lesung strittig": "lesung",
+          "verdächtig, nicht am Bild geklärt": "text", "mündlich überliefert": "zuschreibung"}   # feste Notizen mit ihrer Art
 STAND = ("offen", "geprüft", "verworfen")
-FELD = "unsicher"
+FELD = "unsicherheiten"
 WORT = re.compile(r"[^\W_]+(?:[-’'][^\W_]+)*")
 
 
-def eintrag(zeile, art, datum, wer, wort=None, herkunft="intern", status="offen"):
-    """One checked entry; zeile None = the whole poem (a missing page), wort None = the whole line."""
+def eintrag(zeile, art, datum, notiz=None, wort=None, gemeldet=None, status="offen"):
+    """One entry; zeile None = the whole poem (a missing page), wort None = the whole line. art is one of ARTEN or a
+    fixed remark of BEFUND, which brings its own kind; gemeldet = the hash of a reader's report."""
+    if art in BEFUND:
+        art, notiz = BEFUND[art], notiz or art
     if art not in ARTEN or status not in STAND:
         raise ValueError(f"unbekannt: {art} / {status}")
-    if herkunft != "intern" and not re.fullmatch(r"gemeldet:[0-9a-f]{8,64}", herkunft):
-        raise ValueError(f"unbekannte Herkunft: {herkunft}")
-    return {"zeile": zeile, "wort": wort, "art": art, "datum": datum, "geprueft_von": wer, "herkunft": herkunft,
-            "status": status}
+    if gemeldet is not None and not re.fullmatch(r"[0-9a-f]{8,64}", gemeldet):
+        raise ValueError(f"unbekannte Herkunft: {gemeldet}")
+    return {"zeile": zeile, "wort": wort, "art": art, "notiz": notiz or "",
+            "herkunft": {"art": "gemeldet" if gemeldet else "intern", "hash": gemeldet}, "status": status, "datum": datum,
+            "geprueft": None if status == "offen" else datum}
 
 
 def vermerken(gedicht, neu):
@@ -50,7 +56,7 @@ def je_band(gedichte):
             b = aus.setdefault((p.get("contributor") or {}).get("source_filename"), {"gedichte": 0, "stellen": 0, "arten": Counter()})
             b["gedichte"] += 1
             b["stellen"] += len(o)
-            b["arten"].update(e["art"] for e in o)
+            b["arten"].update(e["notiz"] if e["notiz"] in BEFUND else e["art"] for e in o)
     return aus
 
 

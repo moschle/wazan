@@ -1,5 +1,5 @@
 """Auflösung der Scans je Band (nur Bände mit Texterkennung), aus den Bildern der PDFs: Median der mittleren Seiten.
-Aufruf: scanguete.py [FARZONA_TSV]   (Ordner<TAB>PDF für die Bände, deren PDF nicht im Bandordner liegt)
+Aufruf: scanguete.py. Für Bände, deren PDF nicht im Bandordner liegt, steht der Weg in data/ocr_farzona/pdf.tsv (Ordner<TAB>PDF).
 Schreibt data/import/scanguete.tsv: band, dpi, quelle (Name der PDF-Datei)."""
 import csv
 import statistics
@@ -24,7 +24,8 @@ def dpi(pdf):
 
 
 def main():
-    andere = {unicodedata.normalize("NFC", a): b for a, b in (z.rstrip("\n").split("\t") for z in open(sys.argv[1], encoding="utf-8"))} if len(sys.argv) > 1 else {}
+    q = W / "data/ocr_farzona/pdf.tsv"
+    andere = {unicodedata.normalize("NFC", a): b for a, b in (z.rstrip("\n").split("\t") for z in open(q, encoding="utf-8"))} if q.exists() else {}
     with open(W / "data/import/wortpruefung.tsv", encoding="utf-8") as f:
         baende = [r["band"] for r in csv.DictReader(f, delimiter="\t") if r["textquelle"] == "Texterkennung"]
     with open(W / "data/import/scanguete.tsv", "w", encoding="utf-8", newline="") as f:
