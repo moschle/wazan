@@ -23,7 +23,7 @@ python scripts/forschungszugang/verwaltung.py eingang ~/wazan-eingang
 python scripts/forschungszugang/verwaltung.py antraege            # offene Anträge mit Nummer (bei neuem Antrag kommt eine Mail ohne Inhalt an wazan@)
 python scripts/forschungszugang/verwaltung.py aufnehmen 1 --umfang voll --vermerk "Personalseite Univ. Chudschand"
 python scripts/forschungszugang/verwaltung.py ablage tajik_corpus/corpus/corpus.json PAKET/scans ablage/
-rsync -a --delete --exclude eingang --exclude eingang.php --exclude .htaccess ablage/ netcup:/moritzschlenstedt.de/httpdocs/forschungsdaten/
+python scripts/forschungszugang/verwaltung.py hochladen ablage/   # ssh und tar, Eingang bleibt unberührt
 # Meldungen prüfen
 python scripts/forschungszugang/verwaltung.py meldungen
 python scripts/forschungszugang/verwaltung.py entscheiden 3 geprüft --korpus tajik_corpus/corpus/corpus.json

@@ -18,8 +18,8 @@
   verwaltung.py entscheiden NR geprüft|verworfen [--notiz "…"] [--korpus tajik_corpus/corpus/corpus.json]
 
 Records lie encrypted in ~/wazan-zugang (WAZAN_ZUGANG_BELEGE). Upload AUSGABE to the server named in
-data/forschungszugang/einstellungen.json: rsync -a --delete --exclude eingang --exclude eingang.php
---exclude .htaccess AUSGABE/ netcup:/…/forschungsdaten/ (server/ holds eingang.php and htaccess).
+data/forschungszugang/einstellungen.json: verwaltung.py hochladen AUSGABE
+(ssh and tar; the inbox, eingang.php and .htaccess on the server stay; server/ holds both files).
 After a block, rebuild the store and upload at once, or remove the file on the server by hand.
 """
 import argparse
@@ -55,6 +55,8 @@ def main(argv=None):
     x = s.add_parser("ablage")
     x.add_argument("korpus", type=Path)
     x.add_argument("scans", type=Path)
+    x.add_argument("ausgabe", type=Path)
+    x = s.add_parser("hochladen")
     x.add_argument("ausgabe", type=Path)
     x = s.add_parser("sperren")
     x.add_argument("pfad")
@@ -104,6 +106,9 @@ def main(argv=None):
     elif o.befehl == "ablage":
         i = zv.ablage_bauen(o.korpus, o.scans, o.ausgabe)
         print(f"{i['texte']} Texte, {i['seiten']} Seiten für {len(i['mitglieder'])} Mitglieder, gesperrt: {len(i['gesperrt'])}")
+    elif o.befehl == "hochladen":
+        zv.ablage_hochladen(o.ausgabe)
+        print("hochgeladen")
     elif o.befehl == "sperren":
         zv.sperren(o.pfad, o.grund)
         print("gesperrt; jetzt Ablage neu bauen und hochladen (oder die Datei auf dem Server löschen).")

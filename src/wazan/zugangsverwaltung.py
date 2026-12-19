@@ -276,7 +276,7 @@ def ablage_bauen(korpus_datei: Path, scans: Optional[Path], ausgabe: Path, heute
     members allowed to see it, plus forschungsdaten.json (members by fingerprint, blocked paths).
 
     Scope voll: everything; gemeinfrei: poems of public-domain poets and their pages; auszug: the
-    poems named for that member and their pages. Upload: rsync -a --delete ausgabe/ server:…/
+    poems named for that member and their pages. Upload: ablage_hochladen()
     (the server keeps eingang.php and .htaccess, see server/). Blocked paths are left out.
     """
     heute = heute or dt.date.today()
@@ -428,7 +428,7 @@ def server_setzen(ssh: str, pfad: str, scans: str = "") -> None:
 
 
 def _lauf(befehl: List[str], zeit: int = 600) -> str:
-    """Run ssh/scp/rsync without a prompt; raises RuntimeError with the tool's own message."""
+    """Run ssh/scp without a prompt; raises RuntimeError with the tool's own message."""
     import subprocess
     try:
         r = subprocess.run(befehl, capture_output=True, text=True, timeout=zeit)
@@ -469,13 +469,31 @@ def ablage_ordner() -> Path:
     return ordner() / "ablage"
 
 
-def ablage_hochladen() -> None:
-    """Mirror the built store to the server; the inbox, eingang.php and .htaccess stay untouched."""
+def ablage_hochladen(quelle: Optional[Path] = None) -> None:
+    """Replace the store on the server by the built one; the inbox, eingang.php and .htaccess stay
+    untouched. Needs only ssh and tar (the web host has no rsync): the new store is unpacked beside
+    the old one and then moved into its place, so the server never serves a half-written store."""
+    import subprocess
     s = server()
-    if not (ablage_ordner() / "forschungsdaten.json").exists():
+    quelle = Path(quelle) if quelle else ablage_ordner()
+    if not (quelle / "forschungsdaten.json").exists():
         raise RuntimeError("Ablage noch nicht gebaut")
-    _lauf(["rsync", "-a", "--delete", "--exclude", "/eingang", "--exclude", "/eingang.php", "--exclude", "/.htaccess",
-           "-e", "ssh -o BatchMode=yes", f"{ablage_ordner()}/", f"{s['ssh']}:{s['pfad']}/"], zeit=3600)
+    teile = [n for n in ("texte", "seiten", "forschungsdaten.json") if (quelle / n).exists()]
+    fern = (f"cd {s['pfad']} && rm -rf .neu .alt && mkdir .neu .alt && tar -xf - -C .neu"
+            " && for n in texte seiten; do if [ -e $n ]; then mv $n .alt/; fi; done"
+            " && for n in texte seiten; do if [ -e .neu/$n ]; then mv .neu/$n .; fi; done"
+            " && mv .neu/forschungsdaten.json . && rm -rf .neu .alt")
+    try:
+        tar = subprocess.Popen(["tar", "-C", str(quelle), "-cf", "-"] + teile, stdout=subprocess.PIPE)
+        r = subprocess.run(["ssh", "-o", "BatchMode=yes", s["ssh"], fern], stdin=tar.stdout,
+                           capture_output=True, text=True, timeout=3600)
+        tar.stdout.close()
+        if tar.wait(timeout=60) != 0:
+            raise RuntimeError("tar: Ablage ließ sich nicht packen")
+    except (OSError, subprocess.TimeoutExpired) as err:
+        raise RuntimeError(f"ssh: {err}") from err
+    if r.returncode != 0:
+        raise RuntimeError(f"ssh: {(r.stderr or r.stdout).strip()[:400]}")
     _protokoll({"art": "ablage hochgeladen"})
 
 
