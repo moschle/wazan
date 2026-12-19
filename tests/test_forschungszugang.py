@@ -39,7 +39,8 @@ def als(monkeypatch, tmp_path, wer):
 def felder(**k):
     f = {"name": "Ahrory", "institution": "Univ. Chudschand", "stellung": "Mitarbeiter", "email": "a@uni.tj",
          "nachweis": "https://uni.tj/staff", "vorhaben": "Skansion", "bezug": "Lesungen prüfen",
-         "bis": "2027-12-31", "land": "TJ", "nicht_kommerziell": True, "vereinbarung": True}
+         "bis": "2027-12-31", "land": "TJ", "nicht_kommerziell": True, "vereinbarung": True,
+         "unterschrift": "ahrory "}
     f.update(k)
     return f
 
@@ -65,7 +66,7 @@ def korpus(tmp_path):
 
 def antrag_von(monkeypatch, tmp_path, wer, **k):
     als(monkeypatch, tmp_path, wer)
-    a = fz.antrag(felder(name=wer, **k), heute=HEUTE)
+    a = fz.antrag(felder(name=wer, unterschrift=wer, **k), heute=HEUTE)
     d = tmp_path / f"{wer}.json"
     d.write_text(json.dumps(a), encoding="utf-8")
     u = tmp_path / f"{wer}.pdf"
@@ -273,3 +274,38 @@ def test_fingerabdruck_aus_datei_wird_geprueft(umgebung, monkeypatch, tmp_path):
         zv.aufnehmen(falsch, "voll", "geprüft", u, heute=HEUTE)
     zv.ablehnen(falsch, "Test")  # the fingerprint is computed from the key, not taken from the file
     assert (zv.ordner() / "belege" / a["fingerabdruck"]).is_dir()
+
+
+def test_antrag_aus_der_app_ohne_mail(umgebung, monkeypatch, tmp_path):
+    """Typed-name signature, sent through the inbox, read and admitted by number."""
+    tmp, _ = umgebung
+    als(monkeypatch, tmp, "leitung")
+    leitung = zv.admin_kennung()
+    eingang = tmp_path / "eingang"
+    eingang.mkdir()
+    monkeypatch.setattr(fz, "einstellungen", lambda: {"eingang": "https://test/eingang.php",
+                                                      "verwaltung_kennung": leitung, "server": "https://test/"})
+
+    def urlopen(anfrage, timeout=0):
+        (eingang / f"{len(list(eingang.glob('*.age'))):04d}.age").write_bytes(anfrage.data)
+        return Antwort()
+
+    monkeypatch.setattr(fz.urllib.request, "urlopen", urlopen)
+    als(monkeypatch, tmp, "leser")
+    with pytest.raises(ValueError):
+        fz.antrag(felder(unterschrift=""), heute=HEUTE)
+    with pytest.raises(ValueError):
+        fz.antrag(felder(unterschrift="Jemand anderes"), heute=HEUTE)
+    a = fz.antrag(felder(), heute=HEUTE)
+    assert a["unterschrift"]["name"] == "ahrory" and len(a["unterschrift"]["vereinbarung_sha256"]) == 64
+    assert fz.antrag_pdf(a).startswith(b"%PDF")
+    assert fz.antrag_senden(a) == 1
+    assert fz.antrag_status()["gesendet"]
+    als(monkeypatch, tmp, "leitung")
+    neu = zv.eingang_einlesen(eingang)
+    assert [n["art"] for n in neu] == ["antrag"] and zv.meldungen() == []
+    nr = zv.antraege()[0]["nr"]
+    m = zv.aufnehmen(nr, "voll", "Personalseite geprüft", heute=HEUTE)
+    assert m["fingerabdruck"] == a["fingerabdruck"] and m["unterschrift"]["name"] == "ahrory"
+    assert zv.antraege() == []
+    assert (zv.ordner() / m["belege"][0]).exists()

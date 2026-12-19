@@ -2,9 +2,11 @@
 """Research access, the lead's side. Run from the repository folder.
 
   verwaltung.py kennung                          the lead's own key (for the encrypted records)
-  verwaltung.py aufnehmen ANTRAG.json UNTERSCHRIFT.pdf --umfang voll|gemeinfrei|auszug \
-                --vermerk "how the affiliation was checked" [--bis 2027-12-31] [--gedichte P0001,P0002]
-  verwaltung.py ablehnen ANTRAG.json --grund "…"
+  verwaltung.py antraege                         applications sent from the app (after "eingang")
+  verwaltung.py aufnehmen NR|ANTRAG.json --umfang voll|gemeinfrei|auszug \
+                --vermerk "how the affiliation was checked" [--bis 2027-12-31] [--gedichte P0001,P0002] \
+                [--unterschrift FORMULAR.pdf]   (only for an application from a file without e-signature)
+  verwaltung.py ablehnen NR|ANTRAG.json --grund "…"
   verwaltung.py widerrufen FINGERABDRUCK
   verwaltung.py liste                            members, scope, until when
   verwaltung.py fristen [--loeschen]             what is due for deletion; deletes with a log entry
@@ -33,15 +35,16 @@ def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = a.add_subparsers(dest="befehl", required=True)
     s.add_parser("kennung")
+    s.add_parser("antraege")
     x = s.add_parser("aufnehmen")
-    x.add_argument("antrag", type=Path)
-    x.add_argument("unterschrift", type=Path)
+    x.add_argument("antrag")
+    x.add_argument("--unterschrift", type=Path)
     x.add_argument("--umfang", required=True, choices=["voll", "gemeinfrei", "auszug"])
     x.add_argument("--vermerk", required=True)
     x.add_argument("--bis")
     x.add_argument("--gedichte", default="")
     x = s.add_parser("ablehnen")
-    x.add_argument("antrag", type=Path)
+    x.add_argument("antrag")
     x.add_argument("--grund", required=True)
     x = s.add_parser("widerrufen")
     x.add_argument("fingerabdruck")
@@ -69,6 +72,13 @@ def main(argv=None):
 
     if o.befehl == "kennung":
         print(zv.admin_kennung())
+    elif o.befehl == "antraege":
+        for e in zv.antraege():
+            a = e["antrag"]
+            u = a.get("unterschrift") or {}
+            print(f"#{e['nr']} {e['eingang']} {a['name']}, {a['institution']} ({a.get('land') or '—'}), "
+                  f"bis {a['bis']}, Nachweis: {a['nachweis']}, unterschrieben: {u.get('name', '—')} {u.get('zeitpunkt', '')}")
+            print(f"    Vorhaben: {a['vorhaben']}  Bezug: {a['bezug']}")
     elif o.befehl == "aufnehmen":
         m = zv.aufnehmen(o.antrag, o.umfang, o.vermerk, o.unterschrift, bis=o.bis,
                          gedichte=[g for g in o.gedichte.split(",") if g])

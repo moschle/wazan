@@ -88,25 +88,51 @@ def _fp(fp: str) -> str:
     return fp
 
 
-def _beleg(fp: str, quelle: Path) -> str:
+def _beleg(fp: str, quelle: Path, daten: Optional[bytes] = None) -> str:
     ziel = ordner() / "belege" / _fp(fp) / (Path(quelle).name + ".age")
-    _verschluesselt_schreiben(ziel, quelle.read_bytes())
+    _verschluesselt_schreiben(ziel, Path(quelle).read_bytes() if daten is None else daten)
     return str(ziel.relative_to(ordner()))
 
 
-def aufnehmen(antrag_datei: Path, umfang: str, pruefvermerk: str, unterschrift: Path,
-              bis: Optional[str] = None, gedichte: Iterable[str] = (), heute: Optional[dt.date] = None) -> Dict:
-    """Admit an applicant: needs the application (JSON from the app), the signed form and a check note.
+def antraege(status: Optional[str] = "offen") -> List[Dict]:
+    """Applications that came in through the app's inbox (verwaltung.py eingang)."""
+    return [a for a in _lesen("antraege", []) if status is None or a.get("status") == status]
 
-    pruefvermerk: how the affiliation was checked, e.g. "Personalseite Univ. Chudschand, 19.12.2026".
-    The proof itself is not stored.
+
+def _antrag_holen(antrag) -> tuple:
+    """An application by its number in the inbox record, or from a JSON file. Returns (data, number)."""
+    if isinstance(antrag, int) or str(antrag).isdigit():
+        for e in _lesen("antraege", []):
+            if e["nr"] == int(antrag):
+                return e["antrag"], e["nr"]
+        raise ValueError(f"kein Antrag Nr. {antrag}")
+    return json.loads(Path(antrag).read_text(encoding="utf-8")), None
+
+
+def _antrag_erledigt(nr: Optional[int], status: str, heute: dt.date) -> None:
+    """A decided application leaves the inbox record; its copy lies with the member or the rejection."""
+    if nr is None:
+        return
+    _schreiben("antraege", [e for e in _lesen("antraege", []) if e["nr"] != nr])
+    _protokoll({"art": f"Antrag Nr. {nr} {status}", "datum": heute.isoformat()})
+
+
+def aufnehmen(antrag, umfang: str, pruefvermerk: str, unterschrift: Optional[Path] = None,
+              bis: Optional[str] = None, gedichte: Iterable[str] = (), heute: Optional[dt.date] = None) -> Dict:
+    """Admit an applicant: the application (its number from the inbox, or a JSON file) and a check note.
+
+    An application sent from the app carries its electronic signature; an application from a file
+    needs the signed form (unterschrift). pruefvermerk: how the affiliation was checked, e.g.
+    "Personalseite Univ. Chudschand, 19.12.2026". The proof itself is not stored.
     """
     heute = heute or dt.date.today()
     if umfang not in fz.UMFAENGE:
         raise ValueError(f"umfang: {', '.join(fz.UMFAENGE)}")
     if not pruefvermerk.strip():
         raise ValueError("pruefvermerk fehlt")
-    a = json.loads(Path(antrag_datei).read_text(encoding="utf-8"))
+    a, nr = _antrag_holen(antrag)
+    if unterschrift is None and not (a.get("unterschrift") or {}).get("name"):
+        raise ValueError("weder elektronische Unterschrift noch unterschriebenes Formular")
     if a.get("form") != fz.FORMULAR or not a.get("vereinbarung"):
         raise ValueError("kein wazan-Antrag")
     if fz.fingerabdruck(a["kennung"]) != a["fingerabdruck"]:
@@ -119,21 +145,27 @@ def aufnehmen(antrag_datei: Path, umfang: str, pruefvermerk: str, unterschrift: 
          "institution": a["institution"], "land": a.get("land", ""), "umfang": umfang,
          "gedichte": gedichte, "seit": heute.isoformat(), "bis": bis or a["bis"],
          "pruefvermerk": f"{heute.isoformat()}: {pruefvermerk.strip()}", "widerrufen": None,
-         "belege": [_beleg(a["fingerabdruck"], Path(antrag_datei)), _beleg(a["fingerabdruck"], Path(unterschrift))]}
+         "unterschrift": a.get("unterschrift") or {"formular": True},
+         "belege": [_beleg(a["fingerabdruck"], Path("antrag.json"),
+                           json.dumps(a, ensure_ascii=False, indent=1).encode())]
+                   + ([_beleg(a["fingerabdruck"], Path(unterschrift))] if unterschrift else [])}
     alle.append(m)
     _schreiben("mitglieder", alle)
+    _antrag_erledigt(nr, "aufgenommen", heute)
     _protokoll({"art": "aufgenommen", "fingerabdruck": m["fingerabdruck"], "umfang": umfang})
     return m
 
 
-def ablehnen(antrag_datei: Path, grund: str, heute: Optional[dt.date] = None) -> None:
+def ablehnen(antrag, grund: str, heute: Optional[dt.date] = None) -> None:
     heute = heute or dt.date.today()
-    a = json.loads(Path(antrag_datei).read_text(encoding="utf-8"))
+    a, nr = _antrag_holen(antrag)
     a["fingerabdruck"] = fz.fingerabdruck(a["kennung"])
     ab = _lesen("abgelehnt", [])
     ab.append({"fingerabdruck": a["fingerabdruck"], "datum": heute.isoformat(), "grund": grund,
-               "beleg": _beleg(a["fingerabdruck"], Path(antrag_datei))})
+               "beleg": _beleg(a["fingerabdruck"], Path("antrag.json"),
+                               json.dumps(a, ensure_ascii=False, indent=1).encode())})
     _schreiben("abgelehnt", ab)
+    _antrag_erledigt(nr, "abgelehnt", heute)
     _protokoll({"art": "abgelehnt", "fingerabdruck": a["fingerabdruck"]})
 
 
@@ -298,13 +330,21 @@ def eingang_einlesen(ordner_eingang: Path) -> List[Dict]:
     files are deleted afterwards (delete them on the server too)."""
     neu = []
     alle = _lesen("meldungen", [])
+    antr = _lesen("antraege", [])
     for f in sorted(Path(ordner_eingang).glob("*.age")):
         m = json.loads(_entschluesselt_lesen(f))
-        m["nr"] = max((x.get("nr", 0) for x in alle), default=0) + 1
-        alle.append(m)
-        neu.append(m)
+        if m.get("art") == "antrag":
+            e = {"nr": max((x["nr"] for x in antr), default=0) + 1, "eingang": m.get("datum"),
+                 "status": "offen", "antrag": m["antrag"]}
+            antr.append(e)
+            neu.append({"art": "antrag", **e})
+        else:
+            m["nr"] = max((x.get("nr", 0) for x in alle), default=0) + 1
+            alle.append(m)
+            neu.append(m)
         f.unlink()
     _schreiben("meldungen", alle)
+    _schreiben("antraege", antr)
     for d in sorted((Path(ordner_eingang) / "scans").glob("*")) if (Path(ordner_eingang) / "scans").is_dir() else []:
         teile = sorted(d.glob("*.teil"))
         if not teile or len(teile) != int(teile[0].stem.split("-")[1]):
