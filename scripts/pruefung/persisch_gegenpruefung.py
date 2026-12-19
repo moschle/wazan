@@ -33,6 +33,11 @@ def klasse(name, klassen):
     for k, v in klassen.items():
         if v == n:
             return int(k)
+    # the full last foot (no variant named) has no class of its own in the model: like the other forms
+    # of the last foot it counts as the maḥdhūf class of the same metre, if there is one
+    for k, v in klassen.items():
+        if v == n + " maḥdhūf":
+            return int(k)
     return "aussen"
 
 

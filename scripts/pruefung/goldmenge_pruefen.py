@@ -91,7 +91,7 @@ def rechnen():
                 sil["n"] += 1
                 sil["richtig"] += roh == s
         # syllables left open by the weighing (u = i/u open, o = optional overlength)
-        sil["offen"] += sum(x in ("u", "o") for x in sym)
+        sil["offen"] += sum(x in ("u", "a", "o") for x in sym)
         sil["alle"] += len(sym)
 
     def status(ls):
