@@ -172,7 +172,8 @@ def einrichten(nur_beigaben: bool = False):
     anforderungen = str(W / "requirements.txt")
     if subprocess.run([str(PY), "-m", "pip", "install", "-q", *quelle, "-r", anforderungen], **STILL, **AUSGABE).returncode:
         # offline? go on only if everything in requirements.txt is already installed
-        vorhanden = subprocess.run([str(PY), "-m", "pip", "install", "-q", "--no-index", "-r", anforderungen],
+        beigaben = [x for x in quelle if x != "--no-index"]  # the bundled wheels, if any
+        vorhanden = subprocess.run([str(PY), "-m", "pip", "install", "-q", "--no-index", *beigaben, "-r", anforderungen],
                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **STILL).returncode == 0
         if not vorhanden or subprocess.run([str(PY), "-c", "import streamlit, webview, altair, openpyxl"],
                                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **STILL).returncode:
