@@ -1,0 +1,89 @@
+{
+"belege": [
+{
+"geht": "P28417",
+"bleibt": "P4309",
+"deckung": 1.0,
+"verse": [
+2,
+9
+],
+"art": "Bruchstück",
+"vorher": [
+"39d2cc853ba29d4e59b845e4a948f708e305226f936b5812752f92b323c33fa0",
+"efcd5b44857e8d500910fed62b38b6384fda94a744e8789a9f25324fe6085592"
+]
+},
+{
+"geht": "P15931",
+"bleibt": "P4741",
+"deckung": 0.75,
+"verse": [
+8,
+35
+],
+"art": "Bruchstück",
+"vorher": [
+"d1fa9fb9ee9029a2911f2045063363a463fbb28538790d379407bfba4d920f98",
+"3dd285a77b706326331dc0523a24bb79a9d5145a8b6647e2d41d873f88445908"
+]
+},
+{
+"geht": "P15946",
+"bleibt": "P4908",
+"deckung": 0.73,
+"verse": [
+11,
+12
+],
+"art": "Nachdruck",
+"vorher": [
+"974fdddfa1d366ed38106dcd7c35039cf834f10930a42cb725ff6a698a775824",
+"5b90c9572e6184602acca6bd4df679b95213ec919c4b3e867756e8ec3e71e50b"
+]
+},
+{
+"geht": "P15991",
+"bleibt": "P5118",
+"deckung": 0.71,
+"verse": [
+14,
+16
+],
+"art": "Nachdruck",
+"vorher": [
+"455c4ab8f33a3a568dd8e2b4da3893cc5833d29f6c32232f7e3916b1308f16fc",
+"d1936d6b86270314900c40a33f2859238be0b5793e9e03aaf151dc97dd982ce6"
+]
+}
+],
+"selber_band": [
+{
+"kurz": "P6417",
+"lang": "P6425",
+"deckung": 0.75,
+"verse": [
+8,
+28
+]
+},
+{
+"kurz": "P8236",
+"lang": "P8237",
+"deckung": 0.75,
+"verse": [
+8,
+8
+]
+},
+{
+"kurz": "P19909",
+"lang": "P19908",
+"deckung": 0.71,
+"verse": [
+14,
+22
+]
+}
+]
+}

@@ -286,6 +286,7 @@ class Work:
     notes: Optional[str] = None
     anthology: bool = False                      # poems by several poets; author_id is the editor
     gruppe: Optional[str] = None                 # sampling group, e.g. "zufallsvergleich": reported apart in statistics
+    band: Optional[dict] = None                  # genre with the wording of the imprint, parts left out, contents comparison, check
 
     @property
     def period(self) -> Optional[str]:

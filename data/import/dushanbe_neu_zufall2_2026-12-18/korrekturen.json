@@ -1072,5 +1072,542 @@
    "a": "seite_weg",
    "grund": "Inhaltsverzeichnis (automatisch, Stichprobe am Bild)"
   }
+ ],
+ "hoji-amrullohi-mushtok__jodai-bakht": [
+  {
+   "s": 1,
+   "a": "seite_weg",
+   "grund": "Titelblatt"
+  },
+  {
+   "s": 2,
+   "a": "seite_weg",
+   "grund": "Impressum"
+  },
+  {
+   "s": 36,
+   "a": "seite_weg",
+   "grund": "Prosa (Betrachtung zu Navrūz)"
+  },
+  {
+   "s": 37,
+   "a": "seite_weg",
+   "grund": "Prosa (Betrachtung zu Navrūz)"
+  },
+  {
+   "s": 38,
+   "a": "seite_weg",
+   "grund": "Prosa (Betrachtung zu Navrūz)"
+  },
+  {
+   "s": 39,
+   "a": "seite_weg",
+   "grund": "Prosa (Betrachtung zu Navrūz)"
+  },
+  {
+   "s": 40,
+   "a": "seite_weg",
+   "grund": "Inhaltsverzeichnis"
+  },
+  {
+   "s": 20,
+   "a": "je",
+   "n": 4
+  },
+  {
+   "s": 11,
+   "z": "Ту ҳастиям, ту даргоҳи",
+   "a": "neu",
+   "titel": "Ватан",
+   "grund": "Titel steht nur im Inhaltsverzeichnis"
+  },
+  {
+   "s": 13,
+   "z": "Ғарибам ман дар ин",
+   "a": "neu",
+   "titel": "Қисмат",
+   "grund": "Titel steht nur im Inhaltsverzeichnis"
+  },
+  {
+   "s": 15,
+   "z": "Андар ин даҳри куҳан",
+   "a": "neu",
+   "titel": "Шукр",
+   "grund": "Titel steht nur im Inhaltsverzeichnis"
+  },
+  {
+   "s": 29,
+   "z": "Аё мурғи сабукболи",
+   "a": "neu",
+   "titel": "Орзу",
+   "grund": "Titel steht nur im Inhaltsverzeichnis"
+  }
+ ],
+ "saidali-said__niyoishnomai-piri-hisor": [
+  {
+   "s": 1,
+   "a": "seite_weg",
+   "grund": "Titelblatt"
+  },
+  {
+   "s": 2,
+   "a": "seite_weg",
+   "grund": "Impressum"
+  },
+  {
+   "s": 3,
+   "a": "seite_weg",
+   "grund": "Leerseite"
+  },
+  {
+   "s": 4,
+   "a": "seite_weg",
+   "grund": "Vorwort und Lebenslauf in Prosa"
+  },
+  {
+   "s": 5,
+   "a": "seite_weg",
+   "grund": "Vorwort und Lebenslauf in Prosa"
+  },
+  {
+   "s": 6,
+   "a": "seite_weg",
+   "grund": "Vorwort und Lebenslauf in Prosa"
+  },
+  {
+   "s": 7,
+   "a": "seite_weg",
+   "grund": "Vorwort und Lebenslauf in Prosa"
+  },
+  {
+   "s": 8,
+   "a": "seite_weg",
+   "grund": "Vorwort und Lebenslauf in Prosa"
+  },
+  {
+   "s": 9,
+   "a": "seite_weg",
+   "grund": "Vorwort und Lebenslauf in Prosa"
+  },
+  {
+   "s": 10,
+   "a": "seite_weg",
+   "grund": "Vorwort und Lebenslauf in Prosa"
+  },
+  {
+   "s": 11,
+   "a": "seite_weg",
+   "grund": "Zwischentitel"
+  },
+  {
+   "s": 296,
+   "a": "seite_weg",
+   "grund": "Handschriftprobe (Bild)"
+  },
+  {
+   "s": 297,
+   "a": "seite_weg",
+   "grund": "Zwischentitel"
+  },
+  {
+   "s": 319,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 320,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 321,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 322,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 323,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 324,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 325,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 326,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 327,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 328,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 329,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 330,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 331,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 332,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 333,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 334,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 335,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 336,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 337,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 338,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 339,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 340,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 341,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 342,
+   "a": "seite_weg",
+   "grund": "Widmungs- und Trauergedichte anderer Verfasser (Меҳргонӣ, Сӯгнома)"
+  },
+  {
+   "s": 343,
+   "a": "seite_weg",
+   "grund": "Inhaltsverzeichnis"
+  },
+  {
+   "s": 344,
+   "a": "seite_weg",
+   "grund": "Inhaltsverzeichnis"
+  },
+  {
+   "s": 345,
+   "a": "seite_weg",
+   "grund": "Inhaltsverzeichnis"
+  },
+  {
+   "s": 346,
+   "a": "seite_weg",
+   "grund": "Inhaltsverzeichnis"
+  },
+  {
+   "s": 347,
+   "a": "seite_weg",
+   "grund": "Inhaltsverzeichnis"
+  },
+  {
+   "s": 348,
+   "a": "seite_weg",
+   "grund": "Inhaltsverzeichnis"
+  },
+  {
+   "s": 349,
+   "a": "seite_weg",
+   "grund": "Inhaltsverzeichnis"
+  },
+  {
+   "s": 350,
+   "a": "seite_weg",
+   "grund": "Inhaltsverzeichnis"
+  },
+  {
+   "s": 351,
+   "a": "seite_weg",
+   "grund": "Inhaltsverzeichnis"
+  },
+  {
+   "s": 352,
+   "a": "seite_weg",
+   "grund": "Umschlag"
+  },
+  {
+   "s": 51,
+   "z": "Гови бузурги парвоӣ",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 70,
+   "z": "Мақсуд Саҳеҳи Бухороист",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 71,
+   "z": "«Соғ»-и Бедил ҳам дар",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 74,
+   "z": "Муносибат доштан",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 77,
+   "z": "Байти аввали ин ғазал",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 81,
+   "z": "Каду ё косаи",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 83,
+   "z": "Ин ғазал бо хоҳиши",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 91,
+   "z": "Таваққуф, истодан",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 98,
+   "z": "Зарфе, ки дар он",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 104,
+   "z": "Ҷои амн, паноҳгоҳ",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 120,
+   "z": "Шарҳ ба «Занд»",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 126,
+   "z": "Байти аввал аз бародарам",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 135,
+   "z": "Дар сӯгвории ҳамсинфи",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 159,
+   "z": "Байти аввали ин ғазал",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 162,
+   "z": "Ин ғазал бо хоҳиши",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 164,
+   "z": "Ин ғазал ба ёди",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 193,
+   "z": "Ин ғазал бо хоҳиши",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 200,
+   "z": "Сухан дар бораи Пирмуҳаммад",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 201,
+   "z": "Ин ғазал бо хоҳиши",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 202,
+   "z": "Асби Дулдул, хачири",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 213,
+   "z": "Байти аввали ин ғазал",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 228,
+   "z": "Чаҳор мисраи ин ғазал",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 250,
+   "z": "Ин ғазал барои акои",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 262,
+   "z": "Барои писарам Саидфозил",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 263,
+   "z": "Навъе аз либос",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 277,
+   "z": "Ин ғазал барои ҳоҷиёни",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 280,
+   "z": "Беҳудагард, дайду",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 282,
+   "z": "Ин ғазал бо хоҳиши",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 283,
+   "z": "Сари девор, ки бо хасу",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 305,
+   "z": "Зинокор.",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 315,
+   "z": "Катиба бар дарвозаи мазори Белайдуз",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 316,
+   "z": "Баҳлули Маҷнун – яке",
+   "a": "ab_weg",
+   "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
+  },
+  {
+   "s": 313,
+   "z": "Бо хоҳиши Мулкиябонуи",
+   "a": "weg",
+   "grund": "Anmerkung des Verfassers"
+  },
+  {
+   "s": 313,
+   "z": "(Муаллиф).",
+   "a": "weg",
+   "grund": "Anmerkung des Verfassers"
+  },
+  {
+   "s": 24,
+   "z": "Манна – ширинӣ",
+   "a": "ab_weg",
+   "grund": "Worterklärung"
+  },
+  {
+   "s": 298,
+   "a": "je",
+   "n": 4
+  },
+  {
+   "s": 303,
+   "a": "je",
+   "n": 4
+  },
+  {
+   "s": 306,
+   "a": "je",
+   "n": 4
+  },
+  {
+   "s": 313,
+   "a": "je",
+   "n": 4
+  }
  ]
 }

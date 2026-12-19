@@ -1,0 +1,663 @@
+{
+"belege": [
+{
+"geht": "P13904",
+"bleibt": "P13896",
+"deckung": 1.0,
+"verse": [
+4,
+208
+],
+"art": "doppelt im Band",
+"vorher": [
+"c2bd028b45d7cbe42fc52ec01432f59560d386a1ba88df661762557feceb8d00",
+"6af1ddd47479cac5a2b7078c7fc07e3b9b0bfc8858a6f5c76de228b6ac08aabd"
+]
+},
+{
+"geht": "P19929",
+"bleibt": "P19925",
+"deckung": 1.0,
+"verse": [
+4,
+56
+],
+"art": "doppelt im Band",
+"vorher": [
+"e11b6b5a667d0350ba348f0d55140a45bf723f6cd10a472d842888ed2994a4dc",
+"c90f63abaee6bb3e991ca5be0d5470dfc43b5e0e00814651d3a0dec88040c971"
+]
+},
+{
+"geht": "P14991",
+"bleibt": "P4643",
+"deckung": 1.0,
+"verse": [
+28,
+41
+],
+"art": "doppelt im Band",
+"vorher": [
+"b5505073c435b6d902a48b7c61155f700f7a527ee22aa497992899edda203e69",
+"6648b8adbc4a4c8d2b1268e0efe1e7501543ee09cfe01a65482becf9de7f85e6"
+]
+},
+{
+"geht": "P10097",
+"bleibt": "P10005",
+"deckung": 1.0,
+"verse": [
+14,
+22
+],
+"art": "doppelt im Band",
+"vorher": [
+"ae95d8f3f9041ecb437d1a924d39863237bbd2dc07063e2acb6450231e4b4d09",
+"e6088d0f85d3bdebcbc2cfe20381d59374e2fe674e8542b87db9a81f5fa0946e"
+]
+},
+{
+"geht": "P10195",
+"bleibt": "P10079",
+"deckung": 1.0,
+"verse": [
+2,
+22
+],
+"art": "doppelt im Band",
+"vorher": [
+"ceeddade227f2030511eb3711d41bee04d840caad5f617105982ee686b13f957",
+"1735f38218529e0314ee4abe63fbd53915d14a469c1fb8908ff42feee72c26b7"
+]
+},
+{
+"geht": "P11700",
+"bleibt": "P11699",
+"deckung": 1.0,
+"verse": [
+4,
+20
+],
+"art": "doppelt im Band",
+"vorher": [
+"1849c3fbf99565a65d2fbe26025b91978c42a9d60de5fb17f4775085be34b35c",
+"051840199863e0f2f6b05b4fdbb75f14843e3727bf8c756325aa638fcdfebc0a"
+]
+},
+{
+"geht": "P15815",
+"bleibt": "P15814",
+"deckung": 1.0,
+"verse": [
+4,
+20
+],
+"art": "doppelt im Band",
+"vorher": [
+"c84fd3eed084ecf3746f4a009fb8010beba1d9d1fe89886c59f543dcfe12c390",
+"c654440aab7808aca2108aab270aa2eb71cb8c0eb3039038a4ff78aa6d09631d"
+]
+},
+{
+"geht": "P19476",
+"bleibt": "P19475",
+"deckung": 1.0,
+"verse": [
+4,
+20
+],
+"art": "doppelt im Band",
+"vorher": [
+"d4f9b26e183d4090796e8950efab9d4f84b10e4f400ad593ff0de67f7af24f28",
+"1d7e9cf82271618f9d5c9e1f652fa9965ed7e9d67a44ff21095cb3010df865ac"
+]
+},
+{
+"geht": "P28328",
+"bleibt": "P28068",
+"deckung": 1.0,
+"verse": [
+2,
+18
+],
+"art": "doppelt im Band",
+"vorher": [
+"f71e815e8d51584c849903c10997bfd11bd547e3bc6a1b6e88720fcc86b7e37c",
+"c2b47c5d270ab7b46f6874a6f51462a40c031cb98105da002d0ade3eb2a1f7c4"
+]
+},
+{
+"geht": "P11680",
+"bleibt": "P11679",
+"deckung": 1.0,
+"verse": [
+2,
+16
+],
+"art": "doppelt im Band",
+"vorher": [
+"91fc144b9c9cf8cd3c2c1c34908774a96bcedbab138feb464b1f9896205ba9b1",
+"d4e900c64d5f46d94a787eb00d40e554b5f16f7d792198d5f0c9f86cc1abdb45"
+]
+},
+{
+"geht": "P20134",
+"bleibt": "P19991",
+"deckung": 1.0,
+"verse": [
+16,
+16
+],
+"art": "doppelt im Band",
+"vorher": [
+"a35729506161c1d8bb5db7cf90d2e24b3972e3dd8f1343669529f394ad8e4999",
+"8cae5c68c000223e472d381887f2f84d72752a268af7bcce3d72bbb215737c92"
+]
+},
+{
+"geht": "P23000",
+"bleibt": "P22828",
+"deckung": 1.0,
+"verse": [
+4,
+16
+],
+"art": "doppelt im Band",
+"vorher": [
+"a8e01639964c453e8d23da8afe29ae593dbf0a27753174dc1fdbfc59d1031438",
+"1b12d9945c75bb38f6823ed39bf90b75f904dd66615cd58caa7bd21996e0b8cb"
+]
+},
+{
+"geht": "P28544",
+"bleibt": "P22828",
+"deckung": 1.0,
+"verse": [
+2,
+16
+],
+"art": "doppelt im Band",
+"vorher": [
+"ac6adb9ed10f2531ddcc91a8a2656b9ce2d894ed17b25971b173940867a26e57",
+"1b12d9945c75bb38f6823ed39bf90b75f904dd66615cd58caa7bd21996e0b8cb"
+]
+},
+{
+"geht": "P28327",
+"bleibt": "P28046",
+"deckung": 1.0,
+"verse": [
+2,
+16
+],
+"art": "doppelt im Band",
+"vorher": [
+"b630837ee428fde1bd946ea336a029af0a12f485d0b5d5895205ec2a1ab95356",
+"bf30bbf33a68f4f5ddee746e6593c12ee331f4cc70c4cfae44da8afcd7f46e75"
+]
+},
+{
+"geht": "P28351",
+"bleibt": "P6442",
+"deckung": 1.0,
+"verse": [
+4,
+14
+],
+"art": "doppelt im Band",
+"vorher": [
+"7cc6e7887b1e4a564e54cc90e5eca2289d14a98fd05d26857788d4dcd6bf4369",
+"0adfff3d59355c2ce0308e4c227505a781c1da13ef65d5b8aa76e33e5c76bc0d"
+]
+},
+{
+"geht": "P22897",
+"bleibt": "P22784",
+"deckung": 1.0,
+"verse": [
+12,
+14
+],
+"art": "doppelt im Band",
+"vorher": [
+"11d76433c084b493c9217561b32b2297ed0965085e77a3634bc990fda96d857d",
+"941c21ee46254efa90af348d46ddfe757a33fb2c0949de5793864ddc58476bcf"
+]
+},
+{
+"geht": "P22342",
+"bleibt": "P21602",
+"deckung": 1.0,
+"verse": [
+2,
+12
+],
+"art": "doppelt im Band",
+"vorher": [
+"75f2d4abf00cfa88c0d4c1e352fecf15e485979bc211415d82fcdb950c3644ec",
+"05d44525be8ec9dde3edf714d22dd4cc5e7f11388f659d7c13a4c742b5f5bd0f"
+]
+},
+{
+"geht": "P22817",
+"bleibt": "P22786",
+"deckung": 1.0,
+"verse": [
+10,
+10
+],
+"art": "doppelt im Band",
+"vorher": [
+"775c3e74f8998901397e99b368a784faf1c2a9a6786532212cb4caa286d6dccd",
+"fe06facd8138cfe857a92311eb8748afbe333e82728228a7b841ea9ae6c0bb48"
+]
+},
+{
+"geht": "P22815",
+"bleibt": "P22787",
+"deckung": 1.0,
+"verse": [
+8,
+8
+],
+"art": "doppelt im Band",
+"vorher": [
+"3be621a192cf104b02f311831bc18b8aac1fabb85d15d766573447dabf5b4498",
+"261e880ae1587ff1ff140cb6bd65e982a1df87a6df7911a936b3e67b145abd54"
+]
+},
+{
+"geht": "P22804",
+"bleibt": "P22790",
+"deckung": 1.0,
+"verse": [
+8,
+8
+],
+"art": "doppelt im Band",
+"vorher": [
+"a7dbd7c2ca41203fe22f32868799338aca3af49a3e22622ec17c49197b36e566",
+"3ec5eb0baa2b60251fc0fb3c857161389579b4f46213f2d535573626b574ab47"
+]
+},
+{
+"geht": "P9513",
+"bleibt": "P9501",
+"deckung": 1.0,
+"verse": [
+7,
+7
+],
+"art": "doppelt im Band",
+"vorher": [
+"3eb5ca4570930f1e9965122507ca55e05781b3783a5c6e7e28e70940f7f9b7ed",
+"4095e15d47282a4cb7938912a57f38d818b1fadee8ef0ce856f3961743d9df8b"
+]
+},
+{
+"geht": "P4182",
+"bleibt": "P4316",
+"deckung": 1.0,
+"verse": [
+4,
+6
+],
+"art": "doppelt im Band",
+"vorher": [
+"4fb1db86c44af90de5142f31b5a8c10ef88c400e281df1ce3127fbf860281f21",
+"49922bd8802b1420022597f70fd39372c70e8432d7c56714ce0689439ffc2741"
+]
+},
+{
+"geht": "P21450",
+"bleibt": "P21295",
+"deckung": 1.0,
+"verse": [
+6,
+6
+],
+"art": "doppelt im Band",
+"vorher": [
+"442ed44c9821707e16bbd84d48a5c9e2b2b417731d188719bd6f4f27f93e1dc1",
+"9c5585028e63012d03a4d109ede98d7c29656b828663361005c090570805a6fa"
+]
+},
+{
+"geht": "P13796",
+"bleibt": "P13601",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "doppelt im Band",
+"vorher": [
+"b81e1adad985dcc7dcd4e66373af3537a6a1d6250d8cd804f35b3c588f9b2a69",
+"8e562481b7c9efa4877e7439daaa38c9de56e8fa2a9d2f439ad3d73e6fa28aee"
+]
+},
+{
+"geht": "P26263",
+"bleibt": "P20110",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "doppelt im Band",
+"vorher": [
+"9146a1488f3773d7991f88122d41a95b12a2bbbbd05b44bea1b4f138f78a5cc2",
+"1715c76f4a04bdf409c3fa71d48555cdfc3404b9248721b5c0cc316193ae9505"
+]
+},
+{
+"geht": "P22222",
+"bleibt": "P21885",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "doppelt im Band",
+"vorher": [
+"bc02c1074d7cce97440333611f48842bb458105bef429f11b9ed3ee68d65da19",
+"fb3ea3592a6e0b415a5fdb6aaffe4dd5f1e1b366944f5b150c7a213ad64c81ec"
+]
+},
+{
+"geht": "P22228",
+"bleibt": "P22604",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "doppelt im Band",
+"vorher": [
+"5a685391ef9b3c0b506dd560aec8bcc4be832cb79038f11766fa45720a9fbeeb",
+"911c674381cf6f475d1a996a1b7340fea17bdd9e348fb51362b59a26a7b95ad3"
+]
+},
+{
+"geht": "P23062",
+"bleibt": "P22988",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "doppelt im Band",
+"vorher": [
+"8cfbf57b46b548fb679ac7d9dc37318f76ee459992cb67b5d302f483ecee46e9",
+"841ed8dc7cb231ca423b836ab1151ae652f920a521a5b49f25513c58a8f3cb70"
+]
+},
+{
+"geht": "P26768",
+"bleibt": "P26998",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "doppelt im Band",
+"vorher": [
+"f424af330f1a91937e5d62f4838151102cc96b1e6e60da57f710bceb8d861e05",
+"1c887551430fbc29a7eca2194cc968e527a04265846abba4e5fc7e13db055454"
+]
+},
+{
+"geht": "P27105",
+"bleibt": "P27181",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "doppelt im Band",
+"vorher": [
+"f9239855427eba3231dd9f8afa3ed5f5b314ccb6e9b4527e86f263ca4d1f74bb",
+"b3ee6fc8377cad9d4281a03c2ba66ca9b681ce6f939deecd8db7b6e808b969d3"
+]
+},
+{
+"geht": "P13797",
+"bleibt": "P13570",
+"deckung": 1.0,
+"verse": [
+2,
+2
+],
+"art": "doppelt im Band",
+"vorher": [
+"2b47409cb79bd663b5a2e404e9cb82585867091e5f5482ffbbf50451b6df643f",
+"e2c4e6cee3541a462a8293fa335c0c13830c8a79b69b615f4870d8047578e766"
+]
+},
+{
+"geht": "P13799",
+"bleibt": "P13751",
+"deckung": 1.0,
+"verse": [
+2,
+2
+],
+"art": "doppelt im Band",
+"vorher": [
+"568abe58b85d218c985a396dee1a2d2033d3ead48769484274840c4737cde7ad",
+"c4ed567dfa030f32fdbf4f73a90f912a3ecbdb3fef2adc906b4990e72a03bcd5"
+]
+},
+{
+"geht": "P22659",
+"bleibt": "P21115",
+"deckung": 1.0,
+"verse": [
+2,
+2
+],
+"art": "doppelt im Band",
+"vorher": [
+"01e7a92d147691706ffb612a51f378bd700f966f8d74ac95481328265c34a2a4",
+"357428b551fce4b4d12c50c1e98953d50b3e0c42ea9e5d8c882e4b259dc527e1"
+]
+},
+{
+"geht": "P22448",
+"bleibt": "P22322",
+"deckung": 1.0,
+"verse": [
+2,
+2
+],
+"art": "doppelt im Band",
+"vorher": [
+"02e020b8357ff20cd0c29dbb7a5624f320356ec8d3dbfb6860a9e575adf7f26a",
+"6b9c72653319e481d7363cfaf5faee2c963bf5b33685bef57b6b11759dc2c57d"
+]
+},
+{
+"geht": "P22526",
+"bleibt": "P22337",
+"deckung": 1.0,
+"verse": [
+2,
+2
+],
+"art": "doppelt im Band",
+"vorher": [
+"ef5d57d9d66e8f324fd8f571b41426975f3bc2d5a48e19c4784ee2b93cd5c717",
+"1dc2fc0b957766762b50edb6499ccd945a0b646ae631e922da5b294aa021e030"
+]
+},
+{
+"geht": "P23678",
+"bleibt": "P23662",
+"deckung": 0.94,
+"verse": [
+18,
+18
+],
+"art": "doppelt im Band",
+"vorher": [
+"ab33b96d056d590bcf5416488770c036b8332c316224bf347a40d750cefa9091",
+"295965eadca133f58c28add44e3fea38b13ada71e332b4753d882bac6512682b"
+]
+},
+{
+"geht": "P5034",
+"bleibt": "P5017",
+"deckung": 0.94,
+"verse": [
+16,
+16
+],
+"art": "doppelt im Band",
+"vorher": [
+"2ef2134e7e77674c7aa7201bfccf79a086d809fbca023987a31dc9538de1f1ee",
+"275ecae4236a342941f61a74fd6548e6ed73edad034f3614ea5310e47a0d43c1"
+]
+},
+{
+"geht": "P23702",
+"bleibt": "P23663",
+"deckung": 0.88,
+"verse": [
+16,
+16
+],
+"art": "doppelt im Band",
+"vorher": [
+"6b26f66b4994ffe9c421c238ed32bbf73969eef4188efedb9eb3684acf3c4a34",
+"b6864505485e54f49f5c9bc162caf3d2fee787c563ac37651e0751ed8ffa4a1e"
+]
+},
+{
+"geht": "P21136",
+"bleibt": "P21465",
+"deckung": 0.83,
+"verse": [
+12,
+16
+],
+"art": "doppelt im Band",
+"vorher": [
+"7fc604839203862ae8ed08fa1f5ffcebffbf00025e94d1b5b29e7ef08c6aa432",
+"f6445126d5d98e16251df1c05debc77a8c546fb65aadb1c40dfdd6041aacf665"
+]
+},
+{
+"geht": "P21572",
+"bleibt": "P21309",
+"deckung": 0.8,
+"verse": [
+10,
+10
+],
+"art": "doppelt im Band",
+"vorher": [
+"394ab9268f07458171e15b2c4255f0b9e7843cfa977db07b937c40cc3217f03d",
+"b77297b516c5ba29f6f3fe177f9faac60b687dfc32378e5229f8f0a36047e955"
+]
+},
+{
+"geht": "P26753",
+"bleibt": "P18973",
+"deckung": 0.75,
+"verse": [
+4,
+14
+],
+"art": "doppelt im Band",
+"vorher": [
+"6e51d18e17be35a01c94937b1bc7aceb7ce0f7511765ad762a92229e87de35cd",
+"282e7697bbdee889b5199644b173d95979da92faca0e38afd1968a8eb3d7fea9"
+]
+},
+{
+"geht": "P22319",
+"bleibt": "P22078",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "doppelt im Band",
+"vorher": [
+"6e9efc83a9fceb50b3682732fcaefa67cad7bb93dede18a25f40a5a36ca80f0b",
+"d651017a2c2ddcfeeb5204bd03ba7a04b6d688144d8be5cd720141d10293f5c7"
+]
+},
+{
+"geht": "P24413",
+"bleibt": "P24143",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "doppelt im Band",
+"vorher": [
+"2f7cf4dafc49ef30a894dac6ceb48a2e1b77028df21d00bb6cdf6fc97a7387aa",
+"d62d2d48003928dfd09678b9393972e1745a2c643bd6ab69e85594fc01c8a28e"
+]
+},
+{
+"geht": "P24412",
+"bleibt": "P24181",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "doppelt im Band",
+"vorher": [
+"04c82db3513daf8a67b7bf6523aaa0c5feb071a2fe67b47d275fc355e86ad5b9",
+"c70ede1553643ea827270da83c68a784e8ac0d4c6e892e51b3fc077c029e5de9"
+]
+},
+{
+"geht": "P17258",
+"bleibt": "P17256",
+"deckung": 0.74,
+"verse": [
+23,
+26
+],
+"art": "doppelt im Band",
+"vorher": [
+"6dfa4a417af7426893393e91bba3be95e3ad749e1a2306547c049b1fd6b81103",
+"bdf47007cbaecff046a041a9ee25350a0331b38634c8ecab4fdbf3f9f7111cd6"
+]
+},
+{
+"geht": "P22782",
+"bleibt": "P22863",
+"deckung": 0.72,
+"verse": [
+18,
+20
+],
+"art": "doppelt im Band",
+"vorher": [
+"d326841f8abd28ff83a3b6af3b89a37a604d182b91f37475cfcff31f0b845635",
+"ec13a7fddef2676cedca35fbde7fa10bcf050e8b46326465d734167df2266cbe"
+]
+},
+{
+"geht": "P23676",
+"bleibt": "P23661",
+"deckung": 0.72,
+"verse": [
+18,
+18
+],
+"art": "doppelt im Band",
+"vorher": [
+"4d8c16e7aa932bfec198a90d442cd90dcfcb255f6433a398db097c83890f2fbc",
+"8c76adb9f813d85c883a103bd724308d5c8d5e10b1693fba1841e8e2684d4ae9"
+]
+}
+],
+"selber_band": []
+}

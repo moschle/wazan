@@ -26,15 +26,15 @@ jahrzehnt	rolle	rang	slug	autor_slug	autor	titel	jahr	seiten	verlag
 2010	bisher		parniyoni-sabz	mufazzali-ajamrod	Муфаззали Аҷамрод	Парниёни сабз (Маҷмӯаи ашъор)	2017	107	Адиб
 2010	gezogen	6	salom	rustami-vahhob	Рустами Ваҳҳоб	Салом (маҷмӯаи ашъор)	2015	256	Адиб
 2010	gezogen	7	harfi-dil	odina-nuriddin	Одина Нуриддин	Ҳарфи дил (маҷмӯаи шеърҳо)	2016	64	Адиб
-2010	gezogen	8	olami-mehr	saidkul-sabzaev	Саидқул Сабзаев	Олами меҳр (шеърҳо ва драма)	2015	192	Адиб
+2010	ersetzt: Gedichte und Drama gemischt (Titel: шеърҳо ва драма)	8	olami-mehr	saidkul-sabzaev	Саидқул Сабзаев	Олами меҳр (шеърҳо ва драма)	2015	192	Адиб
 2010	gezogen	9	sunbulkon	alimuhammad-murodi	Алимуҳаммад Муродӣ	Сунбулкон (гулчини ашъор)	2018	440	Адиб
 2010	gezogen	10	rozi-musofir	zikrullohi-fayzulloh	Зикруллоҳи Файзуллоҳ	Рози мусофир (маҷмӯаи шеърҳо)	2011	128	Адиб
-2010	ersatz	11	jodai-bakht	hoji-amrullohi-mushtok	Ҳоҷӣ Амруллоҳи Муштоқ	Ҷодаи бахт (шеърҳо)	2010	88	Адиб
+2010	nachgerückt	11	jodai-bakht	hoji-amrullohi-mushtok	Ҳоҷӣ Амруллоҳи Муштоқ	Ҷодаи бахт (шеърҳо)	2010	88	Адиб
 2010	ersatz	12	devoni-notiq	kholboy-jalil-notiq	Холбой Ҷалил (Нотиқ)	Девон. Ғазалҳо, маснавиҳо, мухаммасҳо, дубайтиҳо ва чаҳоргонаҳо	2017	288	Yangi nashr
 2010	ersatz	13	dar-oghushi-khazonrez	kamol-nasrullo	Камол Насрулло	Дар оғӯши хазонрез (маҷмӯаи шеърҳо)	2018	256	Адиб
 2020	bisher		ishqi-zakhmin	ibodullohi-soleh	Ибодуллоҳи Солеҳ	Ишқи захмин (маҷмӯаи шеър)	2022	264	Ирфон
 2020	bisher		mehri-sodiq	qumriniso-sodiqzoda	Қумринисо Содиқзода	Меҳри содиқ (Маҷмӯъаи шеър)	2022	118	Tafakkur avlodi
-2020	bisher		kulliyoti-sarhol	abdurahim-jumaev-sarhol	Абдураҳим Ҷумъаев (Сарҳол)	Куллиёт	2021	244	Забонҳо
+2020	ersetzt: Gedichte und Prosa gemischt (Gesamtausgabe, kein Gedichtband laut Impressum)		kulliyoti-sarhol	abdurahim-jumaev-sarhol	Абдураҳим Ҷумъаев (Сарҳол)	Куллиёт	2021	244	Забонҳо
 2020	bisher		dust-dor-zistan	abdullohi-rahnamo	Абдуллоҳи Раҳнамо	Дӯст дор зистан	2021	160	ЭР-граф
 2020	bisher		ashki-modar-f-abduqodir	firuzai-abduqodir	Фирӯзаи Абдуқодир	Ашки модар	2022	147	Забонҳо
 2020	gezogen	6	zamini-merosi	ismoil-zarifi	Исмоил Зарифӣ	Замини меросӣ	2020	392	Истеъдод
@@ -43,5 +43,5 @@ jahrzehnt	rolle	rang	slug	autor_slug	autor	titel	jahr	seiten	verlag
 2020	gezogen	9	az-kalai-dil-to-kalai-sangin	subhon-jalilov	Субҳон Ҷалилов	Аз қалъаи дил то Қалъаи Сангин	2021	181	Забонҳо
 2020	gezogen	10	anisi-dilho	anisa-manonova	Аниса Манонова	Аниси дилҳо	2020	248	Ношир
 2020	nachgerückt	11	nomae-az-roh	safar-abdurahim	Сафар Абдураҳим	Номае аз роҳ	2021	52	Забонҳо
-2020	ersatz	12	niyoishnomai-piri-hisor	saidali-said	Саидалӣ Саид	Ниёишномаи Пири Ҳисор (маҷмӯаи шеърҳо)	2021	352	Адиб
+2020	nachgerückt	12	niyoishnomai-piri-hisor	saidali-said	Саидалӣ Саид	Ниёишномаи Пири Ҳисор (маҷмӯаи шеърҳо)	2021	352	Адиб
 2020	ersatz	13	dar-soyai-qalam	davlati-rahmoniyon	Давлати Раҳмониён	Дар сояи қалам (Маҷмӯаи ашъор)	2021	217	Адиб

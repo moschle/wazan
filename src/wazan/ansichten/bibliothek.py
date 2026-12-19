@@ -233,6 +233,21 @@ def baum(pid):
     st.caption(t("tree_note"))
 
 
+def band_vermerk(band):
+    """What the imprint calls the volume, which parts were left out, and how the poems were checked."""
+    if not band:
+        return
+    beleg = band.get("beleg")
+    zeilen = [f"{t('genre_imprint')}: " + (f"„{beleg}“" if beleg else t("genre_none"))]
+    for f in band.get("fremdteile") or []:
+        zeilen.append(f"{t('left_out')}: {f['art']}, {t('pages_short')} {f['seiten']}")
+    g = band.get("verzeichnis") or {}
+    if g:
+        zeilen.append(f"{t('contents_check')}: " + (t("contents_none") if not g.get("eintraege") else
+                      f"{g['eintraege']} {t('contents_entries')}, {g['fehlt']} {t('contents_missing')}"))
+    st.caption("  \n".join(zeilen))
+
+
 def band_seite(wid):
     w = WK.get(wid)
     if not w:
@@ -251,6 +266,7 @@ def band_seite(wid):
            (t("status_identified"), anteil(b["metrisch"])), (t("hand_share"), anteil(b["hand"]))])
     if b["note"]:
         st.caption(f"{t('note')}: {b['note']}")
+    band_vermerk(w.get("band"))
 
     from wazan.ansichten.daten import abdruck_tabelle
     abd = abdruck_tabelle()
