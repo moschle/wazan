@@ -32,8 +32,8 @@ jobs:
         run: |
           $setup = (Get-ChildItem windows\dist\wazan-setup-*.exe).FullName
           $ziel = "$env:RUNNER_TEMP\wazan inst"   # a space in the path, as in many user folders
-          Start-Process $setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=`"$ziel`"", "/LOG=`"$env:RUNNER_TEMP\setup.log`"" -Wait
-          if (-not (Test-Path "$ziel\wazan\.venv\Scripts\pythonw.exe")) { Get-Content "$env:RUNNER_TEMP\setup.log" -Tail 40; Get-Content "$env:LOCALAPPDATA\wazan\wazan.log" -ErrorAction SilentlyContinue; throw "no .venv" }
+          $p = Start-Process $setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=`"$ziel`"", "/LOG=`"$env:RUNNER_TEMP\setup.log`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or -not (Test-Path "$ziel\wazan\.venv\Scripts\pythonw.exe")) { Get-Content "$env:RUNNER_TEMP\setup.log" -Tail 40; Get-Content "$env:LOCALAPPDATA\wazan\wazan.log" -ErrorAction SilentlyContinue; throw "setup failed (exit $($p.ExitCode))" }
           "ZIEL=$ziel" >> $env:GITHUB_ENV
       - name: check the installation
         shell: pwsh

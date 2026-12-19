@@ -135,13 +135,23 @@ class TajikOCREngine:
 
     def _get_tesseract_lang_code(self, detected_lang: str) -> str:
         """Konvertiere erkannte Sprache zu Tesseract-Sprachcode"""
+        kyrillisch = self._kyrillisches_modell()
         lang_mapping = {
-            'tajik_cyrillic': 'rus',  # Russisch für kyrillisch
+            'tajik_cyrillic': kyrillisch,
             'persian': 'fas',
             'arabic': 'ara',
-            'mixed': 'fas+rus+eng'
+            'mixed': f'fas+{kyrillisch}+eng'
         }
         return lang_mapping.get(detected_lang, 'eng')
+
+    def _kyrillisches_modell(self) -> str:
+        """Das tadschikische Modell (tgk), wo es installiert ist, sonst Russisch."""
+        if not hasattr(self, "_kyr"):
+            try:
+                self._kyr = 'tgk' if 'tgk' in pytesseract.get_languages(config='') else 'rus'
+            except Exception:
+                self._kyr = 'rus'
+        return self._kyr
 
     def _detect_language_from_image(self, image) -> str:
         """Erkennen der Hauptsprache im Bild"""

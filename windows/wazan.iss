@@ -98,7 +98,7 @@ Name: "{autoprograms}\wazan"; Filename: "{app}\wazan\.venv\Scripts\pythonw.exe";
 Name: "{autodesktop}\wazan"; Filename: "{app}\wazan\.venv\Scripts\pythonw.exe"; Parameters: """{app}\wazan\wazan_app.py"""; WorkingDir: "{app}\wazan"; IconFilename: "{app}\wazan.ico"; Tasks: desktop
 
 [Run]
-Filename: "{app}\wazan\.venv\Scripts\pythonw.exe"; Parameters: """{app}\wazan\wazan_app.py"""; WorkingDir: "{app}\wazan"; Description: "{cm:Starten}"; Flags: postinstall nowait skipifsilent
+Filename: "{app}\wazan\.venv\Scripts\pythonw.exe"; Parameters: """{app}\wazan\wazan_app.py"""; WorkingDir: "{app}\wazan"; Description: "{cm:Starten}"; Flags: postinstall nowait skipifsilent; Check: EinrichtungGelungen
 
 [UninstallDelete]
 ; what setup and the app created; the user's corpus in {app}\wazan stays
@@ -109,6 +109,19 @@ Type: filesandordirs; Name: "{app}\pakete"
 Type: filesandordirs; Name: "{app}\ocr"
 
 [Code]
+var
+  EinrichtungOk: Boolean;
+
+function EinrichtungGelungen(): Boolean;
+begin
+  Result := EinrichtungOk;
+end;
+
+function GetCustomSetupExitCode(): Integer;
+begin
+  if EinrichtungOk then Result := 0 else Result := 1;
+end;
+
 function WebView2Vorhanden(): Boolean;
 var
   V: String;
@@ -133,7 +146,14 @@ begin
                 '/c ""' + ExpandConstant('{app}\python\python.exe') + '" "' + ExpandConstant('{app}\wazan\wazan_app.py') +
                 '" --nur-einrichten >> "' + Log + '" 2>&1"',
                 ExpandConstant('{app}\wazan'), SW_HIDE, ewWaitUntilTerminated, Code) or (Code <> 0) then
-      SuppressibleMsgBox(FmtMessage(CustomMessage('EinrichtenFehler'), [IntToStr(Code), Log]), mbError, MB_OK, IDOK);
+    begin
+      { setup stops here: no launch, exit code of the installer non-zero; a new run of the
+        installer or a start of wazan (which installs from the same wheels) repairs it }
+      EinrichtungOk := False;
+      SuppressibleMsgBox(FmtMessage(CustomMessage('EinrichtenFehler'), [IntToStr(Code), Log]), mbCriticalError, MB_OK, IDOK);
+      Exit;
+    end;
+    EinrichtungOk := True;
     if not WebView2Vorhanden() then
       SuppressibleMsgBox(CustomMessage('OhneWebView2'), mbInformation, MB_OK, IDOK);
   end;

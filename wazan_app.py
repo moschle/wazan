@@ -63,6 +63,11 @@ def protokoll_umleiten():
     log = open(ordner / "wazan.log", "a", encoding="utf-8", buffering=1)  # noqa: SIM115 (open for the whole run)
     sys.stdout = sys.stdout or log
     sys.stderr = sys.stderr or log
+    # child processes (pip, the server) have no handles of their own either: give them the log
+    AUSGABE.update(stdout=log, stderr=subprocess.STDOUT)
+
+
+AUSGABE = {}  # stdout/stderr for child processes whose output is not captured (only without a console)
 
 
 RELEASES = "https://api.github.com/repos/moschle/wazan/releases/latest"
@@ -145,29 +150,32 @@ def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "", nur_commit: str 
         return ""
 
 
-def einrichten(pakete: str = ""):
+def einrichten(nur_beigaben: bool = False):
     """Create .venv and install requirements.txt whenever it differs from the last successful installation.
 
-    pakete: the folder of wheels beside the app folder (Windows installer); then nothing is fetched
-    from the internet."""
+    The wheels the Windows installer puts beside the app folder (pakete/) are used first;
+    nur_beigaben=True (the installer itself) uses only them and fetches nothing from the internet."""
     if not PY.exists():
-        subprocess.check_call([sys.executable, "-m", "venv", str(VENV)], **STILL)
-    quelle = ["--no-index", "--find-links", pakete] if pakete else []
+        subprocess.check_call([sys.executable, "-m", "venv", str(VENV)], **STILL, **AUSGABE)
+    pakete = BEIGABEN / "pakete"
+    quelle = ["--find-links", str(pakete)] if WINDOWS and pakete.is_dir() else []
+    if nur_beigaben:
+        quelle = ["--no-index", *quelle]
     stand = hashlib.sha256((W / "requirements.txt").read_bytes()).hexdigest()
     try:
         bereit = MARKE.read_text().strip() == stand
     except OSError:
         bereit = False
     if bereit and subprocess.run([str(PY), "-c", "import streamlit, webview, altair"],
-                                 stderr=subprocess.DEVNULL, **STILL).returncode == 0:
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **STILL).returncode == 0:
         return
     anforderungen = str(W / "requirements.txt")
-    if subprocess.run([str(PY), "-m", "pip", "install", "-q", *quelle, "-r", anforderungen], **STILL).returncode:
+    if subprocess.run([str(PY), "-m", "pip", "install", "-q", *quelle, "-r", anforderungen], **STILL, **AUSGABE).returncode:
         # offline? go on only if everything in requirements.txt is already installed
         vorhanden = subprocess.run([str(PY), "-m", "pip", "install", "-q", "--no-index", "-r", anforderungen],
-                                   stderr=subprocess.DEVNULL, **STILL).returncode == 0
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **STILL).returncode == 0
         if not vorhanden or subprocess.run([str(PY), "-c", "import streamlit, webview, altair, openpyxl"],
-                                           stderr=subprocess.DEVNULL, **STILL).returncode:
+                                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **STILL).returncode:
             raise SystemExit("wazan: the packages in requirements.txt could not be installed (see above).")
         print("wazan: packages could not be updated (see above); starting with the installed ones.")
     MARKE.write_text(stand)  # only once every package is installed
@@ -183,8 +191,7 @@ def main():
     protokoll_umleiten()
     umgebung_einrichten()
     if "--nur-einrichten" in sys.argv:  # the Windows installer: set up .venv from its wheels, then stop
-        pakete = BEIGABEN / "pakete"
-        einrichten(str(pakete) if pakete.is_dir() else "")
+        einrichten(nur_beigaben=True)
         return
     if not (os.environ.get("WAZAN_BEREIT") and Path(sys.prefix).resolve() == VENV.resolve()):
         if os.environ.get("WAZAN_UPDATE") == "1":
@@ -199,14 +206,14 @@ def main():
             # app's Python as a child instead, windowless if this one is (wazan_app.py takes no
             # arguments there, so none are passed on)
             ziel = PY.with_name("pythonw.exe") if FENSTERLOS else PY
-            sys.exit(subprocess.call([str(ziel), __file__], **STILL))
+            sys.exit(subprocess.call([str(ziel), __file__], **STILL, **AUSGABE))
         os.execv(str(PY), [str(PY), __file__, *sys.argv[1:]])
     import webview
     port = freier_port()
     server = subprocess.Popen(
         [str(PY), "-m", "streamlit", "run", str(W / "app.py"), "--server.headless=true",
          f"--server.port={port}", "--server.address=127.0.0.1", "--browser.gatherUsageStats=false"],
-        cwd=str(W), **STILL)
+        cwd=str(W), **STILL, **AUSGABE)
     url = f"http://127.0.0.1:{port}"
     for _ in range(120):
         try:
