@@ -547,7 +547,8 @@ def senden() -> int:
         roh = verschluesseln_bytes(json.dumps({k: v for k, v in m.items() if k != "gesendet"},
                                               ensure_ascii=False).encode(), [kennung_leitung])
         anfrage = urllib.request.Request(_https(ziel), data=roh, method="POST",
-                                         headers={"Content-Type": "application/octet-stream"})
+                                         headers={"Content-Type": "application/octet-stream",
+                                                  "X-Art": "antrag" if m.get("art") == "antrag" else "meldung"})
         try:
             with urllib.request.urlopen(anfrage, timeout=20) as r:  # nosemgrep  (nur https auf SERVER_HOSTS, siehe _https)
                 if r.status not in (200, 201):
@@ -595,7 +596,7 @@ def scan_einreichen(datei: Path, notiz: str, werk_id: Optional[str] = None, tite
             for i in range(n):
                 anfrage = urllib.request.Request(
                     _https(e["eingang"]), data=f.read(TEIL), method="POST",
-                    headers={"Content-Type": "application/octet-stream", "X-Einreichung": kennzeichen,
+                    headers={"Content-Type": "application/octet-stream", "X-Einreichung": kennzeichen, "X-Art": "scan",
                              "X-Teil": f"{i}/{n}"})
                 with urllib.request.urlopen(anfrage, timeout=300) as r:  # nosemgrep  (nur https auf SERVER_HOSTS, siehe _https)
                     if r.status not in (200, 201):
