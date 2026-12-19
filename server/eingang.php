@@ -46,14 +46,16 @@ function hinweis(string $basis, string $art): void {
     $stand = is_file($datei) ? (json_decode((string)file_get_contents($datei), true) ?: []) : [];
     $pause = $art === 'antrag' ? 600 : 86400;
     if (time() - (int)($stand[$art] ?? 0) < $pause) { return; }
-    $stand[$art] = time();
-    file_put_contents($datei, json_encode($stand), LOCK_EX);
     $n = count(glob("$basis/*.age")) + count(glob("$basis/scans/*", GLOB_ONLYDIR));
     $was = ['antrag' => 'Neuer Antrag auf Forschungszugang', 'meldung' => 'Neue Meldungen', 'scan' => 'Neuer eingereichter Scan'][$art];
     $text = "$was im Eingang (insgesamt $n Einträge, alle verschlüsselt).\n\n"
-          . "Abholen und lesen:\n"
-          . "scp -r netcup:/moritzschlenstedt.de/httpdocs/forschungsdaten/eingang ~/wazan-eingang\n"
-          . "cd ~/wazan-leitung && PYTHONPATH=src .venv/bin/python scripts/forschungszugang/verwaltung.py eingang ~/wazan-eingang\n";
-    @mail(HINWEIS_AN, "wazan: $was", $text,
-          "From: wazan <" . HINWEIS_AN . ">\r\nContent-Type: text/plain; charset=utf-8");
+          . "Abholen und lesen: in der App auf der Seite Verwaltung, Knopf \"Eingang vom Server abholen\".\n";
+    // the pause starts only once the mail was accepted, so a failed delivery is tried again
+    if (mail(HINWEIS_AN, "wazan: $was", $text,
+             "From: wazan <" . HINWEIS_AN . ">\r\nContent-Type: text/plain; charset=utf-8")) {
+        $stand[$art] = time();
+        file_put_contents($datei, json_encode($stand), LOCK_EX);
+    } else {
+        error_log("wazan eingang: Hinweismail ($art) wurde nicht angenommen");
+    }
 }
