@@ -9,7 +9,7 @@ anisa-manonova__anisi-dilho	Anisa Manonova	Аниси дилҳо	zufallsvergleic
 firuzai-abduqodir__ashki-modar-f-abduqodir	Firuzai Abduqodir	Ашки модар	zufallsvergleich	139	0	3	135	1	1999	61	96.9	93	117	19	3	0	0	0	0	51	0	0	0
 abdurahim-mutalzodi-farkhori__ashki-modar	Abdurahim Mutalzodi Farkhori	Ашки модар (шеърҳо)	zufallsvergleich	10	0	1	9	0	696	0	100.0	11	4	5	1	0	0	0	0	49	0	0	0
 abulqosim-lohuti__ashori-muntakhab-ahtaroni-adab-41	Abulqosim Lohuti	Ашъори мунтахаб (Ахтарони адаб 41)		264	0	4	253	7	12724	161	98.7	514	75	183	6	0	0	0	0	68	0	0	1
-askar-hakim__ba-salomi-shukufaho	Askar Hakim	Ба саломи шукуфаҳо (маҷмӯаи ашъор)		1068	0	99	959	10	11060	52	99.5	278	931	131	6	0	0	0	60	193	0	0	3
+askar-hakim__ba-salomi-shukufaho	Askar Hakim	Ба саломи шукуфаҳо (маҷмӯаи ашъор)		1068	0	104	954	10	11060	52	99.5	278	931	131	6	0	0	0	60	193	0	0	3
 loik-sherali__bargi-sabz	Loiq Sherali	Барги сабз аз ашъори Лоиқ		25	0	3	22	0	1570	0	100.0	4	17	8	0	0	0	0	4	153	0	0	3
 surush__bishnay-az-nay	Surush	Бишнав аз най...		1	0	0	1	0	389	4	99.0	4	0	1	0	0	0	0	4	129	0	0	3
 dilorom_bo_anore_khamhun.txt	Dilorom Soliboeva	Бо аноре ҳамхун		33	0	19	14	0				0	0	0	33	0	0	0	0	0	0	0	0
@@ -17,15 +17,15 @@ gulnazar-keldi__boroni-besaranjom	Gulnazar Keldi	Борони бесаранҷо
 loik-sherali__varaki-sang	Loiq Sherali	Варақи санг		367	0	44	322	1	5466	6	99.9	128	293	72	2	0	0	0	812	149	0	5	13
 safar-ayyubzodai-mahzun__davlati-ishq	Safar Ayyubzodai Mahzun	Давлати ишқ	zufallsvergleich	445	0	10	434	1	4531	3	99.9	71	350	74	21	0	0	0	0	52	0	0	0
 abdumalik-bahori__davlati-man-sher-va-dostonhoi-muntakhab	Abdumalik Bahori	Давлати ман (шеър ва достонҳои мунтахаб)	zufallsvergleich	255	1	10	219	26	7070	12	99.8	187	66	60	125	0	4	0	616	150	0	1	12
-gulnazar-keldi__dar-chodari-safedi-mahtobi-1	Gulnazar Keldi	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1		665	303	168	484	13	8224	0	100.0	17	150	510	5	0	0	0	0	55	0	0	1
-gulnazar-keldi__dar-chodari-safedi-mahtobi-2	Gulnazar Keldi	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2		326	50	162	155	9	9600	10	99.9	2	74	249	3	0	0	0	1	59	0	0	0
+gulnazar-keldi__dar-chodari-safedi-mahtobi-1	Gulnazar Keldi	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1		665	303	193	459	13	8224	0	100.0	17	150	510	5	0	0	0	0	55	0	0	1
+gulnazar-keldi__dar-chodari-safedi-mahtobi-2	Gulnazar Keldi	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2		326	50	164	153	9	9600	10	99.9	2	74	249	3	0	0	0	1	59	0	0	0
 gulnazar-keldi__daryoi-kucha	Gulnazar Keldi	Дарёи кӯча		22	0	2	9	11	327	0	100.0	19	3	10	7	0	2	0	30	101	2	0	5
 loik-sherali__dasti-duoi-modar	Loiq Sherali	Дасти дуои модар		26	0	10	16	0	1521	0	100.0	44	13	13	0	0	0	0	151	155	3	0	12
 gulrukhsor-safieva__devoni-ishku-ashku-khanda	Gulruxsor Safieva	Девон (Девони Ишқу Ашку Ханда)		253	0	151	95	7	7147	12	99.8	257	86	164	3	0	0	0	57	132	0	0	33
 farzona__devoni-farzona-1	Farzona	Девон (Панҷсад ғазал). Ҷилди 1		1	0	0	1	0	3804	10	99.7	248	0	1	0	0	0	0	1	162	1	0	87
 ФАРЗОНАИ_ХУҶАНДӢ_ДЕВОН_Панҷсад_ғазали_дилангез	Farzona	Девон. Панҷсад ғазали дилангез		119	0	1	118	0	7460	20	99.7	436	58	59	2	0	0	0	16	183	0	0	94
-zulfiya-atoi__devoni-zulf	Zulfiya Atoi	Девони зулф		176	0	28	138	10	7975	56	99.3	401	110	64	2	0	0	0	240	153	2	0	0
-gulrukhsor-safieva__digar-ishq	Gulruxsor Safieva	Дигар ишқ!		487	34	136	345	6	5425	17	99.7	186	274	209	2	0	2	0	1	46	0	0	2
+zulfiya-atoi__devoni-zulf	Zulfiya Atoi	Девони зулф		176	0	29	137	10	7975	56	99.3	401	110	64	2	0	0	0	240	153	2	0	0
+gulrukhsor-safieva__digar-ishq	Gulruxsor Safieva	Дигар ишқ!		487	34	139	342	6	5425	17	99.7	186	274	209	2	0	2	0	1	46	0	0	2
 gulrukhsor-safieva__dunyoi-dil	Gulruxsor Safieva	Дуньёи дил		154	0	11	141	2	2754	14	99.5	95	124	28	2	0	0	0	223	145	0	0	7
 abdullohi-rahnamo__dust-dor-zistan	Abdullohi Rahnamo	Дӯст дор зистан	zufallsvergleich	112	0	4	107	1	2179	0	100.0	115	94	14	4	0	0	0	0	55	0	0	0
 ismoil-zarifi__zamini-merosi	Ismoil Zarifi	Замини меросӣ	zufallsvergleich	345	0	3	340	2	6830	13	99.8	299	307	35	3	0	0	0	0	62	0	0	0
@@ -34,14 +34,14 @@ ibodullohi-soleh__ishqi-zakhmin	Ibodullohi Soleh	Ишқи захмин (маҷм
 gulnoz__koinot	Gulnoz	Коинот		66	0	2	59	5	1869	0	100.0	57	47	18	1	0	0	0	39	178	0	0	0
 surush__korvon-rah-marghzor-ohu	Surush	Корвон... Раҳ... Марғзор... Оҳу...		188	0	112	69	7	6395	17	99.7	146	58	125	5	0	0	0	73	171	0	0	2
 abulqosim-lohuti__kulliyot-1	Abulqosim Lohuti	Куллиёт, ҷилди 1		398	9	10	384	4	7331	5	99.9	323	201	178	19	0	0	0	0	73	0	0	82
-abdusalom-dehoti__kulliyoti-dehoti-1	Abdusalom Dehoti	Куллиёт. Ҷилди 1 - назм	zufallsvergleich	161	0	16	142	3	5491	37	99.3	160	12	83	63	0	3	0	458	161	0	1	40
+abdusalom-dehoti__kulliyoti-dehoti-1	Abdusalom Dehoti	Куллиёт. Ҷилди 1 - назм	zufallsvergleich	161	0	17	141	3	5491	37	99.3	160	12	83	63	0	3	0	458	161	0	1	40
 loik-sherali__kulliyot-ustod-loik	Loiq Sherali	Куллиёт. Ҷилди 1. Ашъор		752	153	42	707	3	38713	68	99.8	1148	382	122	11	232	5	0	0	49	0	0	4
 boki-rahimzoda__kulliyot-1-b-rahimzoda	Boki Rahimzoda	Куллиёт. Ҷилди 1. Шеърҳои солҳои гуногун	zufallsvergleich	183	0	6	166	11	5548	23	99.6	196	56	86	41	0	0	0	632	171	0	7	52
 loik-sherali__kulliyoti-ashor	Loiq Sherali	Куллиёти ашъор		1257	135	112	1137	8	31339	38	99.9	0	736	472	49	0	0	0	1233	58	0	0	3
-bozor-sobir__lolai-siyoh	Bozor Sobir	Лолаи сиёҳ (маҷмӯаи шеърҳо)		167	6	19	148	0	1538	13	99.2	86	128	39	0	0	0	0	21	143	1	0	0
+bozor-sobir__lolai-siyoh	Bozor Sobir	Лолаи сиёҳ (маҷмӯаи шеърҳо)		167	6	21	146	0	1538	13	99.2	86	128	39	0	0	0	0	21	143	1	0	0
 askar-hakim__majmuai-ashor-a-hakim-1	Askar Hakim	Маҷмӯаи ашъор. Ашъори анвои гуногун (ҷилди 1)		194	6	13	180	1	11033	41	99.6	589	150	39	4	0	1	0	0	72	0	1	4
 askar-hakim__majmuai-ashor-a-hakim-2	Askar Hakim	Маҷмӯаи ашъор. Чамани ишқу андеша (рубоиёт, дубайтиҳо, байтҳо) (ҷилди 2)		452	46	4	446	2	9776	9	99.9	45	386	61	5	0	0	0	0	62	0	0	0
-askar-hakim__majmuai-osor-a-hakim-2	Askar Hakim	Маҷмӯаи осор (ҷилди 2)		670	28	49	621	0	9623	9	99.9	138	586	84	0	0	0	0	0	57	0	0	0
+askar-hakim__majmuai-osor-a-hakim-2	Askar Hakim	Маҷмӯаи осор (ҷилди 2)		670	28	50	620	0	9623	9	99.9	138	586	84	0	0	0	0	0	57	0	0	0
 ФАРЗОНА_МЕЪРОҶИ_ШАБНАМ	Farzona	Меъроҷи шабнам		229	1	68	160	1	5744	5	99.9	224	124	101	4	0	0	0	461	169	1	2	13
 qumriniso-sodiqzoda__mehri-sodiq	Qumriniso Sodiqzoda	Меҳри содиқ (Маҷмӯъаи шеър)	zufallsvergleich	106	0	10	95	1	1745	0	100.0	104	86	19	1	0	0	0	0	67	0	0	0
 sultonmurodi-odina__mehrobi-umed	Sultonmurodi Odina	Меҳроби умед	zufallsvergleich	59	0	0	59	0	580	20	96.6	25	52	6	1	0	0	0	0	65	0	0	0
@@ -57,32 +57,32 @@ mumin-kanoat__oinai-beghubori-man	Mu'min Qanoat	Оинаи беғубори ма
 gulrukhsor-safieva__oinai-ruz	Gulruxsor Safieva	Оинаи рӯз		173	0	38	134	1	4989	34	99.3	117	105	64	4	0	0	0	100	122	0	1	6
 gulrukhsor-safieva__otashi-sughd	Gulruxsor Safieva	Оташи Суғд		133	1	47	84	2	3087	0	100.0	134	79	53	1	0	0	0	129	145	0	0	2
 mumin-kanoat__otashi-ishq	Mu'min Qanoat	Оташи ишқ (маҷмӯи шеърҳо)		21	0	9	12	0	847	14	98.3	31	0	0	21	0	0	0	16	143	0	0	4
-loik-sherali__oftobboron	Loiq Sherali	Офтобборон. Шеърҳо ва тарҷумаҳо		1095	307	36	1055	4	8319	3	100.0	215	697	386	12	0	0	0	496	151	0	0	54
+loik-sherali__oftobboron	Loiq Sherali	Офтобборон. Шеърҳо ва тарҷумаҳо		1095	307	39	1052	4	8319	3	100.0	215	697	386	12	0	0	0	496	151	0	0	54
 ФАРЗОНА_ОЯТИ_ИШҚ	Farzona	Ояти ишқ		212	1	67	142	3	4440	10	99.8	16	56	145	10	0	1	0	350	165	0	9	2
 gulnazar-keldi__oghushi-sarshor	Gulnazar Keldi	Оғӯши саршор (маҷмӯаи шеърҳо)		55	0	21	32	2	3140	25	99.2	5	10	44	1	0	0	0	32	167	0	0	3
 khovari-abulhay__paymon-dar-andesha	Khovari Abulhay	Паймон дар андеша. Маҷмӯаи ашъор	zufallsvergleich	81	0	18	59	4	1075	38	96.5	70	9	18	54	0	0	0	1305	139	0	3	4
 gulnoz__parvozi-dunyo	Gulnoz	Парвози дунё		58	0	39	17	2	2016	26	98.7	6	14	43	1	0	0	0	28	128	0	0	53
 mufazzali-ajamrod__parniyoni-sabz	Mufazzali Ajamrod	Парниёни сабз (Маҷмӯаи ашъор)	zufallsvergleich	101	0	0	101	0	1679	18	98.9	0	88	13	0	0	0	0	0	65	0	0	0
-gurez-safar__ravzani-roz	Gurez Safar	Равзани роз (мунтахаби ашъор)	zufallsvergleich	434	17	28	394	12	5055	6	99.9	229	316	103	15	0	0	0	0	56	0	0	1
+gurez-safar__ravzani-roz	Gurez Safar	Равзани роз (мунтахаби ашъор)	zufallsvergleich	434	17	29	393	12	5055	6	99.9	229	316	103	15	0	0	0	0	56	0	0	1
 zikrullohi-fayzulloh__rozi-musofir	Zikrullohi Fayzulloh	Рози мусофир (маҷмӯаи шеърҳо) 	zufallsvergleich	273	7	3	260	10	3443	10	99.7	8	237	35	1	0	0	0	0	64	0	0	0
-bahrom-firuz__rozhoi-mahtobshab	Bahrom Firuz	Розҳои маҳтобшаб	zufallsvergleich	87	0	4	83	0	1306	0	100.0	49	44	42	1	0	0	0	0	56	0	0	0
+bahrom-firuz__rozhoi-mahtobshab	Bahrom Firuz	Розҳои маҳтобшаб	zufallsvergleich	87	0	6	81	0	1306	0	100.0	49	44	42	1	0	0	0	0	56	0	0	0
 ФАРЗОНА_САД_БАРГИ_ҒАЗАЛ	Farzona	Сад барги ғазал		16	0	0	16	0	1527	17	98.9	99	12	4	0	0	0	0	7	180	0	0	4
 ФАРЗОНА_САДУ_ЯК_ҒАЗАЛ	Farzona	Саду як ғазал		1	0	0	1	0	1621	0	100.0	0	0	1	0	0	0	0	0	98	0	0	4
-surush__salibi-safed	Surush	Салиби сафед		80	0	54	24	2	3094	9	99.7	61	17	60	3	0	0	0	150	137	2	0	6
+surush__salibi-safed	Surush	Салиби сафед		80	0	55	23	2	3094	9	99.7	61	17	60	3	0	0	0	150	137	2	0	6
 rustami-vahhob__salom	Rustami Vahhob	Салом (маҷмӯаи ашъор)	zufallsvergleich	792	329	76	708	8	6505	40	99.4	258	340	106	18	328	0	0	0	54	0	0	3
 ashur-safar__samari-umr	Ashur Safar	Самари умр	zufallsvergleich	205	0	3	200	2	5223	7	99.9	101	98	85	12	0	10	0	385	183	0	24	11
 karim-devona__satrhoi-otashin	Karim-Devona	Сатрҳои оташин (мураттиб Ҳ. Нозирӣ)		38	0	0	34	4	1006	16	98.4	38	9	14	10	2	3	0	483	175	0	5	0
 ФАРЗОНА_СЕБАРГА	Farzona	Себарга		388	0	41	346	1	4005	0	100.0	174	311	74	3	0	0	0	35	169	0	0	3
 surush__simobi-makhbus	Surush	Симоби маҳбус		41	0	33	7	1	1483	11	99.3	43	6	33	2	0	0	0	111	124	0	0	1
 bozor-sobir__simkhor	Bozor Sobir	Симхор		38	0	10	25	3	1388	0	100.0	38	21	17	0	0	0	0	22	153	0	0	1
-zulfiya-atoi__soyai-zulf	Zulfiya Atoi	Сояи зулф (Шеърҳо)		245	0	32	206	7	4845	34	99.3	84	185	59	1	0	0	0	52	154	0	0	6
-alimuhammad-murodi__sunbulkon	Alimuhammad Murodi	Сунбулкон (гулчини ашъор)	zufallsvergleich	1541	309	349	1141	51	9283	19	99.8	4	768	756	9	0	8	0	2	54	0	0	4
+zulfiya-atoi__soyai-zulf	Zulfiya Atoi	Сояи зулф (Шеърҳо)		245	0	33	205	7	4845	34	99.3	84	185	59	1	0	0	0	52	154	0	0	6
+alimuhammad-murodi__sunbulkon	Alimuhammad Murodi	Сунбулкон (гулчини ашъор)	zufallsvergleich	1541	309	394	1096	51	9283	19	99.8	4	768	756	9	0	8	0	2	54	0	0	4
 muhtaram-hotam__surushi-sukhan	Muhtaram Hotam	Сурӯши сухан (Маҷмӯаи ашъор)	zufallsvergleich	773	2	26	744	3	6996	4	99.9	80	623	131	19	0	0	0	0	57	0	0	0
 maksud-orif__suhbatnoma-1	Maksud Orif	Суҳбатнома (ғазалгунаҳои ирфонӣ). Қисми 1	zufallsvergleich	149	0	0	128	21	2778	0	100.0	0	77	72	0	0	0	0	1	76	0	0	1
 kuybek-sharifzoda__taronahoi-daryo	Kuybek Sharifzoda	Таронаҳои дарё (шеърҳо)	zufallsvergleich	77	0	0	77	0	1345	12	99.1	65	67	9	1	0	0	0	3	62	0	0	0
 ФАРЗОНА_ТО_БЕКАРОНАҲО	Farzona	То бекаронаҳо		141	0	52	88	1	3668	0	100.0	86	69	69	3	0	0	0	548	142	2	14	19
 sardor-rahdor__tolibi-didor	Sardor Rahdor	Толиби дидор: маҷмӯаи ашъор	zufallsvergleich	173	0	4	161	8	3025	0	100.0	180	84	78	9	0	2	0	98	37	2	0	2
-gulnazar-keldi__tuvu-khubivu-ranoi	Gulnazar Keldi	Туву хубиву раъноӣ (гулчини ашъор)		603	68	196	373	34	10255	0	100.0	9	180	396	27	0	0	0	98	154	0	0	1
+gulnazar-keldi__tuvu-khubivu-ranoi	Gulnazar Keldi	Туву хубиву раъноӣ (гулчини ашъор)		603	68	202	367	34	10255	0	100.0	9	180	396	27	0	0	0	98	154	0	0	1
 surush__faryodi-silsilai-khomushi	Surush	Фарёди силсилаи хомӯшӣ		82	0	43	35	4	2477	17	99.3	83	29	50	3	0	0	0	94	143	0	0	2
 surush__faryodi-yodho	Surush	Фарёди ёдҳо		103	0	49	44	10	3012	11	99.6	100	35	61	7	0	0	0	145	161	0	1	31
 khayrandesh__khayrobod	Khayrandesh	Хайробод. Маҷмӯаи ашъор	zufallsvergleich	178	41	6	171	1	1105	3	99.7	3	84	62	32	0	0	0	0	48	0	0	1
@@ -96,14 +96,14 @@ mumin-kanoat__sharora	Mu'min Qanoat	Шарора		46	0	0	46	0	1324	0	100.0	56	0	
 surush__sheri-man-shirin	Surush	Шеъри ман – ширин		129	0	12	80	37	3036	3	99.9	151	71	52	6	0	0	0	31	207	1	0	15
 aminjon-shukuhi__shokhai-rayhon	Aminjon Shukuhi	Шохаи райҳон. Шеърҳо	zufallsvergleich	88	0	0	88	0	2204	11	99.5	88	70	18	0	0	0	0	0	51	0	0	0
 bozor-sobir__shokhi-kalam	Bozor Sobir	Шохи қалам (Ахтарони адаб 47)		176	0	39	127	10	4352	49	98.9	137	45	63	2	66	0	0	0	61	0	0	1
-gulruxsor-safieva__shula-dar-sang	Gulruxsor Safieva	Шӯъла дар санг		378	1	55	314	9	9981	141	98.6	331	194	173	11	0	0	0	2	46	0	0	2
+gulruxsor-safieva__shula-dar-sang	Gulruxsor Safieva	Шӯъла дар санг		378	1	57	312	9	9981	141	98.6	331	194	173	11	0	0	0	2	46	0	0	2
 mumin-kanoat__yak-chaman-sukhan	Mu'min Qanoat	Як чаман сухан (Ахтарони адаб 47)		8	0	2	6	0	4978	3	99.9	27	0	3	1	4	0	0	0	51	0	0	1
 ФАРЗОНА_ЯК_ҒУНЧА_РОЗ	Farzona	Як ғунча роз		66	0	12	52	2	2959	8	99.7	138	45	18	3	0	0	0	135	169	0	0	6
 bobo-hoji__karsak-az-du-dast	Bobo Hoji	Қарсак аз ду даст	zufallsvergleich	143	0	7	129	7	2663	6	99.8	90	65	65	7	0	6	0	159	165	1	1	0
 ФАРЗОНА_ҲАМА_ГУЛ_ҲАМА_ТАРОНА_Ҷ_1	Farzona	Ҳама гул, ҳама тарона. Ҷ. 1		119	0	25	92	2	10256	23	99.8	376	79	39	1	0	0	0	146	152	1	0	3
-ФАРЗОНА_ҲАМА_ГУЛ_ҲАМА_ТАРОНА_Ҷ_2	Farzona	Ҳама гул, ҳама тарона. Ҷ. 2		274	0	30	244	0	8749	11	99.9	311	213	61	0	0	0	0	90	146	0	0	4
+ФАРЗОНА_ҲАМА_ГУЛ_ҲАМА_ТАРОНА_Ҷ_2	Farzona	Ҳама гул, ҳама тарона. Ҷ. 2		274	0	31	243	0	8749	11	99.9	311	213	61	0	0	0	0	90	146	0	0	4
 odina-nuriddin__harfi-dil	Odina Nuriddin	Ҳарфи дил (маҷмӯаи шеърҳо)	zufallsvergleich	60	0	1	58	1	851	22	97.4	48	45	14	1	0	0	0	1	49	0	0	0
-surush__jazirai-tanhoi	Surush	Ҷазираи танҳоӣ		315	0	103	191	21	6612	22	99.7	294	155	151	7	0	2	0	142	185	1	2	12
-gulrukhsor-safieva__jovidona	Gulruxsor Safieva	Ҷовидона		154	46	31	122	1	2929	4	99.9	6	32	35	0	87	0	0	0	0	0	0	1
+surush__jazirai-tanhoi	Surush	Ҷазираи танҳоӣ		315	0	104	190	21	6612	22	99.7	294	155	151	7	0	2	0	142	185	1	2	12
+gulrukhsor-safieva__jovidona	Gulruxsor Safieva	Ҷовидона		154	46	33	120	1	2929	4	99.9	6	32	35	0	87	0	0	0	0	0	0	1
 hoji-amrullohi-mushtok__jodai-bakht	Hoji Amrullohi Mushtok	Ҷодаи бахт (шеърҳо)	zufallsvergleich	35	0	0	35	0	513	4	99.2	31	15	0	20	0	0	0	0	53	0	0	1
 kirom__yor-meoyad	Qutbi Kirom	…Ёр меояд! Шеър манзума достон		97	0	14	81	2	2772	6	99.8	66	37	52	8	0	0	0	1138	148	0	6	3
