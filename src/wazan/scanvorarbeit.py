@@ -43,6 +43,9 @@ def _norm(t):
 
 
 def gleicher_titel(a, b):
+    za, zb = re.findall(r"\d+", a), re.findall(r"\d+", b)
+    if za and zb and za != zb:          # 'Шеъри 1' is not 'Шеъри 2'
+        return False
     a, b = _norm(a), _norm(b)
     if not a or not b:
         return False
@@ -105,7 +108,13 @@ def anfaenge_pruefen(seiten):
                 belegt.add(treffer)
                 gut.append({"titelzeile": treffer, "titel": z[treffer - 1]["text"]})
             else:
-                weg.append({"titelzeile": t, "grund": "Titelzeile nicht abgesetzt" if t else "ohne Titelzeile"})
+                v = a.get("erste_verszeile")
+                k = t or v
+                weg.append({"titelzeile": t, "erste_verszeile": v,
+                            "text": z[k - 1]["text"] if k and 1 <= k <= len(z) else "",
+                            "grund": "Seite ist laut Modell keine Gedichtseite" if s.get("seitenart") != "gedicht"
+                            else "ohne Titelzeile" if not t
+                            else "Titelzeile doppelt gemeldet" if treffer else "Titelzeile nicht abgesetzt"})
         s["anfaenge_geprueft"], s["anfaenge_verworfen"] = gut, weg
     return koepfe
 
@@ -114,7 +123,8 @@ def verzeichnis_lesen(seiten):
     """Entries of the table of contents, [{titel, druckseite, tocseite, quelle}], plus section lines
     without page number. On each contents page the script reads lines 'title .... 12'; where that
     yields fewer entries than the model paired (columns split by the recognition), the model's
-    pairs are taken. `quelle` says which."""
+    pairs are the base. Entries of the other reading whose title the base lacks are added, so that
+    no entry read by either is lost. `quelle` says which."""
     eintraege, sektionen = [], []
     for s in seiten:
         if s.get("seitenart") != "inhaltsverzeichnis":
@@ -134,7 +144,8 @@ def verzeichnis_lesen(seiten):
         modell = [{"titel": z[e["titelzeile"] - 1]["text"].strip(" .…·_-–—,"), "druckseite": e["druckseite"],
                    "tocseite": s["seite"], "quelle": s.get("pruefart") or "lokale KI"}
                   for e in s.get("verzeichnis") or [] if 1 <= e["titelzeile"] <= len(z)]
-        eintraege += skript if len(skript) >= len(modell) else modell
+        grund, rest = (skript, modell) if len(skript) >= len(modell) else (modell, skript)
+        eintraege += grund + [e for e in rest if not any(gleicher_titel(e["titel"], g["titel"]) for g in grund)]
     return eintraege, sektionen
 
 
@@ -178,6 +189,7 @@ def abgleich(seiten):
     for e in eintraege:
         e["pdfseite"] = e["druckseite"] + versatz if versatz is not None else None
     geordnet = sorted((e for e in eintraege if e["pdfseite"]), key=lambda e: e["pdfseite"])
+    gelesen = sorted(nach_seite)
     zonen = []
     for i, e in enumerate(geordnet):
         s = nach_seite.get(e["pdfseite"])
@@ -186,7 +198,14 @@ def abgleich(seiten):
             art in SEITEN_NUR_UEBERSCHRIFT and not GATTUNG.match(e["titel"].strip())
             and not any(gleicher_titel(a["titel"], e["titel"]) for a in (s or {}).get("anfaenge_geprueft") or []))
         if para:
-            bis = geordnet[i + 1]["pdfseite"] - 1 if i + 1 < len(geordnet) else e["pdfseite"]
+            if i + 1 < len(geordnet):
+                bis = geordnet[i + 1]["pdfseite"] - 1
+            elif PARATEXT.match(e["titel"].strip()) or art in TEXTARTEN_OHNE_GEDICHT:
+                # last entry: an afterword or notes run on to the contents page or to the end of the volume
+                bis = next((p - 1 for p in gelesen if p > e["pdfseite"]
+                            and nach_seite[p].get("seitenart") == "inhaltsverzeichnis"), gelesen[-1])
+            else:
+                bis = e["pdfseite"]
             zonen.append({"von": e["pdfseite"], "bis": max(bis, e["pdfseite"]), "eintrag": e["titel"]})
             e["status"] = "paratext"
     anfaenge = []
@@ -219,8 +238,9 @@ def abgleich(seiten):
                          "vom_modell_gemeldet_verworfen": sum(len(s.get("anfaenge_verworfen") or []) for s in seiten)}}
 
 
-def pruefliste(band, befund, seiten):
-    """Markdown list of everything a person still has to check at the page image."""
+def pruefliste(band, befund, seiten, luecken=None):
+    """Markdown list of everything a person still has to check at the page image. `luecken`:
+    {"ohne_texterkennung": [pages], "ohne_antwort": [pages]}, pages the run did not cover."""
     z = befund["zaehlung"]
     arten = ", ".join(f"{k} {v}" for k, v in sorted(z["seitenarten"].items()))
     pruefarten = sorted({s["pruefart"] for s in seiten if s.get("pruefart")})
@@ -232,6 +252,11 @@ def pruefliste(band, befund, seiten):
            f"Kolumnentitel: {', '.join(befund['kolumnentitel']) or 'keine'}.", ""]
     if not befund["eintraege"]:
         out += ["**Kein Inhaltsverzeichnis gefunden.** Der Band ist ganz zu lesen und so zu vermerken.", ""]
+    for schluessel, satz in (("ohne_texterkennung", "Seiten ohne Texterkennung (nicht untersucht)"),
+                             ("ohne_antwort", "Seiten ohne gültige Antwort (Lauf abgebrochen oder Texterkennung, "
+                                              "Prompt oder Modell seither geändert; nicht untersucht)")):
+        if (luecken or {}).get(schluessel):
+            out += [f"**{satz}:** {', '.join(str(p) for p in luecken[schluessel])}.", ""]
 
     def tabelle(titel, kopf, zeilen):
         if zeilen:
@@ -240,6 +265,13 @@ def pruefliste(band, befund, seiten):
     tabelle("Einträge ohne Gedichtanfang auf ihrer Seite", ["Druckseite", "PDF-Seite", "Titel", "gelesen von"],
             [(e["druckseite"], e["pdfseite"], e["titel"], e["quelle"]) for e in befund["eintraege"]
              if e["status"] == "fehlt"])
+    offen = [e for e in befund["eintraege"] if e["status"] == "ausserhalb"]
+    if befund["versatz"] is None:
+        tabelle("Einträge ohne Zuordnung (Seitenversatz nicht bestimmbar)", ["Druckseite", "Titel", "gelesen von"],
+                [(e["druckseite"], e["titel"], e["quelle"]) for e in offen])
+    elif offen:
+        out.extend([f"Einträge, deren Seite nicht gelesen wurde: {len(offen)} (Druckseiten "
+                    f"{min(e['druckseite'] for e in offen)}–{max(e['druckseite'] for e in offen)}).", ""])
     tabelle("Seitenzahl im Verzeichnis weicht um eine Seite ab", ["PDF-Seite", "laut Verzeichnis", "Titel"],
             [(a["seite"], a["seite_laut_verzeichnis"], a["titel"]) for a in befund["anfaenge"]
              if "seite_laut_verzeichnis" in a])
@@ -250,6 +282,12 @@ def pruefliste(band, befund, seiten):
               sum(1 for a in befund["anfaenge"] if a.get("zone") == zo["eintrag"])) for zo in befund["zonen"]])
     tabelle("Seiten, die das Modell nicht lesbar beantwortet hat", ["PDF-Seite"],
             [(s["seite"],) for s in seiten if s.get("seitenart") is None])
+    tabelle("Vom Modell gemeldet, vom Skript verworfen", ["PDF-Seite", "Zeile", "Text der Zeile", "Grund"],
+            [(s["seite"], v["titelzeile"] or v.get("erste_verszeile") or "", v.get("text", ""), v["grund"])
+             for s in seiten for v in s.get("anfaenge_verworfen") or []])
+    tabelle("Seiten mit wenig Text, nicht ans Modell gegeben", ["PDF-Seite", "Text"],
+            [(s["seite"], " / ".join(z["text"] for z in s["zeilen"])[:120]) for s in seiten
+             if s.get("seitenart") == "bild_oder_leer" and any(KYR.search(z["text"]) for z in s["zeilen"])])
     tabelle("Bestätigte Gedichtanfänge (Eintrag im Verzeichnis)", ["PDF-Seite", "Titel"],
             [(a["seite"], a["titel"]) for a in befund["anfaenge"] if a["status"] == "bestaetigt"])
     return "\n".join(out)

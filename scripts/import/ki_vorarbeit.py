@@ -17,7 +17,10 @@ Ergebnis in der Basis (nicht im Repository):
 Ins Korpus kommt dadurch nichts; `--nur-abgleich` rechnet den Abgleich ohne Modell neu.
 """
 import argparse
+import csv
+import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -38,6 +41,35 @@ def seitenbild(pdf, seite, ordner):
     return next(Path(ordner).glob("s*.png"))
 
 
+def pdf_des_bandes(ordner, angabe):
+    """--pdf, sonst das einzige PDF im Bandordner, sonst über WAZAN_PDF_QUELLE und die Bandliste."""
+    if angabe:
+        pdfs = [Path(angabe)]
+    else:
+        pdfs = sorted((basis.OUT / ordner).glob("*.pdf"))
+        if not pdfs and os.environ.get("WAZAN_PDF_QUELLE"):
+            for liste in (basis.eingabe("baende.csv"), basis.OUT / "baende_ocr.csv"):
+                if liste.exists():
+                    with open(liste, encoding="utf-8", newline="") as f:
+                        pdfs += [basis.pdf_quelle() / r["datei"] for r in csv.DictReader(f)
+                                 if r.get("ordner") == ordner and r.get("datei")]
+            pdfs = sorted(set(pdfs))
+    if len(pdfs) != 1 or not pdfs[0].exists():
+        raise SystemExit("PDF des Bandes nicht gefunden oder nicht eindeutig (Bandordner, WAZAN_PDF_QUELLE "
+                         "mit Bandliste): --pdf DATEI angeben")
+    return pdfs[0].resolve()
+
+
+def seitenzahl(pdf):
+    aus = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True).stdout
+    return int(next(z.split()[1] for z in aus.splitlines() if z.startswith("Pages:")))
+
+
+def stand(zeilen):
+    """Kennung der Texterkennung einer Seite: eine Antwort gilt nur für die Zeilen, zu denen sie gegeben wurde."""
+    return hashlib.sha256(json.dumps([z["text"] for z in zeilen], ensure_ascii=False).encode()).hexdigest()[:12]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("ordner")
@@ -49,9 +81,21 @@ def main():
     vorhanden = sorted(int(p.stem[1:]) for p in ocr.glob("p[0-9]*.tsv"))
     if not vorhanden:
         raise SystemExit(f"keine erkannten Seiten in {ocr}")
+    von, bis = 1, vorhanden[-1]
     if a.seiten:
         von, bis = (int(x) for x in a.seiten.split("-"))
-        vorhanden = [p for p in vorhanden if von <= p <= bis]
+    pdf = None
+    if not a.nur_abgleich:
+        pdf = pdf_des_bandes(a.ordner, a.pdf)
+        n = seitenzahl(pdf)
+        if vorhanden[-1] > n:
+            raise SystemExit(f"Die Texterkennung zählt bis Seite {vorhanden[-1]}, das PDF hat {n} Seiten "
+                             "(Doppelseiten geteilt?). Seitenbild und Zeilen passen dann nicht zusammen; "
+                             "solche Bände kann die Vorarbeit nicht lesen.")
+        if not a.seiten:
+            bis = n
+    luecken = {"ohne_texterkennung": [p for p in range(von, bis + 1) if p not in vorhanden], "ohne_antwort": []}
+    vorhanden = [p for p in vorhanden if von <= p <= bis]
     ziel = basis.OUT / "ki" / a.ordner
     ziel.mkdir(parents=True, exist_ok=True)
     datei = ziel / "seiten.jsonl"
@@ -65,15 +109,15 @@ def main():
         modell = ki.erreichbar()
         if not modell:
             raise SystemExit(f"kein Modellserver unter {ki.adresse()}: python3 scripts/ki/bonsai.py starten")
-        pdfs = [Path(a.pdf)] if a.pdf else sorted((basis.OUT / a.ordner).glob("*.pdf"))
-        if len(pdfs) != 1 or not pdfs[0].exists():
-            raise SystemExit("PDF des Bandes nicht eindeutig: --pdf DATEI angeben")
+        gueltig = ki.pruefart("seite_ordnen", modell)
         print(f"{a.ordner}: {len(vorhanden)} Seiten, Modell {modell}", flush=True)
         beginn, vor = time.time(), None
         with open(datei, "a", encoding="utf-8") as f:
             for p in vorhanden:
                 zeilen = ki.zeilen_aus_tsv(ocr / f"p{p:04d}.tsv")
-                if p in fertig:
+                # eine frühere Antwort gilt nur bei gleicher Texterkennung, gleichem Prompt und Modell
+                if p in fertig and fertig[p].get("zeilen_stand") == stand(zeilen) and (
+                        fertig[p]["pruefart"].startswith("Skript") or fertig[p]["pruefart"] == gueltig):
                     vor = {"seitenart": fertig[p].get("seitenart"), "zeilen": zeilen}
                     continue
                 t0 = time.time()
@@ -84,8 +128,8 @@ def main():
                          else "Skript (Zeilen mit Titel und Seitenzahl)"}
                 else:
                     with tempfile.TemporaryDirectory() as tmp:
-                        d = ki.seite_ordnen(seitenbild(pdfs[0].resolve(), p, tmp), zeilen, vor)
-                d = {"seite": p, "sek": round(time.time() - t0, 1), **d}
+                        d = ki.seite_ordnen(seitenbild(pdf, p, tmp), zeilen, vor)
+                d = {"seite": p, "sek": round(time.time() - t0, 1), "zeilen_stand": stand(zeilen), **d}
                 fertig[p] = d
                 f.write(json.dumps(d, ensure_ascii=False) + "\n")
                 f.flush()
@@ -93,13 +137,23 @@ def main():
                 print(f"  S. {p}: {d['seitenart']}, {len(d['anfaenge'])} Anfang/Anfänge, {d['sek']} s", flush=True)
         print(f"Modelllauf: {round(time.time() - beginn)} s")
 
-    seiten = [{**fertig[p], "zeilen": ki.zeilen_aus_tsv(ocr / f"p{p:04d}.tsv")} for p in vorhanden if p in fertig]
+    seiten = []
+    for p in vorhanden:
+        zeilen = ki.zeilen_aus_tsv(ocr / f"p{p:04d}.tsv")
+        if p in fertig and fertig[p].get("zeilen_stand") == stand(zeilen):
+            seiten.append({**fertig[p], "zeilen": zeilen})
+        else:
+            luecken["ohne_antwort"].append(p)
     befund = sv.abgleich(seiten)
+    befund["luecken"] = luecken
     (ziel / "befund.json").write_text(json.dumps(befund, ensure_ascii=False, indent=1), encoding="utf-8")
     liste = basis.OUT / "pruefung" / f"{a.ordner}_ki.md"
     liste.parent.mkdir(exist_ok=True)
-    liste.write_text(sv.pruefliste(a.ordner, befund, seiten), encoding="utf-8")
+    liste.write_text(sv.pruefliste(a.ordner, befund, seiten, luecken), encoding="utf-8")
     print(json.dumps(befund["zaehlung"], ensure_ascii=False, indent=1))
+    for k, seitenliste in luecken.items():
+        if seitenliste:
+            print(f"ACHTUNG {k}: {len(seitenliste)} Seite(n) nicht untersucht, siehe Prüfliste")
     print(f"Prüfliste: {liste}")
 
 

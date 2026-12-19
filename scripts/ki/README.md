@@ -45,11 +45,18 @@ WAZAN_OCR_BASIS=data/<sammlung> python3 scripts/import/ki_vorarbeit.py ORDNER [-
 | 3 | Modell | je Seite: Seitenart, Gedichtanfänge (Titelzeile, erste Verszeile), Verzeichniseinträge (Titelzeile, Seitenzahl); als Kontext die Seitenart und die drei letzten Zeilen der Vorseite |
 | 4 | Skript | ein Anfang zählt nur, wenn seine Titelzeile im Satz abgesetzt ist (Versalien, größere Schrift, `***`, Nummer); Zeilen, die auf mehreren Seiten oben gleich stehen, sind Kolumnentitel und nie Titel |
 | 5 | Skript | Abgleich mit dem Inhaltsverzeichnis: Seitenversatz, Eintrag ↔ Anfang über den Titel; Einträge wie Сарсухан oder Шарҳи ҳол eröffnen eine Paratext-Zone bis zum nächsten Eintrag, dort zitierte Verse zählen nicht |
-| 6 | Mensch | `pruefung/<ordner>_ki.md`: Einträge ohne Anfang, Anfänge ohne Eintrag, abweichende Seitenzahlen, Paratext-Zonen, unlesbare Antworten |
+| 6 | Mensch | `pruefung/<ordner>_ki.md`: Einträge ohne Anfang, Anfänge ohne Eintrag, abweichende Seitenzahlen, Paratext-Zonen, jede vom Skript verworfene Meldung mit Seite und Zeile, Seiten mit wenig Text, nicht untersuchte Seiten |
 
 Ergebnisse liegen in der Basis, nicht im Repository: `ki/<ordner>/seiten.jsonl` (Antwort je Seite mit
 Prüfart; ein abgebrochener Lauf setzt dort fort), `ki/<ordner>/befund.json`, `pruefung/<ordner>_ki.md`.
 `--nur-abgleich` rechnet Schritt 4 bis 6 ohne Modell neu.
+
+Eine gespeicherte Antwort gilt nur für die Zeilen, den Prompt und das Modell, mit denen sie entstand. Nach
+neuer Texterkennung, geändertem Prompt oder anderem Modell wird die Seite neu gefragt. Seiten ohne
+Texterkennung und Seiten ohne gültige Antwort nennt die Prüfliste ausdrücklich als nicht untersucht.
+
+Das PDF sucht das Skript im Bandordner, sonst über `WAZAN_PDF_QUELLE` und die Bandliste (`baende.csv`);
+`--pdf` nennt es ausdrücklich.
 
 Hat ein Band kein Inhaltsverzeichnis, bleiben alle Anfänge „ohne Eintrag“; der Band ist dann ganz zu lesen
 und so zu vermerken, wie es die Aufnahmeregel verlangt.
@@ -70,16 +77,24 @@ Jede Antwort trägt ihre Prüfart, z. B. `lokale KI (Qwen3-VL-4B-Instruct-UD-Q4_
 
 ## Messung (19.12.2026)
 
-Gemessen mit Qwen3-VL 4B auf einem Rechner ohne Grafikkarte (4 Kerne, llama.cpp). Die Wahrheit kommt aus dem
-geprüften Korpus (Anfangsseite je Gedicht); die Seitenarten wurden am Seitenbild bestimmt. Es sind zwei Bände,
-also eine kleine Probe: sie zeigt die Fehlerarten, keine Fehlerquote für andere Bände.
+Zwei Bände, zwei Modelle. Die Wahrheit kommt aus dem geprüften Korpus (Anfangsseite je Gedicht); die
+Seitenarten wurden am Seitenbild bestimmt. Es ist eine kleine Probe: sie zeigt die Fehlerarten, keine
+Fehlerquote für andere Bände. Kein Mensch hat die Läufe Seite für Seite gegengelesen; ausgewertet hat ein
+Skript gegen diese Wahrheit.
 
-| Band | Seiten | Gedichtanfänge gefunden | falsche Anfänge nach Skriptprüfung | Inhaltsverzeichnis | bleibt für die Durchsicht |
-|---|---|---|---|---|---|
-| Ибодуллоҳи Солеҳ, „Ишқи захмин“ (2022): Kolumnentitel, Vorwort mit Versproben, bis zu 4 Gedichte je Seite | 1–26 und die erste Verzeichnisseite | 17 von 17 | 0 (13 Meldungen im Vorwort in der Paratext-Zone, 13 weitere durch die Satzprüfung verworfen) | 16 der 17 Anfänge einem Eintrag zugeordnet, bei 8 davon Seitenzahl um eins verrutscht | 1 Anfang ohne Eintrag, 1 Eintrag ohne Anfang (dasselbe Gedicht, Seitenzahl um zwei verrutscht), 8 Seitenzahlen |
-| Муъмин Қаноат, „Оташи ишқ“ (1985): sauber gesetzt, 10 Bildseiten, Verzeichnis in Spalten | Stichprobe von 32 der 84 Seiten, erste Fassung des Prompts (ohne Kontext der Vorseite) | 12 von 12 | 0 (6 Meldungen auf Fortsetzungsseiten verworfen) | 27 von 31 Einträgen mit richtiger Seitenzahl gelesen | nicht ausgewertet |
+- **A:** Ибодуллоҳи Солеҳ, „Ишқи захмин“ (2022), PDF-Seiten 1–26 und die erste Verzeichnisseite: Kolumnentitel,
+  Vorwort mit Versproben, bis zu 4 Gedichte je Seite; 17 Gedichtanfänge.
+- **B:** Муъмин Қаноат, „Оташи ишқ“ (1985), ganzer Band, 84 Seiten: sauber gesetzt, 10 Bildseiten,
+  Inhaltsverzeichnis in Spalten; 31 Gedichtanfänge.
 
-Rechenzeit für „Ишқи захмин“: 24,5 Minuten für 27 Seiten, davon 3,8 Minuten für die eine Verzeichnisseite.
+| Band | Modell, Rechner | Anfänge gefunden | Anfang gemeldet, wo keiner ist | Inhaltsverzeichnis | bleibt für die Durchsicht | Rechenzeit |
+|---|---|---|---|---|---|---|
+| A | Qwen3-VL 4B (der Download), 4 Kerne ohne Grafikkarte | 17 von 17 | 0 (13 Meldungen im Vorwort fallen in die Paratext-Zone, 13 weitere verwirft die Satzprüfung) | 16 der 17 Anfänge einem Eintrag zugeordnet, bei 8 Seitenzahl um eins verrutscht | 1 Anfang ohne Eintrag und 1 Eintrag ohne Anfang (dasselbe Gedicht), 8 Seitenzahlen | 24,5 min |
+| A | Qwen3.5-9B in Bonsai, Apple M1 Pro | 17 von 17 | 0 (das Vorwort erkennt das Modell selbst als Prosa; 9 Meldungen verwirft die Satzprüfung) | alle 17 zugeordnet, alle Seitenzahlen richtig | nichts offen | 6,6 min |
+| B | Qwen3-VL 4B (der Download), 4 Kerne ohne Grafikkarte | 30 von 31 auf der richtigen Seite, davon 3 mit falscher Zeile als Titel (zweite Titelzeile, Seitenzahl, verlesene Zeile); 1 übersehen | 0 (34 Meldungen verwirft die Satzprüfung) | 25 von 31 Einträgen zugeordnet | 6 Einträge ohne Anfang, 5 Anfänge ohne Eintrag; darunter alle 4 Fehler | 48 min |
+Der übersehene Anfang in Band B („Иди бахт“) ist ein Titel in gewöhnlicher Schrift: Das Modell meldete den
+ersten Vers statt der Titelzeile, die Satzprüfung verwarf ihn. Er steht zweimal auf der Prüfliste, als Eintrag
+ohne Anfang und als verworfene Meldung mit Seite und Zeile.
 
 Was die Skripte auffangen mussten:
 
@@ -95,10 +110,16 @@ Was die Skripte auffangen mussten:
 ## Grenzen
 
 - Das Modell kann nur Zeilen nennen, die die Texterkennung gefunden hat. Eine übersehene Titelzeile fehlt.
+- Titel in gewöhnlicher Schrift (nicht versal, nicht größer, ohne `***` oder Nummer) besteht die Satzprüfung
+  nicht. Solche Anfänge gehen nicht verloren, stehen aber nur als verworfene Meldung und als Eintrag ohne Anfang
+  auf der Prüfliste.
+- Seiten mit weniger als sechs Wörtern gehen nicht ans Modell. Die Prüfliste nennt sie mit ihrem Text.
 - Tempo ohne Grafikkarte: etwa 45 Sekunden je Seite, eine volle Verzeichnisseite mehrere Minuten; ein Band läuft
-  dann über Nacht. Auf Rechnern mit Grafikbeschleunigung (Apple-Chips, CUDA, Vulkan) ist es deutlich schneller;
-  gemessen ist das noch nicht.
-- Nicht gemessen: persische Schrift, Sammelbände, Doppelseiten-Scans (vorher mit `scripts/import/ocr_doppelseite.py`
-  trennen), andere Modelle als das genannte.
+  dann über Nacht. Auf einem Apple M1 Pro mit dem größeren Qwen3.5-9B waren es etwa 15 Sekunden je Seite.
+- Zeilen aus `textschicht.py` tragen keine Seitenmaße; die Lage der Zeilen ist dann aus dem Textblock geschätzt,
+  die Ränder fehlen. Gemessen wurde nur mit Zeilen aus Tesseract.
+- Bände, deren Texterkennung Doppelseiten geteilt hat (`textschicht.py --doppelseite`), liest die Vorarbeit
+  nicht: Seitenbild und Zeilen passen nicht zusammen, das Skript bricht mit einem Hinweis ab.
+- Nicht gemessen: persische Schrift, Sammelbände, `lesart_waehlen`, weitere Modelle.
 - Für kein kleines Bildmodell gibt es veröffentlichte Messungen zu tadschikischen Buchseiten. Deshalb liest das
   Modell keine Wörter, und deshalb ersetzt die Vorarbeit keine Prüfung.

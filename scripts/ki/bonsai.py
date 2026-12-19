@@ -102,15 +102,22 @@ def starten():
     if modell:
         print(f"Es läuft schon ein Server unter {ki.adresse()} (Modell {modell}); wazan nutzt diesen.")
         return
-    fehlend = [n for n in DATEIEN if not vollstaendig(n)]
-    if fehlend:
+    schema, _, rest = ki.adresse().partition("://")
+    host, _, port = rest.partition(":")
+    if schema != "http" or host not in ("127.0.0.1", "localhost"):
+        raise SystemExit(f"Unter {ki.adresse()} antwortet kein Server. `starten` startet nur einen lokalen "
+                         "Server (http://127.0.0.1:PORT); einen entfernten bitte dort starten.")
+    if any(not vollstaendig(n) for n in DATEIEN):
         raise SystemExit("Modell fehlt: python3 scripts/ki/bonsai.py laden")
+    print("prüfe die Modelldateien ...", flush=True)
+    for name, (sha, _) in DATEIEN.items():
+        if summe(ordner() / name) != sha:
+            raise SystemExit(f"Prüfsumme von {name} stimmt nicht: python3 scripts/ki/bonsai.py laden")
     programm = server_programm()
     if not programm:
         raise SystemExit("llama-server nicht gefunden. Installieren (https://github.com/ggml-org/llama.cpp, "
                          "macOS: brew install llama.cpp, Windows: winget install llama.cpp) oder "
                          "WAZAN_LLAMA_SERVER auf das Programm setzen.")
-    host, _, port = ki.adresse().split("//", 1)[1].partition(":")
     namen = list(DATEIEN)
     befehl = [programm, "-m", str(ordner() / namen[0]), "--mmproj", str(ordner() / namen[1]),
               "--host", host, "--port", port or "80", "-c", str(KONTEXT), "--temp", "0", "--alias", MODELLNAME]
@@ -132,7 +139,8 @@ def pruefen():
     modell = ki.erreichbar()
     print(f"Server unter {ki.adresse()}: " + (f"Modell {modell}" if modell else "antwortet nicht"))
     for name in DATEIEN:
-        print(f"  {name}: {'vorhanden' if vollstaendig(name) else 'fehlt'} ({ordner()})")
+        print(f"  {name}: {'vorhanden (Größe stimmt; Prüfsumme prüfen laden und starten)' if vollstaendig(name) else 'fehlt'} "
+              f"({ordner()})")
     return 0 if modell else 1
 
 

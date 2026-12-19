@@ -173,3 +173,45 @@ def test_ohne_inhaltsverzeichnis_bleibt_alles_offen():
     b = sv.abgleich([seite(6, ["ШЕЪРИ ЯКУМ", "сатри якум", "сатри дуюм"], anfaenge=[1])])
     assert b["eintraege"] == [] and b["anfaenge"][0]["status"] == "ohne_eintrag"
     assert "Kein Inhaltsverzeichnis" in sv.pruefliste("probe", b, [])
+
+
+def test_gezaehlte_titel_bleiben_verschieden():
+    assert sv.gleicher_titel("ШЕЪРИ 2", "Шеъри 2")
+    assert not sv.gleicher_titel("ШЕЪРИ 1", "Шеъри 2")
+    assert sv.gleicher_titel("ОБИ РАВОН", "Оби равон")
+
+
+def test_verzeichnis_vereint_skript_und_modell():
+    s = seite(40, ["МУНДАРИҶА", "Оби равон .... 5", "Барги сабз", "9", "Роҳи дур", "12"],
+              art="inhaltsverzeichnis", verzeichnis=[(3, 9), (5, 12)])
+    eintraege, _ = sv.verzeichnis_lesen([s])
+    assert {(e["titel"], e["druckseite"]) for e in eintraege} == {("Оби равон", 5), ("Барги сабз", 9), ("Роҳи дур", 12)}
+
+
+def test_nachwort_am_ende_bleibt_zone_bis_zum_verzeichnis():
+    seiten = [seite(1, ["1", "ОБИ РАВОН", "вожаи аввал ин ҷо", "вожаи дуюм ин ҷо"], anfaenge=[2]),
+              seite(2, ["2", "ПАСГУФТОР", "матни наср дар ин саҳифа"], art="vorwort_nachwort"),
+              seite(3, ["3", "***", "байти намуна дар наср"], anfaenge=[2]),
+              seite(4, ["Оби равон .... 1", "Пасгуфтор .... 2"] + [f"Холӣ {c} .... 1" for c in "абвг"],
+                    art="inhaltsverzeichnis")]
+    b = sv.abgleich(seiten)
+    assert b["zonen"] == [{"von": 2, "bis": 3, "eintrag": "Пасгуфтор"}]
+    assert [a["status"] for a in b["anfaenge"]] == ["bestaetigt", "paratext_zone"]
+
+
+def test_pruefliste_zeigt_verworfenes_luecken_und_karge_seiten():
+    seiten = [seite(1, ["1", "ОБИ РАВОН", "вожаи аввал ин ҷо", "вожаи дуюм ин ҷо"], anfaenge=[2, 4]),
+              seite(2, ["Як байт"], art="bild_oder_leer")]
+    b = sv.abgleich(seiten)
+    text = sv.pruefliste("band", b, seiten, {"ohne_texterkennung": [3], "ohne_antwort": [4, 5]})
+    assert "Vom Modell gemeldet, vom Skript verworfen (1)" in text and "вожаи дуюм ин ҷо" in text
+    assert "Seiten ohne Texterkennung (nicht untersucht):** 3." in text and "4, 5." in text
+    assert "Seiten mit wenig Text, nicht ans Modell gegeben (1)" in text and "Як байт" in text
+
+
+def test_eintraege_ohne_seitenversatz_stehen_auf_der_liste():
+    seiten = [seite(7, ["Оби равон .... 1", "Роҳи дур .... 3"] + [f"Холӣ {c} .... 9" for c in "абвг"],
+                    art="inhaltsverzeichnis")]
+    b = sv.abgleich(seiten)
+    assert b["versatz"] is None
+    assert "Einträge ohne Zuordnung (Seitenversatz nicht bestimmbar) (6)" in sv.pruefliste("band", b, seiten)
