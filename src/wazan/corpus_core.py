@@ -682,6 +682,8 @@ def certainty(f: Dict) -> Optional[float]:
         d = [abs(abw - 0.1)]
     else:
         d = [abs(ant - s) for s in (0.4, 0.75, 0.9)] + [abs(abw - 0.2), abs(kurz - 0.15)]
+        if f.get("lines") in (3, 4):
+            d.append(abs(ant - 0.7))   # short-poem rule (analyzer._kurzgedicht_ungleich)
     return round(min(1.0, min(d) / 0.1), 2)
 
 

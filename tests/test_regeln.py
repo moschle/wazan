@@ -124,6 +124,11 @@ def test_sicherheit_und_lesung(tmp_path):
                       "meter": "ramal", "meter_status": "identified"}) == 1.0
     assert certainty({"line_deviation": 0.0, "short_lines": 0.0, "meter_share": 0.76,
                       "meter": "ramal", "meter_status": "identified"}) == 0.1
+    # 3-4 lines: the 70 % threshold of the short-poem rule counts too (2 of 3 lines in the metre)
+    kurz = {"line_deviation": 0.1, "short_lines": 0.0, "meter_share": 0.667, "meter": "ramal",
+            "meter_status": "free_verse", "lines": 3}
+    assert certainty(kurz) == 0.33
+    assert certainty({**kurz, "lines": 8}) == 0.83
     add_hand_reading("abc", "frei", "P1", "ms", ordner=tmp_path)
     assert reading_records(tmp_path)["abc"] == ("frei", "human")
 
