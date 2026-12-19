@@ -112,18 +112,25 @@ def fingerabdruck(oeffentlich: str) -> str:
 PFLICHT = ("name", "institution", "stellung", "email", "nachweis", "vorhaben", "bezug", "bis")
 
 
-def antrag(felder: Dict, heute: Optional[dt.date] = None) -> Dict:
-    """The machine-readable application. Raises ValueError naming missing or wrong fields."""
+def antrag(felder: Dict, heute: Optional[dt.date] = None, sprache: str = "de") -> Dict:
+    """The machine-readable application. Raises ValueError naming missing or wrong fields.
+
+    felder["unterschrift"] is the applicant's name typed again as signature; it must match the name.
+    """
     heute = heute or dt.date.today()
     fehlt = [k for k in PFLICHT if not str(felder.get(k, "")).strip()]
     if not felder.get("nicht_kommerziell"):
         fehlt.append("nicht_kommerziell")
     if not felder.get("vereinbarung"):
         fehlt.append("vereinbarung")
+    if not str(felder.get("unterschrift", "")).strip():
+        fehlt.append("unterschrift")
     if fehlt:
         raise ValueError(", ".join(fehlt))
     if "@" not in felder["email"]:
         raise ValueError("email")
+    if " ".join(str(felder["unterschrift"]).split()).casefold() != " ".join(str(felder["name"]).split()).casefold():
+        raise ValueError("unterschrift")
     bis = felder["bis"] if isinstance(felder["bis"], dt.date) else dt.date.fromisoformat(str(felder["bis"]))
     if bis <= heute:
         raise ValueError("bis")
@@ -140,7 +147,33 @@ def antrag(felder: Dict, heute: Optional[dt.date] = None) -> Dict:
         "kennung": pub,
         "fingerabdruck": fingerabdruck(pub),
         "geraet": str(felder.get("geraet", "")).strip(),
+        # electronic signature in text form: typed name, time, and which agreement text was accepted
+        "unterschrift": {
+            "name": " ".join(str(felder["unterschrift"]).split()),
+            "zeitpunkt": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+            "sprache": sprache,
+            "vereinbarung_sha256": hashlib.sha256(vereinbarung(sprache).encode("utf-8")).hexdigest(),
+        },
     }
+
+
+def antrag_senden(a: Dict) -> int:
+    """Send the application to the project's inbox, encrypted for the lead, like a report.
+
+    It waits in the local queue until the server is reachable. Returns how many items went.
+    """
+    if a.get("form") != FORMULAR or not a.get("unterschrift"):
+        raise ValueError("kein unterschriebener Antrag")
+    vormerken({"art": "antrag", "antrag": a, "datum": dt.date.today().isoformat()})
+    return senden()
+
+
+def antrag_status() -> Optional[Dict]:
+    """The last application of this installation in the queue: sent or still waiting."""
+    for m in reversed(vorgemerkt()):
+        if m.get("art") == "antrag":
+            return m
+    return None
 
 
 def vereinbarung(sprache: str = "de") -> str:
@@ -202,6 +235,11 @@ def antrag_pdf(a: Dict, sprache: str = "de") -> bytes:
                   "Nutzungsvereinbarung und den Datenschutzhinweis an." if de else
                   "I apply for access, confirm that the information is correct and accept the use "
                   "agreement and the privacy notice."), "", "",
+             ((f"Elektronisch unterschrieben von {a['unterschrift']['name']} am {a['unterschrift']['zeitpunkt']} "
+               f"(Vereinbarung sha256 {a['unterschrift']['vereinbarung_sha256'][:16]}…)") if de else
+              (f"Signed electronically by {a['unterschrift']['name']} on {a['unterschrift']['zeitpunkt']} "
+               f"(agreement sha256 {a['unterschrift']['vereinbarung_sha256'][:16]}…)"))
+             if a.get("unterschrift") else
              ("Ort, Datum ______________________   Unterschrift ______________________________" if de else
               "Place, date ______________________   Signature ______________________________")]
     seiten, seite, y = [], None, 0
