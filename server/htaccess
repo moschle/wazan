@@ -1,0 +1,6 @@
+# goes to the folder forschungsdaten/ on the server as .htaccess
+Options -Indexes
+<FilesMatch "\.(age|teil)$">
+  Header set Cache-Control "no-store"
+</FilesMatch>
+RedirectMatch 403 ^.*/eingang/.*$

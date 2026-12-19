@@ -48,7 +48,7 @@ def find(k):
             return p
     return None
 an=EnhancedTajikPoemAnalyzer(enable_corpus=False)
-new=bel=miss=0
+new=bel=miss=leer=0
 for k,pm in jl(V).items():
     if pm.get('uebersetzung'): continue
     e=erst.get(k)
@@ -70,6 +70,8 @@ for k,pm in jl(V).items():
     text="\n".join(pm['lines']).strip()
     try: analysis=json.loads(json.dumps(asdict(an.analyze_poem(text)),default=str))
     except Exception as ex: analysis={"error":str(ex)[:200]}
+    if "No valid lines" in analysis.get("error",""):   # nach Abzug des Titels keine Verszeile: Überschrift, Widmung, Splitter
+        leer+=1; continue
     vf,rs=rechte(pm)
     if vf:   # Verfasser je Gedicht: an einen vorhandenen Dichter anschliessen (Namensvarianten), sonst neu
         a0=c.find_author_by_name(vf); vf=c.data['authors'][a0]['name'] if a0 else vf
@@ -85,4 +87,4 @@ for k,pm in jl(V).items():
     if pm.get('teil_von'):   # Doston-Abschnitt oder Stueck einer Reihe: zaehlt einzeln, gehoert zum Ganzen
         next(p for p in c.data['poems'] if p['id']==pid)['teil_von']=pm['teil_von']
     new+=1
-c.save(); print('neu',new,'Belege',bel,'Erstbeleg nicht gefunden (als neu)',miss,'Korpus',len(c.data['poems']))
+c.save(); print('neu',new,'Belege',bel,'Erstbeleg nicht gefunden (als neu)',miss,'ohne Verszeile übergangen',leer,'Korpus',len(c.data['poems']))

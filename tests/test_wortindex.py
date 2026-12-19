@@ -1,11 +1,12 @@
-"""Wortindex: jedes Vorkommen mit Gedicht-Hash, Erstdruck und allen Abdrucken; Häufigkeiten mit Intervall."""
+"""Wortindex: Wort und Gedicht-Hash mit Anzahl, Erstdruck und alle Abdrucke; Häufigkeiten mit Intervall."""
+import gzip
 import json
 import logging
-import sqlite3
 import sys
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 
 WURZEL = Path(__file__).resolve().parent.parent
@@ -34,35 +35,49 @@ def korpus(tmp_path):
     return c.data
 
 
-def test_jedes_vorkommen_mit_hash(tmp_path):
+def test_wort_und_gedicht_ohne_vers(tmp_path):
     data = korpus(tmp_path)
-    ziel = tmp_path / "wortindex.sqlite"
-    n = wi.bauen(data, ziel, stand="t")
-    assert n["gedichte"] == 2
-    con = sqlite3.connect(ziel)
-    h = data["poems"][0]["text_sha256"]
-    bel = con.execute("SELECT beleg, gedruckt, wort, autor, jahr, ort, werk FROM belege WHERE hash = ? "
-                      "ORDER BY vers, stelle", (h,)).fetchall()
-    assert bel[0] == (f"{h[:16]}.1.1", "Шаб", "шаб", "Шоира", 1985, "Душанбе", "Аввал")
-    # ў wird für die Zählung als ӯ gelesen, gedruckt bleibt ў
-    assert ("Ў", "ӯ") in [(b[1], b[2]) for b in bel]
-    # der Schlüssel ist eindeutig, jedes Wort ein Beleg
-    assert len({b[0] for b in bel}) == len(bel) == sum(len(wi.woerter(z)) for z in SHAB.splitlines())
+    ziel = tmp_path / "wi"
+    stand = wi.schreiben(data, ziel)
+    assert stand["gedichte"] == 2
+    w, f, g, d, _ = wi.laden(ziel)
+    h = data["poems"][0]["text_sha256"][:16]
+    shab = w[w["gedicht"] == h].set_index("wort")["n"]
+    assert shab["шаб"] == 2 and shab["шабҳо"] == 1 and shab["ӯ"] == 1   # ў als ӯ gelesen
+    assert shab.sum() == sum(len(wi.woerter(z)) for z in SHAB.splitlines())
+    # keine Spalte, die Vers oder Stelle verrät
+    assert list(w.columns) == ["gedicht", "wort", "n"]
+    zeile = g.set_index("gedicht").loc[h]
+    assert (zeile["dichter"], zeile["band"], zeile["jahr"], zeile["ort"]) == ("Шоира", "Аввал", 1985, "Душанбе")
     # zwei Abdrucke, der frühere steht für das Gedicht
-    drucke = con.execute("SELECT d.werk, d.jahr, d.ort, d.art, d.erster FROM drucke d JOIN gedichte g USING (nr) "
-                         "WHERE g.hash = ? ORDER BY d.jahr", (h,)).fetchall()
-    assert drucke == [("Аввал", 1985, "Душанбе", "erst", 1), ("Куллиёт", 2004, "Теҳрон", "wieder", 0)]
+    dr = d[d["gedicht"] == h].sort_values("jahr")[["band", "jahr", "ort", "art", "erster"]].values.tolist()
+    assert dr == [["Аввал", 1985, "Душанбе", "erst", 1], ["Куллиёт", 2004, "Теҳрон", "wieder", 0]]
     # Datierung als Spanne geht vor dem Druckjahr
-    assert con.execute("SELECT jahr, jahr_quelle, druckjahr FROM gedichte WHERE titel = 'Рӯз'").fetchone() == \
-        (1992, "spanne", 1999)
-    assert wi.aktuell(ziel, "t") and not wi.aktuell(ziel, "anders")
+    r = g.set_index("titel").loc["Рӯз"]
+    assert (r["jahr"], r["jahr_quelle"], r["druckjahr"]) == (1992, "spanne", 1999)
 
 
-def test_grundform_nur_mit_lexikon():
-    gf = wi.Grundformen(["шаб", "рӯз", "ас"])
+def test_gleiche_daten_gleiche_datei(tmp_path):
+    data = korpus(tmp_path)
+    wi.schreiben(data, tmp_path / "a")
+    wi.schreiben(data, tmp_path / "b")
+    assert (tmp_path / "a" / wi.WOERTER).read_bytes() == (tmp_path / "b" / wi.WOERTER).read_bytes()
+    with gzip.open(tmp_path / "a" / wi.WOERTER, "rt", encoding="utf-8") as fh:
+        assert fh.readline().rstrip("\n").split("\t") == wi.FELDER[wi.WOERTER]
+
+
+def test_grundform():
+    gf = wi.Grundformen(["шаб", "рӯз", "одам", "ода", "гул", "гулҳо", "бале", "бал", "зиндаг"],
+                        haeufigkeit={"одам": 50, "ода": 1})
     assert gf("шабҳо") == "шаб" and gf("рӯзҳоям") == "рӯз"
+    assert gf("одамон") == "одам"     # der häufigere Stamm, nicht ода + -мон
+    assert gf("гулҳоям") == "гул"
+    assert gf("бале") == "бале"       # kein бал + -е
+    assert gf("зиндагӣ") == "зиндагӣ"  # -ӣ bildet ein neues Wort
     assert gf("шабнам") == "шабнам"   # -нам ist keine Endung
-    assert gf("аст") == "аст"         # kein Stamm unter drei Buchstaben
+    gf = wi.Grundformen(["нес", "ангу", "дил", "модар"])
+    assert gf("нест") == "нест" and gf("ангушт") == "ангушт"   # -т, -шт nur nach Vokal
+    assert gf("дилам") == "дил" and gf("модарам") == "модар"
     assert gf("бад-он") == "бад-он"
 
 
@@ -81,11 +96,23 @@ def test_intervall_zieht_gedichte():
 def test_poisson_und_g2():
     lo, hi = wi.poisson_intervall(0, 10_000)
     assert lo == 0 and hi == pytest.approx(3.689, abs=1e-3)
-    # gleich häufig: G² = 0; neu in B: endliches Verhältnis
     assert wi.log_likelihood(10, 1000, 20, 2000) == pytest.approx(0)
     zeile = wi.vergleich({}, 1000, {"нав": 8}, 1000, {}, {"нав": 3}, {}, {"нав": 2})[0]
     assert zeile["a"] == 0 and zeile["log2"] == pytest.approx(np.log2(8.5 / .5))
     assert zeile["g2"] > 3.84
+
+
+def test_verlaeufe():
+    z = pd.DataFrame({"wort": ["а", "а", "а", "б", "б", "в", "в", "г"],
+                      "zeit": [1980, 1990, 2000, 1980, 2000, 1990, 2000, 2000],
+                      "n": [50, 50, 50, 40, 40, 30, 30, 2]})
+    je = pd.Series({1980: 10_000, 1990: 10_000, 2000: 10_000})
+    v = wi.verlaeufe(z, je, min_gesamt=1).set_index("wort")
+    assert v.loc["а", "art"] == "durchgehend"
+    assert (v.loc["б", "art"], v.loc["б", "von"], v.loc["б", "bis"]) == ("luecke", 1990, 1990)
+    assert (v.loc["в", "art"], v.loc["в", "bis"]) == ("aufgetaucht", 1980)
+    # zu selten, um ein Fehlen zu belegen
+    assert v.loc["г", "art"] == ""
 
 
 @pytest.mark.skipif(not KORPUS.exists(), reason="lokaler Korpus fehlt")
@@ -93,10 +120,10 @@ def test_index_zaehlt_wie_die_wortfelder(tmp_path):
     """Die Zahlen aus „Stille Stürme“ (test_wortfelder) kommen auch aus dem Index."""
     c = json.loads(KORPUS.read_text(encoding="utf-8"))
     werke = {w for w, x in c["works"].items() if x["title"] == "Tūfonhoi sokit"}
-    teil = dict(c, poems=[p for p in c["poems"] if p["work_id"] in werke])
-    ziel = tmp_path / "wortindex.sqlite"
-    wi.bauen(teil, ziel)
-    formen = sqlite3.connect(ziel).execute(
-        "SELECT w.wort, count(*) FROM vorkommen JOIN woerter w USING (wnr) GROUP BY w.wort").fetchall()
+    if not werke:
+        pytest.skip("Band fehlt im Korpus")
+    wi.schreiben(dict(c, poems=[p for p in c["poems"] if p["work_id"] in werke]), tmp_path)
+    w = wi.laden(tmp_path)[0]
+    formen = w.groupby("wort")["n"].sum()
     for woerter, soll in [(("шаб",), 25), (("садо", "овоз", "сукут"), 41), (("касе",), 17)]:
-        assert sum(n for f, n in formen if any(wf.passt(f, w) for w in woerter)) == soll
+        assert sum(n for f, n in formen.items() if any(wf.passt(f, x) for x in woerter)) == soll

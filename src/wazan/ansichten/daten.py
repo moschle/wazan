@@ -166,6 +166,7 @@ def diagramm(chart):
             .configure_view(stroke=None)
             .configure_axis(labelFont=SCHRIFT, titleFont=SCHRIFT, labelFontSize=13, titleFontSize=13,
                             titleFontWeight="normal", labelColor="#000", titleColor="#000",
-                            domainColor="#000", tickColor="#000", gridColor="#ddd", titlePadding=10)
+                            domainColor="#000", tickColor="#000", gridColor="#ddd", titlePadding=10,
+                            labelFlush=False)  # the end labels sit on their lines, not pushed inward
             .configure_legend(labelFont=SCHRIFT, titleFont=SCHRIFT, labelFontSize=13, titleFontSize=13,
                               titleFontWeight="normal", symbolStrokeWidth=2))

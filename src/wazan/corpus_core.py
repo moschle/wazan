@@ -47,7 +47,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from wazan import WURZEL
 from wazan.typografie import berichtigen, vermerk
 
-__version__ = "2.4.0"
+__version__ = "2.5.0"
 
 
 _COMMIT: Optional[str] = None
@@ -285,6 +285,7 @@ class Work:
     collected_date: Optional[str] = None
     notes: Optional[str] = None
     anthology: bool = False                      # poems by several poets; author_id is the editor
+    gruppe: Optional[str] = None                 # sampling group, e.g. "zufallsvergleich": reported apart in statistics
 
     @property
     def period(self) -> Optional[str]:

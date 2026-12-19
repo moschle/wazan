@@ -1,14 +1,18 @@
 # Gemeinfreie Gedichte
 
 Volltexte von Dichtern, deren Tod vor 1976 belegt ist. Tadschikistan schützt Werke bis 50 Jahre nach dem Tod;
-diese Texte sind daher gemeinfrei (siehe LICENSE-DATA.md). Aufgenommen ist nur, wer nachweislich vor 1976
+diese Texte sind daher in Tadschikistan gemeinfrei (siehe LICENSE-DATA.md). In Deutschland gilt der
+Schutzfristenvergleich (Art. 7 Abs. 8 RBÜ, Art. 7 Schutzdauer-Richtlinie 2006/116/EG): Bei Erstdruck in Tadschikistan sind es 50 Jahre. Lohuti
+(gest. 1957) ist der einzige Dichter hier, der nach 1956 starb; bei Gedichten, die zuerst in Moskau erschienen, könnte die
+russische Frist von 70 Jahren den Schutz bis Ende 2027 verlängern. Auf Hinweis von Rechteinhabern werden die
+betroffenen Texte entfernt. Aufgenommen ist nur, wer nachweislich vor 1976
 gestorben ist: Das Todesjahr ist bekannt, Ajni nennt 1926 den Tod, oder der Dichter wäre 1976 über 100 Jahre alt
 gewesen. Herausgebertexte (Vorworte, Kommentare, Anmerkungen, Lesartenapparate) und Übersetzungen fehlen.
 
 | Datei | Band | Gedichte |
 |---|---|---|
-| abulqosim-lohuti__kulliyot-1.jsonl | Абулқосим Лоҳутӣ, Куллиёт, ҷилди 1 (Душанбе 2010) | 407 |
-| abulqosim-lohuti__ashori-muntakhab-ahtaroni-adab-41.jsonl | Абулқосим Лоҳутӣ, Ашъори мунтахаб (Ахтарони адаб 41, 2020) | 491 |
+| abulqosim-lohuti__kulliyot-1.jsonl | Абулқосим Лоҳутӣ, Куллиёт, ҷилди 1 (Душанбе 2010) | 409 |
+| abulqosim-lohuti__ashori-muntakhab-ahtaroni-adab-41.jsonl | Абулқосим Лоҳутӣ, Ашъори мунтахаб (Ахтарони адаб 41, 2020) | 598 |
 | sadriddin-ayni__namunai-adabiyoti-tojik.jsonl | Садриддин Айнӣ (Hg.), Намунаи адабиёти тоҷик (1926; Ausgabe Душанбе 2010) | 662 |
 
 Felder je Zeile: `band`, `nr`, `seite` (PDF-Seite der e-Ausgabe), `titel`, `verfasser` (ein Name je Dichter,
