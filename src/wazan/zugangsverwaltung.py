@@ -1,0 +1,354 @@
+"""Administration of research access (for the project lead, run on his computer).
+
+Members, applications, signed agreements and the deletion log are kept encrypted for the lead's
+own key in a folder outside the repository (~/wazan-zugang, WAZAN_ZUGANG_BELEGE overrides it).
+Nothing here is ever committed. Retention (privacy notice of the form):
+  proof of affiliation   not stored; only a check note (date, kind, result)
+  application, agreement until three years after the end of the year in which access ended
+  rejected application   six months
+Store: every poem and every page its own file, encrypted for the members allowed to see it.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import shutil
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional, Set
+
+from wazan import forschungszugang as fz
+
+ADMIN = "verwaltung"  # name of the lead's key in the keychain
+
+
+def ordner() -> Path:
+    return Path(os.environ.get("WAZAN_ZUGANG_BELEGE") or Path.home() / "wazan-zugang")
+
+
+def _admin(anlegen: bool = True):
+    """The lead's key: keychain, else a file in the records folder (never in the app's folder)."""
+    if anlegen:
+        ordner().mkdir(parents=True, exist_ok=True)
+    return fz._identitaet(ADMIN, anlegen=anlegen, ordner=ordner())
+
+
+def admin_kennung() -> str:
+    return str(_admin().to_public())
+
+
+def admin_vorhanden() -> bool:
+    try:
+        return _admin(anlegen=False) is not None
+    except Exception:
+        return False
+
+
+def _verschluesselt_schreiben(pfad: Path, daten: bytes) -> None:
+    from pyrage import encrypt, x25519
+    pfad.parent.mkdir(parents=True, exist_ok=True)
+    tmp = pfad.with_suffix(pfad.suffix + ".tmp")
+    tmp.write_bytes(encrypt(daten, [x25519.Recipient.from_str(admin_kennung())]))
+    tmp.replace(pfad)
+
+
+def _entschluesselt_lesen(pfad: Path) -> bytes:
+    from pyrage import decrypt
+    return decrypt(pfad.read_bytes(), [_admin(anlegen=False)])
+
+
+def _lesen(name: str, leer):
+    p = ordner() / f"{name}.json.age"
+    return json.loads(_entschluesselt_lesen(p)) if p.exists() else leer
+
+
+def _schreiben(name: str, obj) -> None:
+    _verschluesselt_schreiben(ordner() / f"{name}.json.age", json.dumps(obj, ensure_ascii=False, indent=1).encode())
+
+
+def mitglieder() -> List[Dict]:
+    return _lesen("mitglieder", [])
+
+
+def _protokoll(eintrag: Dict) -> None:
+    p = _lesen("protokoll", [])
+    p.append({"zeit": dt.datetime.now().isoformat(timespec="seconds"), **eintrag})
+    _schreiben("protokoll", p)
+
+
+def protokoll() -> List[Dict]:
+    return _lesen("protokoll", [])
+
+
+def _fp(fp: str) -> str:
+    """A key fingerprint as fingerabdruck() makes it; anything else (from a sent file) is refused."""
+    if not re.fullmatch(r"[0-9a-f]{16}", fp or ""):
+        raise ValueError("kein gültiger Fingerabdruck")
+    return fp
+
+
+def _beleg(fp: str, quelle: Path) -> str:
+    ziel = ordner() / "belege" / _fp(fp) / (Path(quelle).name + ".age")
+    _verschluesselt_schreiben(ziel, quelle.read_bytes())
+    return str(ziel.relative_to(ordner()))
+
+
+def aufnehmen(antrag_datei: Path, umfang: str, pruefvermerk: str, unterschrift: Path,
+              bis: Optional[str] = None, gedichte: Iterable[str] = (), heute: Optional[dt.date] = None) -> Dict:
+    """Admit an applicant: needs the application (JSON from the app), the signed form and a check note.
+
+    pruefvermerk: how the affiliation was checked, e.g. "Personalseite Univ. Chudschand, 19.12.2026".
+    The proof itself is not stored.
+    """
+    heute = heute or dt.date.today()
+    if umfang not in fz.UMFAENGE:
+        raise ValueError(f"umfang: {', '.join(fz.UMFAENGE)}")
+    if not pruefvermerk.strip():
+        raise ValueError("pruefvermerk fehlt")
+    a = json.loads(Path(antrag_datei).read_text(encoding="utf-8"))
+    if a.get("form") != fz.FORMULAR or not a.get("vereinbarung"):
+        raise ValueError("kein wazan-Antrag")
+    if fz.fingerabdruck(a["kennung"]) != a["fingerabdruck"]:
+        raise ValueError("Kennung und Fingerabdruck passen nicht")
+    gedichte = sorted(set(gedichte))
+    if umfang == "auszug" and not gedichte:
+        raise ValueError("für einen Auszug die Gedichte angeben")
+    alle = [m for m in mitglieder() if m["fingerabdruck"] != a["fingerabdruck"]]
+    m = {"fingerabdruck": a["fingerabdruck"], "kennung": a["kennung"], "name": a["name"],
+         "institution": a["institution"], "land": a.get("land", ""), "umfang": umfang,
+         "gedichte": gedichte, "seit": heute.isoformat(), "bis": bis or a["bis"],
+         "pruefvermerk": f"{heute.isoformat()}: {pruefvermerk.strip()}", "widerrufen": None,
+         "belege": [_beleg(a["fingerabdruck"], Path(antrag_datei)), _beleg(a["fingerabdruck"], Path(unterschrift))]}
+    alle.append(m)
+    _schreiben("mitglieder", alle)
+    _protokoll({"art": "aufgenommen", "fingerabdruck": m["fingerabdruck"], "umfang": umfang})
+    return m
+
+
+def ablehnen(antrag_datei: Path, grund: str, heute: Optional[dt.date] = None) -> None:
+    heute = heute or dt.date.today()
+    a = json.loads(Path(antrag_datei).read_text(encoding="utf-8"))
+    a["fingerabdruck"] = fz.fingerabdruck(a["kennung"])
+    ab = _lesen("abgelehnt", [])
+    ab.append({"fingerabdruck": a["fingerabdruck"], "datum": heute.isoformat(), "grund": grund,
+               "beleg": _beleg(a["fingerabdruck"], Path(antrag_datei))})
+    _schreiben("abgelehnt", ab)
+    _protokoll({"art": "abgelehnt", "fingerabdruck": a["fingerabdruck"]})
+
+
+def widerrufen(fp: str, heute: Optional[dt.date] = None) -> None:
+    heute = heute or dt.date.today()
+    alle = mitglieder()
+    for m in alle:
+        if m["fingerabdruck"] == fp:
+            m["widerrufen"] = heute.isoformat()
+    _schreiben("mitglieder", alle)
+    _protokoll({"art": "widerrufen", "fingerabdruck": fp})
+
+
+def ende(m: Dict) -> str:
+    return min(x for x in (m["bis"], m.get("widerrufen")) if x)
+
+
+def aktiv(heute: Optional[dt.date] = None) -> List[Dict]:
+    heute = (heute or dt.date.today()).isoformat()
+    return [m for m in mitglieder() if ende(m) >= heute]
+
+
+def fristen(heute: Optional[dt.date] = None) -> List[Dict]:
+    """What is due for deletion: members three years after the end of the year their access ended,
+    rejected applications after six months."""
+    heute = heute or dt.date.today()
+    faellig = []
+    for m in mitglieder():
+        e = dt.date.fromisoformat(ende(m))
+        frist = dt.date(e.year + 3, 12, 31)
+        if heute > frist:
+            faellig.append({"art": "mitglied", "fingerabdruck": m["fingerabdruck"], "frist": frist.isoformat()})
+    for a in _lesen("abgelehnt", []):
+        d = dt.date.fromisoformat(a["datum"])
+        frist = d + dt.timedelta(days=183)
+        if heute > frist:
+            faellig.append({"art": "abgelehnt", "fingerabdruck": a["fingerabdruck"], "frist": frist.isoformat()})
+    return faellig
+
+
+def faellige_loeschen(heute: Optional[dt.date] = None) -> List[Dict]:
+    faellig = fristen(heute)
+    weg = {(f["art"], f["fingerabdruck"]) for f in faellig}
+    _schreiben("mitglieder", [m for m in mitglieder() if ("mitglied", m["fingerabdruck"]) not in weg])
+    _schreiben("abgelehnt", [a for a in _lesen("abgelehnt", []) if ("abgelehnt", a["fingerabdruck"]) not in weg])
+    for art, fp in weg:
+        shutil.rmtree(ordner() / "belege" / _fp(fp), ignore_errors=True)
+        _protokoll({"art": f"gelöscht ({art})", "fingerabdruck": fp})
+    return faellig
+
+
+# ---------------------------------------------------- the encrypted store
+
+def gemeinfrei(korpus: Dict, heute: Optional[dt.date] = None) -> Set[str]:
+    """Poem ids whose author died more than 50 years before this year (Tajik term: life + 50)."""
+    grenze = (heute or dt.date.today()).year - 51
+    tot = {aid for aid, a in korpus.get("authors", {}).items() if a.get("death_year") and a["death_year"] <= grenze}
+    return {p["id"] for p in korpus["poems"] if p.get("author_id") in tot}
+
+
+def seiten_von(p: Dict) -> List[tuple]:
+    """(work, pdf page) of every page a poem stands on (attestations[i].seiten, else contributor.page)."""
+    out = []
+    for a in p.get("attestations", []):
+        s = a.get("seiten") or {}
+        if s.get("pdf_von"):
+            out += [(a["work_id"], n) for n in range(s["pdf_von"], (s.get("pdf_bis") or s["pdf_von"]) + 1)]
+    seite = (p.get("contributor") or {}).get("page")
+    if isinstance(seite, int) and not out:
+        out.append((p["work_id"], seite))
+    return out
+
+
+def _gedicht_daten(p: Dict, korpus: Dict) -> Dict:
+    """What a member gets for one poem: text, place in the volumes, uncertainties; no analysis (the app computes it)."""
+    w = korpus["works"].get(p["work_id"], {})
+    a = korpus["authors"].get(p.get("author_id"), {})
+    return {"id": p["id"], "title": p.get("title"), "text": p.get("text"), "author": a.get("name"),
+            "work_id": p["work_id"], "work": w.get("title"), "year": w.get("publication_year"),
+            "seiten": [list(s) for s in seiten_von(p)], "unsicherheiten": p.get("unsicherheiten", []),
+            "attestations": [{"work_id": x["work_id"], "seiten": x.get("seiten")} for x in p.get("attestations", [])]}
+
+
+def sperrliste() -> List[str]:
+    return _lesen("gesperrt", [])
+
+
+def sperren(pfad: str, grund: str) -> None:
+    """Block a page, a volume or a poem at once (rights holder's request): seiten/<werk>[/<nnnn>], texte/<id>."""
+    s = sperrliste()
+    if pfad not in s:
+        s.append(pfad)
+    _schreiben("gesperrt", s)
+    _protokoll({"art": "gesperrt", "pfad": pfad, "grund": grund})
+
+
+def ablage_bauen(korpus_datei: Path, scans: Optional[Path], ausgabe: Path, heute: Optional[dt.date] = None,
+                 mitglieder_liste: Optional[List[Dict]] = None) -> Dict:
+    """Write texte/<id>.json.age and seiten/<werk>/<nnnn>.jpg.age, each encrypted for exactly the
+    members allowed to see it, plus forschungsdaten.json (members by fingerprint, blocked paths).
+
+    Scope voll: everything; gemeinfrei: poems of public-domain poets and their pages; auszug: the
+    poems named for that member and their pages. Upload: rsync -a --delete ausgabe/ server:…/
+    (the server keeps eingang.php and .htaccess, see server/). Blocked paths are left out.
+    """
+    heute = heute or dt.date.today()
+    korpus = json.loads(Path(korpus_datei).read_text(encoding="utf-8"))
+    ms = mitglieder_liste if mitglieder_liste is not None else aktiv(heute)
+    gesperrt = sperrliste() if mitglieder_liste is None else []
+    pd_ids = gemeinfrei(korpus, heute)
+
+    def darf(m: Dict, pid: str) -> bool:
+        return m["umfang"] == "voll" or (m["umfang"] == "gemeinfrei" and pid in pd_ids) or pid in m.get("gedichte", [])
+
+    def frei(pfad: str) -> bool:
+        return not any(pfad == g or pfad.startswith(g.rstrip("/") + "/") for g in gesperrt)
+
+    for alt in ("texte", "seiten"):
+        shutil.rmtree(ausgabe / alt, ignore_errors=True)
+    (ausgabe / "texte").mkdir(parents=True, exist_ok=True)
+    seiten_empf: Dict[tuple, Set[str]] = {}
+    n_texte = 0
+    for p in korpus["poems"]:
+        empf = {m["kennung"] for m in ms if darf(m, p["id"])}
+        if not empf:
+            continue
+        for s in seiten_von(p):
+            seiten_empf.setdefault(s, set()).update(empf)
+        pfad = f"texte/{p['id']}.json"
+        if frei(pfad):
+            roh = json.dumps(_gedicht_daten(p, korpus), ensure_ascii=False).encode()
+            (ausgabe / f"{pfad}.age").write_bytes(fz.verschluesseln_bytes(roh, sorted(empf)))
+            n_texte += 1
+    voll = {m["kennung"] for m in ms if m["umfang"] == "voll"}
+    if scans and voll:  # members with full access see every page, also those no poem points to
+        for f in scans.glob("*/*.jpg"):
+            seiten_empf.setdefault((f.parent.name, int(f.stem)), set()).update(voll)
+    n_seiten = 0
+    for (w, n), empf in sorted(seiten_empf.items()):
+        quelle = scans / w / f"{n:04d}.jpg" if scans else None
+        pfad = f"seiten/{w}/{n:04d}.jpg"
+        if quelle is None or not quelle.exists() or not frei(pfad):
+            continue
+        ziel = ausgabe / f"{pfad}.age"
+        ziel.parent.mkdir(parents=True, exist_ok=True)
+        ziel.write_bytes(fz.verschluesseln_bytes(quelle.read_bytes(), sorted(empf)))
+        n_seiten += 1
+    index = {"version": 1, "stand": heute.isoformat(),
+             "mitglieder": {m["fingerabdruck"]: {"umfang": m["umfang"], "bis": ende(m)} for m in ms},
+             "gesperrt": gesperrt, "texte": n_texte, "seiten": n_seiten}
+    (ausgabe / "forschungsdaten.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
+    if mitglieder_liste is None:
+        _protokoll({"art": "ablage gebaut", "texte": n_texte, "seiten": n_seiten})
+    return index
+
+
+# ------------------------------------------------------------ the inbox
+
+def eingang_einlesen(ordner_eingang: Path) -> List[Dict]:
+    """Read the files fetched from the server inbox (scp -r server:…/eingang .): reports are decrypted
+    into the encrypted record, scan parts are joined and decrypted into eingereicht/. The fetched
+    files are deleted afterwards (delete them on the server too)."""
+    neu = []
+    alle = _lesen("meldungen", [])
+    for f in sorted(Path(ordner_eingang).glob("*.age")):
+        m = json.loads(_entschluesselt_lesen(f))
+        m["nr"] = max((x.get("nr", 0) for x in alle), default=0) + 1
+        alle.append(m)
+        neu.append(m)
+        f.unlink()
+    _schreiben("meldungen", alle)
+    for d in sorted((Path(ordner_eingang) / "scans").glob("*")) if (Path(ordner_eingang) / "scans").is_dir() else []:
+        teile = sorted(d.glob("*.teil"))
+        if not teile or len(teile) != int(teile[0].stem.split("-")[1]):
+            continue  # not complete yet
+        verschl = d / "ganz.age"
+        with open(verschl, "wb") as aus:
+            for t in teile:
+                aus.write(t.read_bytes())
+        ziel = ordner() / "eingereicht" / d.name
+        ziel.parent.mkdir(parents=True, exist_ok=True)
+        from pyrage import decrypt_file
+        decrypt_file(str(verschl), str(ziel), [_admin(anlegen=False)])
+        shutil.rmtree(d)
+        _protokoll({"art": "scan eingegangen", "einreichung": d.name})
+    return neu
+
+
+def meldungen(status: Optional[str] = "offen") -> List[Dict]:
+    return [m for m in _lesen("meldungen", []) if status is None or m.get("status") == status]
+
+
+def entscheiden(nr: int, status: str, notiz: str = "", korpus_datei: Optional[Path] = None,
+                heute: Optional[dt.date] = None) -> Dict:
+    """Decide a report (geprüft = confirmed, verworfen = rejected). With korpus_datei the report is
+    entered into the poem's uncertainty field there, with its status, so the internal list per volume
+    holds it."""
+    if status not in ("geprüft", "verworfen"):
+        raise ValueError("status: geprüft oder verworfen")
+    heute = (heute or dt.date.today()).isoformat()
+    alle = _lesen("meldungen", [])
+    m = next(x for x in alle if x.get("nr") == nr)
+    m.update({"status": status, "geprueft": heute, "entscheid": notiz.strip()})
+    _schreiben("meldungen", alle)
+    if korpus_datei and m.get("poem_id"):
+        k = json.loads(Path(korpus_datei).read_text(encoding="utf-8"))
+        for p in k["poems"]:
+            if p["id"] == m["poem_id"]:
+                feld = p.setdefault("unsicherheiten", [])
+                eintrag = {x: m.get(x) for x in ("zeile", "wort", "art", "notiz", "herkunft", "status", "datum", "geprueft")}
+                feld[:] = [u for u in feld if not (u.get("herkunft") == m["herkunft"] and u.get("datum") == m["datum"]
+                                                    and u.get("zeile") == m.get("zeile") and u.get("art") == m["art"])]
+                feld.append(eintrag)
+        tmp = Path(korpus_datei).with_suffix(".tmp")
+        tmp.write_text(json.dumps(k, ensure_ascii=False, indent=1), encoding="utf-8")
+        tmp.replace(korpus_datei)
+    _protokoll({"art": f"meldung {status}", "nr": nr})
+    return m
