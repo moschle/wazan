@@ -207,6 +207,7 @@ External data belong in `data/extern/`, which is git-ignored.
 | `scripts/pruefung/` | validation and external checks (see the table above) |
 | `scripts/ocr_tesseract.py` | local OCR for Tajik Cyrillic PDFs |
 | `scripts/import/`, `data/import/` | import chain used for the printed volumes (OCR, table of contents, splitting into poems, reprints, import) and the hand-made corrections for each volume, without poem texts; see [`scripts/import/README.md`](scripts/import/README.md) (German) |
+| `src/wazan/ki.py`, `src/wazan/scanvorarbeit.py`, `src/wazan/ki_prompts/`, `scripts/ki/` | optional local vision model for pre-sorting scanned volumes (page type, poem starts, table of contents); it answers with line numbers only, never with wording, and scripts check every answer; see [`scripts/ki/README.md`](scripts/ki/README.md) (German) |
 | `docs/` | public page |
 | `tests/` | syllable rules and thresholds, readings, export schema, update, app pages in three languages |
 | `src/wazan/forschungszugang.py`, `src/wazan/zugangsverwaltung.py`, `scripts/forschungszugang/`, `server/` | research access: key per installation, application, encrypted store, fetching on request, own scans, reports; the lead's tools; the inbox on the server |

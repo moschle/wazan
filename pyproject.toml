@@ -14,6 +14,9 @@ dynamic = ["version", "dependencies"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+wazan = ["ki_prompts/*.md"]
+
 [tool.setuptools.dynamic]
 version = { attr = "wazan.corpus_core.__version__" }
 dependencies = { file = ["requirements.txt"] }

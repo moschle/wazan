@@ -34,6 +34,8 @@ und die von Hand erarbeiteten Eingaben in `data/import/<basis>/`, damit jede Tre
 | 14. Nachkorrektur niedrig aufgelöster Scans | `nachkorrektur.py ORDNER… --lexikon ORDNER… [--ausfuehren]`: stellt in der Texterkennung verlorene Sonderzeichen (қ ӯ ҳ ғ ҷ) wieder her, wenn nur die Form mit Sonderzeichen in digital gesetzten Vergleichsbänden belegt ist; jede Änderung steht beim Gedicht (`nachkorrektur`). `texte_erneuern.py ORDNER… [--ausfuehren]` übernimmt berichtigte Texte in ein schon importiertes Korpus (gleiche Nummern, Analyse neu). | `gedichte/<ordner>.jsonl`, `corpus.json` |
 | 15. Band zurückstellen | `zurueckgestellt.json` nennt Bände, die vorerst nicht ins Korpus und nicht nach `data/gemeinfrei/` gehen (etwa bei zu schlechter Scanqualität); `band_entfernen.py ORDNER… [--ausfuehren]` nimmt einen schon importierten Band wieder heraus. | `corpus.json` |
 
+Optional vor Schritt 2 und 3: `ki_vorarbeit.py ORDNER` lässt ein lokales Bildmodell jede Seite ordnen (Seitenart, Gedichtanfänge, Inhaltsverzeichnis) und schreibt nach Skriptprüfung `pruefung/<ordner>_ki.md`. Das Modell nennt nur Zeilennummern, nie Wortlaut; siehe [`scripts/ki/README.md`](../ki/README.md).
+
 Schritt 3 bis 5 lassen sich beliebig oft wiederholen. Nach jeder Korrektur erneut trennen und prüfen.
 
 ## Von Hand erarbeitete Eingaben (`data/import/<basis>/`)
