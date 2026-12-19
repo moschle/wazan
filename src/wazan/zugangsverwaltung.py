@@ -226,6 +226,14 @@ def gemeinfrei(korpus: Dict, heute: Optional[dt.date] = None) -> Set[str]:
     return {p["id"] for p in korpus["poems"] if p.get("author_id") in tot}
 
 
+def _dateiname(wert) -> str:
+    """An id from the corpus as a file name: one path component, never a way out of the store."""
+    name = str(wert)
+    if not re.fullmatch(r"[^/\\\x00]+", name) or name.startswith("."):
+        raise ValueError(f"Kennung taugt nicht als Dateiname: {name!r}")
+    return name
+
+
 def seiten_von(p: Dict) -> List[tuple]:
     """(work, pdf page) of every page a poem stands on (attestations[i].seiten, else contributor.page)."""
     out = []
@@ -294,7 +302,7 @@ def ablage_bauen(korpus_datei: Path, scans: Optional[Path], ausgabe: Path, heute
             continue
         for s in seiten_von(p):
             seiten_empf.setdefault(s, set()).update(empf)
-        pfad = f"texte/{p['id']}.json"
+        pfad = f"texte/{_dateiname(p['id'])}.json"
         if frei(pfad):
             roh = json.dumps(_gedicht_daten(p, korpus), ensure_ascii=False).encode()
             (ausgabe / f"{pfad}.age").write_bytes(fz.verschluesseln_bytes(roh, sorted(empf)))
@@ -305,6 +313,7 @@ def ablage_bauen(korpus_datei: Path, scans: Optional[Path], ausgabe: Path, heute
             seiten_empf.setdefault((f.parent.name, int(f.stem)), set()).update(voll)
     n_seiten = 0
     for (w, n), empf in sorted(seiten_empf.items()):
+        w, n = _dateiname(w), int(n)
         quelle = scans / w / f"{n:04d}.jpg" if scans else None
         pfad = f"seiten/{w}/{n:04d}.jpg"
         if quelle is None or not quelle.exists() or not frei(pfad):
