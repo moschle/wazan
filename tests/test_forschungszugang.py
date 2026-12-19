@@ -309,3 +309,59 @@ def test_antrag_aus_der_app_ohne_mail(umgebung, monkeypatch, tmp_path):
     assert m["fingerabdruck"] == a["fingerabdruck"] and m["unterschrift"]["name"] == "ahrory"
     assert zv.antraege() == []
     assert (zv.ordner() / m["belege"][0]).exists()
+
+
+def test_eingang_abholen_loescht_nur_gelesenes(umgebung, monkeypatch, tmp_path):
+    """The fetch reads what eingang.php wrote and removes exactly that from the server."""
+    tmp, _ = umgebung
+    als(monkeypatch, tmp, "leitung")
+    leitung = zv.admin_kennung()
+    als(monkeypatch, tmp, "leser")
+    a = fz.antrag(felder(), heute=HEUTE)
+    roh = fz.verschluesseln_bytes(json.dumps({"art": "antrag", "antrag": a, "datum": "2026-12-19"}).encode(), [leitung])
+    als(monkeypatch, tmp, "leitung")
+    befehle = []
+
+    def lauf(befehl, zeit=600):
+        befehle.append(befehl)
+        if befehl[0] == "scp":
+            ziel = Path(befehl[-1])
+            (ziel / "20261219T120000-0123456789ab.age").write_bytes(roh)
+            (ziel / "fremd.age").write_bytes(b"x")
+            (ziel / ".hinweis.json").write_text("{}")
+            (ziel / "scans" / "0123456789abcdef").mkdir(parents=True)
+            (ziel / "scans" / "0123456789abcdef" / "0000-0002.teil").write_bytes(b"halb")
+        return ""
+
+    monkeypatch.setattr(zv, "_lauf", lauf)
+    neu = zv.eingang_abholen()
+    assert [n["art"] for n in neu] == ["antrag"] and len(zv.antraege()) == 1
+    rm = [b for b in befehle if b[0] == "ssh"]
+    assert len(rm) == 1 and rm[0][-1].endswith("/eingang/20261219T120000-0123456789ab.age")
+    assert not any("scans" in x or "fremd" in x for x in rm[0])  # unfinished scan and foreign file stay
+    with pytest.raises(ValueError):
+        zv.server_setzen("netcup; rm -rf /", "/x")
+    zv.server_setzen("netcup", "/moritzschlenstedt.de/httpdocs/forschungsdaten/", "")
+    assert zv.server()["pfad"].endswith("forschungsdaten")
+
+
+def test_seite_verwaltung(umgebung, monkeypatch):
+    """The lead's page: hidden without the key, and with it an application can be admitted by click."""
+    from streamlit.testing.v1 import AppTest
+    tmp, _ = umgebung
+    seite = str(Path(zv.__file__).parent / "ansichten" / "verwaltung.py")
+    als(monkeypatch, tmp, "leser")
+    at = AppTest.from_file(seite, default_timeout=60).run()
+    assert not at.exception and not at.button
+    als(monkeypatch, tmp, "leitung")
+    zv.admin_kennung()
+    als(monkeypatch, tmp, "leser")
+    a = fz.antrag(felder(), heute=HEUTE)
+    als(monkeypatch, tmp, "leitung")
+    zv._schreiben("antraege", [{"nr": 1, "eingang": "2026-12-19", "status": "offen", "antrag": a}])
+    at = AppTest.from_file(seite, default_timeout=60).run()
+    assert not at.exception
+    at.text_input(key="vw_v_1").set_value("Personalseite gesehen")
+    at.button(key="vw_auf_1").click().run()
+    assert not at.exception
+    assert [m["name"] for m in zv.mitglieder()] == ["Ahrory"] and zv.antraege() == []

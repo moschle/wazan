@@ -43,6 +43,15 @@ def einstellungen() -> Dict:
         return json.load(f)
 
 
+def fehlende_pakete() -> List[str]:
+    """Packages of requirements.txt this module needs and the running environment lacks.
+
+    wazan_app installs them at the start; an environment set up by hand before they were added
+    lacks them until `pip install -r requirements.txt` is run again."""
+    import importlib.util
+    return [name for name in ("pyrage", "keyring") if importlib.util.find_spec(name) is None]
+
+
 # ------------------------------------------------------------------ key
 
 def _schluesselbund():
