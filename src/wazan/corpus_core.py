@@ -101,7 +101,12 @@ def regelstand() -> Dict[str, Any]:
 
 
 def _kurz(f: Path) -> Optional[str]:
-    return hashlib.sha256(f.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:12] if f.exists() else None
+    """Short hash of a rule file. The line with __version__ is left out, so that a new version number
+    alone does not count as new rules."""
+    if not f.exists():
+        return None
+    daten = re.sub(rb"(?m)^__version__ = .*\n", b"", f.read_bytes().replace(b"\r\n", b"\n"))
+    return hashlib.sha256(daten).hexdigest()[:12]
 
 
 @functools.lru_cache(maxsize=None)
