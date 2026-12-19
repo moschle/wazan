@@ -7,6 +7,12 @@ $basis = __DIR__ . '/eingang';
 if (!is_dir($basis)) { mkdir($basis, 0700, true); }
 $daten = file_get_contents('php://input', false, null, 0, 8 * 1024 * 1024 + 1);
 if ($daten === false || strlen($daten) === 0 || strlen($daten) > 8 * 1024 * 1024) { http_response_code(413); exit; }
+// total space the inbox may take (the lead empties it with scp after each fetch)
+$gesamt = 0;
+foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($basis, FilesystemIterator::SKIP_DOTS)) as $f) {
+    $gesamt += $f->getSize();
+}
+if ($gesamt + strlen($daten) > 8 * 1024 * 1024 * 1024) { http_response_code(507); exit; }
 $name = gmdate('Ymd\THis') . '-' . bin2hex(random_bytes(6));
 $id = $_SERVER['HTTP_X_EINREICHUNG'] ?? '';
 $teil = $_SERVER['HTTP_X_TEIL'] ?? '';
