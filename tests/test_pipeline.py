@@ -27,6 +27,16 @@ def test_regelstand_haengt_nicht_am_commit(monkeypatch):
     assert set(a["code"]) >= {"analyzer.py", "persian_meters.py", "lernabgleich.py"}
 
 
+def test_versionsnummer_aendert_den_regelstand_nicht(tmp_path):
+    """A new version number in corpus_core.py alone gives the same file hash; other changes do not."""
+    from wazan.corpus_core import _kurz
+    a, b, c = tmp_path / "a.py", tmp_path / "b.py", tmp_path / "c.py"
+    a.write_text('x = 1\n__version__ = "2.5.0"\ny = 2\n')
+    b.write_bytes(b'x = 1\r\n__version__ = "2.5.1"\r\ny = 2\r\n')
+    c.write_text('x = 1\n__version__ = "2.5.0"\ny = 3\n')
+    assert _kurz(a) == _kurz(b) != _kurz(c)
+
+
 def test_regelstand_haengt_an_schaltern(monkeypatch):
     a = regelstand()["hash"]
     monkeypatch.setenv("TPA_LEXIKON", "1")

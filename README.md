@@ -224,7 +224,8 @@ External data belong in `data/extern/`, which is git-ignored.
 
 | Version | DOI | Note |
 |---|---|---|
-| 2.5.0 (19 Dec 2026) | [10.5281/zenodo.25427626](https://doi.org/10.5281/zenodo.25427626) | current version: corpus of 24,889 poems, compared by script with the tables of contents and line by line with the volumes, wording checked in stages with a measured error rate, with a random comparison group of 36 volumes, syllable division without onset clusters, metre counted over the full line length, classical syllable weights, uneven poems of 3 or 4 lines read as free, 93.6 % right basic measure on the gold set; word index, research access, optional local vision model for scanned volumes |
+| 2.5.1 (19 Dec 2026) | follows on publication | current version: installer for Windows; text recognition uses the Tajik model when it is installed |
+| 2.5.0 (19 Dec 2026) | [10.5281/zenodo.25427626](https://doi.org/10.5281/zenodo.25427626) | corpus of 24,889 poems, compared by script with the tables of contents and line by line with the volumes, wording checked in stages with a measured error rate, with a random comparison group of 36 volumes, syllable division without onset clusters, metre counted over the full line length, classical syllable weights, uneven poems of 3 or 4 lines read as free, 93.6 % right basic measure on the gold set; word index, research access, optional local vision model for scanned volumes |
 | 2.4.0 (18 Dec 2026) | [10.5281/zenodo.25378740](https://doi.org/10.5281/zenodo.25378740) | corpus of 9,088 poems, rules for mustazād, Nimāʾī, refrain and rubāʿī, typography rules, learned choice of pattern, public gold set in CI, results independent of the hash seed |
 | 2.3.0 (15 Dec 2026) | [10.5281/zenodo.25244414](https://doi.org/10.5281/zenodo.25244414) | reprints and versions counted apart, full comparison of printings |
 | 2.2.0 (14 Dec 2026) | [10.5281/zenodo.25210992](https://doi.org/10.5281/zenodo.25210992) | installable package, method checked against readings by hand only, export provenance, confirmed update, revised interface |
@@ -239,6 +240,8 @@ Version 2 removed measures without a stated basis (literary scores, haiku and pr
 Please cite the version you used. Metadata are in [`CITATION.cff`](CITATION.cff); GitHub offers them as BibTeX or APA under “Cite this repository”.
 
 > Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.5.0, 2026. https://doi.org/10.5281/zenodo.25427626
+
+This example names 2.5.0; the DOI of 2.5.1 is added here once Zenodo has issued it.
 
 The DOI [10.5281/zenodo.22807228](https://doi.org/10.5281/zenodo.22807228) stands for all versions and always leads to the newest one; to name the state you worked with, cite the DOI of the version.
 
