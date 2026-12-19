@@ -30,7 +30,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from wazan.persian_meters import MUSTER, grundmass
+from wazan.persian_meters import MUSTER, grundmass, zaesur
 
 _DATEI = Path(__file__).resolve().parents[2] / "data" / "abgleich_gewichte.json"
 _G = None
@@ -52,6 +52,7 @@ def loglik(silben, m):
     """Best log-probability of the symbols under pattern m, or None if they cannot be aligned."""
     e = gewichte()["emission"]
     silben, n, k = tuple(silben), len(silben), len(m)
+    z = zaesur(m)
 
     @lru_cache(maxsize=None)
     def f(i, j):
@@ -60,11 +61,11 @@ def loglik(silben, m):
         if i == n:
             return None
         s, best = silben[i], None
-        if s == "o":
+        if s == "o" or (z and j == z and s == "S" and i and silben[i - 1] == "L"):
             r = f(i + 1, j)
             if r is not None:
                 best = r + e[("o", "skip")]
-        sc = 0.0 if (j == k - 1 or s == "X") else e[(s, m[j])]
+        sc = 0.0 if (j == k - 1 or s == "X") else e.get((s, m[j])) or e[("u", m[j])]
         r = f(i + 1, j + 1)
         if r is not None and (best is None or r + sc > best):
             best = r + sc
@@ -74,7 +75,22 @@ def loglik(silben, m):
 
 def _null(silben):
     p = gewichte()["null"]
-    return sum(p[s] for s in silben if s != "X")
+    return sum(p.get(s, p["u"]) for s in silben if s != "X")
+
+
+# A rubāʿī hemistich has 13 positions when no pair of shorts is drawn together and loses one with every
+# contraction. Among the hemistichs of the development share that wazan read as rubāʿī, the forms of 13
+# and 12 positions were right 1,373 times and wrong 49 times, the form of 11 positions 81 against 71,
+# the form of 10 positions 2 against 63: the short forms mostly belong to another metre of 10 or 11
+# syllables. Log share of the forms among true rubāʿī lines, weight TPA_RUBAI_LAENGE (0 switches it off).
+_RUBAI_LAENGE = {13: 0.0, 12: 0.0, 11: -2.1, 10: -5.8}
+_RUBAI_GEWICHT = float(os.environ.get("TPA_RUBAI_LAENGE", "1"))
+
+
+def _rubai_laenge(name, m):
+    if not _RUBAI_GEWICHT or not name.startswith("rub"):
+        return 0.0
+    return _RUBAI_GEWICHT * _RUBAI_LAENGE.get(len(m), -5.8)
 
 
 def _werte(silben, namen=None):
@@ -88,13 +104,14 @@ def _werte(silben, namen=None):
     for name, m in MUSTER:
         if namen is not None and name not in namen:
             continue
-        if not fest <= len(m) <= fest + opt:
+        if not fest - (1 if zaesur(m) else 0) <= len(m) <= fest + opt:
             continue
         ll = loglik(silben, m)
         if ll is None:
             continue
         verhaeltnis = (ll - null) / len(silben)
-        wert = verhaeltnis + g["prior_gewicht"] * g["prior"].get(grundmass(name), g["prior_rest"]) / len(silben)
+        wert = verhaeltnis + (g["prior_gewicht"] * g["prior"].get(grundmass(name), g["prior_rest"])
+                              + _rubai_laenge(name, m)) / len(silben)
         if name not in beste or wert > beste[name][0]:
             beste[name] = (wert, verhaeltnis)
     return beste

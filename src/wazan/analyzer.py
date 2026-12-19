@@ -644,10 +644,11 @@ class PersianTajikPhonetics:
                 # Determine split point
                 split = self._find_consonant_split_point(consonants, consonants_lower, 
                                                          sonorous_lower, valid_onset_clusters)
-                if consonants and word[next_v_start] in "ёяю" and os.environ.get("TPA_JOTIERT") == "1":
+                if consonants and word[next_v_start] in "ёяю" and os.environ.get("TPA_JOTIERT") != "0":
                     # ё, я, ю after a consonant bring their own onset y (дарё = dar-yā, шаҳрёр = šahr-yār):
-                    # the consonants before them close the syllable before. Not the default (TPA_JOTIERT=1):
-                    # development share 90.5 -> 90.9 %, gold set 84.8 -> 84.9 %, but prose pieces bound 36.0 -> 36.8 %
+                    # the consonants before them close the syllable before. Default since the classical
+                    # syllable weights (TPA_JOTIERT=0 switches it off): development share 91.9 -> 92.2 %,
+                    # prose pieces bound unchanged (before the sharper weights it raised them, 36.0 -> 36.8 %)
                     split = len(consonants)
                 syl_end = v_end + split
                 syllables.append((prev_end, word[prev_end:syl_end]))
@@ -969,6 +970,7 @@ class AruzMeterAnalyzer:
             return self._create_empty_analysis(f"Analysis error: {str(e)}")
 
     _LAENGEN = None
+    _IMMER_KURZ = {"ки", "чу", "ба"}
 
     def _laenge(self, pos, syl):
         """'L'/'S' for an и/у/е/э nucleus of the syllable at text position pos, from the Persian
@@ -1019,7 +1021,44 @@ class AruzMeterAnalyzer:
         first; only if that reading has a metre is the lexicon reading tried, and it replaces the
         first only if it has a metre too. So the lexicon never takes a metre away from a line and
         never gives one to a line that has none."""
-        if os.environ.get("TPA_LEXIKON") != "auto":
+        modus = os.environ.get("TPA_LEXIKON", "ordnen")
+        if modus == "ordnen":
+            # default: the reading without the lexicon stands, with all its candidates; the lexicon reading
+            # only says which of them comes first. So the poem's count of lines per basic measure is the
+            # same as without the lexicon, and a wrong length in the lexicon cannot take a metre away.
+            r1 = self._match_persian_einmal(syllable_tuples, weights)
+            if r1 is None or len(self._letzte_kandidaten) < 2:
+                return r1
+            stand = (self._letzte_silben, self._letzte_symbole, self._letzte_kandidaten)
+            try:
+                self._lexikon_jetzt = True
+                r2 = self._match_persian_einmal(syllable_tuples, weights)
+                mit, sym2 = list(self._letzte_kandidaten), list(self._letzte_symbole)
+            except Exception as e:   # lexicon missing or broken: keep the reading without it
+                self.logger.warning("Lexikon nicht nutzbar (%s)", e)
+                r2, mit, sym2 = None, [], []
+            finally:
+                self._lexikon_jetzt = None
+            self._letzte_silben, self._letzte_symbole, self._letzte_kandidaten = stand
+            ohne = dict(stand[2])
+            vorn = [n for n, _ in mit if n in ohne]
+            if r2 is not None and vorn and os.environ.get("TPA_LEXIKON_SUMME") != "0" \
+                    and os.environ.get("TPA_LERNABGLEICH") != "0":
+                # both readings vote: learned score without the lexicon plus learned score with it; a
+                # metre the lexicon reading cannot align at all falls behind by a fixed step
+                # (TPA_LERNABGLEICH=0: no learned score anywhere, the order of the lexicon reading holds)
+                from wazan.lernabgleich import _werte
+                w1, w2 = _werte(stand[1], set(ohne)), _werte(sym2, set(ohne))
+                schritt = float(os.environ.get("TPA_LEXIKON_SCHRITT", "0.5"))
+                tief = -9.0
+                vorn = sorted(ohne, key=lambda n: -(w1.get(n, (tief,))[0]
+                                                    + (w2[n][0] if n in w2 else w1.get(n, (tief,))[0] - schritt)))
+            if r2 is None or not vorn:
+                return r1
+            self._letzte_kandidaten = [(n, ohne[n]) for n in vorn] + [k for k in stand[2] if k[0] not in vorn]
+            name, acc = self._letzte_kandidaten[0]
+            return name, acc, r1[2]
+        if modus != "auto":
             return self._match_persian_einmal(syllable_tuples, weights)
         try:
             self._lexikon_jetzt = False
@@ -1050,6 +1089,7 @@ class AruzMeterAnalyzer:
                for _, syl in syllable_tuples]
         regeln = os.environ.get("TPA_OHNE_VASL") != "1"
         neu = self._mit_lexikon()   # Lexikon und neue Längenregeln (кӣ/чӣ, Auslaut-а)
+        scharf = os.environ.get("TPA_OHNE_SCHAERFUNG") != "1"
         quelle = []  # syllable behind every symbol and whether it ends a word (overlength: 2 symbols)
         for i, ((pos, syl), w) in enumerate(zip(syllable_tuples, weights)):
             if i:
@@ -1064,8 +1104,15 @@ class AruzMeterAnalyzer:
                 w = SyllableType.HEAVY      # ё = jō, lang
             wortende = i + 1 < n and syllable_tuples[i + 1][0] != pos + len(syl)
             lx = self._laenge(pos, syl) if s is not None else None
+            einsilbig = wortende and (i == 0 or syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) != pos)
             if i == n - 1:
                 sym.append("X")
+            elif scharf and s is not None and not s.coda and w == SyllableType.LIGHT and (
+                    (einsilbig and syl.strip().lower() in self._IMMER_KURZ)
+                    or (vok_folgt and not wortende and s.nucleus == "а")):
+                # ки, чу, ба are short in verse (Ganjoor development share: 97-100 % on a short position),
+                # also word-internal open а before a vowel; no open length for them (TPA_OHNE_SCHAERFUNG=1: open)
+                sym.append("S")
             elif regeln and vok_folgt and s is not None and s.is_diphthong and not s.coda:
                 # Diphthong vor Vokal: Gleitlaut wird Anlaut (навӣ = na-vī)
                 sym.append("L" if s.nucleus[:1] in long_v else "u")
@@ -1076,9 +1123,26 @@ class AruzMeterAnalyzer:
                 if lx:
                     long_nuc = lx == "L"
                 sym.append("L" if (long_nuc or len(s.coda) >= 2) else ("S" if (not wortende or lx) else "u"))
+                if wortende and os.environ.get("TPA_OHNE_VASL_UEBERLAENGE") != "1" \
+                        and ((long_nuc and s.coda != "н") or len(s.coda) >= 2):
+                    # the binding is the poet's choice, and a word that begins with ʿayn (ақл, алам) does not
+                    # bind at all: an overlong syllable may keep its extra short before a vowel
+                    # (дошт андар = dāš-t-an-dar beside dāš-tan-dar)
+                    sym.append("o")
+            elif scharf and vok_folgt and wortende and not einsilbig and s is not None and not s.coda \
+                    and s.nucleus == "ӣ" and os.environ.get("TPA_OHNE_I_VOR_VOKAL") != "1":
+                sym.append("u")     # final -ӣ before a vowel is often shortened (гармӣ ар = gar-mi-yar)
             elif regeln and vok_folgt and s is not None and not s.coda and w == SyllableType.LIGHT:
                 # Hiat (verlorenes ʿayn/hamza, Izafa nach -ī): Laenge offen
                 sym.append("L" if lx == "L" else "u")
+            elif scharf and w == SyllableType.LIGHT and s is not None and not s.coda and not wortende \
+                    and s.nucleus in "эю" and os.environ.get("TPA_OHNE_E_LANG") != "1":
+                # open э and ю inside a word are long in verse (Эрон = Ērān, эшон = īšān; development share:
+                # 442 of 442 on a long position). TPA_OHNE_E_LANG=1: short as before
+                sym.append("L")
+            elif scharf and w == SyllableType.LIGHT and s is not None and not s.coda and wortende \
+                    and s.nucleus in "яю" and not einsilbig and os.environ.get("TPA_OHNE_AUSLAUT_A") != "1":
+                sym.append("a")     # final -я/-ю (соя, рӯю): like final -а mostly short, may be long
             elif w == SyllableType.LIGHT and lx == "L" and s.nucleus == "э":
                 # э long by the lexicon (Эрон = Ērān)
                 sym.append("L")
@@ -1089,10 +1153,12 @@ class AruzMeterAnalyzer:
                 # one-syllable кӣ, чӣ: ki, či, short or long by the metre (default since 18 Dec 2026,
                 # TPA_OHNE_KICHI_OFFEN=1: only with the lexicon, as before)
                 sym.append("u")
-            elif w == SyllableType.LIGHT and neu and s is not None \
+            elif w == SyllableType.LIGHT and (neu or os.environ.get("TPA_OHNE_AUSLAUT_A") != "1") and s is not None \
                     and not s.coda and s.nucleus == "а" and wortende \
                     and i > 0 and syllable_tuples[i - 1][0] + len(syllable_tuples[i - 1][1]) == pos:
-                sym.append("u")     # final -a of a word of two or more syllables (ҳама, тоза): short or long
+                # final -a of a word of two or more syllables (ҳама, тоза): mostly short, may be long ('a');
+                # with the lexicon open ('u') as before
+                sym.append("u" if neu else "a")
             elif w == SyllableType.HEAVY and lx == "S" and s.nucleus == "е" and not s.coda:
                 sym.append("u" if wortende else "S")     # е für kurzes i (меҳр, шеър)
             elif w == SyllableType.HEAVY and lx == "S" and s.nucleus in "иуе" and len(s.coda) == 1:
@@ -1106,6 +1172,12 @@ class AruzMeterAnalyzer:
                     if d in ("ой", "ӯй", "ов") and not s.coda:
                         sym.append("S")
                     elif d in ("уй", "ей") and not s.coda:
+                        sym.append("o")
+                    elif s.coda and os.environ.get("TPA_OHNE_DIPHTHONG_KODA") != "1":
+                        # diphthong and a consonant close the syllable twice (ҳавз, айш, қавм, хайр = CVCC):
+                        # overlong like дард, but the extra short is optional, as with уй/ей: before a vowel
+                        # the consonant may bind (ғайр аз = ġay-raz), and newer poets also measure хайр as one
+                        # long syllable (Loiq: … ёдат ба хайр, ёдат ба хайр)
                         sym.append("o")
                 if s is not None and not s.is_diphthong:
                     long_nuc = s.is_long_vowel or s.nucleus in long_v
@@ -1170,6 +1242,9 @@ class AruzMeterAnalyzer:
             line = re.sub(r'(?<![\w])([бвгғджзклмнпрстфхҳчҷшқБВГҒДЖЗКЛМНПРСТФХҲЧҶШҚ])\s*[-–—]\s*(?=\w)', r'\1', line)
         # Remove punctuation except for prosodically relevant marks
         line = re.sub(r'[.,;:!?؟،؛«»()\[\]{}"\'\-]', '', line)
+        if os.environ.get("TPA_JOTIERT") != "0":
+            # the soft sign of the older spelling (дарьё, дуньё, бисьёр) is no sound of its own
+            line = line.replace("ь", "").replace("Ь", "")
         # Normalize whitespace
         line = ' '.join(line.split())
         # Normalize Unicode

@@ -91,15 +91,53 @@ def test_hiat(monkeypatch):
     """Open short syllable before a vowel (lost ʿayn/hamza, izafat): its length stays open."""
     assert symbole("ҳама ӯ") == "SuX"
     monkeypatch.setenv("TPA_OHNE_VASL", "1")
+    monkeypatch.setenv("TPA_OHNE_AUSLAUT_A", "1")
     assert symbole("ҳама ӯ") == "SSX"
 
 
 def test_auslaut_a(monkeypatch):
-    """Final -a of a word of two or more syllables is short or long (ҳама, тоза); ба, на stay short."""
-    assert symbole("ҳама бод") == "SSX"
+    """Final -a of a word of two or more syllables is mostly short, may be long (ҳама, тоза: 'a');
+    ба, на stay short. With the lexicon open ('u') as before."""
+    assert symbole("ҳама бод") == "SaX"
+    assert symbole("ба бод") == "SX"
     monkeypatch.setenv("TPA_LEXIKON", "1")
     assert symbole("ҳама бод") == "SuX"
-    assert symbole("ба бод") == "SX"
+    monkeypatch.delenv("TPA_LEXIKON")
+    monkeypatch.setenv("TPA_OHNE_AUSLAUT_A", "1")
+    assert symbole("ҳама бод") == "SSX"
+
+
+def test_auslaut_ja_ju_schalter(monkeypatch):
+    """Final -я/-ю follow the switch of final -а (TPA_OHNE_AUSLAUT_A), not the one of open э/ю inside
+    a word (TPA_OHNE_E_LANG)."""
+    assert symbole("соя бод") == "LaX"
+    monkeypatch.setenv("TPA_OHNE_E_LANG", "1")
+    assert symbole("соя бод") == "LaX"
+    monkeypatch.delenv("TPA_OHNE_E_LANG")
+    monkeypatch.setenv("TPA_OHNE_AUSLAUT_A", "1")
+    assert symbole("соя бод") == "LSX"
+
+
+def test_a_zaehlt_kurz_voll_lang_teilweise():
+    """'a' scores 1 on a short and TPA_A_LANG (0.5) on a long position of the metre."""
+    from wazan.persian_meters import _passung
+    assert _passung(("L", "a", "X"), "LSL") == 3.0
+    assert _passung(("L", "a", "X"), "LLL") == 2.5
+
+
+def test_kurze_partikeln(monkeypatch):
+    """ки, чу, ба are short in verse, also before a consonant; TPA_OHNE_SCHAERFUNG=1: open as before."""
+    assert symbole("ки бод") == "SX"
+    assert symbole("чу бод") == "SX"
+    monkeypatch.setenv("TPA_OHNE_SCHAERFUNG", "1")
+    assert symbole("ки бод") == "uX"
+
+
+def test_offenes_e_lang(monkeypatch):
+    """Open э inside a word is long (Эрон = Ērān); TPA_OHNE_E_LANG=1: short as before."""
+    assert symbole("Эрон бод")[0] == "L"
+    monkeypatch.setenv("TPA_OHNE_E_LANG", "1")
+    assert symbole("Эрон бод")[0] == "S"
 
 
 def test_ki_chi(monkeypatch):
@@ -204,3 +242,76 @@ def test_kehrreimstrophe():
     assert E()._kehrreim_strophen(text)
     assert not E()._kehrreim_strophen("\n".join([kehr] + lang + [kehr] + lang + [kehr] + lang))
     assert not E()._kehrreim_strophen("\n".join(lang[:2] + [kehr] + ["Дар"] + lang + [kehr] + ["Ҷӯй", "Об"]))
+
+
+def test_jotiert_und_weichzeichen(monkeypatch):
+    """ё, я, ю after a consonant bring their own onset (дарё = dar-yā); the soft sign of the older
+    spelling is no sound (дарьё like дарё). TPA_JOTIERT=0: as before."""
+    assert symbole("дарё бод") == symbole("дарьё бод") == "LLX"
+    monkeypatch.setenv("TPA_JOTIERT", "0")
+    assert symbole("дарё бод") == "SLX"
+
+
+def test_ueberlaenge_vor_vokal(monkeypatch):
+    """An overlong syllable may keep its extra short before a vowel (дошт андар = dāš-t-an-dar)."""
+    assert symbole("дошт андар ғам") == "LoLLX"
+    monkeypatch.setenv("TPA_OHNE_VASL_UEBERLAENGE", "1")
+    assert symbole("дошт андар ғам") == "LLLX"
+
+
+def test_auslaut_i_vor_vokal(monkeypatch):
+    """Final -ӣ of a longer word before a vowel is short or long (гармӣ ар)."""
+    assert symbole("гармӣ ар бод") == "LuLX"
+    monkeypatch.setenv("TPA_OHNE_I_VOR_VOKAL", "1")
+    assert symbole("гармӣ ар бод") == "LLLX"
+
+
+def test_zaesur_im_doppelmass():
+    """A doubled metre (two equal halves, not one repeated foot) lets an overlong syllable at the end
+    of the first half keep its extra short outside the metre."""
+    from wazan.persian_meters import _passung, zaesur
+    m = "LLSLSLL" * 2
+    assert zaesur(m) == 7 and zaesur("SLLL" * 4) == 0 and zaesur("LLSL" * 4) == 0
+    halb = tuple("LLSLSLL")
+    assert _passung(halb + ("S",) + halb[:-1] + ("X",), m) == 14.0
+    assert _passung(halb + ("S",) + halb[:-1] + ("X",), "SLLL" * 4) is None
+
+
+def test_athlam_ist_eigenes_grundmass():
+    from wazan.persian_meters import grundmass
+    assert grundmass("mutaqārib musamman athlam (faʿlun faʿūlun ×2)") == "mutaqārib musamman athlam"
+    r = AruzMeterAnalyzer().analyze_meter("Рӯд аст коҳил, хуршед хаста")
+    assert grundmass(r.identified_meter) == "mutaqārib musamman athlam"
+
+
+def test_lexikon_ordnet_nur(monkeypatch):
+    """Default: the vowel-length lexicon only orders the candidates of the reading without it; the set of
+    accepted metres and the symbols stay the same (TPA_LEXIKON=0: no lexicon at all)."""
+    zeile = "Чу он нома бар шоҳи Эрон бихонд"
+    a = AruzMeterAnalyzer()
+    r = a.analyze_meter(zeile)
+    mit, sym = {n for n, _ in r.alternative_meters}, list(a._letzte_symbole)
+    monkeypatch.setenv("TPA_LEXIKON", "0")
+    b = AruzMeterAnalyzer()
+    r0 = b.analyze_meter(zeile)
+    assert {n for n, _ in r0.alternative_meters} == mit and list(b._letzte_symbole) == sym
+
+
+def test_diphthong_mit_koda(monkeypatch):
+    """Diphthong and a consonant (ҳавз, айш) may be overlong like дард: the extra short is optional."""
+    assert symbole("ҳавз гаштам") == "LoLX"
+    assert symbole("ғайр аз ғам") == "LoLX"
+    monkeypatch.setenv("TPA_OHNE_DIPHTHONG_KODA", "1")
+    assert symbole("ҳавз гаштам") == "LLX"
+
+
+def test_lexikon_ordnung_ohne_lernabgleich(monkeypatch):
+    """TPA_LERNABGLEICH=0 keeps learned scores out of the lexicon ordering too."""
+    import wazan.lernabgleich as la
+    monkeypatch.setenv("TPA_LERNABGLEICH", "0")
+
+    def nie(*a, **k):
+        raise AssertionError("gelernte Werte trotz TPA_LERNABGLEICH=0")
+    monkeypatch.setattr(la, "_werte", nie)
+    r = AruzMeterAnalyzer().analyze_meter("Чу он нома бар шоҳи Эрон бихонд")
+    assert r.alternative_meters

@@ -1,14 +1,14 @@
 {
  "regeln": {
-  "version": "2.4.0",
-  "commit": "c123c7f",
+  "version": "2.5.0",
+  "commit": "3d89784",
   "schalter": {},
   "code": {
-   "analyzer.py": "80ffae7aa0a7",
-   "persian_meters.py": "46b3839e5f57",
-   "lernabgleich.py": "7ad00d4f3521",
+   "analyzer.py": "7052fe166328",
+   "persian_meters.py": "6f443eca4ae9",
+   "lernabgleich.py": "33d22c0a0d04",
    "typografie.py": "d8a709a01ad7",
-   "corpus_core.py": "2bed397b861c",
+   "corpus_core.py": "8c92dfbbe11f",
    "endreim.py": "a483875a6c2c"
   },
   "daten": {
@@ -17,7 +17,7 @@
    "abgleich_gewichte.json": "42afd2e0e884",
    "abgleich_prior_vers.json": "bb433679e1b6"
   },
-  "hash": "58696887dfbf"
+  "hash": "310202fe62f8"
  },
  "goldmenge": {
   "gedichte.tsv": "57947768d6aa6b284647de50f1e37240f133afb9f8f7eb24b02e62f009c809a2",
@@ -25,18 +25,18 @@
  },
  "halbverse": {
   "n": 2000,
-  "richtig": 0.9125,
-  "irgendein": 0.962,
-  "skansion_passt": 0.9295,
+  "richtig": 0.9815,
+  "irgendein": 0.992,
+  "skansion_passt": 0.983,
   "im_verzeichnis": 1.0
  },
  "silben": {
-  "n": 14013,
-  "richtig": 0.9675,
-  "fest": 14564,
-  "ausgerichtet": 0.9622,
-  "alle": 22739,
-  "offen": 0.2716
+  "n": 14472,
+  "richtig": 0.9938,
+  "fest": 14551,
+  "ausgerichtet": 0.9946,
+  "alle": 23087,
+  "offen": 0.2831
  },
  "gedichte": {
   "n": 150,
@@ -54,8 +54,8 @@
  "je_mass": {
   "فعولن فعولن فعولن فعل (متقارب مثمن محذوف یا وزن شاهنامه)": {
    "n": 2000,
-   "richtig": 1825,
-   "skansion_passt": 1859,
+   "richtig": 1963,
+   "skansion_passt": 1966,
    "im_verzeichnis": true
   }
  },
@@ -72,13 +72,13 @@
   },
   "asadi": {
    "n": 1937,
-   "richtig": 1766,
-   "skansion_passt": 1800
+   "richtig": 1902,
+   "skansion_passt": 1905
   },
   "ebneyamin": {
    "n": 2,
-   "richtig": 0,
-   "skansion_passt": 0
+   "richtig": 2,
+   "skansion_passt": 2
   },
   "iranshan": {
    "n": 13,
