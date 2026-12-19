@@ -13,7 +13,7 @@ pytestmark = pytest.mark.skipif(shutil.which("git") is None, reason="git missing
 def sh(ordner, *args):
     subprocess.run(["git", "-C", str(ordner), *args], check=True, capture_output=True,
                    env={"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
-                        "GIT_COMMITTER_EMAIL": "t@t", "PATH": os.environ["PATH"]})
+                        "GIT_COMMITTER_EMAIL": "t@t", "PATH": os.environ["PATH"], "GIT_CONFIG_NOSYSTEM": "1"})
 
 
 @pytest.fixture
@@ -30,6 +30,9 @@ def repos(tmp_path, monkeypatch):
     lokal = tmp_path / "lokal"
     monkeypatch.setattr(wazan_app, "W", lokal)
     monkeypatch.delenv("WAZAN_KEIN_UPDATE", raising=False)
+    # both sides without the system config: Git for Windows sets core.autocrlf=true there, which
+    # sh() (no HOME, so no global config) would apply and wazan_app (global autocrlf=false) not
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
     return up, lokal
 
 
