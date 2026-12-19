@@ -1,0 +1,893 @@
+{
+ "dilorom_soliboeva_tufonhoi_sokit.txt": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": [],
+  "kein_verzeichnis": true
+ },
+ "dilorom_entwurf_bo_anore_khamhun.txt": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": [],
+  "kein_verzeichnis": true
+ },
+ "dilorom_bo_anore_khamhun.txt": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": [],
+  "kein_verzeichnis": true
+ },
+ "ФАРЗОНА_ОЯТИ_ИШҚ": {
+  "gattung": "lyrik",
+  "beleg": "(Шеърҳо)",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "ФАРЗОНА_ТО_БЕКАРОНАҲО": {
+  "gattung": "lyrik",
+  "beleg": "Ашъори маҷмӯаи «Шабохуни барқ» …",
+  "beleg_seite": null,
+  "fremdteile": []
+ },
+ "ФАРЗОНА_МЕЪРОҶИ_ШАБНАМ": {
+  "gattung": "lyrik",
+  "beleg": "(шеърҳо)",
+  "beleg_seite": 4,
+  "fremdteile": []
+ },
+ "ФАРЗОНА_МУНТАХАБИ_АШЪОР": {
+  "gattung": "lyrik",
+  "beleg": "Мунтахаби ашъор",
+  "beleg_seite": 1,
+  "fremdteile": [],
+  "kein_verzeichnis": true,
+  "hinweis": "Einzelne Stücke (P0698–P0712) haben viele Lesefehler der Texterkennung."
+ },
+ "ФАРЗОНА_ЯК_ҒУНЧА_РОЗ": {
+  "gattung": "lyrik",
+  "beleg": "(гулчини ашъор)",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "ФАРЗОНА_МӮҲРИ_ГУЛИ_МИНО": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": []
+ },
+ "ФАРЗОНА_САД_БАРГИ_ҒАЗАЛ": {
+  "gattung": "lyrik",
+  "beleg": "Мунтахаби ғазалиёт",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "ФАРЗОНА_САДУ_ЯК_ҒАЗАЛ": {
+  "gattung": "lyrik",
+  "beleg": "Саду як ғазал",
+  "beleg_seite": 3,
+  "fremdteile": [],
+  "kein_verzeichnis": true
+ },
+ "ФАРЗОНА_СЕБАРГА": {
+  "gattung": "lyrik",
+  "beleg": "фарогири шеърҳои тоза ва тарҷумаҳои нав мебошад",
+  "beleg_seite": 3,
+  "fremdteile": [
+   {
+    "art": "Übersetzungen (Trennblatt ТАРҶУМАҲО)",
+    "seiten": "236–426",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "ФАРЗОНАИ_ХУҶАНДӢ_ДЕВОН_Панҷсад_ғазали_дилангез": {
+  "gattung": "lyrik",
+  "beleg": "Девон. Панҷсад ғазали дилангез",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "ФАРЗОНА_ҲАМА_ГУЛ_ҲАМА_ТАРОНА_Ҷ_1": {
+  "gattung": "lyrik",
+  "beleg": "Шеърҳое, ки дар ин гулчин …",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "ФАРЗОНА_ҲАМА_ГУЛ_ҲАМА_ТАРОНА_Ҷ_2": {
+  "gattung": "lyrik",
+  "beleg": "Шеърҳое, ки дар ин гулчин … (Band 1)",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "ФАРЗОНА_НАЙСОН": {
+  "gattung": "lyrik",
+  "beleg": "Маҷмӯаи рубоӣ, дубайтӣ ва тарҷумаҳо",
+  "beleg_seite": 3,
+  "fremdteile": [
+   {
+    "art": "Übersetzungen, darunter Prosa (Saint-Exupéry)",
+    "seiten": "213–323",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "ФАРЗОНА_НАЙШАКАР": {
+  "gattung": "lyrik",
+  "beleg": "Ба маҷмӯаи мазкур силсилаи ашъори Шоири халқии Тоҷикистон …",
+  "beleg_seite": 5,
+  "fremdteile": []
+ },
+ "ФАРЗОНА_АРҒУНУНИ_ОФТОБ": {
+  "gattung": "lyrik",
+  "beleg": "Маҷмӯаи нави шеърҳои шоираи …",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "mumin-kanoat__sharora": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": [
+   {
+    "art": "Übersetzungen (Shakespeare, Heine, Mickiewicz, Schiller, Tagore, Musa Jalil)",
+    "seiten": "78–100",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "mumin-kanoat__otashi-ishq": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": []
+ },
+ "mumin-kanoat__oinai-beghubori-man": {
+  "gattung": "lyrik",
+  "beleg": "Дар маҷмӯаи беҳтарин шеърҳо ва достонҳои Шоири …",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "gulnoz__az-nigoh-to-sher": {
+  "gattung": "lyrik",
+  "beleg": "дафтари савуми ашъори шоира Гулноз",
+  "beleg_seite": 84,
+  "fremdteile": []
+ },
+ "gulnoz__parvozi-dunyo": {
+  "gattung": "lyrik",
+  "beleg": "Интихоби ашъор ва баргардонӣ …",
+  "beleg_seite": 4,
+  "fremdteile": []
+ },
+ "loik-sherali__varaki-sang": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": []
+ },
+ "loik-sherali__oftobboron": {
+  "gattung": "lyrik",
+  "beleg": "Шеърҳо ва тарҷумаҳо",
+  "beleg_seite": 3,
+  "fremdteile": [
+   {
+    "art": "übersetztes Versdrama „Хусрав ва Ширин“ (G. Ptizyn)",
+    "seiten": "432–515",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   },
+   {
+    "art": "Übersetzungen",
+    "seiten": "393–431",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "bozor-sobir__simkhor": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": []
+ },
+ "bozor-sobir__az-guli-khor-to-simkhor": {
+  "gattung": "lyrik",
+  "beleg": "(ГУЛЧИНИ ШЕЪР)",
+  "beleg_seite": 2,
+  "fremdteile": [],
+  "hinweis": "Einzelne Stücke (P4369–P4371) haben viele Lesefehler der Texterkennung."
+ },
+ "loik-sherali__dasti-duoi-modar": {
+  "gattung": "lyrik",
+  "beleg": "шеърҳо (Барои наврасон ва ҷавонон)",
+  "beleg_seite": 112,
+  "fremdteile": []
+ },
+ "bozor-sobir__lolai-siyoh": {
+  "gattung": "lyrik",
+  "beleg": "(маҷмӯаи шеърҳо)",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "bozor-sobir__shokhi-kalam": {
+  "gattung": "lyrik",
+  "beleg": "шеърҳои … бо нигоҳи тоза ва амиқ (Nachwort; keine Gattungsangabe im Impressum)",
+  "beleg_seite": 161,
+  "fremdteile": []
+ },
+ "gulrukhsor-safieva__devoni-ishku-ashku-khanda": {
+  "gattung": "lyrik",
+  "beleg": "Девон",
+  "beleg_seite": 1,
+  "fremdteile": []
+ },
+ "gulnoz__shab-dar-pasi-man-bud": {
+  "gattung": "lyrik",
+  "beleg": "(маҷмӯаи …",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "gulrukhsor-safieva__shabdarav": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": []
+ },
+ "gulrukhsor-safieva__dunyoi-dil": {
+  "gattung": "lyrik",
+  "beleg": "(Маҷмӯаи шеърҳо)",
+  "beleg_seite": 4,
+  "fremdteile": []
+ },
+ "gulrukhsor-safieva__otashi-sughd": {
+  "gattung": "lyrik",
+  "beleg": "(Китоби шеърҳои нав)",
+  "beleg_seite": 4,
+  "fremdteile": []
+ },
+ "gulrukhsor-safieva__oinai-ruz": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": []
+ },
+ "gulnoz__koinot": {
+  "gattung": "lyrik",
+  "beleg": "Дафтари нави ашъори шоира Гулноз",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "surush__bishnay-az-nay": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": []
+ },
+ "surush__simobi-makhbus": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": []
+ },
+ "surush__muhri-mehr": {
+  "gattung": "lyrik",
+  "beleg": "(Маҷмӯаи рубоиёти Суруш)",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "surush__faryodi-silsilai-khomushi": {
+  "gattung": "lyrik",
+  "beleg": "маҷмӯаи ашъори ӯст",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "surush__shabnami-nafas": {
+  "gattung": "lyrik",
+  "beleg": "аз 100 ғазали нобу ҷаззоби шоир …",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "surush__salibi-safed": {
+  "gattung": "lyrik",
+  "beleg": "маҷмӯаи саввуми ашъори Суруш",
+  "beleg_seite": 4,
+  "fremdteile": []
+ },
+ "surush__faryodi-yodho": {
+  "gattung": "lyrik",
+  "beleg": "Дар маҷмуъаи “Фарёди ёдҳо” Шеър ба Ишқ … бадал шуда",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "surush__ishq-az-sui-khudost": {
+  "gattung": "lyrik",
+  "beleg": "Ишқ дар ашъори ошиқонаи Суруш …",
+  "beleg_seite": 4,
+  "fremdteile": []
+ },
+ "surush__sheri-man-shirin": {
+  "gattung": "lyrik",
+  "beleg": "Ин маҷмӯа шеърҳои дар ду соли охир нигоштаи …",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "surush__jazirai-tanhoi": {
+  "gattung": "lyrik",
+  "beleg": "Маҷмӯаи тозаи ашъори Суруш",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "surush__korvon-rah-marghzor-ohu": {
+  "gattung": "lyrik",
+  "beleg": "Ин дафтаи ашъор",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "zulfiya-atoi__soyai-zulf": {
+  "gattung": "lyrik",
+  "beleg": "(Шеърҳо)",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "zulfiya-atoi__devoni-zulf": {
+  "gattung": "lyrik",
+  "beleg": "Девони Зулф",
+  "beleg_seite": 1,
+  "fremdteile": []
+ },
+ "gulnazar-keldi__tuvu-khubivu-ranoi": {
+  "gattung": "lyrik",
+  "beleg": "(гулчини ашъор)",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Libretto „Субҳи бедорӣ“",
+    "seiten": "373–415",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   },
+   {
+    "art": "Übersetzungen (Schewtschenko, Jewtuschenko)",
+    "seiten": "184–193",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "askar-hakim__ba-salomi-shukufaho": {
+  "gattung": "lyrik",
+  "beleg": "(маҷмӯаи …",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "gulrukhsor-safieva__jovidona": {
+  "gattung": "lyrik",
+  "beleg": "Китоби шеър",
+  "beleg_seite": 1,
+  "fremdteile": []
+ },
+ "loik-sherali__bargi-sabz": {
+  "gattung": "lyrik",
+  "beleg": "Барги сабз аз ашъори Лоиқ",
+  "beleg_seite": 3,
+  "fremdteile": [
+   {
+    "art": "Geleitgedicht eines anderen",
+    "seiten": "4–6",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "gulnazar-keldi__oghushi-sarshor": {
+  "gattung": "lyrik",
+  "beleg": "(Маҷмӯаи шеърҳо)",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Libretto „Субҳи бедорӣ“",
+    "seiten": "116–157",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "gulrukhsor-safieva__digar-ishq": {
+  "gattung": "lyrik",
+  "beleg": "Китоби шеър",
+  "beleg_seite": 1,
+  "fremdteile": []
+ },
+ "abulqosim-lohuti__kulliyot-1": {
+  "gattung": "lyrik",
+  "beleg": "Куллиёт, ҷилди 1, нашри дуввум (шеърҳо)",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Aufsätze in Prosa",
+    "seiten": "286–289",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   },
+   {
+    "art": "Textvarianten und Anmerkungen der Herausgeber",
+    "seiten": "386–572",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "abulqosim-lohuti__ashori-muntakhab-ahtaroni-adab-41": {
+  "gattung": "lyrik",
+  "beleg": "Ашъори мунтахаб",
+  "beleg_seite": 4,
+  "fremdteile": []
+ },
+ "loik-sherali__kulliyoti-ashor": {
+  "gattung": "lyrik",
+  "beleg": "Куллиёти ашъор",
+  "beleg_seite": 1,
+  "fremdteile": [],
+  "kein_verzeichnis": true
+ },
+ "gulnazar-keldi__boroni-besaranjom": {
+  "gattung": "lyrik",
+  "beleg": "(маҷмӯаи шеърҳо барои хурдсолон)",
+  "beleg_seite": 12,
+  "fremdteile": [],
+  "kein_verzeichnis": true
+ },
+ "loik-sherali__kulliyot-ustod-loik": {
+  "gattung": "lyrik",
+  "beleg": "Куллиёт. Иборат аз ду ҷилд. Ҷилди 1. Ашъор.",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "loik-sherali__sadu-yak-ghazal-loik": {
+  "gattung": "lyrik",
+  "beleg": "Маҷмӯа саду як ғазали ширину дилчаспи шоири …",
+  "beleg_seite": 3,
+  "fremdteile": [],
+  "kein_verzeichnis": true
+ },
+ "gulnazar-keldi__daryoi-kucha": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": []
+ },
+ "loik-sherali__devoni-zamon-e": {
+  "gattung": "lyrik",
+  "beleg": "(Гулчини ашъор)",
+  "beleg_seite": 5,
+  "fremdteile": []
+ },
+ "farzona__devoni-farzona-1": {
+  "gattung": "lyrik",
+  "beleg": "Девон",
+  "beleg_seite": 1,
+  "fremdteile": []
+ },
+ "gulnazar-keldi__dar-chodari-safedi-mahtobi-1": {
+  "gattung": "lyrik",
+  "beleg": "(гулчини ашъор)",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "gulnazar-keldi__dar-chodari-safedi-mahtobi-2": {
+  "gattung": "lyrik",
+  "beleg": "(гулчини ашъор)",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "askar-hakim__majmuai-osor-a-hakim-2": {
+  "gattung": "lyrik",
+  "beleg": "Ашъор. Ҷилди II",
+  "beleg_seite": 1,
+  "fremdteile": []
+ },
+ "mumin-kanoat__yak-chaman-sukhan": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": []
+ },
+ "askar-hakim__majmuai-ashor-a-hakim-1": {
+  "gattung": "lyrik",
+  "beleg": "Маҷмӯаи ашъор",
+  "beleg_seite": 1,
+  "fremdteile": []
+ },
+ "askar-hakim__majmuai-ashor-a-hakim-2": {
+  "gattung": "lyrik",
+  "beleg": "Маҷмӯаи ашъор (рубоиёт, дубайтиҳо, байтҳо)",
+  "beleg_seite": 1,
+  "fremdteile": [
+   {
+    "art": "Erinnerungen in Prosa",
+    "seiten": "401–470",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "karim-devona__satrhoi-otashin": {
+  "gattung": "lyrik",
+  "beleg": "порчаҳои шеърҳоест, ки шоир … бадеҳатан гуфтааст",
+  "beleg_seite": 4,
+  "fremdteile": [
+   {
+    "art": "Gedichte anderer Dichter über Karim-Devona („Ёднома“)",
+    "seiten": "55–61",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "kirom__yor-meoyad": {
+  "gattung": "lyrik",
+  "beleg": "Шеър, манзума, достон",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "gulruxsor-safieva__shula-dar-sang": {
+  "gattung": "lyrik",
+  "beleg": "(гулчини ашъор)",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "abdullohi-rahnamo__dust-dor-zistan": {
+  "gattung": "lyrik",
+  "beleg": "Китоби «Дӯст дор зистан» маҷмӯаи сеюми шеърҳои ӯ буда …",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Vorwort",
+    "seiten": "2–14",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   },
+   {
+    "art": "Prosaminiatur und Nachwort",
+    "seiten": "125–128",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "abdumalik-bahori__davlati-man-sher-va-dostonhoi-muntakhab": {
+  "gattung": "lyrik",
+  "beleg": "(Шеър ва достонҳои мунтахаб)",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "abdurahim-mutalzodi-farkhori__ashki-modar": {
+  "gattung": "lyrik",
+  "beleg": "(шеърҳо)",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "abdusalom-dehoti__kulliyoti-dehoti-1": {
+  "gattung": "lyrik",
+  "beleg": "Куллиёт, Ҷилди 1 – назм",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Vorwort",
+    "seiten": "6–45",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   },
+   {
+    "art": "fremde Druckseiten (Soziologie)",
+    "seiten": "332–333",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   },
+   {
+    "art": "Übersetzungen („Тарҷимаҳо“)",
+    "seiten": "307–342",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "ashur-safar__samari-umr": {
+  "gattung": "lyrik",
+  "beleg": "Маҷмӯаи ашъори шоир, ки бо номи «Самари умр» …",
+  "beleg_seite": 3,
+  "fremdteile": [
+   {
+    "art": "fünf Gedichte, deren Zeilen im Scan abgeschnitten sind (Lücke, kein Fremdtext)",
+    "seiten": "225–233",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "bahrom-firuz__rozhoi-mahtobshab": {
+  "gattung": "lyrik",
+  "beleg": "Шеърҳои лирикии вай … (Vorwort; keine Gattungsangabe im Impressum)",
+  "beleg_seite": 5,
+  "fremdteile": []
+ },
+ "bobo-hoji__karsak-az-du-dast": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": [
+   {
+    "art": "Übersetzungen (Rebro, Michalkow, Pawlinow)",
+    "seiten": "37, 78, 104",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   },
+   {
+    "art": "Geleitgedicht",
+    "seiten": "7–8",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "boki-rahimzoda__kulliyot-1-b-rahimzoda": {
+  "gattung": "lyrik",
+  "beleg": "Шеърҳои солҳои гуногун",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Übersetzungen (Trennblatt ПАРЧАҲО-ТАРҶУМАҲО; Lermontow)",
+    "seiten": "336–380",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "firuzai-abduqodir__ashki-modar-f-abduqodir": {
+  "gattung": "lyrik",
+  "beleg": "“Ашки модар” маҷмӯаи ашъори Фирӯза мебошад",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Prosa „Хушаҳо“",
+    "seiten": "78–82",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "gurez-safar__ravzani-roz": {
+  "gattung": "lyrik",
+  "beleg": "(мунтахаби ашъор)",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "ibodullohi-soleh__ishqi-zakhmin": {
+  "gattung": "lyrik",
+  "beleg": "(маҷмӯаи шеър)",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Übersetzungen (Jewtuschenko, Blok, Jessenin, Sadowskaja)",
+    "seiten": "195–199",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "khovari-abulhay__paymon-dar-andesha": {
+  "gattung": "lyrik",
+  "beleg": "маҷмӯъаи шеърҳо",
+  "beleg_seite": 3,
+  "fremdteile": [],
+  "hinweis": "Schlechter Scan, die Texterkennung hat viele Lesefehler."
+ },
+ "kuybek-sharifzoda__taronahoi-daryo": {
+  "gattung": "lyrik",
+  "beleg": "(шеърҳо)",
+  "beleg_seite": 4,
+  "fremdteile": []
+ },
+ "mufazzali-ajamrod__parniyoni-sabz": {
+  "gattung": "lyrik",
+  "beleg": "(Маҷмӯаи ашъор)",
+  "beleg_seite": 4,
+  "fremdteile": [],
+  "kein_verzeichnis": true
+ },
+ "muhtaram-hotam__surushi-sukhan": {
+  "gattung": "lyrik",
+  "beleg": "(Маҷмӯаи ашъор)",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Versdrama „Бозгашти баҳор“ (намоишнома)",
+    "seiten": "137–161",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "naimjon-naziri__chashmai-murod": {
+  "gattung": "lyrik",
+  "beleg": "(Маҷмӯаи шеърҳо)",
+  "beleg_seite": 137,
+  "fremdteile": [
+   {
+    "art": "Übersetzungen (Tschernjajew, Smirnow)",
+    "seiten": "123, 129",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "odina-mirak__chashmai-oftob": {
+  "gattung": "lyrik",
+  "beleg": "(маҷмӯъаи шеърҳо)",
+  "beleg_seite": 296,
+  "fremdteile": []
+ },
+ "qumriniso-sodiqzoda__mehri-sodiq": {
+  "gattung": "lyrik",
+  "beleg": "(Маҷмӯъаи шеър)",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "safar-ayyubzodai-mahzun__davlati-ishq": {
+  "gattung": "lyrik",
+  "beleg": "(ашъори мунтахаб)",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "saidjon-uroki__chamani-khayol": {
+  "gattung": "lyrik",
+  "beleg": "(маҷмӯаи шеърҳо)",
+  "beleg_seite": 4,
+  "fremdteile": []
+ },
+ "alimuhammad-murodi__sunbulkon": {
+  "gattung": "lyrik",
+  "beleg": "(гулчини ашъор)",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "aminjon-shukuhi__shokhai-rayhon": {
+  "gattung": "lyrik",
+  "beleg": "Шеърҳо",
+  "beleg_seite": 4,
+  "fremdteile": []
+ },
+ "anisa-manonova__anisi-dilho": {
+  "gattung": "lyrik",
+  "beleg": "Маҷмӯаи ашъори шоираи ҷавони соҳибистеъдод …",
+  "beleg_seite": 3,
+  "fremdteile": [
+   {
+    "art": "Prosa",
+    "seiten": "100, 229–244",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "ismoil-zarifi__zamini-merosi": {
+  "gattung": "lyrik",
+  "beleg": "қисмати аз онҳо ашъори ба Саразм бахшидаи ӯст",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "khayrandesh__khayrobod": {
+  "gattung": "lyrik",
+  "beleg": "(Маҷмӯаи ашъор)",
+  "beleg_seite": 66,
+  "fremdteile": []
+ },
+ "maksud-orif__suhbatnoma-1": {
+  "gattung": "lyrik",
+  "beleg": "(ғазалгунаҳои ирфонӣ)",
+  "beleg_seite": 1,
+  "fremdteile": [],
+  "kein_verzeichnis": true
+ },
+ "murod-niyozi__nazari-nek": {
+  "gattung": "lyrik",
+  "beleg": "(Маҷмӯаи шеърҳо)",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "odina-nuriddin__harfi-dil": {
+  "gattung": "lyrik",
+  "beleg": "(маҷмӯаи шеърҳо)",
+  "beleg_seite": 4,
+  "fremdteile": []
+ },
+ "rustami-vahhob__salom": {
+  "gattung": "lyrik",
+  "beleg": "(маҷмӯаи ашъор)",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "„Ҳазор бадеҳа“: rund 340 Einzelverse des Dichters ohne Trennzeichen (Lücke, kein Fremdtext)",
+    "seiten": "226–249",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "sardor-rahdor__tolibi-didor": {
+  "gattung": "lyrik",
+  "beleg": "маҷмӯъаи сеюми ашъори …",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "subhon-jalilov__az-kalai-dil-to-kalai-sangin": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": [
+   {
+    "art": "Erinnerungen in Prosa",
+    "seiten": "96–137",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   }
+  ],
+  "kein_verzeichnis": true
+ },
+ "sultonmurodi-odina__mehrobi-umed": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": []
+ },
+ "zikrullohi-fayzulloh__rozi-musofir": {
+  "gattung": "lyrik",
+  "beleg": "(маҷмӯаи шеърҳо)",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "safar-abdurahim__nomae-az-roh": {
+  "gattung": "lyrik",
+  "beleg": "«Номае аз роҳ» маҷмӯаи … дубайтиҳои …",
+  "beleg_seite": 2,
+  "fremdteile": [],
+  "kein_verzeichnis": true
+ },
+ "hoji-amrullohi-mushtok__jodai-bakht": {
+  "gattung": "lyrik",
+  "beleg": "(шеърҳо)",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Prosa (Betrachtung zu Nawrūz)",
+    "seiten": "36–39",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "saidali-said__niyoishnomai-piri-hisor": {
+  "gattung": "lyrik",
+  "beleg": "(маҷмӯаи шеърҳо)",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Vorwort und Lebenslauf",
+    "seiten": "4–11",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   },
+   {
+    "art": "Gedichte anderer auf den Dichter (Widmungen und Trauergedichte)",
+    "seiten": "319–342",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ }
+}

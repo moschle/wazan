@@ -2,7 +2,7 @@
 """Textschicht eines digital gesetzten PDFs statt Texterkennung: schreibt je Seite pNNNN.tsv
 (Format wie tesseract, Wortebene 5, conf 96) und pNNNN.txt in <ordner>/ocr/.
 Die bisherigen OCR-Dateien werden vorher nach <ordner>/ocr_tesseract/ verschoben.
-Aufruf (mit WAZAN_OCR_BASIS wie die übrige Kette):  textschicht.py ORDNER [--tj8] [--doppelseite] [--klein-weg] [--versnummern] [--spalten] [--trotz-bild]
+Aufruf (mit WAZAN_OCR_BASIS wie die übrige Kette):  textschicht.py ORDNER [--tj8] [--cp1252] [--doppelseite] [--klein-weg] [--versnummern] [--spalten] [--trotz-bild]
 
 --klein-weg: Zeilen in kleinerer Schrift als der Grundtext (Höhe unter 80 % des Seitenmedians) sind Fußnoten oder
 Anmerkungen der Herausgeber und entfallen, z. B. im Куллиёт Лоҳутӣ 2010.
@@ -24,6 +24,12 @@ wird eine eigene Seite pNNNN, links zuerst.
 њ ќ љ ї ѓ ў liegen (in manchen Schriften auch ё auf ѐ, z. B. „Times New Roman Tj“ im Куллиёт Лоҳутӣ 2010). Die Zuordnung gilt dann für den ganzen Band und wird vorher an Seitenbildern
 geprüft (data/typografie_regeln.md, Bandkodierung); einzelne Zeichen im OCR-Text sind dagegen
 fast immer Erkennungsfehler und werden nicht so ersetzt.
+
+--cp1252: Die Textschicht ist kyrillischer Text in einer alten Schrift, deren Bytes als Westeuropäisch
+(cp1252) gelesen wurden („Õóäðî“ statt „Худро“). Nur Wörter mit solchen Zeichen werden zurückgesetzt
+(cp1252 → cp1251); die Schrift legt dabei ҳ auf і, қ auf ы, ҷ auf ж, ӣ auf ц, Ҳ auf Ь und Щ und ӯ auf „=“.
+Am Seitenbild geprüft für Сардор Раҳдор, Толиби дидор (2009); dort mischen sich solche Seiten mit Seiten
+in Unicode.
 
 --zuordnung ALT=NEU: eine andere alte Schrift, Zeichen für Zeichen (ALT und NEU gleich lang), ebenfalls
 erst nach der Prüfung am Seitenbild; z. B. Лоиқ, Куллиёти ашъор (2001):
@@ -57,6 +63,17 @@ if len(_gross) > 0.3 * _seiten and "--trotz-bild" not in sys.argv:
              "Mit Tesseract erkennen (oder --trotz-bild, wenn am Bild geprüft).")
 x = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
 x = x.translate(TJ8)
+if "--cp1252" in sys.argv:
+    _L1 = set(chr(c) for c in range(0xC0, 0x100)) | set("³²¸¨")
+    _FONT = str.maketrans({"ы": "қ", "Ы": "Қ", "і": "ҳ", "І": "Ҳ", "ж": "ҷ", "Ж": "Ҷ", "ц": "ӣ", "Ц": "Ӣ", "Щ": "Ҳ", "Ь": "Ҳ"})
+
+    def _cp1252(w):
+        if not any(ch in _L1 for ch in w):
+            return w
+        w = "".join(ch.encode("cp1252").decode("cp1251").translate(_FONT) if ch in _L1 else ch for ch in w)
+        return w.replace("=", "ӯ")
+
+    x = re.sub(r"(<word [^>]*>)(.*?)(</word>)", lambda m: m[1] + _cp1252(m[2]) + m[3], x)
 KOPF = "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
 KLEIN = "--klein-weg" in sys.argv
 VERSNR = "--versnummern" in sys.argv

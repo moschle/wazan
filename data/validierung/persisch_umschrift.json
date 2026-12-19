@@ -2,6 +2,7 @@
  "beschreibung": "Zweiter Arm der persischen Gegenprüfung, getrennt von der echten Kontrollgruppe (persisch_gegenpruefung.json) und nicht in deren Schwelle: die kyrillischen Verse gebundener Gedichte maschinell mit ParsTranslit (Merchant & Tang 2026, ct2_tgfa, MIT) in persische Schrift umgeschrieben, dann vom persischen Maßmodell gelesen (Klasse je Gedicht wie dort: Mehrheit der Halbverse mit Sicherheit ≥ 0,5). Die Umschrift entsteht aus dem tadschikischen Text, den auch wazan liest; unabhängig sind nur die Verfahren, nicht die Vorlage. Keine Texte. Nach der Trennung zusammengelaufener Lohuti-Einträge (18.12.) sind die geteilten und neuen IDs neu gelesen.",
  "quelle": "umschrift_parstranslit",
  "stand": "2026-12-18",
+ "hinweis": "Einmalige Messung am Korpus vom 18.12.2026; Gedichte, die bei der Vollprüfung am 19.12. als Nachdruck, Bruchstück oder Nichtgedicht herausfielen, stehen hier noch mit ihrer damaligen ID.",
  "auswahl": "alle Gedichte des Korpus (Stand 18.12.; die Zufallsgruppe getrennt im Block zufallsvergleich), die wazan mit den Regeln von main am 18.12. gebunden in einem der 10 Maße des Modells liest, ohne den verschlossenen Testanteil; jahr = Erscheinungsjahr des Bandes",
  "eichung": {
   "gedichte": 399,

@@ -65,7 +65,7 @@ SNAPSHOT_PATHS = [
 SNAPSHOT_EXCLUDE_LARGE = ["data/tajik_corpus.txt", "data/tajik_lexicon.json"]
 
 # Fields that may never appear in a public export.
-PRIVATE_POEM_FIELDS = {"text", "raw_text", "normalized_text", "lines", "body"}
+PRIVATE_POEM_FIELDS = {"text", "raw_text", "normalized_text", "lines", "body", "beitext", "motto"}
 
 # The per-poem `analysis` block is NOT publishable as-is. Two of its fields
 # carry the wording itself: `rhyme_scheme` lists the final word of every line

@@ -1,6 +1,6 @@
 {
  "beschreibung": "Unabhängige Gegenprüfung der Maßbenennung: Urteil eines persischen Maßmodells (GPT2-FA, nachtrainiert auf Ganjoor-Daten, 10 Maße) über die persische Fassung, je Gedicht die Mehrheit der Halbverse mit Sicherheit ≥ 0,5. Feld wazan_17_12: wazan-Urteil bei Aufnahme (Farzona und Gulnoz Stand 17.12., Surush, Bozor Sobir, Lohuti, web und lohuti_archive Stand 18.12.; Feldname beibehalten). Nur gebundene Gedichte, deren Maß zu den 10 Klassen gehört. Keine Gedichttexte; die persischen Fassungen und das Modell liegen nur lokal.",
- "stand": "2026-12-18",
+ "stand": "2026-12-19",
  "modell": {
   "basis": "HooshvareLab/gpt2-fa (Apache-2.0)",
   "daten": "kasraSMD/Persian-Poetry-Rhythm-Detection, VersesRhythm_DataFrame.csv (MIT), Labels aus Ganjoor",
@@ -126,14 +126,15 @@
    "stichprobe": false
   },
   {
-   "id": "P0274",
+   "id": "P28341",
    "quelle": "farzona_v2",
    "ort": "v2 S. 138",
    "verse": 8,
    "modell_mass": 7,
    "modell_anteil": 0.75,
    "wazan_17_12": 7,
-   "stichprobe": false
+   "stichprobe": false,
+   "id_vorher": "P0274"
   },
   {
    "id": "P0280",
@@ -876,16 +877,6 @@
    "stichprobe": false
   },
   {
-   "id": "P0750",
-   "quelle": "farzona_v3",
-   "ort": "v3 S. 123",
-   "verse": 14,
-   "modell_mass": 5,
-   "modell_anteil": 0.786,
-   "wazan_17_12": 5,
-   "stichprobe": true
-  },
-  {
    "id": "P0751",
    "quelle": "farzona_v4",
    "ort": "v4 S. 61",
@@ -1586,14 +1577,15 @@
    "stichprobe": false
   },
   {
-   "id": "P1189",
+   "id": "P0316",
    "quelle": "farzona_v2",
    "ort": "v2 S. 137",
    "verse": 5,
    "modell_mass": 5,
    "modell_anteil": 0.8,
    "wazan_17_12": 5,
-   "stichprobe": false
+   "stichprobe": false,
+   "id_vorher": "P1189"
   },
   {
    "id": "P1190",
@@ -1606,24 +1598,26 @@
    "stichprobe": false
   },
   {
-   "id": "P1191",
+   "id": "P0686",
    "quelle": "farzona_devon",
    "ort": "v2 S. 76",
    "verse": 10,
    "modell_mass": 5,
    "modell_anteil": 0.8,
    "wazan_17_12": 5,
-   "stichprobe": false
+   "stichprobe": false,
+   "id_vorher": "P1191"
   },
   {
-   "id": "P1193",
+   "id": "P0738",
    "quelle": "farzona_v4",
    "ort": "v4 S. 72",
    "verse": 10,
    "modell_mass": 8,
    "modell_anteil": 0.6,
    "wazan_17_12": 9,
-   "stichprobe": false
+   "stichprobe": false,
+   "id_vorher": "P1193"
   },
   {
    "id": "P1195",
@@ -4165,5 +4159,6 @@
    "wazan_17_12": 6,
    "stichprobe": false
   }
- ]
+ ],
+ "umbenannt": "19.12.2026: P1189, P1191, P1193 sind als Nachdruck erkannt und stehen unter dem Erstdruck (P0316, P0686, P0738); P0750 entfällt, sein Erstdruck P0696 stand schon in der Liste. P0274 enthielt zwei Ghaselen; das Urteil des Modells (S. 138) gilt der zweiten, jetzt P28341."
 }

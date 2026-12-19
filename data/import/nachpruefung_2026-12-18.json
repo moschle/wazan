@@ -1,0 +1,1910 @@
+{
+ "_info": "Nachprüfung aller Importe vom 17./18.12.2026 (Sichtprüfung je Stück). weg: Stück ist kein Gedicht oder als Text zerstört, mit Art. fussnote_weg: letzte Zeilen sind eine Fußnote. zeilen_weg: Anmerkung, Prosaeinleitung, Druckvermerk oder Kolumnentitel am oder im Gedicht; Zeilen ab 0 gezählt, beide Enden eingeschlossen; gilt nur für den Text mit dem Hash „vorher“. zweifel: was aus den 43 Zweifelsfällen wurde. Angewandt mit scripts/import/stuecke_bereinigen.py.",
+ "weg": {
+  "P12765": "Titelblatt (Лоиқ, Куллиёт 1, 2008)",
+  "P13167": "Titelblatt und Annotation (Гулназар, Дар чодари сафеди маҳтобӣ 1)",
+  "P14249": "Titelblatt (Аскар Ҳаким, Маҷмӯаи осор 2)",
+  "P15266": "Titelblatt (Аскар Ҳаким, Маҷмӯаи ашъор)",
+  "P15173": "Anmerkung des Herausgebers",
+  "P17141": "Druckvermerk",
+  "P17441": "Kolumnentitel und Überschrift",
+  "P17482": "Anmerkung des Herausgebers",
+  "P17491": "Titelblatt",
+  "P17797": "Druckvermerk",
+  "P17798": "Titelblatt",
+  "P17956": "Druckvermerk",
+  "P17957": "Druckvermerk (unleserlich) mit Preis",
+  "P17958": "Titelblatt",
+  "P18275": "Druckvermerk",
+  "P18279": "Titelblatt und Annotation",
+  "P18399": "Druckvermerk",
+  "P18802": "Titelblatt",
+  "P19043": "Druckvermerk",
+  "P19145": "Titelblatt und Annotation",
+  "P19216": "Titelblatt",
+  "P19826": "Titelblatt",
+  "P20324": "Titelblatt",
+  "P20773": "Druckvermerk",
+  "P20774": "Titelblatt und Annotation",
+  "P13157": "Annotation oder Vorwort (Prosa)",
+  "P13162": "Annotation oder Vorwort (Prosa)",
+  "P14246": "Annotation oder Vorwort (Prosa)",
+  "P14248": "Annotation oder Vorwort (Prosa)",
+  "P14250": "Annotation oder Vorwort (Prosa)",
+  "P15042": "Annotation oder Vorwort (Prosa)",
+  "P15267": "Annotation oder Vorwort (Prosa)",
+  "P16200": "Annotation oder Vorwort (Prosa)",
+  "P16287": "Annotation oder Vorwort (Prosa)",
+  "P17144": "Annotation oder Vorwort (Prosa)",
+  "P17145": "Annotation oder Vorwort (Prosa)",
+  "P17492": "Annotation oder Vorwort (Prosa)",
+  "P17799": "Annotation oder Vorwort (Prosa)",
+  "P19045": "Annotation oder Vorwort (Prosa)",
+  "P19217": "Annotation oder Vorwort (Prosa)",
+  "P20326": "Annotation oder Vorwort (Prosa)",
+  "P21114": "Annotation oder Vorwort (Prosa)",
+  "P22781": "Annotation oder Vorwort (Prosa)",
+  "P23196": "Annotation oder Vorwort (Prosa)",
+  "P23653": "Annotation oder Vorwort (Prosa)",
+  "P25106": "Annotation oder Vorwort (Prosa)",
+  "P25107": "Annotation oder Vorwort (Prosa)",
+  "P16262": "Annotation oder Vorwort (Prosa)",
+  "P9311": "Annotation oder Vorwort (Prosa)",
+  "P18803": "Annotation oder Vorwort (Prosa)",
+  "P18804": "Vorwort mit Versproben aus dem Band",
+  "P18805": "Vorwort mit Versproben aus dem Band",
+  "P18806": "Vorwort mit Versproben aus dem Band",
+  "P18807": "Vorwort mit Versproben aus dem Band",
+  "P18808": "Vorwort mit Versproben aus dem Band",
+  "P18809": "Vorwort mit Versproben aus dem Band",
+  "P18810": "Vorwort mit Versproben aus dem Band",
+  "P18811": "Vorwort mit Versproben aus dem Band",
+  "P18812": "Vorwort mit Versproben aus dem Band",
+  "P18813": "Vorwort mit Versproben aus dem Band",
+  "P18814": "Vorwort mit Versproben aus dem Band",
+  "P18815": "Vorwort mit Versproben aus dem Band",
+  "P18816": "Vorwort mit Versproben aus dem Band",
+  "P18817": "Vorwort mit Versproben aus dem Band",
+  "P18818": "Vorwort mit Versproben aus dem Band",
+  "P18819": "Vorwort mit Versproben aus dem Band",
+  "P18820": "Vorwort mit Versproben aus dem Band",
+  "P18821": "Vorwort mit Versproben aus dem Band",
+  "P18822": "Vorwort mit Versproben aus dem Band",
+  "P18823": "Vorwort mit Versproben aus dem Band",
+  "P18824": "Vorwort mit Versproben aus dem Band",
+  "P18825": "Vorwort mit Versproben aus dem Band",
+  "P18826": "Vorwort mit Versproben aus dem Band",
+  "P18827": "Vorwort mit Versproben aus dem Band",
+  "P18828": "Vorwort mit Versproben aus dem Band",
+  "P18829": "Vorwort mit Versproben aus dem Band",
+  "P18830": "Vorwort mit Versproben aus dem Band",
+  "P18831": "Vorwort mit Versproben aus dem Band",
+  "P18832": "Vorwort mit Versproben aus dem Band",
+  "P18833": "Vorwort mit Versproben aus dem Band",
+  "P18834": "Vorwort mit Versproben aus dem Band",
+  "P18835": "Vorwort mit Versproben aus dem Band",
+  "P18836": "Vorwort mit Versproben aus dem Band",
+  "P18837": "Vorwort mit Versproben aus dem Band",
+  "P18838": "Vorwort mit Versproben aus dem Band",
+  "P18839": "Vorwort mit Versproben aus dem Band",
+  "P18840": "Vorwort mit Versproben aus dem Band",
+  "P18841": "Vorwort mit Versproben aus dem Band",
+  "P18842": "Vorwort mit Versproben aus dem Band",
+  "P16261": "Prosa (Nachwort, Aufsatz)",
+  "P10291": "Prosa (Nachwort, Aufsatz)",
+  "P10293": "Prosa (Nachwort, Aufsatz)",
+  "P10295": "Prosa (Nachwort, Aufsatz)",
+  "P24872": "Prosa (Nachwort, Aufsatz)",
+  "P24873": "Prosa (Nachwort, Aufsatz)",
+  "P24874": "Prosa (Nachwort, Aufsatz)",
+  "P24875": "Prosa (Nachwort, Aufsatz)",
+  "P24876": "Prosa (Nachwort, Aufsatz)",
+  "P24877": "Prosa (Nachwort, Aufsatz)",
+  "P24878": "Prosa (Nachwort, Aufsatz)",
+  "P24879": "Prosa (Nachwort, Aufsatz)",
+  "P24880": "Prosa (Nachwort, Aufsatz)",
+  "P24881": "Prosa (Nachwort, Aufsatz)",
+  "P24882": "Prosa (Nachwort, Aufsatz)",
+  "P24883": "Prosa (Nachwort, Aufsatz)",
+  "P24884": "Prosa (Nachwort, Aufsatz)",
+  "P24885": "Prosa (Nachwort, Aufsatz)",
+  "P24886": "Prosa (Nachwort, Aufsatz)",
+  "P24887": "Prosa (Nachwort, Aufsatz)",
+  "P24888": "Prosa (Nachwort, Aufsatz)",
+  "P17009": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17010": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17011": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17012": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17014": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17015": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17016": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17017": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17018": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17019": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17020": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17021": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17022": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17023": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17026": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17027": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17028": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17029": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17030": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17031": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17032": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17033": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17038": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17039": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17040": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17041": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17044": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17045": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17050": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17051": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17056": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17059": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17061": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17063": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17064": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17069": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17072": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17074": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17075": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17076": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17077": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17080": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17086": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17087": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17088": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17090": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17092": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17094": "Familienregister und Lebensläufe (S. 213–251)",
+  "P17096": "Familienregister und Lebensläufe (S. 213–251)",
+  "P15178": "Anmerkung des Bandes oder Bildunterschrift",
+  "P15908": "Anmerkung des Bandes oder Bildunterschrift",
+  "P17276": "Anmerkung des Bandes oder Bildunterschrift",
+  "P17282": "Anmerkung des Bandes oder Bildunterschrift",
+  "P17432": "Anmerkung des Bandes oder Bildunterschrift",
+  "P17434": "Anmerkung des Bandes oder Bildunterschrift",
+  "P17439": "Anmerkung des Bandes oder Bildunterschrift",
+  "P17445": "Anmerkung des Bandes oder Bildunterschrift",
+  "P17456": "Anmerkung des Bandes oder Bildunterschrift",
+  "P17462": "Anmerkung des Bandes oder Bildunterschrift",
+  "P17470": "Anmerkung des Bandes oder Bildunterschrift",
+  "P17471": "Anmerkung des Bandes oder Bildunterschrift",
+  "P17475": "Anmerkung des Bandes oder Bildunterschrift",
+  "P17476": "Anmerkung des Bandes oder Bildunterschrift",
+  "P17480": "Anmerkung des Bandes oder Bildunterschrift",
+  "P17661": "Anmerkung des Bandes oder Bildunterschrift",
+  "P18375": "Anmerkung des Bandes oder Bildunterschrift",
+  "P18377": "Anmerkung des Bandes oder Bildunterschrift",
+  "P18543": "Anmerkung des Bandes oder Bildunterschrift",
+  "P20019": "Anmerkung des Bandes oder Bildunterschrift",
+  "P20158": "Anmerkung des Bandes oder Bildunterschrift",
+  "P20268": "Anmerkung des Bandes oder Bildunterschrift",
+  "P20561": "Anmerkung des Bandes oder Bildunterschrift",
+  "P23916": "Anmerkung des Bandes oder Bildunterschrift",
+  "P23946": "Anmerkung des Bandes oder Bildunterschrift",
+  "P24011": "Anmerkung des Bandes oder Bildunterschrift",
+  "P24043": "Anmerkung des Bandes oder Bildunterschrift",
+  "P24057": "Anmerkung des Bandes oder Bildunterschrift",
+  "P24079": "Anmerkung des Bandes oder Bildunterschrift",
+  "P22780": "Titelblatt, Druckvermerk oder Dank",
+  "P23497": "Titelblatt, Druckvermerk oder Dank",
+  "P24615": "Titelblatt, Druckvermerk oder Dank",
+  "P24889": "Titelblatt, Druckvermerk oder Dank",
+  "P17143": "Bildseite, als Buchstabensalat gelesen",
+  "P17146": "Bildseite, als Buchstabensalat gelesen",
+  "P17148": "Bildseite, als Buchstabensalat gelesen",
+  "P23498": "Annotation oder Vorwort (Prosa)",
+  "P19556": "Versdrama",
+  "P19557": "Versdrama",
+  "P19558": "Versdrama",
+  "P19559": "Versdrama",
+  "P19560": "Versdrama",
+  "P19561": "Versdrama",
+  "P19562": "Versdrama",
+  "P19563": "Versdrama",
+  "P19564": "Versdrama",
+  "P19565": "Versdrama",
+  "P19566": "Versdrama",
+  "P19567": "Versdrama",
+  "P19568": "Versdrama",
+  "P19569": "Versdrama",
+  "P19570": "Versdrama",
+  "P19571": "Versdrama",
+  "P19572": "Versdrama",
+  "P19573": "Versdrama",
+  "P19574": "Versdrama",
+  "P19575": "Versdrama",
+  "P19576": "Versdrama",
+  "P19577": "Versdrama",
+  "P19578": "Versdrama",
+  "P19579": "Versdrama",
+  "P19580": "Versdrama",
+  "P18353": "Prosaminiatur",
+  "P18354": "Prosaminiatur",
+  "P18355": "Prosaminiatur",
+  "P18356": "Prosaminiatur",
+  "P22887": "Prosaminiatur",
+  "P22888": "Prosaminiatur",
+  "P22889": "Prosaminiatur",
+  "P23189": "Prosaminiatur",
+  "P23190": "Prosaminiatur",
+  "P23191": "Prosaminiatur",
+  "P23192": "Prosaminiatur",
+  "P23193": "Prosaminiatur",
+  "P16022": "Prosaminiatur",
+  "P23195": "Widmung oder Nachwort",
+  "P23194": "Widmung oder Nachwort",
+  "P12764": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P15782": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P12082": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P12751": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P15168": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P15177": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P15265": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16286": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16406": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16521": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16523": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16539": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16557": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16810": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16811": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16812": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16813": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16814": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16815": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16816": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16817": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16818": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16819": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16820": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P16821": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17142": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17177": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17193": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17194": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17195": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17204": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17205": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17206": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17220": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17221": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17222": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17225": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17249": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17295": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17296": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17309": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17314": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17317": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17318": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17324": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17325": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17326": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17335": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17346": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17384": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17387": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17388": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17393": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17394": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17397": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17412": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17424": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17446": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17454": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17467": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17468": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17469": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17472": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17473": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17474": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17477": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17478": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17479": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17481": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17664": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17678": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17679": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17680": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17681": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17682": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17683": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17684": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17685": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17686": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17952": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P18205": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P18276": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P18277": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P18278": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P18357": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P18400": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P19044": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P19081": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P19142": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P19143": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P19144": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P19319": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P19406": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P19764": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P19827": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P19868": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P20018": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P20323": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P20325": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P20433": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P22958": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P23186": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P23187": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P23188": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P23364": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P23496": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P23960": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P23965": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P23988": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P24039": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P24117": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P24787": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P24788": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P24789": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P24790": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P24791": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P24792": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17483": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17484": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17485": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17486": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17487": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17488": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17489": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P17490": "Paratext (Überschrift, Widmung, Anmerkung, Inhaltsverzeichnis, Bildrauschen)",
+  "P18364": "Bildunterschrift",
+  "P18365": "Bildunterschrift",
+  "P18366": "Bildunterschrift",
+  "P18367": "Bildunterschrift",
+  "P18368": "Bildunterschrift",
+  "P18369": "Bildunterschrift",
+  "P18370": "Bildunterschrift",
+  "P18371": "Bildunterschrift",
+  "P18372": "Bildunterschrift",
+  "P18373": "Bildunterschrift",
+  "P18374": "Bildunterschrift",
+  "P18376": "Bildunterschrift",
+  "P18378": "Bildunterschrift",
+  "P18379": "Bildunterschrift",
+  "P18380": "Bildunterschrift",
+  "P18382": "Bildunterschrift",
+  "P18383": "Bildunterschrift",
+  "P18384": "Bildunterschrift",
+  "P18385": "Bildunterschrift",
+  "P18386": "Bildunterschrift",
+  "P18387": "Bildunterschrift",
+  "P18388": "Bildunterschrift",
+  "P18389": "Bildunterschrift",
+  "P18390": "Bildunterschrift",
+  "P18391": "Bildunterschrift",
+  "P18392": "Bildunterschrift",
+  "P18393": "Bildunterschrift",
+  "P18394": "Bildunterschrift",
+  "P18395": "Bildunterschrift",
+  "P18396": "Bildunterschrift",
+  "P18397": "Bildunterschrift",
+  "P18398": "Bildunterschrift",
+  "P20733": "Bruchstück, in der Texterkennung zerstört",
+  "P17277": "Bruchstück, in der Texterkennung zerstört",
+  "P18003": "Bruchstück, in der Texterkennung zerstört",
+  "P18092": "Bruchstück, in der Texterkennung zerstört",
+  "P18151": "Bruchstück, in der Texterkennung zerstört",
+  "P18160": "Bruchstück, in der Texterkennung zerstört",
+  "P19049": "Bruchstück, in der Texterkennung zerstört",
+  "P19077": "Bruchstück, in der Texterkennung zerstört",
+  "P19084": "Bruchstück, in der Texterkennung zerstört",
+  "P19097": "Bruchstück, in der Texterkennung zerstört",
+  "P19104": "Bruchstück, in der Texterkennung zerstört",
+  "P12752": "Bruchstück, in der Texterkennung zerstört"
+ },
+ "fussnote_weg": {
+  "P15125": "*Обе, ки …",
+  "P15221": "*Мухаффафи …",
+  "P15294": "*Бедил гуфта …",
+  "P20568": "Себи заминӣ – картошка.",
+  "P20589": "Садобахш – микрофон.",
+  "P22275": "Оши ҳалол – ноне …",
+  "P24132": "Motto-Nachweis und Ҳур – фариштаи офтоб."
+ },
+ "zeilen_weg": {
+  "P10289": {
+   "art": "Prosaeinleitung oder Prosarahmen",
+   "zeilen": [
+    [
+     0,
+     11
+    ]
+   ],
+   "vorher": "4f23d4c47047469bf89bbfc8f71111d6420aab0478e2148c118e0139d472c67b"
+  },
+  "P10290": {
+   "art": "Prosaeinleitung oder Prosarahmen",
+   "zeilen": [
+    [
+     0,
+     20
+    ]
+   ],
+   "vorher": "975bf9d2cb43671eb2e3190808e3949b37f5d77a7e85c1238f7e8eb5547336f9"
+  },
+  "P12770": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "80a95063da6ffa0652619fee65e6e73278dc548f024ea672f5018aa3d35ab83d"
+  },
+  "P12775": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     28,
+     28
+    ]
+   ],
+   "vorher": "33108f20807d8d4f1d3ccee13c9c412f551d4915e7e8b989e679151ecc9462df"
+  },
+  "P12781": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     27,
+     27
+    ]
+   ],
+   "vorher": "66bcc0e2a9c9ef8cae26391b5e8839d01c821b7612a0881934ccd5788704ff29"
+  },
+  "P12787": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     16,
+     16
+    ]
+   ],
+   "vorher": "d026545f2d81e0c528db4297615f4c357b37ab17cc1b836816627ecc223d956a"
+  },
+  "P12791": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     4,
+     4
+    ]
+   ],
+   "vorher": "d8154d8c5efab6641a8eb5740e02892316a53b1d70b34df65586e128405428cb"
+  },
+  "P12795": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     12,
+     12
+    ]
+   ],
+   "vorher": "f9d5ab67bf49bc58eda5a7e115731241094bfa53509634a8936889abbb7f20cb"
+  },
+  "P12797": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "027d327e9efcc6e3e8527bc1303115c0cf3ce878d7d3c5df2cb8e6955d56402a"
+  },
+  "P12799": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     19,
+     19
+    ]
+   ],
+   "vorher": "5711ec4f66461e2138207a465bc53f068910de1314eadba00c3fbcb6d196a92f"
+  },
+  "P12806": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "abe48991044819c881b8c89be82ffee775f3a07ba594e2de5eb7401065554a34"
+  },
+  "P12811": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     3,
+     3
+    ]
+   ],
+   "vorher": "4b37e048bc940f62daed93887ce9d8579b96dd7d767efabc1e5f7b8a0b9b842a"
+  },
+  "P12813": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "c3d8c21445b3173de926b88b39deb891da0e444e5b3b81393cbb5c4784eeaf16"
+  },
+  "P12815": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "7db919e082a61337ce608c4e2750a2ae141871c56cbb1427aa248854217fd119"
+  },
+  "P12820": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     58,
+     58
+    ]
+   ],
+   "vorher": "faa99476323565a23c4cef79c5509fa1d1eed2ff145b1532d5a131502fcc55fe"
+  },
+  "P12821": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     20,
+     20
+    ]
+   ],
+   "vorher": "6ea482dcc7e8043c4dbbaef1f31680f1e6e7f4ba2584ba8ccbff989fa19987e9"
+  },
+  "P12825": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     63,
+     63
+    ]
+   ],
+   "vorher": "43cbb1aec8ecb4e3a3295afd0f81c6b2541c30284208d1bde51c78981efa7b76"
+  },
+  "P12837": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     20,
+     20
+    ]
+   ],
+   "vorher": "973594806fe2ac60ebaecfbd876de4221f522cc8d363060f8ae612b33029122a"
+  },
+  "P12838": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "18669fc8fea6ecb641754859f4219e246f8fc8d60f2a04b3e1a6324e550bb4b7"
+  },
+  "P12839": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "cbc9fb066a4b3c1bcf17d515f6cb253f476f213b80ca22792781d5c3d39b3942"
+  },
+  "P12841": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     25,
+     25
+    ]
+   ],
+   "vorher": "989ad85fc3a4dbb998fd42056dd1a90385bb7f5d6271a27c8eb36fb3befe441f"
+  },
+  "P12845": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     20,
+     20
+    ]
+   ],
+   "vorher": "eb442402d4d9006a02f646d77a28e64c8147b6b0da4282b0ce985dcaec83ec44"
+  },
+  "P12850": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "78bb61e2f800645029181ea7a11e90a1b7d916497a0c4ddfa2eda7ac6ecb1bb2"
+  },
+  "P12852": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "cdc214f7d05151753b00fcd42248dea2364d5f13241a95344db03be3764f63e2"
+  },
+  "P12854": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "c53a72b282c47a70aa2c74d9115558a68bb1ec6aca27b5ad6d743c14d09152e8"
+  },
+  "P12857": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     13,
+     13
+    ]
+   ],
+   "vorher": "fe8ec26c44c3ee1f61b657d354da7f3263d21f1a044e2dd5c7faca20d40bf96f"
+  },
+  "P12866": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     10,
+     10
+    ]
+   ],
+   "vorher": "8cfa2bc990e83473fc54339f0f43f696b5587795bf275691745220bda474e1fb"
+  },
+  "P12868": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "025d12d3da47ba3b332b59cd9f4a2a6abd5408132000a784292bd8a684596427"
+  },
+  "P12873": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     35,
+     35
+    ]
+   ],
+   "vorher": "2077caf97660c8a2f00b30958a977c5cba4947a9f3a9b8ea34d66db6389c9242"
+  },
+  "P12877": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     66,
+     66
+    ]
+   ],
+   "vorher": "0dc31b070390f90730fafae0e20124a6b4575c09471b5f7e8f394bdc25f8429c"
+  },
+  "P12879": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     34,
+     34
+    ]
+   ],
+   "vorher": "affd315c79b65467a7ba177ad9c0ef3b8b2410202f7eea713261e412945fe142"
+  },
+  "P12880": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     22,
+     22
+    ]
+   ],
+   "vorher": "b605f0ec388dd4ae09c8cefbfc19b0da0212cba8af6506d2eafd248e94ea1d26"
+  },
+  "P12882": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "5ce2220d937de5198bee1ab0102f660691fc336138328d46cb69ca9ab17f9bbe"
+  },
+  "P12884": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "8fbf94addf31ae83a3651c69e7f093d3c2d079137f058b591e8e52eeaa7915a9"
+  },
+  "P12902": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "7aa0e9613f831bc105de9505c319d42e5ac9a5bcd2820b9062c68d366d229c8c"
+  },
+  "P12903": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "e8c4e1fbcd1785472bd7f00e5d04668a9753045d65f7cc70d9f30f198497d1e9"
+  },
+  "P12905": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "98c70c086cc9e7df563b4bf604d4a9a5625de64362b47826bfe3b6bb381ce0b1"
+  },
+  "P12908": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "aae5dd0a02ef0735150aacb325bfe7592d0adf78e959f04c0ec2b2d248e8b9a5"
+  },
+  "P12910": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     13,
+     13
+    ]
+   ],
+   "vorher": "299fd1abdcbaf07d77944ccfb94f0f394b65adbb14903d095ee1da2cf52b9564"
+  },
+  "P12916": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "df1f66f5cec813696758234db4bd29af25cd08836397cf5e53cc0898f3e1af3d"
+  },
+  "P12920": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     14,
+     14
+    ]
+   ],
+   "vorher": "e21f8b84f73b9be8bcf9f2ceafd9197a1dbb59dcfc9e1ced4db145759bfc443b"
+  },
+  "P12928": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     10,
+     10
+    ]
+   ],
+   "vorher": "be4d336d2bb9c0c1bfb930971c52eeb81535c02f5408d0b0213db2a1c657ab5b"
+  },
+  "P12930": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     9,
+     9
+    ]
+   ],
+   "vorher": "fea60060f50ec15a21b651bc50b5596649a00e7645394e18a9b110c00a2be58a"
+  },
+  "P12942": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     8,
+     8
+    ]
+   ],
+   "vorher": "701d84a36e2de4bac0d6911ef14516690bb33b442638f9737960975832845973"
+  },
+  "P12962": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     6,
+     6
+    ]
+   ],
+   "vorher": "d2e6ab5b5123a7f9678f28d2f3d8ce4398eaa63b1c99d5027c59f3e2483d91a2"
+  },
+  "P12968": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "014d1810a29a294a43e4dbe06b7576672827cd7cebb09432f1bf473933ed5647"
+  },
+  "P12983": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     10,
+     10
+    ]
+   ],
+   "vorher": "47911cf082f5b9282ebd0260ad3d578745cd13c9ca58ae7c295a04ee3da6577a"
+  },
+  "P12993": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "2790ce35090b73901788ab0087cbb1201ebcf327502fb9198be2116be836f1b0"
+  },
+  "P12995": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "a3083da104be63dac6d94aeb34ea7fcd850a8da77331265230334b1f19aadaad"
+  },
+  "P12996": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "1d5b9dc6d31d198339726fbef2d0f5d9e90f73aded8c45737af2b3a999fcddf6"
+  },
+  "P12999": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "384b345fce40a8473b8512ea56c0f94b6a24c4965ca87fc881ee2fac5480342e"
+  },
+  "P13002": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     127,
+     127
+    ],
+    [
+     324,
+     324
+    ],
+    [
+     522,
+     522
+    ],
+    [
+     719,
+     719
+    ],
+    [
+     916,
+     916
+    ],
+    [
+     1113,
+     1113
+    ],
+    [
+     1310,
+     1310
+    ],
+    [
+     1507,
+     1507
+    ],
+    [
+     1699,
+     1699
+    ],
+    [
+     1884,
+     1884
+    ],
+    [
+     2081,
+     2081
+    ]
+   ],
+   "vorher": "2f3d4ed48d1f0afb9fd77990697be64bf1c0a3977d30585129853bba9f7c7f51"
+  },
+  "P13004": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     0,
+     0
+    ],
+    [
+     197,
+     197
+    ],
+    [
+     394,
+     394
+    ],
+    [
+     576,
+     576
+    ]
+   ],
+   "vorher": "48f5f90eddd1019ce1daf0935a689573606ed085005284123014a0cc79f84fe5"
+  },
+  "P13006": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     165,
+     165
+    ]
+   ],
+   "vorher": "a3cca376df2d6802234010f26ef5acd85f030cff4a2be2314c49d1aafe35db43"
+  },
+  "P13014": {
+   "art": "Kolumnentitel",
+   "zeilen": [
+    [
+     4,
+     4
+    ]
+   ],
+   "vorher": "aa6960c73160f90e9df95bba98a457792eac1314f0327f8887b1504d0a26435b"
+  },
+  "P13163": {
+   "art": "Prosaeinleitung oder Prosarahmen",
+   "zeilen": [
+    [
+     0,
+     1
+    ]
+   ],
+   "vorher": "974e43124acbd5764f4e431bf2e16d3c44add56db23b7a9af70dc737f9087f28"
+  },
+  "P13166": {
+   "art": "Prosaeinleitung oder Prosarahmen",
+   "zeilen": [
+    [
+     0,
+     2
+    ]
+   ],
+   "vorher": "08dd0daf807a08e90b15f104dbebd87b22391bbfdf730c96291d040f92adcea5"
+  },
+  "P14457": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     0,
+     2
+    ]
+   ],
+   "vorher": "8a3c17248ff2d32db8ff41b67a7139b2d44fb578243c7cdd0118e0d41003d353"
+  },
+  "P15169": {
+   "art": "Prosaeinleitung oder Prosarahmen",
+   "zeilen": [
+    [
+     0,
+     15
+    ]
+   ],
+   "vorher": "4bda89607389c1ea6df8c8fdf1d1fa40cc408e6517a7db710423294fc4c67554"
+  },
+  "P15198": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     17,
+     18
+    ]
+   ],
+   "vorher": "42ccac7326524c536b0a8909782e3aee4a942c10f9630a85bf0673848c7840b7"
+  },
+  "P15203": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     13,
+     14
+    ]
+   ],
+   "vorher": "9a22411d2c8acaea13146893063e9aae8656b67c078ed7187c0789fb2535c077"
+  },
+  "P15204": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     26,
+     26
+    ]
+   ],
+   "vorher": "cf80b39e88168795431079bf7f55b2f20dbcad273915c49159592f814c4e3ec5"
+  },
+  "P15228": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     38,
+     38
+    ]
+   ],
+   "vorher": "549dff1b793ae0ba870b7a63e160d404002f7ba2905682c2790b0b4c60bbb72f"
+  },
+  "P15236": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     10,
+     10
+    ]
+   ],
+   "vorher": "d48c69ede86e354f8f6123e51be6945f48b0470c765dce92adcaf08fcd1fc7c2"
+  },
+  "P15241": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     35,
+     36
+    ]
+   ],
+   "vorher": "051e8e05e5590490ad9ee2ad822dc2e04a049b1c08d25bc908d3e8bdff8279dc"
+  },
+  "P15247": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     56,
+     56
+    ]
+   ],
+   "vorher": "188d5f2f77f9d81225eba0957029ff0f1ac4a8d611d7a487dfac6ed3af8f045e"
+  },
+  "P15249": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     20,
+     21
+    ]
+   ],
+   "vorher": "fbd312a656359a8c1218de2d85d2d5597d1dc6184902808772bc6c277d082f60"
+  },
+  "P15258": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     21,
+     21
+    ]
+   ],
+   "vorher": "2f73781ebee5d1ab7659c7eb9f30774a6fc5bb6054901520ca6d1fb8f9a01e0b"
+  },
+  "P15260": {
+   "art": "Prosaeinleitung oder Prosarahmen",
+   "zeilen": [
+    [
+     1,
+     12
+    ]
+   ],
+   "vorher": "6f5a2bbe42f4998450348802b1ecec96c2dbcc203b9ff059a9671a2e4e8ba869"
+  },
+  "P15287": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     5,
+     6
+    ]
+   ],
+   "vorher": "88ca004217c70ca150ceba71b1c5ff331e0905ab0759c6e8050d04ddbd83a7ca"
+  },
+  "P15311": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     5,
+     5
+    ]
+   ],
+   "vorher": "5b4db847f36cf568f3694927a4534c1b47034adb656313399f5ca366ab3082e0"
+  },
+  "P15326": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     4,
+     8
+    ]
+   ],
+   "vorher": "c230f15c0ab33ef79a3b53463540ab2c0c3cd57c3194b7f433bb98800b03e581"
+  },
+  "P15349": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     5,
+     5
+    ]
+   ],
+   "vorher": "090ece4bde0ddc54d9f71438a75a346d348d118953074beaeebc2aeeeb0a1846"
+  },
+  "P15352": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     5,
+     7
+    ]
+   ],
+   "vorher": "c14eca72359a7ec99bcb1024e73da29a9f9489d60809541fc5932ece77b5f4f9"
+  },
+  "P15355": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     5,
+     5
+    ]
+   ],
+   "vorher": "e3b246c18bab1214ad6c783991232f1b1f074adc123341699c7cb14443bd54b1"
+  },
+  "P15361": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     5,
+     5
+    ]
+   ],
+   "vorher": "99e1af3daab58a9bf9ed50d262f53ef037049e874fcbab03bef337f0ac3a59bc"
+  },
+  "P15379": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     4,
+     7
+    ]
+   ],
+   "vorher": "24c921bda6be97baa75367bc22f01fc03b02040c056d0a045659fefd7b513f7f"
+  },
+  "P15387": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     5,
+     7
+    ]
+   ],
+   "vorher": "19196f818aec6731fe5709e2b838b1a7a98356c1d31bf2dca029e3e7720f5848"
+  },
+  "P15400": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     5,
+     5
+    ]
+   ],
+   "vorher": "1e657abec1a6b019451ff83adafeaaadbf09fdd336cb03ab7421ae3554b9f81a"
+  },
+  "P15506": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     5,
+     7
+    ]
+   ],
+   "vorher": "539e18a01be4e5becba51604073573189490357333176f6b148e7189bdf8be97"
+  },
+  "P15510": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     4,
+     4
+    ]
+   ],
+   "vorher": "dc716d183b0c670c4e248d6d3dcd97d69fe3aac8aa129117a757de36d74e15f6"
+  },
+  "P15528": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     4,
+     4
+    ]
+   ],
+   "vorher": "9620d10b74fd2c2feda7d5a92f49b2c230871bfedda6474e73ff32f7393513fd"
+  },
+  "P15551": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     5,
+     5
+    ]
+   ],
+   "vorher": "0d56493bb504718695d634ebf5ed54fe7193da3a20bd01eb69aa777b90c33a10"
+  },
+  "P15567": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     5,
+     6
+    ]
+   ],
+   "vorher": "a13938e1199bb8aaa105ba39e365144c559a110dd217b6a13aae5266a07d94e5"
+  },
+  "P15570": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     4,
+     4
+    ]
+   ],
+   "vorher": "2e0926f36a2be13728030be7ccb6af9b382dbd8ed3315b3b1899a836a692525e"
+  },
+  "P15586": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     4,
+     5
+    ]
+   ],
+   "vorher": "9c78766db00a9daeec7614f34136ad148af55607bfb34946d778d5994c65ebed"
+  },
+  "P17209": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     19,
+     20
+    ]
+   ],
+   "vorher": "ea047f049550b8e02e2715c851746cd9846c7e8fd5e9fa87660f1f300a385317"
+  },
+  "P17239": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     7,
+     8
+    ]
+   ],
+   "vorher": "02d6039cb71f80152a5599ba9f397f4c9d9cc87e5e4eba725bb0cb0c00d910fc"
+  },
+  "P17256": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     30,
+     33
+    ]
+   ],
+   "vorher": "aaacf32e5853bfcf93ba15cb79861fb63bec6e51f5b416f9da5d6f3b8b946265"
+  },
+  "P17258": {
+   "art": "Prosaeinleitung oder Prosarahmen",
+   "zeilen": [
+    [
+     0,
+     8
+    ],
+    [
+     30,
+     33
+    ]
+   ],
+   "vorher": "bfdc73016e8a3f4faac064bc2b57f16223741584acdf3d2ff272ea4019aee016"
+  },
+  "P17308": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     11,
+     12
+    ]
+   ],
+   "vorher": "f0912ce7350fc76e8d3442d1af29e7cbb28914f09dd730669ed34f517b38b1f8"
+  },
+  "P17311": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     79,
+     80
+    ]
+   ],
+   "vorher": "0947945bb8e2cd9720a4466123d475a2691987454a4b0b497d3854e1de44ce4d"
+  },
+  "P17351": {
+   "art": "Druckvermerk",
+   "zeilen": [
+    [
+     45,
+     45
+    ]
+   ],
+   "vorher": "07f520e0b056b6d4ad73ce73aa009e25fb51279025d670748a38e4709ef83a58"
+  },
+  "P17429": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     9,
+     18
+    ]
+   ],
+   "vorher": "a5609aeaf0fce9780533828946cd854182a5682e79304b492f07602db7155f48"
+  },
+  "P19206": {
+   "art": "Prosaeinleitung oder Prosarahmen",
+   "zeilen": [
+    [
+     0,
+     5
+    ]
+   ],
+   "vorher": "51a5d4a2e94b825b3717225f9c061c0015aa5a945866caf3d00e67fe9398d680"
+  },
+  "P19215": {
+   "art": "Prosaeinleitung oder Prosarahmen",
+   "zeilen": [
+    [
+     0,
+     5
+    ]
+   ],
+   "vorher": "ee49ee9059ab4ecee8b64a460cafc14fa610717eef63568ac3019ea4f7520afc"
+  },
+  "P20537": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     4,
+     5
+    ]
+   ],
+   "vorher": "0505c896a92010ddf910d7c71b35d873124c566ea9a6d9633b6fe060547708e2"
+  },
+  "P20668": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     10,
+     11
+    ]
+   ],
+   "vorher": "1327aa2837498ac97c77e6e29ac3a07375983723309dfc0495376d0853b60826"
+  },
+  "P21115": {
+   "art": "Druckvermerk",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "ae646b73bb433749d135f34168800a7724f71136e3f81495b7ff2618f3db7542"
+  },
+  "P22782": {
+   "art": "Druckvermerk",
+   "zeilen": [
+    [
+     0,
+     1
+    ]
+   ],
+   "vorher": "5e6de35f11435a470c161a7648dff2ceaefda36d0bc1faa89ecfb3f393c5c546"
+  },
+  "P23209": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     22,
+     24
+    ]
+   ],
+   "vorher": "c3e40c7e87e3ef105d2fda997b1951b32c80062ef6c9cb7311e9bc21b2de0a0c"
+  },
+  "P23355": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     23,
+     24
+    ]
+   ],
+   "vorher": "03c6c6f6475734ce38e5a7fa707f6549804bebee9d252dce3e97716f011ed818"
+  },
+  "P23397": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     26,
+     30
+    ]
+   ],
+   "vorher": "6ec961b21c08ffe29ed82fc6dd96ec6aadc8165e8a9d2683b3329049ad55b7e2"
+  },
+  "P23910": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     0,
+     1
+    ]
+   ],
+   "vorher": "b12cc7796e2ca922c5e1bf348c97485db86f995e8fa73420b34ed138dbb1ecd9"
+  },
+  "P23926": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "9e258b85a919982862ef3832e6d41b2ba8ab7e63a60d7200df4fb05f16edc48a"
+  },
+  "P23935": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     0,
+     1
+    ]
+   ],
+   "vorher": "954cab4cc2a4dc628cc82b34c0b7e59734d1e63311245f0f6a8ce665b44560d5"
+  },
+  "P23944": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     0,
+     5
+    ]
+   ],
+   "vorher": "3ec2af0cb7fc7d2a0f5aa8ee2d9e0ba893ec9718dc5db5be3c6d4672280992de"
+  },
+  "P23956": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     6,
+     9
+    ]
+   ],
+   "vorher": "6871d0c1fbf73e3232e842a3c48bd9cd512b051246f6e2a0b75930c36b0ae8dc"
+  },
+  "P23958": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     7,
+     8
+    ]
+   ],
+   "vorher": "7cd927b8ed91c21e844ffa2ff363e6cd70d792e30ce7abebaf7cd63c9c9a20ef"
+  },
+  "P23961": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     71,
+     74
+    ]
+   ],
+   "vorher": "d6807d1af5edb3b827b55b5a6c2d4bf515777f7b4b315f221aab4a78ac32a713"
+  },
+  "P23962": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     104,
+     107
+    ]
+   ],
+   "vorher": "489d7c968654e4982fad87885c19ae18c96fcd687df346256e91e88c5ac458ff"
+  },
+  "P23981": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     12,
+     12
+    ]
+   ],
+   "vorher": "2f9b544eaaeed15a46919f1d148379a8636c941a2a02fa608c90548a0a65cef9"
+  },
+  "P23984": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     19,
+     20
+    ]
+   ],
+   "vorher": "8369cb80228fea4aeac24b0e750cdedf088090e05d4028109080e3c3d6f0aa54"
+  },
+  "P23998": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     25,
+     25
+    ]
+   ],
+   "vorher": "8fb95b967809aa979f55d1faaed8fa20eea9c3505a0a6cff22ebb5a0389ed137"
+  },
+  "P24000": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     24,
+     25
+    ]
+   ],
+   "vorher": "0d0ee1d46451af626abdb05dcb4ac374deca594762d5b425b86161af85209bd5"
+  },
+  "P24013": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     7,
+     11
+    ]
+   ],
+   "vorher": "20486995c6df157cf35f34fb547c8621085ab359688956bdfb9ba7e2f6d81a0b"
+  },
+  "P24014": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     18,
+     20
+    ]
+   ],
+   "vorher": "c7c65bc20be0eb14d8413bb8fc5db39807540b2170499edd9368b8396e20ebac"
+  },
+  "P24016": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     5,
+     7
+    ]
+   ],
+   "vorher": "55b40e7bc259d24d4a6022b218819386f8a3bf2c20c3a9f5130b50a492ebf33d"
+  },
+  "P24025": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     23,
+     27
+    ]
+   ],
+   "vorher": "ae1b49219a3ceb50534e2d1a0d2c8a356cb8d31e3302e286b2747fcf2a4f4889"
+  },
+  "P24037": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     27,
+     30
+    ]
+   ],
+   "vorher": "60364052b4d91110e009f507baa7c7245fec03961796c7e159b1391303ea19bc"
+  },
+  "P24112": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     17,
+     18
+    ]
+   ],
+   "vorher": "029b17e93c8a8b462d0fea843ffd38dad93ea5c2b9ba990ab35a145106ded044"
+  },
+  "P24156": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "30e4b3d89dcb576a6c2e382ffcbcd6e41a7bcd91d7ba142a979458815a6eeb3f"
+  },
+  "P24200": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     13,
+     14
+    ]
+   ],
+   "vorher": "4250545f1b2f32955385ce971cd8fd1f2d58deae23a19519b989ab8fe0a6c8ab"
+  },
+  "P24381": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     4,
+     5
+    ]
+   ],
+   "vorher": "06f182c774ee8cea9cd7900469480e943a24af278793eea5e84980eb41fbcdc9"
+  },
+  "P24422": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "b8930dffea09a371d782a7436d1d2d499e138e5d52e06f8aeb6d6e99e00c15f0"
+  },
+  "P24423": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "adddc98eaf19376d8932dadb53f9e65a2149b5002480f76813910f45e66c123d"
+  },
+  "P24424": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     0,
+     0
+    ]
+   ],
+   "vorher": "d71b6694392ade9a8b368df41e645b26aeb246d91c0ca0a7d0c168601a1957c9"
+  },
+  "P2683": {
+   "art": "Prosaeinleitung oder Prosarahmen",
+   "zeilen": [
+    [
+     2,
+     4
+    ],
+    [
+     68,
+     77
+    ]
+   ],
+   "vorher": "d38015b63f300821e4b9e2e815a950285c6cb3305134d6a6c079998398ee0413"
+  },
+  "P9180": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     32,
+     36
+    ]
+   ],
+   "vorher": "57543f66099e6816ea13fc14f4b19b8d9734a063ae4e3b5f1086cc7f9c887840"
+  },
+  "P9338": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     19,
+     22
+    ]
+   ],
+   "vorher": "1102409b04c342266edfc2d8537b3dd8f4889eae6f1219bc7c2988105b81961e"
+  },
+  "P9376": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     22,
+     25
+    ]
+   ],
+   "vorher": "994163af3e2dd118509f17d6580c05cea077de379fd6b3221d91978475a61671"
+  },
+  "P9398": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     11,
+     13
+    ]
+   ],
+   "vorher": "d27b18e056fa70094361f8041d8395995ee0743b3db028019aa3c7c5a099644c"
+  },
+  "P9408": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     13,
+     16
+    ]
+   ],
+   "vorher": "c4904d49f6918c8f03db5832b66137bcffbac00d11843433134d3927cffa53a5"
+  },
+  "P9486": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     32,
+     32
+    ]
+   ],
+   "vorher": "49d072c5e424e99405a05d8efe859b7e606a36541289064735c21977f0e3d15f"
+  },
+  "P9490": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     34,
+     34
+    ],
+    [
+     105,
+     110
+    ]
+   ],
+   "vorher": "20ed6c1ff15ef7aa3adb22dad8991009dfe187259425029814026972b9e736f8"
+  },
+  "P9496": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     18,
+     20
+    ]
+   ],
+   "vorher": "1925d3a00be955ef141529eb3bc4a0b6706c63f77410472ec10978e385ac10b1"
+  },
+  "P9512": {
+   "art": "Anmerkung",
+   "zeilen": [
+    [
+     9,
+     9
+    ]
+   ],
+   "vorher": "192667f7635d6d4811450acee5e86ae90517d21842ad937271831d6a8af4891d"
+  },
+  "P9806": {
+   "art": "Druckvermerk",
+   "zeilen": [
+    [
+     2,
+     11
+    ]
+   ],
+   "vorher": "cfca09e38eab1a548abf793f4f4d69c298e9812af34ffff183b2dea13dafa848"
+  }
+ },
+ "zweifel": {
+  "P10289": "gekürzt, Gedicht bleibt",
+  "P10290": "gekürzt, Gedicht bleibt",
+  "P16987": "mit dem Band herausgenommen (Сарҳол, Куллиёт 2021)",
+  "P16988": "mit dem Band herausgenommen (Сарҳол, Куллиёт 2021)",
+  "P17008": "mit dem Band herausgenommen (Сарҳол, Куллиёт 2021)",
+  "P18353": "herausgenommen: Prosaminiatur",
+  "P18354": "herausgenommen: Prosaminiatur",
+  "P18355": "herausgenommen: Prosaminiatur",
+  "P18356": "herausgenommen: Prosaminiatur",
+  "P19556": "herausgenommen: Versdrama",
+  "P19557": "herausgenommen: Versdrama",
+  "P19558": "herausgenommen: Versdrama",
+  "P19559": "herausgenommen: Versdrama",
+  "P19560": "herausgenommen: Versdrama",
+  "P19561": "herausgenommen: Versdrama",
+  "P19562": "herausgenommen: Versdrama",
+  "P19563": "herausgenommen: Versdrama",
+  "P19564": "herausgenommen: Versdrama",
+  "P19565": "herausgenommen: Versdrama",
+  "P19566": "herausgenommen: Versdrama",
+  "P19567": "herausgenommen: Versdrama",
+  "P19568": "herausgenommen: Versdrama",
+  "P19569": "herausgenommen: Versdrama",
+  "P19570": "herausgenommen: Versdrama",
+  "P19571": "herausgenommen: Versdrama",
+  "P19572": "herausgenommen: Versdrama",
+  "P19573": "herausgenommen: Versdrama",
+  "P19574": "herausgenommen: Versdrama",
+  "P19575": "herausgenommen: Versdrama",
+  "P19576": "herausgenommen: Versdrama",
+  "P19577": "herausgenommen: Versdrama",
+  "P19578": "herausgenommen: Versdrama",
+  "P19579": "herausgenommen: Versdrama",
+  "P19580": "herausgenommen: Versdrama",
+  "P22887": "herausgenommen: Prosaminiatur",
+  "P22888": "herausgenommen: Prosaminiatur",
+  "P22889": "herausgenommen: Prosaminiatur",
+  "P23189": "herausgenommen: Prosaminiatur",
+  "P23190": "herausgenommen: Prosaminiatur",
+  "P23191": "herausgenommen: Prosaminiatur",
+  "P23192": "herausgenommen: Prosaminiatur",
+  "P23193": "herausgenommen: Prosaminiatur",
+  "P23195": "herausgenommen: Widmung oder Nachwort"
+ }
+}

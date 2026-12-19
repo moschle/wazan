@@ -1,0 +1,9313 @@
+{
+"belege": [
+{
+"geht": "P2693",
+"bleibt": "P14958",
+"deckung": 1.0,
+"verse": [
+136,
+752
+],
+"art": "Bruchstück",
+"vorher": [
+"3b422ea797ba5d5a471d2872425419354bb25a82bd7b8d49d7a01d851d769a3e",
+"9b247ccd36a58d6e65bcbc7bf60d00c8a3f9b5350e9ec0bc9db7275b6cdd03e5"
+]
+},
+{
+"geht": "P2695",
+"bleibt": "P14958",
+"deckung": 1.0,
+"verse": [
+114,
+752
+],
+"art": "Bruchstück",
+"vorher": [
+"fa28eb0affd53b1bc232f89ae9bac1fb03e2000ef7261a3d2ab961d5e4aa6d12",
+"9b247ccd36a58d6e65bcbc7bf60d00c8a3f9b5350e9ec0bc9db7275b6cdd03e5"
+]
+},
+{
+"geht": "P2696",
+"bleibt": "P14958",
+"deckung": 1.0,
+"verse": [
+92,
+752
+],
+"art": "Bruchstück",
+"vorher": [
+"9837a89ede961bde12e063da2092c374ac33dac48ae749e104f2ffded013f15b",
+"9b247ccd36a58d6e65bcbc7bf60d00c8a3f9b5350e9ec0bc9db7275b6cdd03e5"
+]
+},
+{
+"geht": "P2698",
+"bleibt": "P14958",
+"deckung": 1.0,
+"verse": [
+104,
+752
+],
+"art": "Bruchstück",
+"vorher": [
+"a00dc431270170196d97c240c68bd0f44a77fef15ce2c0788a5bac6ca3415fbd",
+"9b247ccd36a58d6e65bcbc7bf60d00c8a3f9b5350e9ec0bc9db7275b6cdd03e5"
+]
+},
+{
+"geht": "P15731",
+"bleibt": "P9156",
+"deckung": 1.0,
+"verse": [
+412,
+634
+],
+"art": "Nachdruck",
+"vorher": [
+"c6b37a92934f8e749810fe01524c29b72de11ac8fe97fa883ff15160ef0fb8ea",
+"df932a8e048baf6a2426eb6a2d01193c6bad5fb28a37565bd53ab12ffc1e4587"
+]
+},
+{
+"geht": "P15729",
+"bleibt": "P9156",
+"deckung": 1.0,
+"verse": [
+115,
+634
+],
+"art": "Bruchstück",
+"vorher": [
+"dc67979fb317082464782e6c844148da68cd38adb3167290548fc7290f1d0366",
+"df932a8e048baf6a2426eb6a2d01193c6bad5fb28a37565bd53ab12ffc1e4587"
+]
+},
+{
+"geht": "P15736",
+"bleibt": "P9156",
+"deckung": 1.0,
+"verse": [
+98,
+634
+],
+"art": "Bruchstück",
+"vorher": [
+"5ee5f9a2a4115e74d0f7ca7aa9e0fb0bc9e72c907ad92b54d607eb3b78efb7b1",
+"df932a8e048baf6a2426eb6a2d01193c6bad5fb28a37565bd53ab12ffc1e4587"
+]
+},
+{
+"geht": "P14964",
+"bleibt": "P2687",
+"deckung": 1.0,
+"verse": [
+108,
+486
+],
+"art": "Bruchstück",
+"vorher": [
+"de00506f7cabfec11ea395b9ce5ba499a339e84c9e57d89e919709e70a8933db",
+"04c623c3798e817595f8bc0a165f0f1039a387b36a37d0e32ce7e77575c32b61"
+]
+},
+{
+"geht": "P14960",
+"bleibt": "P2687",
+"deckung": 1.0,
+"verse": [
+56,
+486
+],
+"art": "Bruchstück",
+"vorher": [
+"9f63bfc1461cf5aea243a9410fcc4d3c0b29b773eb58c3450b5453f058768ef9",
+"04c623c3798e817595f8bc0a165f0f1039a387b36a37d0e32ce7e77575c32b61"
+]
+},
+{
+"geht": "P14963",
+"bleibt": "P2687",
+"deckung": 1.0,
+"verse": [
+39,
+486
+],
+"art": "Bruchstück",
+"vorher": [
+"86d0b522d93ed92c421b37d84aec0642281e91447342943f7ff92d10869f2f29",
+"04c623c3798e817595f8bc0a165f0f1039a387b36a37d0e32ce7e77575c32b61"
+]
+},
+{
+"geht": "P14965",
+"bleibt": "P2687",
+"deckung": 1.0,
+"verse": [
+34,
+486
+],
+"art": "Bruchstück",
+"vorher": [
+"8f9ccf114d2ec989f2940a9abdb298070b13263cbcef9ffbfb7262b6cb4ce510",
+"04c623c3798e817595f8bc0a165f0f1039a387b36a37d0e32ce7e77575c32b61"
+]
+},
+{
+"geht": "P14961",
+"bleibt": "P2687",
+"deckung": 1.0,
+"verse": [
+20,
+486
+],
+"art": "Bruchstück",
+"vorher": [
+"d54953f556800c1940b3b977976a7e797ef6545937f2f8ccaea7c228e5cffa7c",
+"04c623c3798e817595f8bc0a165f0f1039a387b36a37d0e32ce7e77575c32b61"
+]
+},
+{
+"geht": "P14962",
+"bleibt": "P2687",
+"deckung": 1.0,
+"verse": [
+2,
+486
+],
+"art": "Bruchstück",
+"vorher": [
+"c2d653aab876ecc31761516d82b033aa88e2e7a978af9e7d2a852244e90f091a",
+"04c623c3798e817595f8bc0a165f0f1039a387b36a37d0e32ce7e77575c32b61"
+]
+},
+{
+"geht": "P14978",
+"bleibt": "P2702",
+"deckung": 1.0,
+"verse": [
+85,
+422
+],
+"art": "Bruchstück",
+"vorher": [
+"95199ee2c718b6e5046da1b1de69f2ff5352ffd661f8803ff503d718968d828f",
+"a7f39135a52dc28b5d81044af21e498e9313b7d839e7ba030ba89d759e478619"
+]
+},
+{
+"geht": "P14980",
+"bleibt": "P2702",
+"deckung": 1.0,
+"verse": [
+76,
+422
+],
+"art": "Bruchstück",
+"vorher": [
+"40269dbe779417b29da3d488946acd412bb25d12a803f1b0c2f8d94693b0f2aa",
+"a7f39135a52dc28b5d81044af21e498e9313b7d839e7ba030ba89d759e478619"
+]
+},
+{
+"geht": "P14981",
+"bleibt": "P2702",
+"deckung": 1.0,
+"verse": [
+42,
+422
+],
+"art": "Bruchstück",
+"vorher": [
+"8a34799a60411d38eb3e5e58d1e610d794e5c94274a3aa5ad5686e2df238191e",
+"a7f39135a52dc28b5d81044af21e498e9313b7d839e7ba030ba89d759e478619"
+]
+},
+{
+"geht": "P14982",
+"bleibt": "P2702",
+"deckung": 1.0,
+"verse": [
+40,
+422
+],
+"art": "Bruchstück",
+"vorher": [
+"33b7e0ddee0aca023e1daa335899d4a9efe3a9426323f44134957f0fcd3a6123",
+"a7f39135a52dc28b5d81044af21e498e9313b7d839e7ba030ba89d759e478619"
+]
+},
+{
+"geht": "P14971",
+"bleibt": "P2700",
+"deckung": 1.0,
+"verse": [
+104,
+294
+],
+"art": "Bruchstück",
+"vorher": [
+"9ca420383c7c4107dedda5d16edbf0127d3e4d8221ba6205f07158e172e59c00",
+"5b3edd142083eed9c6928416d880d285d9b09d7a6e31502d62946e07ade9a9e9"
+]
+},
+{
+"geht": "P14966",
+"bleibt": "P2700",
+"deckung": 1.0,
+"verse": [
+92,
+294
+],
+"art": "Bruchstück",
+"vorher": [
+"80bd1c0623cdbe8353bf7f37b1cd24af2ffa1d2703932c47993535e31e5d268a",
+"5b3edd142083eed9c6928416d880d285d9b09d7a6e31502d62946e07ade9a9e9"
+]
+},
+{
+"geht": "P14969",
+"bleibt": "P2700",
+"deckung": 1.0,
+"verse": [
+67,
+294
+],
+"art": "Bruchstück",
+"vorher": [
+"491bec0f87f2fcdb1119227dffc47817c2b02b486643ac1f64fe384ac9b40050",
+"5b3edd142083eed9c6928416d880d285d9b09d7a6e31502d62946e07ade9a9e9"
+]
+},
+{
+"geht": "P14983",
+"bleibt": "P2703",
+"deckung": 1.0,
+"verse": [
+165,
+292
+],
+"art": "Bruchstück",
+"vorher": [
+"f8ddb46e7380259502591b5c94e87e7b60e6e5538eefe83132e9473b852103a1",
+"41ce3119fb90be3d581c11d704c25bf9dcbcfc3e55c5971dd6a7ebbfcc6e0dc7"
+]
+},
+{
+"geht": "P14955",
+"bleibt": "P2691",
+"deckung": 1.0,
+"verse": [
+219,
+283
+],
+"art": "Nachdruck",
+"vorher": [
+"f500a5c6c71823057033c67714eda1717c113da726c0a4d606aa49c0f86653ac",
+"986d85f5e201ae3797cc5bf97b42113b251f1e5b3229324114532217f5dc8dbd"
+]
+},
+{
+"geht": "P15740",
+"bleibt": "P8324",
+"deckung": 1.0,
+"verse": [
+4,
+281
+],
+"art": "Bruchstück",
+"vorher": [
+"d92d5f0b511239ee04fda9f72bd5e26ab695a99de6b1b7bf7a15e748024e9f6c",
+"cbb2c7aaa7df8a70547a4831fdead152f45cfe4c4e64dd083aba005222045ea6"
+]
+},
+{
+"geht": "P14976",
+"bleibt": "P2701",
+"deckung": 1.0,
+"verse": [
+147,
+203
+],
+"art": "Nachdruck",
+"vorher": [
+"8da2183114e8d2df23478cb6773d393a5e82ae1d8594ebbd77a037272d88ae7d",
+"3638b82388f97e7d2a4908b73e165965bb09ff13f341280102ad946d8a1ba17a"
+]
+},
+{
+"geht": "P14956",
+"bleibt": "P2692",
+"deckung": 1.0,
+"verse": [
+44,
+162
+],
+"art": "Bruchstück",
+"vorher": [
+"ac0a88c1b1bd27146435bded4aa98e6857d2b3d18f9d546305cf27b5589e6571",
+"db8f8ce37ed958bb0bdebd4779f30ac99c814223d4dc89b487dfacb56d680358"
+]
+},
+{
+"geht": "P11330",
+"bleibt": "P2873",
+"deckung": 1.0,
+"verse": [
+43,
+111
+],
+"art": "Bruchstück",
+"vorher": [
+"5a2c659aec5dd9fc6e1047be5cb428ddf04acb60e7fa3fe49c69db593877ea38",
+"c4b675760fcab7dce84c7bba114d0bec1a81cb8f6f9dc5ec6c787268a5a08154"
+]
+},
+{
+"geht": "P28388",
+"bleibt": "P2873",
+"deckung": 1.0,
+"verse": [
+24,
+111
+],
+"art": "Bruchstück",
+"vorher": [
+"18fa9386d385944e8dba982e56a3eff765689e22edfebbb102982728e3f95dbc",
+"c4b675760fcab7dce84c7bba114d0bec1a81cb8f6f9dc5ec6c787268a5a08154"
+]
+},
+{
+"geht": "P11331",
+"bleibt": "P2873",
+"deckung": 1.0,
+"verse": [
+24,
+111
+],
+"art": "Bruchstück",
+"vorher": [
+"2141940cf337a3cfd2a065dfc80b3182be07898422ad47cdd8f6179d8a1967db",
+"c4b675760fcab7dce84c7bba114d0bec1a81cb8f6f9dc5ec6c787268a5a08154"
+]
+},
+{
+"geht": "P28383",
+"bleibt": "P3244",
+"deckung": 1.0,
+"verse": [
+52,
+108
+],
+"art": "Bruchstück",
+"vorher": [
+"aa10e2f666843e0e63b5255d78a06f3e49d567e25a3e6d2f299e80f2b373e939",
+"735f4b18ecaf3482c13fda31c13a8411c34e89cec4805e74b24ffa027d2e4a3c"
+]
+},
+{
+"geht": "P14950",
+"bleibt": "P2641",
+"deckung": 1.0,
+"verse": [
+104,
+106
+],
+"art": "Nachdruck",
+"vorher": [
+"eae490c65f6b1fb758bff23fa4d203bf06c5bd9ef6c15efb8f27ff0e50a2242e",
+"5fae4ce7022b4225d094302022b5691f8e0aa8bc1ca5fe5fbc2247114c8ba3ae"
+]
+},
+{
+"geht": "P14954",
+"bleibt": "P2690",
+"deckung": 1.0,
+"verse": [
+30,
+103
+],
+"art": "Bruchstück",
+"vorher": [
+"709fc40fb901057772c1076d7d2b329a2181e0a9351cc17878fb1394664b97bd",
+"29fbdd1f5458a63a5237b2f0da41bbb8b8c37f58a40243ad792158fe95d0e315"
+]
+},
+{
+"geht": "P11040",
+"bleibt": "P10101",
+"deckung": 1.0,
+"verse": [
+62,
+95
+],
+"art": "Nachdruck",
+"vorher": [
+"2b7be78e78845d151b66100d7dadd2621af92bbba9bc4cea61a6660d05092ec4",
+"cf7f3d89a4530d2684226ce389650d3d2b43031705be3b0077b67c63170ab929"
+]
+},
+{
+"geht": "P11039",
+"bleibt": "P10101",
+"deckung": 1.0,
+"verse": [
+17,
+95
+],
+"art": "Bruchstück",
+"vorher": [
+"a7792bff895b9f0375618bcc6e3a803cf78604935777fe2fd01ca29f6020e4fe",
+"cf7f3d89a4530d2684226ce389650d3d2b43031705be3b0077b67c63170ab929"
+]
+},
+{
+"geht": "P15724",
+"bleibt": "P9152",
+"deckung": 1.0,
+"verse": [
+4,
+88
+],
+"art": "Bruchstück",
+"vorher": [
+"de8eff0e482b7352474418102800e80e328c76797f0dbe875fa701ade40290e1",
+"07b1cb8cbbccbe1105e5012c6216b2627aac869745ea4e02fb93a02c71127e32"
+]
+},
+{
+"geht": "P14953",
+"bleibt": "P2678",
+"deckung": 1.0,
+"verse": [
+56,
+83
+],
+"art": "Nachdruck",
+"vorher": [
+"115654d9d79ba1094d1a1f22af07bb35965f2c138faecb1818b235e74474d9b0",
+"b0823f622bdb9517c5d15d0debf5ae0568b1a901653e61b4a1b2c526f3a60a8f"
+]
+},
+{
+"geht": "P11335",
+"bleibt": "P2872",
+"deckung": 1.0,
+"verse": [
+19,
+78
+],
+"art": "Bruchstück",
+"vorher": [
+"109084c98ea04addc54b09f4e289cd5c68e5cf79ab09a951b4088da3ed39fa99",
+"46330070929595154fa5500d9bafc41afedbb1ff5de32f10928211c5f5948f29"
+]
+},
+{
+"geht": "P15111",
+"bleibt": "P8085",
+"deckung": 1.0,
+"verse": [
+28,
+78
+],
+"art": "Bruchstück",
+"vorher": [
+"b1ebf82e45ebffe2f02d9f53d754a155f6ccc3e3d16121b66855e09f5a633acf",
+"c98860a56e3acc0e2d241e70824c0b52da5d9cf9bd72b01e74322dc4f2b77a51"
+]
+},
+{
+"geht": "P28384",
+"bleibt": "P9245",
+"deckung": 1.0,
+"verse": [
+64,
+78
+],
+"art": "Nachdruck",
+"vorher": [
+"5380bb8dbaaca2188a053df9215a2d496000da1723efc8b69fb2e16b64e909f9",
+"44ff7a396406851f2791e4a5d83660292a71e36c2acc8a15e7ba86e4bbdc4447"
+]
+},
+{
+"geht": "P13173",
+"bleibt": "P7579",
+"deckung": 1.0,
+"verse": [
+22,
+73
+],
+"art": "Bruchstück",
+"vorher": [
+"8aefcff8075d54140673b15dc0fbd8506db71225cacdc1ed872ec42ed69eab26",
+"c954d065a737da8ec9d77060e1e6db28ceeed99f9a3f423fd52021dba6912561"
+]
+},
+{
+"geht": "P12999",
+"bleibt": "P12066",
+"deckung": 1.0,
+"verse": [
+14,
+72
+],
+"art": "Bruchstück",
+"vorher": [
+"ff4bd554398fa4e20c60cdc42303d93f277d9f8f4d3b3bfbd926809ad63b76b4",
+"63b4f612e997666fc9ae724b4ffcc35dd6790c228149747083ca5e5cabf50cee"
+]
+},
+{
+"geht": "P15723",
+"bleibt": "P9152",
+"deckung": 0.88,
+"verse": [
+32,
+88
+],
+"art": "Bruchstück",
+"vorher": [
+"840566541036da8bc287f08a3f98125d8eb2cb55805804114c14e8df6bcefbdc",
+"07b1cb8cbbccbe1105e5012c6216b2627aac869745ea4e02fb93a02c71127e32"
+]
+},
+{
+"geht": "P11316",
+"bleibt": "P3281",
+"deckung": 1.0,
+"verse": [
+28,
+65
+],
+"art": "Bruchstück",
+"vorher": [
+"b872d558cc3d19c73cac4e79078ab6a8ee32307eebdbbbb107f6bbb112867b36",
+"c21a17a362fdc4a08ef3a2e4521ed600b75de2895fa226754271d48fbe508455"
+]
+},
+{
+"geht": "P11379",
+"bleibt": "P4394",
+"deckung": 1.0,
+"verse": [
+28,
+65
+],
+"art": "Bruchstück",
+"vorher": [
+"d43e526526489eb48624b5249e4513a769cb5bda22c392c2bb3dcb72d5fa2dbb",
+"e1335149e99f42c3b9d6fc74f0a4005a8e96cd49b76f349051cad57291510309"
+]
+},
+{
+"geht": "P11296",
+"bleibt": "P2838",
+"deckung": 1.0,
+"verse": [
+19,
+64
+],
+"art": "Bruchstück",
+"vorher": [
+"810e058b4e8d7db2cc9321952a22b0172ea56ad26becd2c9af07c20cd5e765a2",
+"aea8ffea43bd5eae2df3a0542097ecf3f73b29ac542211726e85d26e439d8575"
+]
+},
+{
+"geht": "P15727",
+"bleibt": "P14940",
+"deckung": 1.0,
+"verse": [
+50,
+62
+],
+"art": "Nachdruck",
+"vorher": [
+"3a70b25311f182e1e1b6eca3dc8d54be5acb660777de855797ec6831702a3abf",
+"e7af9d0657da5c45f7d17f410fe10142d3a3be1c795ddf1b02e810f5890acc58"
+]
+},
+{
+"geht": "P6404",
+"bleibt": "P6873",
+"deckung": 1.0,
+"verse": [
+7,
+59
+],
+"art": "Bruchstück",
+"vorher": [
+"a8e14d2edab3e4ad96aa17743b46e9c7ec216424dbf5e961fa8d73f690714a3b",
+"236481ea2f0f29ef7c981711c5fe9642d545355fc154dd17bcd7d41581788be5"
+]
+},
+{
+"geht": "P14985",
+"bleibt": "P2704",
+"deckung": 1.0,
+"verse": [
+18,
+58
+],
+"art": "Bruchstück",
+"vorher": [
+"213b7d165102718e92659136eaa525cc439abdf34ff7ea97870b8dc47b8c7220",
+"afe0e37a9b899c8a06c5ef37ffa22841b7e594012f86bb6c65ff6980b88eadfe"
+]
+},
+{
+"geht": "P13172",
+"bleibt": "P7577",
+"deckung": 1.0,
+"verse": [
+34,
+58
+],
+"art": "Bruchstück",
+"vorher": [
+"ec9e7d1f85948cc0477152b5d3066f42071114c6213767e2eac1640b292f2eb5",
+"9b30ab42c789ac4a5563bdb38b4385c9e789723f7df6d84b1385319729f4e97d"
+]
+},
+{
+"geht": "P12902",
+"bleibt": "P11315",
+"deckung": 1.0,
+"verse": [
+14,
+57
+],
+"art": "Bruchstück",
+"vorher": [
+"311dfab8324724ebfc29839af311c4c430f0b1546f0096c19f17a640898420cf",
+"f954f0f9779588ce2bc103cf9607a00d3e0d7c9b7804cbe0139fee91d79ee91e"
+]
+},
+{
+"geht": "P11318",
+"bleibt": "P4385",
+"deckung": 1.0,
+"verse": [
+8,
+56
+],
+"art": "Bruchstück",
+"vorher": [
+"d5d90335232e4be0e8477a0ac03e6b037388c289a5108452fc5010cf15ffd670",
+"d3aa5439c249f0d5c99037f4c9ea823cc0346ee72726bb92f02a5dad94a5e7e9"
+]
+},
+{
+"geht": "P1854",
+"bleibt": "P0811",
+"deckung": 1.0,
+"verse": [
+51,
+54
+],
+"art": "Nachdruck",
+"vorher": [
+"f4b445aa280f4be8a35ba256cd9e50c048907cb193642597f97304f33ac86901",
+"8666764987463597012fbcaad6cb439a187cbda1421a980860478ec14bf3a135"
+]
+},
+{
+"geht": "P12850",
+"bleibt": "P11439",
+"deckung": 1.0,
+"verse": [
+40,
+53
+],
+"art": "Nachdruck",
+"vorher": [
+"335d4efbce0d3a747b19f7e86972828c52f7d7de3017b187306fccab3eac3d96",
+"1534b98d78bc34f50b9acefdb44d36a8d97d7f8d6601114565032f5950939e53"
+]
+},
+{
+"geht": "P12849",
+"bleibt": "P11439",
+"deckung": 1.0,
+"verse": [
+14,
+53
+],
+"art": "Bruchstück",
+"vorher": [
+"6eadffec88504f7376c0d78692646e62e1aa0559fa326f17585cf62760a5070b",
+"1534b98d78bc34f50b9acefdb44d36a8d97d7f8d6601114565032f5950939e53"
+]
+},
+{
+"geht": "P14925",
+"bleibt": "P9151",
+"deckung": 1.0,
+"verse": [
+28,
+52
+],
+"art": "Bruchstück",
+"vorher": [
+"51b4f3e60a4b65be52f71f3d10cfbdbad9b60a2ef2ba941df099e1425ecf188a",
+"42ffa2534975d0950662e897b652c44159a587e14c455588ce2a6611b4dbf0ae"
+]
+},
+{
+"geht": "P1852",
+"bleibt": "P0257",
+"deckung": 1.0,
+"verse": [
+20,
+51
+],
+"art": "Bruchstück",
+"vorher": [
+"359a8ffb691ca698899af4630ba237cdd65628bcdf7fac358bad12657d8df3ea",
+"1d666e01bd7b303c7f2802e9ed51fb7b295d890e7afb16b6419d8e112cd65768"
+]
+},
+{
+"geht": "P15169",
+"bleibt": "P8328",
+"deckung": 1.0,
+"verse": [
+49,
+49
+],
+"art": "Nachdruck",
+"vorher": [
+"0b514133d92ceecee75dd3ac4197015b0b33dd067da5d4a1972cd8c68a92a184",
+"e4667e63669720466416149c4a6e5f817aef00c7d9f87174386aabd223eb3dc4"
+]
+},
+{
+"geht": "P28377",
+"bleibt": "P11046",
+"deckung": 1.0,
+"verse": [
+49,
+49
+],
+"art": "Nachdruck",
+"vorher": [
+"2a6c4784737171ffb454da9300bfdaae5dd879c7e74950982824397818cc3802",
+"bbaf91f7e4f847a1a0317ddb44a195fe9211a7e66b771f31cad820dd5b27ac0f"
+]
+},
+{
+"geht": "P12806",
+"bleibt": "P11558",
+"deckung": 1.0,
+"verse": [
+42,
+49
+],
+"art": "Nachdruck",
+"vorher": [
+"ad0a54b30171b54d0651fafdb775a4d52b8d5d75098fe3110dd47a5c9e6bb44c",
+"2e8ad17342c5a84a3e5949e61da0dbbc4cae4cb4ad3986b6d4819aac99e3577f"
+]
+},
+{
+"geht": "P0784",
+"bleibt": "P0759",
+"deckung": 1.0,
+"verse": [
+8,
+48
+],
+"art": "Bruchstück",
+"vorher": [
+"5dbe14cc75b474eaa70d0b690aa60feb49199968889cdf11542a3dfba3192330",
+"8fc88f2608860973bb442c553c2499b8c49c91b0659592c048bd4fa4ba94bd14"
+]
+},
+{
+"geht": "P12879",
+"bleibt": "P11647",
+"deckung": 1.0,
+"verse": [
+48,
+48
+],
+"art": "Nachdruck",
+"vorher": [
+"7abf989b6c661aa3852c55a856733cc510c2a39f8f6a82b6bd6bbf1615a4db00",
+"740c0d12c1a235a95921d9c4858375e1ef1c50e031a79a0fdb8ff01b4d255c64"
+]
+},
+{
+"geht": "P11437",
+"bleibt": "P2882",
+"deckung": 1.0,
+"verse": [
+9,
+47
+],
+"art": "Bruchstück",
+"vorher": [
+"1e2ed284a6155f12a5253a35e660d17d297cc0a972a7c9e44f540dcbc53d269d",
+"5d597bd15e1b40a1a6e500b7d309c32386ad9e2b2424c79abf074df3ae30c041"
+]
+},
+{
+"geht": "P15124",
+"bleibt": "P8176",
+"deckung": 1.0,
+"verse": [
+19,
+47
+],
+"art": "Bruchstück",
+"vorher": [
+"aadb308a7acbd62bc8e907524c8e6e683059cc8e0c6bc34ca7932d7045c07cf3",
+"9e9593ea9bd5694553695f5424d977f2a97972be63ab9b99d7cbfcbd47053a2c"
+]
+},
+{
+"geht": "P12892",
+"bleibt": "P11363",
+"deckung": 1.0,
+"verse": [
+44,
+47
+],
+"art": "Nachdruck",
+"vorher": [
+"9f4096ba81af8f8b737c33325ed74029811df0b2d28a6a4a7b81c836ec2acd63",
+"796ff76ab099aba7ebbb79bb88b4be69469f1473904b280c1cb5d08d160efc72"
+]
+},
+{
+"geht": "P14952",
+"bleibt": "P2677",
+"deckung": 1.0,
+"verse": [
+43,
+45
+],
+"art": "Nachdruck",
+"vorher": [
+"d479a04cdfa204e4ee5544b911f5db26cb0e1c12a4dea87a84c01f441e72ff79",
+"d16d2e40453341d37ae3db695181cc359339d7ffc1c76f47f867bb0d059d4c90"
+]
+},
+{
+"geht": "P15927",
+"bleibt": "P9171",
+"deckung": 1.0,
+"verse": [
+8,
+45
+],
+"art": "Bruchstück",
+"vorher": [
+"4349c835fcbafa0b275e43c50557dce54e4db607788426b7e21e93304028fc93",
+"638dffd6d8ff15524f98aecbd3b7bdce4b8142594008d4fcb599099171788bfb"
+]
+},
+{
+"geht": "P11373",
+"bleibt": "P2864",
+"deckung": 1.0,
+"verse": [
+36,
+44
+],
+"art": "Nachdruck",
+"vorher": [
+"685e16165ff73d79184b925b8789ed10a97f2c04ddbe2be4afca36189104104f",
+"ead58d7b8ae99191ac41983e88052a323ab2c1c192826ec01d7ace03c7e9b9de"
+]
+},
+{
+"geht": "P12908",
+"bleibt": "P2941",
+"deckung": 1.0,
+"verse": [
+8,
+44
+],
+"art": "Bruchstück",
+"vorher": [
+"2b2fa944bfda53c0ac7d9187a11b83c3eceec1558287d9af2cf4521085df3f81",
+"f65a967e8a9f4a3b3aa5fad404e198fa4093c09ba21235fcd8b2fcef95f83758"
+]
+},
+{
+"geht": "P11525",
+"bleibt": "P2953",
+"deckung": 1.0,
+"verse": [
+20,
+44
+],
+"art": "Bruchstück",
+"vorher": [
+"278a2c852b7540a5108b865c33b1a344e301fbf1d925a0bd263878baec487ab7",
+"90404d812ad999c2e65ff08516424bed49448939236a7b4d2e32e3401a577755"
+]
+},
+{
+"geht": "P12907",
+"bleibt": "P2953",
+"deckung": 1.0,
+"verse": [
+12,
+44
+],
+"art": "Bruchstück",
+"vorher": [
+"e05d7e2308c9788774abebf82e83e6bde2ea9c49d23add54e8cbc1ea6f31762b",
+"90404d812ad999c2e65ff08516424bed49448939236a7b4d2e32e3401a577755"
+]
+},
+{
+"geht": "P12852",
+"bleibt": "P11410",
+"deckung": 1.0,
+"verse": [
+20,
+44
+],
+"art": "Bruchstück",
+"vorher": [
+"6da4fc4f60637df0df6c06b109ff2f45c7b552bef8662ebe14ee72b99b9bb52d",
+"7098af9bd33baadf4f20e18fa0056889323947e60e04545ebc1fd68ecf289076"
+]
+},
+{
+"geht": "P0266",
+"bleibt": "P0265",
+"deckung": 1.0,
+"verse": [
+3,
+43
+],
+"art": "Bruchstück",
+"vorher": [
+"b08e298b7dc34bc615abc0a87f330e3cca032bdb32a30a7d8c21ab5445f1cd9c",
+"58f7e17796f0f3b60d95ce4e09830ccef7ca04303c2fc723db21612a0cf1db19"
+]
+},
+{
+"geht": "P14924",
+"bleibt": "P9150",
+"deckung": 1.0,
+"verse": [
+22,
+42
+],
+"art": "Bruchstück",
+"vorher": [
+"3a34eff8b28d29f4dfa1e4a3111061a58f25115b21b27e9f6ee12d53a029ff00",
+"57644f21d09c086d04009a98b8ba5f953c6194242e559e21bf4710457c57a9fa"
+]
+},
+{
+"geht": "P11360",
+"bleibt": "P3242",
+"deckung": 1.0,
+"verse": [
+36,
+41
+],
+"art": "Nachdruck",
+"vorher": [
+"bb4c3e4c68df7007b1969091a9fea6b56af2e628bdd2eeee8c6c44fd4e532f3f",
+"73a360b8740ef1812dfbfdc0d7e66d14e445453df5b817efa1f07df66b82fc28"
+]
+},
+{
+"geht": "P12854",
+"bleibt": "P3766",
+"deckung": 1.0,
+"verse": [
+12,
+41
+],
+"art": "Bruchstück",
+"vorher": [
+"0d2cec911ed8d39d388a399bb227c98c5b9ae74840e30c8efb9ffbf8367f1c58",
+"5a3f8bca0e5a4d916ab47cef3ffef838722e54b377d011a24c8bc30a95b69a9f"
+]
+},
+{
+"geht": "P12839",
+"bleibt": "P28344",
+"deckung": 1.0,
+"verse": [
+12,
+41
+],
+"art": "Bruchstück",
+"vorher": [
+"b8ed26b1081ce7a085a97da80474a488223c51ac41cb0672d5bca5e0acd43bb6",
+"3d47825bd511daf38b8786a181e61dd780d3e199d1b64d73186c1d0add4f645f"
+]
+},
+{
+"geht": "P13209",
+"bleibt": "P7544",
+"deckung": 1.0,
+"verse": [
+8,
+40
+],
+"art": "Bruchstück",
+"vorher": [
+"d8a128f28887fb89beeabfbadb1e2db11500605983cde422ad7c40cc7301762c",
+"bdac0761f19037f59f92922d141152a638891c4f07e60c5026bea7fbf014f749"
+]
+},
+{
+"geht": "P11663",
+"bleibt": "P3249",
+"deckung": 1.0,
+"verse": [
+6,
+39
+],
+"art": "Bruchstück",
+"vorher": [
+"7859a2a6ec887f516bff95350358fbd3ff1ffde634d180eba9f01b1f28bf2400",
+"6079844af27347cb218e6e36465fda97164ffc1a9813f703077bc999b1b80ecd"
+]
+},
+{
+"geht": "P13839",
+"bleibt": "P7825",
+"deckung": 1.0,
+"verse": [
+25,
+39
+],
+"art": "Nachdruck",
+"vorher": [
+"df0a7fb4e78bc1ecda68d4d351d10d405c20d70bc9b20c2dc931fc6174825330",
+"2067cf5ba167cba464333f4d8e24a560a492d31ab72004fe38bcd001ec06da82"
+]
+},
+{
+"geht": "P15131",
+"bleibt": "P8169",
+"deckung": 1.0,
+"verse": [
+15,
+38
+],
+"art": "Bruchstück",
+"vorher": [
+"d169902f698285553fb1b0ee2033cbf1ed0c98ca52796a6aefd85a04047d60eb",
+"2799935c6e1963a6198a72b59ff7643aad95b4b824ade74c7bb4d453d04216bf"
+]
+},
+{
+"geht": "P13841",
+"bleibt": "P7832",
+"deckung": 1.0,
+"verse": [
+13,
+37
+],
+"art": "Bruchstück",
+"vorher": [
+"3ddf2863ac05d1c97d64f39264172fb8c5b58621e7ca40874b6f46006ac7c159",
+"96e808c7b5be2128f6a1071f431c517eef0c0c079733d297986cb0d9eedf1fb6"
+]
+},
+{
+"geht": "P13909",
+"bleibt": "P7936",
+"deckung": 1.0,
+"verse": [
+22,
+37
+],
+"art": "Bruchstück",
+"vorher": [
+"9b8edb4c9135b125e06f296f5e41f6449eeb1bb3c5a5bd436077830830642ab0",
+"7c8c01428e9a7d518a6103e33476f09e09091df944e5d0bb8b7118d11f01e163"
+]
+},
+{
+"geht": "P15067",
+"bleibt": "P8100",
+"deckung": 1.0,
+"verse": [
+12,
+37
+],
+"art": "Bruchstück",
+"vorher": [
+"ff9448d917b4ecac16c6c03bc81cfb02d5a6fa9387128f77b518f7484ee73133",
+"01bd33d7fcf3288b417559681d474c0ba2de539f4666c1018d6576968ee63027"
+]
+},
+{
+"geht": "P13805",
+"bleibt": "P7710",
+"deckung": 1.0,
+"verse": [
+20,
+36
+],
+"art": "Bruchstück",
+"vorher": [
+"f8fd0e98cf40144083e1177502045fbf0c62ee3a3fb8ca4294a024a68d177f04",
+"51714de3a7634f70699cfb937eb5a04e0ca14de474a8671af264ada22837366a"
+]
+},
+{
+"geht": "P15722",
+"bleibt": "P9149",
+"deckung": 1.0,
+"verse": [
+16,
+36
+],
+"art": "Bruchstück",
+"vorher": [
+"5e6db83ef708df10556a1cff4875a1367301cae52eb1218bebfa9c5a9023914a",
+"6ec925d62fcd0c0202d0e2cdf556d70151bad5b63d223d1e27064c56c0d10b47"
+]
+},
+{
+"geht": "P14923",
+"bleibt": "P9149",
+"deckung": 1.0,
+"verse": [
+12,
+36
+],
+"art": "Bruchstück",
+"vorher": [
+"983be7d48749273f4d61726dba168d89b38f636ed94b73557516b53ce3a182e5",
+"6ec925d62fcd0c0202d0e2cdf556d70151bad5b63d223d1e27064c56c0d10b47"
+]
+},
+{
+"geht": "P11342",
+"bleibt": "P2846",
+"deckung": 1.0,
+"verse": [
+20,
+35
+],
+"art": "Bruchstück",
+"vorher": [
+"46af0ada2f38b9c4939ab25412d410c816b710fbfb4c4db09aa6d254815fc02e",
+"4d00063e616e1728b6ac8ac6acc1d8b0ff32b60e9cb713cc55d953ac1810e178"
+]
+},
+{
+"geht": "P12812",
+"bleibt": "P2905",
+"deckung": 1.0,
+"verse": [
+2,
+35
+],
+"art": "Bruchstück",
+"vorher": [
+"a9bd1f0cf4ab612110011033b78fa2c081e03bdc4cffc64739c1ab0ede8e580b",
+"8ea6778d24ff1361b7a95d8ab7fa9ac15862aaacdc80faccc6e1f27148d9402f"
+]
+},
+{
+"geht": "P15141",
+"bleibt": "P8254",
+"deckung": 1.0,
+"verse": [
+8,
+35
+],
+"art": "Bruchstück",
+"vorher": [
+"085c878b1ea1c70632baf0c9c048a570bf10ea68133e683dd7c689e3161b9235",
+"b6fd1ab5d1055e2835ddb63ae2b6bc54d48da661f56c6ad7ba02a16ba94fdc1a"
+]
+},
+{
+"geht": "P1879",
+"bleibt": "P0562",
+"deckung": 1.0,
+"verse": [
+18,
+34
+],
+"art": "Bruchstück",
+"vorher": [
+"d6c377bd7d9e888654bb1421226d077b665521484a7ef8f5f3a493cfe7414878",
+"b2ba1297224cb216aaee06a523c3f08210ab33e4ea186d0a2d34e778dbe570a6"
+]
+},
+{
+"geht": "P13913",
+"bleibt": "P7987",
+"deckung": 1.0,
+"verse": [
+20,
+34
+],
+"art": "Bruchstück",
+"vorher": [
+"79663e2fb6fc3c32ea303c632acd1bcb59ce2f4f9662489df89b4096b2c62bd8",
+"1f20718a4aae5e78bb6a0db57203d3eabbf4e7d5361770ae144d5ce0f444f6fd"
+]
+},
+{
+"geht": "P12829",
+"bleibt": "P2911",
+"deckung": 1.0,
+"verse": [
+34,
+34
+],
+"art": "Nachdruck",
+"vorher": [
+"dbbaa654b0aa04d58f67a4784c7c97b57e792e88adba9d48dcb39f8557269af1",
+"a5f2992eb9732bc59adb5a52f8be88a4e32a5ec04e66de063fae394e88f6b443"
+]
+},
+{
+"geht": "P12905",
+"bleibt": "P11521",
+"deckung": 1.0,
+"verse": [
+23,
+34
+],
+"art": "Nachdruck",
+"vorher": [
+"e6578fb54ee0cf323592a52b08e11c727994b9bffec56dc75a679bdcf1f0d57b",
+"2feaebc565081fff3ab2b74df05fd6fa8e98946a0c00bf883f53c82f71e8e027"
+]
+},
+{
+"geht": "P13208",
+"bleibt": "P7541",
+"deckung": 1.0,
+"verse": [
+29,
+33
+],
+"art": "Nachdruck",
+"vorher": [
+"667272f66f06a59a56ad9f9a879be6383444030421d887f0e38347ae514a8ffd",
+"05f25b48827d772474f8b6607b80e873e36b6a0f4279a464707cfd3630834572"
+]
+},
+{
+"geht": "P1888",
+"bleibt": "P1315",
+"deckung": 1.0,
+"verse": [
+19,
+32
+],
+"art": "Bruchstück",
+"vorher": [
+"d1b83390f6f01ba7ad0af535dab979b0de29616fa2426afc038a272559ebfbcb",
+"c09b5bb551a0377a226e13ffd5d1f92b973f0e359d16a3fe0128abce4a51822a"
+]
+},
+{
+"geht": "P11281",
+"bleibt": "P2880",
+"deckung": 1.0,
+"verse": [
+20,
+32
+],
+"art": "Nachdruck",
+"vorher": [
+"0483c94b0dc774af0cebd9c51920c72e8c9e43b112c90139fbdc98354166efe1",
+"c04ff56c71ce9affc2d0d4bd9e48d39649b26b44356290c5339a7eda0b16e08b"
+]
+},
+{
+"geht": "P11277",
+"bleibt": "P3742",
+"deckung": 1.0,
+"verse": [
+12,
+32
+],
+"art": "Bruchstück",
+"vorher": [
+"a66d53d6639c3ee8abfe593eae54f41600b23a56d41c426a847e322f8f4cfc27",
+"cf73e95a45864a8c6f9e5bca8187f1fec881f9fc1cf1d468d609aefc99198346"
+]
+},
+{
+"geht": "P11276",
+"bleibt": "P3743",
+"deckung": 1.0,
+"verse": [
+24,
+32
+],
+"art": "Nachdruck",
+"vorher": [
+"0f8a5cf43e4ef49d8e8d9b6032a9df84b19551c884a2a64871fd4bbd59395772",
+"5e961a06ef43e073eb37557dfe0c2eba649e76f94a4ff4211891971b549e8952"
+]
+},
+{
+"geht": "P13198",
+"bleibt": "P7494",
+"deckung": 1.0,
+"verse": [
+12,
+32
+],
+"art": "Bruchstück",
+"vorher": [
+"09faca3c7c81edb65fda0de89063271766b4e96cee31dcb0c819157f2ce1cde9",
+"4137e3289f1020ec32bfe3d4aaf9f4e9f849fc7925d75621ea94fe519ec2fc7d"
+]
+},
+{
+"geht": "P13204",
+"bleibt": "P7512",
+"deckung": 1.0,
+"verse": [
+20,
+32
+],
+"art": "Nachdruck",
+"vorher": [
+"963cdfa0c448fe2f309c049f5f21a1a56d21d6f18e21c75b611f8f1a7bb67b94",
+"b52171f2a5ae66a7e60616385d287b354fbad7685fac7d5e827eddaa6e29ce91"
+]
+},
+{
+"geht": "P28493",
+"bleibt": "P7783",
+"deckung": 1.0,
+"verse": [
+6,
+32
+],
+"art": "Bruchstück",
+"vorher": [
+"fb437864fd014a50838b46dfbd00c077a44a5e970923aa3043b38003d1cb98ab",
+"2adf0000d2955480dbd1465028300e9dc71f4dd4bce6172e6e5d4f57bce74c50"
+]
+},
+{
+"geht": "P28494",
+"bleibt": "P7833",
+"deckung": 1.0,
+"verse": [
+16,
+32
+],
+"art": "Bruchstück",
+"vorher": [
+"e7a29621fe6af116a5fe2ba1bc154fc690c1e060c2ed070e1ad877831bd80969",
+"6c8935ae157eadc1201484eea5ab40199ac61692c19cbc9d967e1ea9a6d00dd7"
+]
+},
+{
+"geht": "P13174",
+"bleibt": "P9282",
+"deckung": 1.0,
+"verse": [
+24,
+32
+],
+"art": "Nachdruck",
+"vorher": [
+"fbaaa4f3370ff094fc2964b301fec0a7baa5cf62d61323351cbc36e54033f01f",
+"e7b22c0fc623927704cca032b0c46845c068a96135d427a2b139609553e4cf1e"
+]
+},
+{
+"geht": "P11509",
+"bleibt": "P2942",
+"deckung": 1.0,
+"verse": [
+4,
+31
+],
+"art": "Bruchstück",
+"vorher": [
+"54f1de52c06f2640f05611cdc371fe5e4aa8428e2b134c8d5218ee57a5359ad4",
+"794a4b00b0afa6211b5d86bc900f63ac4c1e47774bf62e8729cf584264ad4764"
+]
+},
+{
+"geht": "P13908",
+"bleibt": "P7935",
+"deckung": 1.0,
+"verse": [
+28,
+30
+],
+"art": "Nachdruck",
+"vorher": [
+"3f4413cd14aabe731d647a00f6270ae4fefa1c580d5837936f2214926b1a080f",
+"9fb070234f2ea653d77706c78cbbe8c9439960d3c068f490db7183c71d161c1d"
+]
+},
+{
+"geht": "P13207",
+"bleibt": "P7532",
+"deckung": 1.0,
+"verse": [
+17,
+29
+],
+"art": "Bruchstück",
+"vorher": [
+"5bd1b8e5e31dc22d7e40862e68304d4a3522796ff360a5b9c772c26e92409186",
+"f339eb8cc4dc3a0aa9f8ded1732e81e0b02806eddad809713b6347e207cd7c86"
+]
+},
+{
+"geht": "P1883",
+"bleibt": "P1212",
+"deckung": 1.0,
+"verse": [
+27,
+28
+],
+"art": "Nachdruck",
+"vorher": [
+"fff5c8e33f7fdcbc5928c0c0bc2dc730357796cbe0a95152c67202ec9107340e",
+"cccf55bca25caad11566a327299cbc78a8408a70d50b685833601649e21ede9b"
+]
+},
+{
+"geht": "P11399",
+"bleibt": "P2918",
+"deckung": 1.0,
+"verse": [
+20,
+28
+],
+"art": "Nachdruck",
+"vorher": [
+"91731b2a4b67a9b7fac18761f5d50134a1e9de2a8481a3cd62a91b80303afd18",
+"40acd34ef53d9f358f1897ce06b81625298662f2f1e2e056f834b46173b3df6d"
+]
+},
+{
+"geht": "P12492",
+"bleibt": "P4321",
+"deckung": 1.0,
+"verse": [
+4,
+28
+],
+"art": "Bruchstück",
+"vorher": [
+"5cba57356a7ce9b5f34fd38c292ea29debb3c337381f81b834970451a17e981b",
+"c499069c233440f61c7b1e71cabffeebc2b991ed0c44dfa9ae60a02e7c394182"
+]
+},
+{
+"geht": "P12493",
+"bleibt": "P4321",
+"deckung": 1.0,
+"verse": [
+4,
+28
+],
+"art": "Bruchstück",
+"vorher": [
+"a56c01edb4a0a6d809e6b6234fef070089c45ed8820ad099f970c3265b3c0519",
+"c499069c233440f61c7b1e71cabffeebc2b991ed0c44dfa9ae60a02e7c394182"
+]
+},
+{
+"geht": "P12494",
+"bleibt": "P4321",
+"deckung": 1.0,
+"verse": [
+4,
+28
+],
+"art": "Bruchstück",
+"vorher": [
+"cf3274a203f64490a4da982bf096b49d97a0e0386d340a4a214307a363c5beda",
+"c499069c233440f61c7b1e71cabffeebc2b991ed0c44dfa9ae60a02e7c394182"
+]
+},
+{
+"geht": "P28429",
+"bleibt": "P4321",
+"deckung": 1.0,
+"verse": [
+4,
+28
+],
+"art": "Bruchstück",
+"vorher": [
+"4968c7b9293511e0708eb67f5979531c443d04808ff74cd54185bcea33d1f1fe",
+"c499069c233440f61c7b1e71cabffeebc2b991ed0c44dfa9ae60a02e7c394182"
+]
+},
+{
+"geht": "P12496",
+"bleibt": "P4321",
+"deckung": 1.0,
+"verse": [
+4,
+28
+],
+"art": "Bruchstück",
+"vorher": [
+"d0d4a3d6adc15f35dfd30c607423334d2cdce6b53478ab3bc0519faffdec19be",
+"c499069c233440f61c7b1e71cabffeebc2b991ed0c44dfa9ae60a02e7c394182"
+]
+},
+{
+"geht": "P12495",
+"bleibt": "P4321",
+"deckung": 1.0,
+"verse": [
+2,
+28
+],
+"art": "Bruchstück",
+"vorher": [
+"50b52fbfcaa4b1b20435c757e9d54c45a5e4cdfd34267885f965a0942ebffcb9",
+"c499069c233440f61c7b1e71cabffeebc2b991ed0c44dfa9ae60a02e7c394182"
+]
+},
+{
+"geht": "P13214",
+"bleibt": "P7567",
+"deckung": 1.0,
+"verse": [
+12,
+28
+],
+"art": "Bruchstück",
+"vorher": [
+"e05f07a5b93fac14ac7cfdaabced2196f07e3a37e578602bebc276143cca312e",
+"757a3f87e2bafa75970bc2a5089c4c747791c93f32e9459853d207c696c3b180"
+]
+},
+{
+"geht": "P13804",
+"bleibt": "P7709",
+"deckung": 1.0,
+"verse": [
+16,
+28
+],
+"art": "Bruchstück",
+"vorher": [
+"f2b6a694fdf88a1a859df82cb8f6f85f4d7cbdd7773fabdae3a3872c568860d3",
+"c9738405496a4d4d78f1687e712b80781ca1121e0ee0ab5ab965d8ac6a6613c5"
+]
+},
+{
+"geht": "P13183",
+"bleibt": "P9301",
+"deckung": 1.0,
+"verse": [
+12,
+28
+],
+"art": "Bruchstück",
+"vorher": [
+"01a64e9ba18bf7c8fa812a5c8f3ad8ce74c0ecc6a6f79ef40d93cb288b25e03e",
+"f087cebe2f712b16dd28fc4dcf9b56ae4bb59aeecc420f0dd38b9e2c89c05b50"
+]
+},
+{
+"geht": "P13184",
+"bleibt": "P9305",
+"deckung": 1.0,
+"verse": [
+24,
+28
+],
+"art": "Nachdruck",
+"vorher": [
+"07ae52af1121ae1ef673224e60f99e3a159abd0c9468cad3047b8d1adac3e35d",
+"567f07fe7c903d6f3078a68118ea6e5ae64933c71d6e9f5ccb2c4445d23f4b4d"
+]
+},
+{
+"geht": "P12497",
+"bleibt": "P4321",
+"deckung": 1.0,
+"verse": [
+2,
+28
+],
+"art": "Bruchstück",
+"vorher": [
+"824dff822e32583343c60ce9e05bb8b5df09e3310a94ece3020910248e9afe61",
+"c499069c233440f61c7b1e71cabffeebc2b991ed0c44dfa9ae60a02e7c394182"
+]
+},
+{
+"geht": "P12498",
+"bleibt": "P4321",
+"deckung": 1.0,
+"verse": [
+2,
+28
+],
+"art": "Bruchstück",
+"vorher": [
+"9914947f74ca962aef9b2c2c2d09657315545928aef016be52f413db557defd7",
+"c499069c233440f61c7b1e71cabffeebc2b991ed0c44dfa9ae60a02e7c394182"
+]
+},
+{
+"geht": "P0795",
+"bleibt": "P0765",
+"deckung": 1.0,
+"verse": [
+22,
+27
+],
+"art": "Nachdruck",
+"vorher": [
+"462df376a3652ad3cc7ee01c87eb4b73cbd823cf2dda01f7583daa3df00e7a2a",
+"8ed4545e78391b0afbc1354b284af84879ed9d3dcbcfbb4e67d6ee23e0fb0bc9"
+]
+},
+{
+"geht": "P13211",
+"bleibt": "P7552",
+"deckung": 1.0,
+"verse": [
+23,
+27
+],
+"art": "Nachdruck",
+"vorher": [
+"a6163078d6cf6c84f286ff84ac6bdefe84af56a562d5f69ac00ce45d24483be5",
+"532c70b900d8556add7a26c036b3f39baebe91be0c04430eb8b38fb0a066d148"
+]
+},
+{
+"geht": "P12815",
+"bleibt": "P11427",
+"deckung": 1.0,
+"verse": [
+20,
+27
+],
+"art": "Nachdruck",
+"vorher": [
+"44b3cc7c3c98803d92045446d7d19e192ac5120efec58ce9ce1a786b3c658b6f",
+"baf717b21be20ddd16d4960be1aac88d95b2cee394046265c854189534c7e163"
+]
+},
+{
+"geht": "P12813",
+"bleibt": "P11542",
+"deckung": 1.0,
+"verse": [
+3,
+27
+],
+"art": "Bruchstück",
+"vorher": [
+"56e8e30f0410c582257100853a9f225464cb978029ce716b0f15a395ce675ffb",
+"6b0277a167a1b2ea0fbb35e3da08bbcc02e141b476d9991e1fef2fe10f33c1a9"
+]
+},
+{
+"geht": "P15175",
+"bleibt": "P14322",
+"deckung": 1.0,
+"verse": [
+6,
+27
+],
+"art": "Bruchstück",
+"vorher": [
+"bd8d075ba601fa4d509f24098899c71a9b96c4a29569565ab04ba5298d578ceb",
+"84e1020c9977193917c24d098eb1336391cfaf194d75872b955cb9555ad6043a"
+]
+},
+{
+"geht": "P2498",
+"bleibt": "P1202",
+"deckung": 1.0,
+"verse": [
+11,
+26
+],
+"art": "Bruchstück",
+"vorher": [
+"2893690b233cbac1045cfb28828d2c5632143092290aac2e243966f8074042c6",
+"d64059cf6bc177b07535861f6a99550145f72107732890362c8b7b2a7529ab92"
+]
+},
+{
+"geht": "P1889",
+"bleibt": "P1317",
+"deckung": 1.0,
+"verse": [
+24,
+25
+],
+"art": "Nachdruck",
+"vorher": [
+"ec83021015a09bf0bc261ba2e94c14671d4b5c33470c70aaf6a4e5cdbc4d57cb",
+"291dc4a696570fe89253acda61188a1ea3f83b064378756f2cbc8da63b133ee1"
+]
+},
+{
+"geht": "P13200",
+"bleibt": "P7498",
+"deckung": 1.0,
+"verse": [
+9,
+25
+],
+"art": "Bruchstück",
+"vorher": [
+"65d60f1d3cb8bb5ff88f45572929492984a04295ba30e31e8b17406bbd6a09ae",
+"c3564e961a7243e6bf13890170edcee0a9183c1112502e3318b7b3545fd628bf"
+]
+},
+{
+"geht": "P13201",
+"bleibt": "P7504",
+"deckung": 1.0,
+"verse": [
+17,
+25
+],
+"art": "Nachdruck",
+"vorher": [
+"2118b1f1357dc5f2c686954a888048ab176bcdf40d66895c1fa3a5c0848883f3",
+"5fe27321726a06c54a67eb60b2ac789d309742711992b9260975599fa79b9edd"
+]
+},
+{
+"geht": "P16147",
+"bleibt": "P9436",
+"deckung": 1.0,
+"verse": [
+4,
+25
+],
+"art": "Bruchstück",
+"vorher": [
+"1ddaae60c04657965f0ecd309597c497f8345b7d1ae1f6ce2f4c15078b962fe2",
+"3074bde0c117594080f25e1d5a566f448f317e415ee1c539311ccb075b2c939e"
+]
+},
+{
+"geht": "P12978",
+"bleibt": "P11762",
+"deckung": 1.0,
+"verse": [
+18,
+25
+],
+"art": "Nachdruck",
+"vorher": [
+"3df37628a3d3883cca3c628443d0e949065bf4eea1162d6301c95a74b1d39fd5",
+"e146162c246ae17d4c70b3737e05b9441b22dda3f634cf42efe7b445cb384980"
+]
+},
+{
+"geht": "P1843",
+"bleibt": "P0130",
+"deckung": 1.0,
+"verse": [
+22,
+24
+],
+"art": "Nachdruck",
+"vorher": [
+"ba765c6406a34a7c27c4c7871692a6a6282d22ac949e2dc2c3e43f60d7a940b8",
+"c3867beb9f458a6be0cd920db8d90d98cc2a1712fcbde39be81bc6f4f8bbf0e1"
+]
+},
+{
+"geht": "P12824",
+"bleibt": "P2866",
+"deckung": 1.0,
+"verse": [
+17,
+24
+],
+"art": "Nachdruck",
+"vorher": [
+"3c449a1f61ba5287da4f4dd8e85c8e150fe4ccdf0ae509d92885953a4d84e9ac",
+"df9f70a4ef16ecc107544a9d0e64cbcec058982819bc3990630ab0e36dcff107"
+]
+},
+{
+"geht": "P11508",
+"bleibt": "P2939",
+"deckung": 1.0,
+"verse": [
+20,
+24
+],
+"art": "Nachdruck",
+"vorher": [
+"c9095343aa41999e2784d6e1fbcc27a78a684fe542a64d73cfb347f14552529e",
+"a1b74cdcd2026f3b1bfc9589f7714034644ab6bc181bf6cc8cacc8104e094bc1"
+]
+},
+{
+"geht": "P13197",
+"bleibt": "P7493",
+"deckung": 1.0,
+"verse": [
+8,
+24
+],
+"art": "Bruchstück",
+"vorher": [
+"c2ae53ded554efd8a5d0c1d15dc24d6fb9c3c6597d7583b62cc91a10bffb6f13",
+"a4e4f24212bd59d66f1667506ac8727459c49082d19ea8890a6c754baf820080"
+]
+},
+{
+"geht": "P13199",
+"bleibt": "P7495",
+"deckung": 1.0,
+"verse": [
+8,
+24
+],
+"art": "Bruchstück",
+"vorher": [
+"7e8f4101556f5469e34478e480057dcb5ac5a2499f8b692c488cd27681b1a06f",
+"03270cc9c2bd595442fcaa788f29417d32658997ead06783bb3f9370111a7e79"
+]
+},
+{
+"geht": "P13202",
+"bleibt": "P7506",
+"deckung": 1.0,
+"verse": [
+4,
+24
+],
+"art": "Bruchstück",
+"vorher": [
+"c95d52f2559d76ef3c3d8126ee1df69a235e46a961a00eaf299bbc71f8ee6093",
+"65b6a4cd68ae5dc0181e77562fe15e59db3d33f4482e7c0f744e41e12b883a5f"
+]
+},
+{
+"geht": "P13837",
+"bleibt": "P7793",
+"deckung": 1.0,
+"verse": [
+4,
+24
+],
+"art": "Bruchstück",
+"vorher": [
+"6d37bdd7d5e725c99afb15bc06b3fd3d02fa7c54fdc4422e99a302e63432dce0",
+"e66968c8af6545d106e4f864462b1b756c6575f34d2b044fd084414318b247ae"
+]
+},
+{
+"geht": "P13843",
+"bleibt": "P7835",
+"deckung": 1.0,
+"verse": [
+12,
+24
+],
+"art": "Bruchstück",
+"vorher": [
+"4eeacef5a466dbebf3462d233219dcbd5494297315297116abecf20ba26c812d",
+"ce79d4adecdc47c02469a630d626f73d96e11c908695ac561d4b7aa40e051953"
+]
+},
+{
+"geht": "P13911",
+"bleibt": "P7951",
+"deckung": 1.0,
+"verse": [
+12,
+24
+],
+"art": "Bruchstück",
+"vorher": [
+"e2e0655d0aa096f4e517f5b769011682c0787c564a8f2e1eef182f250dc52673",
+"e71c2733025bb9c52b6a6de60ba4e358607382cba024c91d51e8656895786236"
+]
+},
+{
+"geht": "P13914",
+"bleibt": "P8005",
+"deckung": 1.0,
+"verse": [
+4,
+24
+],
+"art": "Bruchstück",
+"vorher": [
+"860553b618bf23031c4b715eedf8a4a6fce1b876e73a59b3f5f3dc00c041a1f9",
+"b3e6361e12a58027ae7601872f32cc455710029a8de16e2b10809ad06c94bb6e"
+]
+},
+{
+"geht": "P13168",
+"bleibt": "P9264",
+"deckung": 1.0,
+"verse": [
+4,
+24
+],
+"art": "Bruchstück",
+"vorher": [
+"b3e981278a68f86b57b7389ca592da07a70021ef71acdf206ec946d905104095",
+"bc059798039bfa6a7e9568670db23eedf259606fce46456ef54f674632d02a93"
+]
+},
+{
+"geht": "P13169",
+"bleibt": "P9266",
+"deckung": 1.0,
+"verse": [
+12,
+24
+],
+"art": "Bruchstück",
+"vorher": [
+"0082d4f6208cbca11cd57649c8dae0042ae5a79e19ba08b8fd427bc460a8abf9",
+"32114c8789a72dd9aa53f1914df3ba7cb563b838eeb844840983718de46289eb"
+]
+},
+{
+"geht": "P13170",
+"bleibt": "P9268",
+"deckung": 1.0,
+"verse": [
+12,
+24
+],
+"art": "Bruchstück",
+"vorher": [
+"e1359d916f717bf9b922111c36ec935257b614f127d31781cbd68031b861d989",
+"9a5cd8c10674cd96288122d15f95281bf6971f50b8fe6a963894b2f9e3950752"
+]
+},
+{
+"geht": "P13176",
+"bleibt": "P9285",
+"deckung": 1.0,
+"verse": [
+16,
+24
+],
+"art": "Nachdruck",
+"vorher": [
+"8bd7dd4894f59736ae39e8a355bdd160d2835529cf7996840d4b5ed69fcd712b",
+"f42ede0d11e2255f7b76fa6a3510ed12c100dd98579381c7daec554fe51dd834"
+]
+},
+{
+"geht": "P13177",
+"bleibt": "P9289",
+"deckung": 1.0,
+"verse": [
+20,
+24
+],
+"art": "Nachdruck",
+"vorher": [
+"028b042c9cb4c97c84d7848b3c0a73306be8e265afa7669627d9d0a694bce7cc",
+"9ec86958c972a37172d7b75d6a6a6af2a65bee9b577aca33367bc05df0dd1c74"
+]
+},
+{
+"geht": "P13179",
+"bleibt": "P9292",
+"deckung": 1.0,
+"verse": [
+20,
+24
+],
+"art": "Nachdruck",
+"vorher": [
+"87e37ad95bb1e8d4c6006ce57d310372f61755216b4a05b04500a9208e9b6b97",
+"42e5c16459115c943945961250a0be4d91a6822636236e2e5a66352460401185"
+]
+},
+{
+"geht": "P12838",
+"bleibt": "P11572",
+"deckung": 1.0,
+"verse": [
+12,
+24
+],
+"art": "Bruchstück",
+"vorher": [
+"b3f373e653ff49a6ee0673bf10c52a0e9f591a76e10c3f6684ebafa3f1a90f10",
+"17ba1f3b3a3dd0d1e861b3180c532c1683479f489b95d5dc184ce8d6b29368b9"
+]
+},
+{
+"geht": "P1886",
+"bleibt": "P1303",
+"deckung": 1.0,
+"verse": [
+22,
+23
+],
+"art": "Nachdruck",
+"vorher": [
+"5c55c1f35e04e993771ec18e91e7ec2b0014544e8d2b8d9c9d42ecbca07a5bfc",
+"187dbc9452144045e3538f3f2949a9dce47a52dd1eb043f62fcadd463b280cc1"
+]
+},
+{
+"geht": "P2500",
+"bleibt": "P1303",
+"deckung": 1.0,
+"verse": [
+22,
+23
+],
+"art": "Nachdruck",
+"vorher": [
+"4f9cc1395afee1a78a3b4990a99de4601089e1fa8d7ea43c66a5c30002df92c5",
+"187dbc9452144045e3538f3f2949a9dce47a52dd1eb043f62fcadd463b280cc1"
+]
+},
+{
+"geht": "P13213",
+"bleibt": "P7563",
+"deckung": 1.0,
+"verse": [
+15,
+23
+],
+"art": "Nachdruck",
+"vorher": [
+"462cdb6b5eae3d4293be8e0fdbd8b8ebd55124b471f91bf6ebc795fbe7278d2d",
+"f1f78d989e09bebb9c3366a7ef82a3f6e36c3762cf32154802f9790da9afbae5"
+]
+},
+{
+"geht": "P13158",
+"bleibt": "P11628",
+"deckung": 1.0,
+"verse": [
+21,
+23
+],
+"art": "Nachdruck",
+"vorher": [
+"b622ec18e8d3e9aa4b43c720f7c864df7f5d638205254d47769d84eee5616492",
+"13166c7f60ba061e5985c24ca1c5ea5e1f8a94074fa84310412dc6f0b2c57eb4"
+]
+},
+{
+"geht": "P15967",
+"bleibt": "P5433",
+"deckung": 1.0,
+"verse": [
+4,
+22
+],
+"art": "Bruchstück",
+"vorher": [
+"63cfa7d67d742394c3c4f7c8b418e8dea962a4d417d4cf51f5770fc0ff0f12ad",
+"1d6486a63a549acf1a0858ce2eb4b205bd0ac8e53e0c81269a913b6bff594258"
+]
+},
+{
+"geht": "P12995",
+"bleibt": "P11912",
+"deckung": 1.0,
+"verse": [
+17,
+22
+],
+"art": "Nachdruck",
+"vorher": [
+"7535c4045a07813cb1d82a1f59047802675aa779fe1d6bcd27446312d88293b1",
+"df3abfb3a8b2126f4683dea6bdf2835c86ec71aa85d1afd6acdca8c33f72c75f"
+]
+},
+{
+"geht": "P1850",
+"bleibt": "P0453",
+"deckung": 1.0,
+"verse": [
+14,
+21
+],
+"art": "Nachdruck",
+"vorher": [
+"bb7f3c53ff607692ef4f1ce49685c0f2c3bbf99c31907cbf336b4527a0e2f1ff",
+"e618e9886518d77734187302a4e7d113f6d64645203fc8c4d3622e7fe65d57be"
+]
+},
+{
+"geht": "P28399",
+"bleibt": "P4291",
+"deckung": 1.0,
+"verse": [
+21,
+21
+],
+"art": "Nachdruck",
+"vorher": [
+"c33d2f2bb05bdaa1942e9603bbb9c96fe28b51365766185f9a1a60ba607a5fcc",
+"557d7da733a9c02930364091f87304f2061fb6b2ee3c40388f47cfa17d3f812d"
+]
+},
+{
+"geht": "P13005",
+"bleibt": "P4291",
+"deckung": 1.0,
+"verse": [
+14,
+21
+],
+"art": "Nachdruck",
+"vorher": [
+"ee135df608b695a387807c847854c2491c0a57f90d59ebdee544c9d4f1e5ac83",
+"557d7da733a9c02930364091f87304f2061fb6b2ee3c40388f47cfa17d3f812d"
+]
+},
+{
+"geht": "P13206",
+"bleibt": "P7525",
+"deckung": 1.0,
+"verse": [
+16,
+21
+],
+"art": "Nachdruck",
+"vorher": [
+"f739f2b36e00b7738a907493cbea7cd9a14380125b21b328d45e31b87bbc0bed",
+"85ab915b7b6d58d6fa7f679d8c90b4f57bb80b13b4dcd152a3bcdcff97933f49"
+]
+},
+{
+"geht": "P13182",
+"bleibt": "P9298",
+"deckung": 1.0,
+"verse": [
+20,
+21
+],
+"art": "Nachdruck",
+"vorher": [
+"428de4032072acc60ab6b77a088e072d6035ccaa9b6079a3af5eed7d94ffaeca",
+"72a6bb4ae713630515365e8ea5e77d52fd72ee36614b0419bc3653f342b649ce"
+]
+},
+{
+"geht": "P1830",
+"bleibt": "P0194",
+"deckung": 1.0,
+"verse": [
+20,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"a6a9c16951c290e5329dd3e56a53089e9ed466c2472844eb87eab31d1b20769c",
+"cd8c8316e15f659f76481a1291e04ebb186b4eb0b95b5403429a1a04460f66b2"
+]
+},
+{
+"geht": "P0750",
+"bleibt": "P0696",
+"deckung": 1.0,
+"verse": [
+20,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"64641c7047db612382479dce97a53d7477902f10ef457f49b94d9d004cbfa107",
+"9f2805e14c3e04867e692a05a00aaab0ad80388c73444a726f54028bcee9aa7d"
+]
+},
+{
+"geht": "P0815",
+"bleibt": "P0731",
+"deckung": 1.0,
+"verse": [
+10,
+20
+],
+"art": "Bruchstück",
+"vorher": [
+"d4eac41e44b5815e415f5b2a372f324e4f2da64e9314e2f9ed0eb36b35cf1360",
+"d58d1148852ae8cf46edb5d4ce7c4ee8f03cf5a1745e918e722b4a08a3059cd7"
+]
+},
+{
+"geht": "P11661",
+"bleibt": "P3262",
+"deckung": 1.0,
+"verse": [
+4,
+20
+],
+"art": "Bruchstück",
+"vorher": [
+"7b781dab4d05ecada0e5a85bc7ac7223c04fb93d00d0217fd5b7895b03ebc545",
+"27fc4fa1eefe8dfc515d3a4ecfbd7aa213083ce5d3f85a3eef89ea64b1bc3f0b"
+]
+},
+{
+"geht": "P12489",
+"bleibt": "P4320",
+"deckung": 1.0,
+"verse": [
+4,
+20
+],
+"art": "Bruchstück",
+"vorher": [
+"57f7bd77ba7464acbb4efb81a03c86d60eac6a89f471b907d998860666b82631",
+"af8ffc55a53da4c5f5bb3d554d1cc932d1e6dc9b150434e59ea63be21f9e8c2d"
+]
+},
+{
+"geht": "P12490",
+"bleibt": "P4320",
+"deckung": 1.0,
+"verse": [
+4,
+20
+],
+"art": "Bruchstück",
+"vorher": [
+"cab535e8b7b1e2e20da4a1a4c4f8b19ad9ed15dab4be7da955b10fce07a867ee",
+"af8ffc55a53da4c5f5bb3d554d1cc932d1e6dc9b150434e59ea63be21f9e8c2d"
+]
+},
+{
+"geht": "P28428",
+"bleibt": "P4320",
+"deckung": 1.0,
+"verse": [
+2,
+20
+],
+"art": "Bruchstück",
+"vorher": [
+"28fc40bc940fa6d689d29e22a8b9751c1dede27e599610ee90b6602fe0272881",
+"af8ffc55a53da4c5f5bb3d554d1cc932d1e6dc9b150434e59ea63be21f9e8c2d"
+]
+},
+{
+"geht": "P12486",
+"bleibt": "P4320",
+"deckung": 1.0,
+"verse": [
+2,
+20
+],
+"art": "Bruchstück",
+"vorher": [
+"94aed036174b39766fa8f04a253b021cb3598a91232deefdf3d080f368d72c36",
+"af8ffc55a53da4c5f5bb3d554d1cc932d1e6dc9b150434e59ea63be21f9e8c2d"
+]
+},
+{
+"geht": "P12488",
+"bleibt": "P4320",
+"deckung": 1.0,
+"verse": [
+2,
+20
+],
+"art": "Bruchstück",
+"vorher": [
+"7c19093b3c116bc68786955636bfee9a45107853634fbcb5f8609154c9405bf6",
+"af8ffc55a53da4c5f5bb3d554d1cc932d1e6dc9b150434e59ea63be21f9e8c2d"
+]
+},
+{
+"geht": "P12485",
+"bleibt": "P4320",
+"deckung": 1.0,
+"verse": [
+2,
+20
+],
+"art": "Bruchstück",
+"vorher": [
+"3b3c155c70184a6fe6d4d4785801a182570bf1e07e48ceb275ee1d667f48ef1f",
+"af8ffc55a53da4c5f5bb3d554d1cc932d1e6dc9b150434e59ea63be21f9e8c2d"
+]
+},
+{
+"geht": "P7384",
+"bleibt": "P7239",
+"deckung": 1.0,
+"verse": [
+16,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"bcffaafd7c8ff60e481288a96433970af2612b54ba462893101b1e6a7c78c563",
+"192912b5efd969a6111de7c5acfd4d8ce63fbd2f2af3aaa6124e92ea5fc241e4"
+]
+},
+{
+"geht": "P7385",
+"bleibt": "P7243",
+"deckung": 1.0,
+"verse": [
+12,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"e108ab2db4266b3781fcfad4b18bf40b191f3b975067274a186f37ff6c6a45b3",
+"530717171d9ebee385125826b52c31c261ae9f49ab13d536dd6e91d4d388636f"
+]
+},
+{
+"geht": "P13210",
+"bleibt": "P7549",
+"deckung": 1.0,
+"verse": [
+8,
+20
+],
+"art": "Bruchstück",
+"vorher": [
+"2bfbb95774d265ee0d5e060ce02691fa35d0d4617610748c74878117ea4b4361",
+"badcab5c0045e501f612dcc0114eb10ddc752698fbab97781715231165db73a5"
+]
+},
+{
+"geht": "P13834",
+"bleibt": "P7781",
+"deckung": 1.0,
+"verse": [
+6,
+20
+],
+"art": "Bruchstück",
+"vorher": [
+"ac8ead1c5ebe93e13f808c98139bfb0fc4837421b433bdab3a431f0c9505f9c6",
+"5f1eb3af296e05f2fb230a44ee39f6d8e19657c8cd5fc70685d3e5870ff399d3"
+]
+},
+{
+"geht": "P13840",
+"bleibt": "P7830",
+"deckung": 1.0,
+"verse": [
+12,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"4de85c077238974e2b1cc7e95489671521545a2445430c4fe66860a842dc1920",
+"a179dee0e6353fba8473149dbf65298955be81255dc9d012ba8b934b52ab4277"
+]
+},
+{
+"geht": "P13912",
+"bleibt": "P7961",
+"deckung": 1.0,
+"verse": [
+20,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"e8463eb273ad19e4ab13eb001524fe351cba8afd0d85b1f71128e3c57a95e129",
+"3e40c59f6edc45fb31f468fa47a7f5d2728cd3f6c5daaac41acb2d5987b19be8"
+]
+},
+{
+"geht": "P13180",
+"bleibt": "P9294",
+"deckung": 1.0,
+"verse": [
+20,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"3aa5d1b8422a0cd9eb18ef12b5052894053dc750c70b8116aaa4cbd3f8bb273e",
+"91723f56ca8a63514e2c9c9fe5b9e64a10637e6432b5aa8a42ab1772827a71d6"
+]
+},
+{
+"geht": "P12868",
+"bleibt": "P11612",
+"deckung": 1.0,
+"verse": [
+17,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"3e6e45d180b1ea5d2cff50625dc84cfcd9a29673550bc200176fc0273824c8ad",
+"b142e2239f72931b5da082392c4e89d09bd9d5db5e366579c13008c1ffd96a79"
+]
+},
+{
+"geht": "P12969",
+"bleibt": "P11946",
+"deckung": 1.0,
+"verse": [
+13,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"9943795808e521d39254eabc6c539a84b3ef140011eee4c40d9b6754d5957a4c",
+"ef16d613649b9d19cf74e7e7fa36f7685fe085687466da88ffe6be6958d54ede"
+]
+},
+{
+"geht": "P13160",
+"bleibt": "P12010",
+"deckung": 1.0,
+"verse": [
+18,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"0e2d8765a1901cddedde6efe8b74fd0907306e5f8bdd4c3d25c88464b202a226",
+"3dd8519aa64cf4d2bd8fd8e62f54c2f9039e34cb1dc392a8e0eb5053dde6bf36"
+]
+},
+{
+"geht": "P12491",
+"bleibt": "P4320",
+"deckung": 1.0,
+"verse": [
+2,
+20
+],
+"art": "Bruchstück",
+"vorher": [
+"c331cf6eabbe609f9c1d78323e23c60b63d6ca4d3989a0f5d5e256a11a680127",
+"af8ffc55a53da4c5f5bb3d554d1cc932d1e6dc9b150434e59ea63be21f9e8c2d"
+]
+},
+{
+"geht": "P2501",
+"bleibt": "P1305",
+"deckung": 1.0,
+"verse": [
+16,
+19
+],
+"art": "Nachdruck",
+"vorher": [
+"d234e0a6573180a7f4457886502a58100610e9bb72f2cf8808f37b111a32c2dd",
+"d6b4d8b43d9e4e500b41dc5cacf1da791fa2968a664d4c951795f8693f6f95e2"
+]
+},
+{
+"geht": "P11038",
+"bleibt": "P10065",
+"deckung": 1.0,
+"verse": [
+18,
+19
+],
+"art": "Nachdruck",
+"vorher": [
+"4085d92d6fef39393fa94bd96d71b1dd1417325ee97c4dcf7e89e5deef639993",
+"92dc1e5b8908a550757cf5aacacd01b544495c7f6ab890d3fe2e24af814b0df0"
+]
+},
+{
+"geht": "P28379",
+"bleibt": "P11049",
+"deckung": 1.0,
+"verse": [
+19,
+19
+],
+"art": "Nachdruck",
+"vorher": [
+"1de97d90ee0a80089274ac447923295b75591e7a89c5a606707bb26ddbb01b4c",
+"698b3c1229a4bcfc2af99cf9661adc78de628edeb7a9a099852d9879d41ccf06"
+]
+},
+{
+"geht": "P13166",
+"bleibt": "P1652",
+"deckung": 1.0,
+"verse": [
+18,
+18
+],
+"art": "Nachdruck",
+"vorher": [
+"279cf8c1bb8bf5a141423e7b29264e1efdcf6097fb4c61df37289da1971763da",
+"2c3af8af13d7638855693a800cc0e0ca354748f70850ddadb13b732ddbe98123"
+]
+},
+{
+"geht": "P12038",
+"bleibt": "P3364",
+"deckung": 1.0,
+"verse": [
+12,
+18
+],
+"art": "Nachdruck",
+"vorher": [
+"8993a892f7cab601dd513e645ce5c011bd0e8a7519d33e131a59c5817900476a",
+"cd55b5a3ad0d74792fdf96d35c446750de67141089df08b885f3bd92df4a0b8e"
+]
+},
+{
+"geht": "P12704",
+"bleibt": "P3364",
+"deckung": 1.0,
+"verse": [
+2,
+18
+],
+"art": "Bruchstück",
+"vorher": [
+"e56d9a0b32fb1ae68d84f79551992737acaaa9841213e23345434b3a721afd3a",
+"cd55b5a3ad0d74792fdf96d35c446750de67141089df08b885f3bd92df4a0b8e"
+]
+},
+{
+"geht": "P12705",
+"bleibt": "P3364",
+"deckung": 1.0,
+"verse": [
+2,
+18
+],
+"art": "Bruchstück",
+"vorher": [
+"ddbaa254442041ea78639e9159e49ec4ca58fed8da7fd21ad352acfcabd755c5",
+"cd55b5a3ad0d74792fdf96d35c446750de67141089df08b885f3bd92df4a0b8e"
+]
+},
+{
+"geht": "P12499",
+"bleibt": "P4323",
+"deckung": 1.0,
+"verse": [
+4,
+18
+],
+"art": "Bruchstück",
+"vorher": [
+"4739f3aa6d57f6905fb6554b773bdb41be24e724258bf806119281ecd41bc63a",
+"7bcd0e19aef83b4846c66c9abc3549512c08097cdbd605b695b6f75b4519d349"
+]
+},
+{
+"geht": "P28433",
+"bleibt": "P4323",
+"deckung": 1.0,
+"verse": [
+2,
+18
+],
+"art": "Bruchstück",
+"vorher": [
+"1246a85053bb46564eb47b766e3e075c74f7e5151aa7c913e7fe062d708c971b",
+"7bcd0e19aef83b4846c66c9abc3549512c08097cdbd605b695b6f75b4519d349"
+]
+},
+{
+"geht": "P12500",
+"bleibt": "P4323",
+"deckung": 1.0,
+"verse": [
+2,
+18
+],
+"art": "Bruchstück",
+"vorher": [
+"b9b6347e964e83e1c0dc5f7f55951a667286c0dcf04cc0412627096f8adb0109",
+"7bcd0e19aef83b4846c66c9abc3549512c08097cdbd605b695b6f75b4519d349"
+]
+},
+{
+"geht": "P12501",
+"bleibt": "P4323",
+"deckung": 1.0,
+"verse": [
+2,
+18
+],
+"art": "Bruchstück",
+"vorher": [
+"f9c18e34f3afb7b7c0598ec075809cc6245a9208073cd1560d7beb249d9ac89e",
+"7bcd0e19aef83b4846c66c9abc3549512c08097cdbd605b695b6f75b4519d349"
+]
+},
+{
+"geht": "P12502",
+"bleibt": "P4323",
+"deckung": 1.0,
+"verse": [
+2,
+18
+],
+"art": "Bruchstück",
+"vorher": [
+"b04283b46a26a2fa061be405a7c871147ce9682bd1c3da7c5d16ea4ed2064198",
+"7bcd0e19aef83b4846c66c9abc3549512c08097cdbd605b695b6f75b4519d349"
+]
+},
+{
+"geht": "P12504",
+"bleibt": "P4323",
+"deckung": 1.0,
+"verse": [
+2,
+18
+],
+"art": "Bruchstück",
+"vorher": [
+"de047ac1461138cd61348a16fb84fe84c6385782460625e7f5c103b584b88875",
+"7bcd0e19aef83b4846c66c9abc3549512c08097cdbd605b695b6f75b4519d349"
+]
+},
+{
+"geht": "P12903",
+"bleibt": "P4400",
+"deckung": 1.0,
+"verse": [
+4,
+18
+],
+"art": "Bruchstück",
+"vorher": [
+"bffc0f6cfdccce3dc0cd538e4090248521591935479e9e1617def7ed99d4a135",
+"ab81fcf802f241a96585378def982185fe9009c96589efdcc06ac34df651e804"
+]
+},
+{
+"geht": "P13217",
+"bleibt": "P7588",
+"deckung": 1.0,
+"verse": [
+10,
+18
+],
+"art": "Bruchstück",
+"vorher": [
+"f39f544b81260c2c171d274147c45cdf944fec5c58b6d09f8739ca2df1ad8fec",
+"c93d184dcf8535c05cbcb1d6047d59cbd1221f7564a5aad866cbc6402e201fc8"
+]
+},
+{
+"geht": "P13218",
+"bleibt": "P7590",
+"deckung": 1.0,
+"verse": [
+10,
+18
+],
+"art": "Bruchstück",
+"vorher": [
+"d4b4f3b6d6b9569aa4c9c7e17a1cdeea93df5fff9c0be1cc2d04188572dff8f2",
+"dced242903018bc0b84dfad693315031b068b9d14e647fdbcf12ccdd14237d8c"
+]
+},
+{
+"geht": "P11275",
+"bleibt": "P9240",
+"deckung": 1.0,
+"verse": [
+2,
+18
+],
+"art": "Bruchstück",
+"vorher": [
+"c2c55b18724f36a9934f357221e8f45e944ac2db9bf84eb6db5f61cf739222ff",
+"7087556b9626b35cbeaffe1900be2c57fc442143962b089e90d211e057378687"
+]
+},
+{
+"geht": "P12503",
+"bleibt": "P4323",
+"deckung": 1.0,
+"verse": [
+2,
+18
+],
+"art": "Bruchstück",
+"vorher": [
+"7230be4ff62a2ec74c728fcfe6d7198b0aa39b0a3b8b0e5b905c9d3bf0404e78",
+"7bcd0e19aef83b4846c66c9abc3549512c08097cdbd605b695b6f75b4519d349"
+]
+},
+{
+"geht": "P13165",
+"bleibt": "P0501",
+"deckung": 1.0,
+"verse": [
+7,
+17
+],
+"art": "Bruchstück",
+"vorher": [
+"685307592b6c03a656ada6a2fa278cfa158b863d8f178804029978fd54ea9258",
+"8567f7e75687ddc540081949a31998d5cf5710a0215da2edc0f037e2ee0ce8fd"
+]
+},
+{
+"geht": "P1633",
+"bleibt": "P0864",
+"deckung": 1.0,
+"verse": [
+14,
+17
+],
+"art": "Nachdruck",
+"vorher": [
+"e6750ccb5a8c587ec5e4d1d7ea484becc97254a86b0a800f00755fe693762676",
+"6e0d5f3b1346faf7c4b933df73036b49fe0185e295e940c1a36f8388319a20e7"
+]
+},
+{
+"geht": "P13205",
+"bleibt": "P7518",
+"deckung": 1.0,
+"verse": [
+5,
+17
+],
+"art": "Bruchstück",
+"vorher": [
+"b90585076f810a1b466aea2c2a9fa4faf4a7f87d1fafe30a4d81ce67382231a7",
+"f5f95bc291c6936591ce61b08e6d898638c96a4fa16f420c85c537701f4d8b93"
+]
+},
+{
+"geht": "P13807",
+"bleibt": "P7726",
+"deckung": 1.0,
+"verse": [
+4,
+17
+],
+"art": "Bruchstück",
+"vorher": [
+"b81d9605df37052eebdd5ccb265ac8cc4f0c4925e4409b270128a921e533192d",
+"fc837ac6bab6c026ea10697421efbab5ced36cc893b8c210e92f9c679e373f88"
+]
+},
+{
+"geht": "P28373",
+"bleibt": "P11045",
+"deckung": 1.0,
+"verse": [
+16,
+17
+],
+"art": "Nachdruck",
+"vorher": [
+"dfb26d3c7eb339cc6ab522a51befd7a1fb83a6ab1f2eabbffe1226dea083c001",
+"401abf0069a076b1b7c9763f79d84902ebd527f2cb886c89add74bae8f821d8b"
+]
+},
+{
+"geht": "P1658",
+"bleibt": "P0883",
+"deckung": 1.0,
+"verse": [
+14,
+16
+],
+"art": "Nachdruck",
+"vorher": [
+"81cf30ccfd50aa73af258740616fac9df6e30f7b24275ba23cc0fa9c1d66ee94",
+"ce6a68ea41b7bda5f264b5f1185e0d6dfece1c775159bc4cada2eb6708d8e1e7"
+]
+},
+{
+"geht": "P1668",
+"bleibt": "P1307",
+"deckung": 1.0,
+"verse": [
+14,
+16
+],
+"art": "Nachdruck",
+"vorher": [
+"b467a843d20decf33344e8721b0f58041d93edebd947c6289661342c5bb4e3de",
+"005300ccf428be7970f1ad7bf79c51aef2dcab89ced093e0d8486a263f89cd1c"
+]
+},
+{
+"geht": "P28435",
+"bleibt": "P4325",
+"deckung": 1.0,
+"verse": [
+4,
+16
+],
+"art": "Bruchstück",
+"vorher": [
+"012ef89a69a8a740ea84135b297d87e2a4937f901acd31b659b66ecf8d057613",
+"187a911d9cc9a0783faa624916f3cd9e2ccb038f4d53e5ccad3ce3d4b8e5659b"
+]
+},
+{
+"geht": "P12507",
+"bleibt": "P4325",
+"deckung": 1.0,
+"verse": [
+2,
+16
+],
+"art": "Bruchstück",
+"vorher": [
+"b67100e6790110a1d233ccd0f27397ef4daabf1c9924a1251a1aa517e0bb5c21",
+"187a911d9cc9a0783faa624916f3cd9e2ccb038f4d53e5ccad3ce3d4b8e5659b"
+]
+},
+{
+"geht": "P12509",
+"bleibt": "P4325",
+"deckung": 1.0,
+"verse": [
+2,
+16
+],
+"art": "Bruchstück",
+"vorher": [
+"5625eff29b4c4f7093e341e651cf5ce11f43d4e9c4243cf05a9d5af389788731",
+"187a911d9cc9a0783faa624916f3cd9e2ccb038f4d53e5ccad3ce3d4b8e5659b"
+]
+},
+{
+"geht": "P12505",
+"bleibt": "P4325",
+"deckung": 1.0,
+"verse": [
+2,
+16
+],
+"art": "Bruchstück",
+"vorher": [
+"77b5236d825c49e9fd23b827a4e09b2ee09824e06be5b9fd1253d7dbee23f874",
+"187a911d9cc9a0783faa624916f3cd9e2ccb038f4d53e5ccad3ce3d4b8e5659b"
+]
+},
+{
+"geht": "P12506",
+"bleibt": "P4325",
+"deckung": 1.0,
+"verse": [
+2,
+16
+],
+"art": "Bruchstück",
+"vorher": [
+"02b0031180d1ee8b29e1a5409384dfbbece15538888ee2724904259ffee2cadc",
+"187a911d9cc9a0783faa624916f3cd9e2ccb038f4d53e5ccad3ce3d4b8e5659b"
+]
+},
+{
+"geht": "P16079",
+"bleibt": "P4770",
+"deckung": 1.0,
+"verse": [
+4,
+16
+],
+"art": "Bruchstück",
+"vorher": [
+"07013e7841837334fbcd06a8faa1229f7087f831223846dbb52026702a37d3d5",
+"90eddce80b5fd4c6950e9711139067e50acd1775f70ecead1172ea4f9dfc0ea8"
+]
+},
+{
+"geht": "P7319",
+"bleibt": "P7080",
+"deckung": 1.0,
+"verse": [
+13,
+16
+],
+"art": "Nachdruck",
+"vorher": [
+"65247d870c0bdc21d150d54cbd1aaab2bf04cba8befc9a2494dab0be685af586",
+"7407352a96cb9db603d7fe6a52b3fcca27adc806efad8f1aa21550b8d77258c9"
+]
+},
+{
+"geht": "P13906",
+"bleibt": "P7882",
+"deckung": 1.0,
+"verse": [
+8,
+16
+],
+"art": "Bruchstück",
+"vorher": [
+"574314eaa0f5ad2fb44ce7bc598cfc20b7a8afb40eba31c040fc260aed6fee9d",
+"9c11bb038d8c258dd0e7ac400421da49bc123ae4220d1d8a1f625798c1fdab8c"
+]
+},
+{
+"geht": "P13910",
+"bleibt": "P7937",
+"deckung": 1.0,
+"verse": [
+8,
+16
+],
+"art": "Bruchstück",
+"vorher": [
+"da1f851b87175cb850d2ffa54c8afc57c7aea648028bef5bd045a733733a0d24",
+"e0e6dd3e13ca8c3961b189b187af8ad4d7e28db6608bdc5dd749e84c1ab5fbca"
+]
+},
+{
+"geht": "P15149",
+"bleibt": "P8219",
+"deckung": 1.0,
+"verse": [
+4,
+16
+],
+"art": "Bruchstück",
+"vorher": [
+"a451e16738712b5d470a1f2c1532f2aabe2d062d858eb34e2b28d4880a17ed1a",
+"b7cebb8010e30c02592228a1faca368745c42a70ca5baaf58af9b254450deb45"
+]
+},
+{
+"geht": "P13117",
+"bleibt": "P11801",
+"deckung": 1.0,
+"verse": [
+16,
+16
+],
+"art": "Nachdruck",
+"vorher": [
+"114964c0b364c3c805d1d21d380da2ef49c8fb4bda5dec1b1adc7b3f0e1a8470",
+"970229745ef44e49fac246523b003924c6ba5c4f8093389deb0ab4985d3f156d"
+]
+},
+{
+"geht": "P13122",
+"bleibt": "P12023",
+"deckung": 1.0,
+"verse": [
+8,
+16
+],
+"art": "Bruchstück",
+"vorher": [
+"ceee98191720ae9a1d1417f8fbb6023f4e6fc0f4358615a7056463246e82e51e",
+"825b474ab26c99e333f4546312d63448350aecb9d9b011ff0fc4b8ac4de98df1"
+]
+},
+{
+"geht": "P12508",
+"bleibt": "P4325",
+"deckung": 1.0,
+"verse": [
+2,
+16
+],
+"art": "Bruchstück",
+"vorher": [
+"0107af0e4b63819f9ba40cb52f11baed83b49b4a566d04e52f34029447658eea",
+"187a911d9cc9a0783faa624916f3cd9e2ccb038f4d53e5ccad3ce3d4b8e5659b"
+]
+},
+{
+"geht": "P1826",
+"bleibt": "P0575",
+"deckung": 1.0,
+"verse": [
+14,
+15
+],
+"art": "Nachdruck",
+"vorher": [
+"cd6e65c86e5b7884ce514806d3ab39c446b08b8064e3d05bdee6be2a94d8e15a",
+"765514ca9019844e463ec821768ed7467f2914aa9833654b33e25e45070dc8c2"
+]
+},
+{
+"geht": "P1661",
+"bleibt": "P1310",
+"deckung": 1.0,
+"verse": [
+14,
+15
+],
+"art": "Nachdruck",
+"vorher": [
+"dc7d59816055e8274c2441cda4df2e142069d539ba09d4082fc3b5bff18095cb",
+"8d984d0a562672a0285cadd85092990b527dff438ed68c09cfd0df5c6ba53de3"
+]
+},
+{
+"geht": "P15980",
+"bleibt": "P5352",
+"deckung": 1.0,
+"verse": [
+14,
+15
+],
+"art": "Nachdruck",
+"vorher": [
+"92c5e072c9ac4d7e0c4e256e0e12fe567fa21a5981ec62315090ffdaf5740fcd",
+"c5a56040da17b2566c9d6b64475e8c02e9ef3d32cb679faa5f1988eae508e348"
+]
+},
+{
+"geht": "P9310",
+"bleibt": "P7771",
+"deckung": 1.0,
+"verse": [
+11,
+15
+],
+"art": "Nachdruck",
+"vorher": [
+"ab6aa3466700895b0677e009560389b29376e12a61bc3598a078c5fc8253a44a",
+"32be701b17839738de088455f3015152aae07920861ebd87f0c46d471fc4a8fa"
+]
+},
+{
+"geht": "P13171",
+"bleibt": "P9271",
+"deckung": 1.0,
+"verse": [
+2,
+15
+],
+"art": "Bruchstück",
+"vorher": [
+"232a7ad8bca97b739755e374e0b5d966f3b1cf5c52bb73e8c3f5e18b21595e75",
+"8fb65cb3e755dc72966ed0d65836336c8edd67d4c8958533bf29ec77e96b54ad"
+]
+},
+{
+"geht": "P11043",
+"bleibt": "P11044",
+"deckung": 1.0,
+"verse": [
+4,
+15
+],
+"art": "Bruchstück",
+"vorher": [
+"887446ef3cc394381df7e2f67ceebd3d9aa3ab4caa16d47fec4c885ee70c6fcf",
+"1d331522754a1d4d5dceb5220783c96fd3b97dae812d6573a0ea9f12e3691b89"
+]
+},
+{
+"geht": "P28372",
+"bleibt": "P11044",
+"deckung": 1.0,
+"verse": [
+11,
+15
+],
+"art": "Nachdruck",
+"vorher": [
+"1df4768dbc8ffc5503ca30c96730237699d35a721190d22006a93716bb36208f",
+"1d331522754a1d4d5dceb5220783c96fd3b97dae812d6573a0ea9f12e3691b89"
+]
+},
+{
+"geht": "P13161",
+"bleibt": "P11738",
+"deckung": 1.0,
+"verse": [
+12,
+15
+],
+"art": "Nachdruck",
+"vorher": [
+"bc3a6841830a7afde4e642f2cb2164ac1e4c350e6441ee5b24159c06d845b1c7",
+"0f8e66c1c5ce24e766313ba7dcab87371796712e2d83305ef93597f87cbb8a33"
+]
+},
+{
+"geht": "P0715",
+"bleibt": "P0409",
+"deckung": 1.0,
+"verse": [
+5,
+14
+],
+"art": "Bruchstück",
+"vorher": [
+"e6ae2d347388ff6c4be94203fc0a8ee726c3de4efa49efe35d17e4630aab9085",
+"8f4b5a08af99ce2f7ee2dec5c078aa5a481bec7b93b4689ebed5f7e5c6c862b4"
+]
+},
+{
+"geht": "P1691",
+"bleibt": "P28343",
+"deckung": 1.0,
+"verse": [
+14,
+14
+],
+"art": "Nachdruck",
+"vorher": [
+"babc7a5ad0143dc5fd73dec35b4c6570d5b851b293ec86bde1e3f4234a29b1f2",
+"fde6a0994c69686bd844fdfc3121f6c6a92505cf158fc05f1f3a8f5210465a6f"
+]
+},
+{
+"geht": "P11844",
+"bleibt": "P3310",
+"deckung": 1.0,
+"verse": [
+2,
+14
+],
+"art": "Bruchstück",
+"vorher": [
+"e26afc8073b47eef1ee4608e376146a525ce2bf497c3d251d20e053e759bfdc7",
+"177b911c12bef739dcb05198574feb92974c0bc4a577dc702e7ed54358e696f6"
+]
+},
+{
+"geht": "P28394",
+"bleibt": "P3311",
+"deckung": 1.0,
+"verse": [
+10,
+14
+],
+"art": "Nachdruck",
+"vorher": [
+"b4347e696fbd51ea14b333c9720c46f16fa15b8fa40abb29cf0a4feae846e73b",
+"fc056112b32034b50e9786a955aeb5fde36ee69f05449bca0797b8fbd2c359f3"
+]
+},
+{
+"geht": "P11872",
+"bleibt": "P3355",
+"deckung": 1.0,
+"verse": [
+6,
+14
+],
+"art": "Bruchstück",
+"vorher": [
+"84e432998d557962053eac621dea7617bfa048633d4f3a2cea8bcb5f0620fd80",
+"a9ad864aeaaa6fa2a9ff001fa5410a7abd96ded6522c0ab19fec49a6e18ae04b"
+]
+},
+{
+"geht": "P11771",
+"bleibt": "P3359",
+"deckung": 1.0,
+"verse": [
+2,
+14
+],
+"art": "Bruchstück",
+"vorher": [
+"5fe38d17c1049437b68eb53106f49b68bba79f1c1a2c23622bf4ac639c6f1ff2",
+"765a0d5a370a23cd122dfffe9ff55808d315c4b91235c06c52aface55a8a3c68"
+]
+},
+{
+"geht": "P28392",
+"bleibt": "P3363",
+"deckung": 1.0,
+"verse": [
+10,
+14
+],
+"art": "Nachdruck",
+"vorher": [
+"f54111b5f100884b52e0711cb46e0f37ef83481b48753a2c79399f44a9b20509",
+"727bf62e23ceb7a4fb7d1ca42bf0f6e8430f8d06bed00347729561a8d7e5cb5e"
+]
+},
+{
+"geht": "P28395",
+"bleibt": "P3379",
+"deckung": 1.0,
+"verse": [
+6,
+14
+],
+"art": "Bruchstück",
+"vorher": [
+"00c0f92b25b9448c7facfcb14dbe98e747414fdebc61761a1cb3e99d73f3547d",
+"3dee7edccd5ca12eb5d4d85ba5619cb5a2ce041da2fc6b7a63058c89bc8639ee"
+]
+},
+{
+"geht": "P28393",
+"bleibt": "P3390",
+"deckung": 1.0,
+"verse": [
+10,
+14
+],
+"art": "Nachdruck",
+"vorher": [
+"e7d13964aaffd84af6b200f713d16b280e630262d70f845e5f0bbfcc497c9645",
+"ce9a4c42269197d0a7a7e929c4e77d25dee69f6f21d897b0aa2ac3bb8a88d2da"
+]
+},
+{
+"geht": "P12475",
+"bleibt": "P4308",
+"deckung": 1.0,
+"verse": [
+4,
+14
+],
+"art": "Bruchstück",
+"vorher": [
+"8271347209ce8d610af1b6928af07e566cd604d428b19ccd7b737c2c835c8bcf",
+"bd6da0a2e71c46945a4c2d9f428f4cc39c0e87baefb04e69891c9d766d046f46"
+]
+},
+{
+"geht": "P12473",
+"bleibt": "P4308",
+"deckung": 1.0,
+"verse": [
+2,
+14
+],
+"art": "Bruchstück",
+"vorher": [
+"63f2fe4053f996352dcd4760586d8543ad19fdcd30af725c2f2a8475f4ad1a3f",
+"bd6da0a2e71c46945a4c2d9f428f4cc39c0e87baefb04e69891c9d766d046f46"
+]
+},
+{
+"geht": "P12474",
+"bleibt": "P4308",
+"deckung": 1.0,
+"verse": [
+2,
+14
+],
+"art": "Bruchstück",
+"vorher": [
+"95968a42f3212cbd4cd1b804e537629af8cc525c8a194f327a7c4ec004c8a376",
+"bd6da0a2e71c46945a4c2d9f428f4cc39c0e87baefb04e69891c9d766d046f46"
+]
+},
+{
+"geht": "P28386",
+"bleibt": "P4401",
+"deckung": 1.0,
+"verse": [
+10,
+14
+],
+"art": "Nachdruck",
+"vorher": [
+"fdecccbd542629730b69f66700824e75eda920b0f84599818dea04e73a513b3f",
+"4cd7d7d5d0762aeb04fca1ea309441ad5e373dfa60dd742d74c33ea7f5ac4dec"
+]
+},
+{
+"geht": "P13838",
+"bleibt": "P7799",
+"deckung": 1.0,
+"verse": [
+6,
+14
+],
+"art": "Bruchstück",
+"vorher": [
+"9e696c6deb03be488f7e4ac86ecc5ffd76cb310cfe722ab1afc3f3a6aa8dfd9a",
+"4820fb836495a743b9acaa39cb31ad7310bf1025f5136d60e97cdcd938c16771"
+]
+},
+{
+"geht": "P13175",
+"bleibt": "P9283",
+"deckung": 1.0,
+"verse": [
+6,
+14
+],
+"art": "Bruchstück",
+"vorher": [
+"afd0413ba00c9f77c0b1404b642bbc9397ded502da3cf8d821ae5e2f834b416d",
+"2962d018776d5a723dc1b3653ffddc8498f074568bcb879515e20a0e1ed441ea"
+]
+},
+{
+"geht": "P13116",
+"bleibt": "P11766",
+"deckung": 1.0,
+"verse": [
+14,
+14
+],
+"art": "Nachdruck",
+"vorher": [
+"330285a9698010c9dd62434a770dfe08747c10567e23ee8c2ac677d54b49bf88",
+"b3ee813777ca9e650511e795f81d3749c856d12a50b721d4ab5c7547c7795aea"
+]
+},
+{
+"geht": "P13118",
+"bleibt": "P11816",
+"deckung": 1.0,
+"verse": [
+14,
+14
+],
+"art": "Nachdruck",
+"vorher": [
+"e99d775174c305d146a58a0cd3eb2096102eb3fc4afad28a313c4efe5ff6b8c3",
+"1c330b84d83685611a4ffe40f0e8d83ea97257560c451a807e4dfc01e87d235d"
+]
+},
+{
+"geht": "P13119",
+"bleibt": "P11831",
+"deckung": 1.0,
+"verse": [
+9,
+14
+],
+"art": "Nachdruck",
+"vorher": [
+"c72bd54aa3598597091beada6e3bc5945ab99967f07c92daa11859cddac0b7f9",
+"6aada325e991fc8b5d1cfb1cd1055c393aeaa54d37e34987d75116990aafba40"
+]
+},
+{
+"geht": "P12955",
+"bleibt": "P11895",
+"deckung": 1.0,
+"verse": [
+13,
+14
+],
+"art": "Nachdruck",
+"vorher": [
+"46f772fecceee3daa5d2392c7e92ed54d0db56c82721cabfa294ede27e445631",
+"0fabbcd4115f02a09f7dda9cbe8f8e215927a5cc079e0de04991b2584d5f8d0e"
+]
+},
+{
+"geht": "P12968",
+"bleibt": "P11921",
+"deckung": 1.0,
+"verse": [
+10,
+14
+],
+"art": "Nachdruck",
+"vorher": [
+"45dd5f03dab445ac81002a66b6e37436d0f94a84a4921636b1ac190e00d03c3d",
+"bdd55fecde8178bc9021cd192cb6caf7706419d9fb1ee2ecd5e855cc428d971f"
+]
+},
+{
+"geht": "P12889",
+"bleibt": "P3250",
+"deckung": 1.0,
+"verse": [
+4,
+13
+],
+"art": "Bruchstück",
+"vorher": [
+"63e05fffe5e86cf34be2bf15dac3bcdf7e3a03c9fefd88ab228175cfa5fb434a",
+"92a4763b7413bce885d4a3ecbdd683c384448960233bb6dcb59126ba5f5a1540"
+]
+},
+{
+"geht": "P28415",
+"bleibt": "P4307",
+"deckung": 1.0,
+"verse": [
+4,
+13
+],
+"art": "Bruchstück",
+"vorher": [
+"5b881b11e07644e94e98d0d7319f54ccc7083d72d0e372156b94079eb5cff1db",
+"0078d495a2ff7cbe7e1bc1acf44731611622112d133d050762a30396c27a05a6"
+]
+},
+{
+"geht": "P12471",
+"bleibt": "P4307",
+"deckung": 1.0,
+"verse": [
+4,
+13
+],
+"art": "Bruchstück",
+"vorher": [
+"dffb06fdb7ed5a45befbb7a557e4c0d5244dbf865e47989afe06720170af3201",
+"0078d495a2ff7cbe7e1bc1acf44731611622112d133d050762a30396c27a05a6"
+]
+},
+{
+"geht": "P12472",
+"bleibt": "P4307",
+"deckung": 1.0,
+"verse": [
+4,
+13
+],
+"art": "Bruchstück",
+"vorher": [
+"c7f3d7ac0ee47a826242e1795104e8a50ab6054e18e85245668e1cb45d9ecac4",
+"0078d495a2ff7cbe7e1bc1acf44731611622112d133d050762a30396c27a05a6"
+]
+},
+{
+"geht": "P12993",
+"bleibt": "P11865",
+"deckung": 1.0,
+"verse": [
+4,
+13
+],
+"art": "Bruchstück",
+"vorher": [
+"082e6ba06697a978a948357118c985ed15b39b60fdee7456cb572d8be8d8f020",
+"5b038d6195cf85cf414df428533c241ed2424aebdf303d3e9dea9b83cb65928c"
+]
+},
+{
+"geht": "P13163",
+"bleibt": "P0911",
+"deckung": 1.0,
+"verse": [
+12,
+12
+],
+"art": "Nachdruck",
+"vorher": [
+"37f9c2aa72650164bd6b57a9737e4a60ce1ec60b05264d3eaf2197388c476f1a",
+"f0ae75832fabf1df41fd75548103c433e4b89cef79d9b85b3fb231d5d4aed2f6"
+]
+},
+{
+"geht": "P11997",
+"bleibt": "P3316",
+"deckung": 1.0,
+"verse": [
+4,
+12
+],
+"art": "Bruchstück",
+"vorher": [
+"1ce7fa48f1daaac8fbdd24c9615c83027e6210e1a624bdde48ff79d93ab190cf",
+"c04aecac7df30bdd8198aed697b0927969f669cde112160dc32fca3174c3129e"
+]
+},
+{
+"geht": "P12470",
+"bleibt": "P4290",
+"deckung": 1.0,
+"verse": [
+4,
+12
+],
+"art": "Bruchstück",
+"vorher": [
+"225511bf93b00f2ff4754458462482ce95179aaeb6c42a49bf653af090adb01e",
+"521e6702c8940645fbb8c602485f9cfff983a0167f2a9f3a760eb4f07ff20b63"
+]
+},
+{
+"geht": "P12469",
+"bleibt": "P4290",
+"deckung": 1.0,
+"verse": [
+2,
+12
+],
+"art": "Bruchstück",
+"vorher": [
+"bd5cd12e5fa823598f0dc497f96e059946c84e7d2b8367d30dfe075d48dc021c",
+"521e6702c8940645fbb8c602485f9cfff983a0167f2a9f3a760eb4f07ff20b63"
+]
+},
+{
+"geht": "P28492",
+"bleibt": "P7782",
+"deckung": 1.0,
+"verse": [
+5,
+12
+],
+"art": "Bruchstück",
+"vorher": [
+"d562b22de0cd8902560a1fdd8f2397c61b07ddb8536896fde6952cd6aedad222",
+"63c3a1f9b85debbab99e36b7a0d22e194cadc0233d476624c6ce2664e81d491e"
+]
+},
+{
+"geht": "P13181",
+"bleibt": "P9297",
+"deckung": 1.0,
+"verse": [
+4,
+12
+],
+"art": "Bruchstück",
+"vorher": [
+"795151391639551157760ee2f99cfe3ba1930c515f784ff4b57fac8e7515145b",
+"bf5a8d7f377d18d90eb1bc2e2bee1f9f1f6fe993012a30e9856f7df0bf4fca3e"
+]
+},
+{
+"geht": "P13120",
+"bleibt": "P11934",
+"deckung": 1.0,
+"verse": [
+12,
+12
+],
+"art": "Nachdruck",
+"vorher": [
+"2fc264d73428b6b29dddb82fd75da45d7885b319f38adca67afe7dc420699df7",
+"39d0bc324f5834d1a39461a24a24504b41784e6944367b53589499d4befe2c05"
+]
+},
+{
+"geht": "P13121",
+"bleibt": "P11969",
+"deckung": 1.0,
+"verse": [
+6,
+12
+],
+"art": "Bruchstück",
+"vorher": [
+"3e609caefd3d78345d4e87f5140a883fd00deffa7bcd5c87852415f34cdc9d32",
+"48f44679275648caf32b12151c7a7d9c4d7131084ff2e8f80eb00fffce886a21"
+]
+},
+{
+"geht": "P2499",
+"bleibt": "P1282",
+"deckung": 1.0,
+"verse": [
+11,
+11
+],
+"art": "Nachdruck",
+"vorher": [
+"baa7bde528dccc2d447eb0ce7e29649a478d7db48ac57e984d7e00afd5e7df5d",
+"07eed74805f5a4a98568b3a79ce1603cd27c7ceea446e96bba8172e0850edb21"
+]
+},
+{
+"geht": "P28391",
+"bleibt": "P3309",
+"deckung": 1.0,
+"verse": [
+6,
+10
+],
+"art": "Nachdruck",
+"vorher": [
+"6d610d892f666ae1c24e4915280f60cf5411ad8536c450dedc27f8e0c6a6e759",
+"5db71a0c3db42a8a41cb61eccdd97ce44af5acd0c195e4cc015ac33bb59d3799"
+]
+},
+{
+"geht": "P11808",
+"bleibt": "P3358",
+"deckung": 1.0,
+"verse": [
+6,
+10
+],
+"art": "Nachdruck",
+"vorher": [
+"95e41a5f78940a57cc76489d039760056f4e95c5adc6702b9366a554377fe475",
+"b971a21394cda0c0875f74b15942741a54d067381b26c1e5a2ccf6eab8461e2b"
+]
+},
+{
+"geht": "P28404",
+"bleibt": "P4296",
+"deckung": 1.0,
+"verse": [
+6,
+10
+],
+"art": "Nachdruck",
+"vorher": [
+"42c4a8a2a70f79ffd5b28fa299079a3e8b64f125ec6aeb5c90aeddeca7f65a05",
+"1ecdca413d21031120f4ea1d866f85c085bbc4de916bcc7a8997edb2a97b5588"
+]
+},
+{
+"geht": "P13212",
+"bleibt": "P7556",
+"deckung": 1.0,
+"verse": [
+6,
+10
+],
+"art": "Nachdruck",
+"vorher": [
+"d822fbe81e9f8d4b7b93551e908471fed6abbc1a50769a1f09991f80b4acd040",
+"ecee6bdbd37d2bdc344e748ed4d17c98441ce40c0b82b0415b19101d6fd5da68"
+]
+},
+{
+"geht": "P13215",
+"bleibt": "P7574",
+"deckung": 1.0,
+"verse": [
+7,
+10
+],
+"art": "Nachdruck",
+"vorher": [
+"1c459243b328641643c01205bf3963366abf7b26ff29337054b3c4a0e848ee59",
+"6edd3b80d50575802ee7a657768f4814a9588fac0b5c6b9109dac3791b17b610"
+]
+},
+{
+"geht": "P28456",
+"bleibt": "P4294",
+"deckung": 1.0,
+"verse": [
+8,
+9
+],
+"art": "Nachdruck",
+"vorher": [
+"a8e9c8f4298fcc2d25c418ce3cb53c570a2638e6e9abba1601b99cff3d6cbc2c",
+"899688f1ce213c955d5a9053df584b15b47ee11c4a74cabe813d6c948316f88a"
+]
+},
+{
+"geht": "P28459",
+"bleibt": "P4297",
+"deckung": 1.0,
+"verse": [
+8,
+9
+],
+"art": "Nachdruck",
+"vorher": [
+"8cd39d35b9bb6ac216dacc6189da821fc102e59652296da855fc1459579a6a21",
+"ca646e1398205ea6017ed6eae3ae71dd2c36bd84498c628be3dda9ff85c493e2"
+]
+},
+{
+"geht": "P12476",
+"bleibt": "P4309",
+"deckung": 1.0,
+"verse": [
+2,
+9
+],
+"art": "Bruchstück",
+"vorher": [
+"acd6f47b9f1d48b65fda8651a53791532179cc929f77d0211051441160cafb33",
+"efcd5b44857e8d500910fed62b38b6384fda94a744e8789a9f25324fe6085592"
+]
+},
+{
+"geht": "P12477",
+"bleibt": "P4309",
+"deckung": 1.0,
+"verse": [
+2,
+9
+],
+"art": "Bruchstück",
+"vorher": [
+"5588ce9ddcee82c87f42c7bd0272ef3a09044c901fbd2a757707ff568e7c65ee",
+"efcd5b44857e8d500910fed62b38b6384fda94a744e8789a9f25324fe6085592"
+]
+},
+{
+"geht": "P12478",
+"bleibt": "P4309",
+"deckung": 1.0,
+"verse": [
+2,
+9
+],
+"art": "Bruchstück",
+"vorher": [
+"e33eb2120b470108855484b66e5125a2222aa318555aefd9b0c6b4c906192fff",
+"efcd5b44857e8d500910fed62b38b6384fda94a744e8789a9f25324fe6085592"
+]
+},
+{
+"geht": "P12479",
+"bleibt": "P4310",
+"deckung": 1.0,
+"verse": [
+2,
+9
+],
+"art": "Bruchstück",
+"vorher": [
+"868db489c302ac9a5ebc2b1ee542a27f83b892c7519adb7c92e0199a2d9a4fa6",
+"cfc6c93c64548a641151db18fa1b9934bdf4f0721f305e67107ddd49c72edbc3"
+]
+},
+{
+"geht": "P12480",
+"bleibt": "P4310",
+"deckung": 1.0,
+"verse": [
+2,
+9
+],
+"art": "Bruchstück",
+"vorher": [
+"2d0c705524cfa39688ee0b1a4a11f013d0a0a133998405411867f83857801473",
+"cfc6c93c64548a641151db18fa1b9934bdf4f0721f305e67107ddd49c72edbc3"
+]
+},
+{
+"geht": "P12481",
+"bleibt": "P4310",
+"deckung": 1.0,
+"verse": [
+2,
+9
+],
+"art": "Bruchstück",
+"vorher": [
+"eb3b4c863e7051fdd6f19238751d6139a8696952faf092fcab2c9611c68e2dfe",
+"cfc6c93c64548a641151db18fa1b9934bdf4f0721f305e67107ddd49c72edbc3"
+]
+},
+{
+"geht": "P13905",
+"bleibt": "P7843",
+"deckung": 1.0,
+"verse": [
+5,
+9
+],
+"art": "Bruchstück",
+"vorher": [
+"2b90c7d65e337ab878918923f34986356e06ddac2cfdd6a0542ce0881742598e",
+"757f3eb8a268f81bbec53cdcdefb6db7f2a5995d0e328736bd03807c6777b266"
+]
+},
+{
+"geht": "P15171",
+"bleibt": "P8354",
+"deckung": 1.0,
+"verse": [
+9,
+9
+],
+"art": "Nachdruck",
+"vorher": [
+"4c6778a9bf3c704df65e6cbfc417e604bc21652a0c86a24aa1229a91885b6e5a",
+"9f4855e02aef896456661746a4e082949e867c587eeadfa63ba7fcc53a7c7ae6"
+]
+},
+{
+"geht": "P28402",
+"bleibt": "P4294",
+"deckung": 1.0,
+"verse": [
+8,
+8
+],
+"art": "Nachdruck",
+"vorher": [
+"b96a0ef284fcd9d55ecb64037d21a0a1ea2723baed31bfde6831f1e56328ef12",
+"899688f1ce213c955d5a9053df584b15b47ee11c4a74cabe813d6c948316f88a"
+]
+},
+{
+"geht": "P28405",
+"bleibt": "P4297",
+"deckung": 1.0,
+"verse": [
+8,
+8
+],
+"art": "Nachdruck",
+"vorher": [
+"fa615eb825677dd739b668f4091bb51e8d88e929d9c52eb45165ad906e44fc5a",
+"ca646e1398205ea6017ed6eae3ae71dd2c36bd84498c628be3dda9ff85c493e2"
+]
+},
+{
+"geht": "P28423",
+"bleibt": "P9241",
+"deckung": 1.0,
+"verse": [
+4,
+8
+],
+"art": "Bruchstück",
+"vorher": [
+"90bd7ed583278304b1a86cbaa4ed429a54c3e4934a4c93b30e14a45e7f2b2b4a",
+"0ad194fa6b07cc0a961e173d08bcafa859af189493c365178ffc675817102a7c"
+]
+},
+{
+"geht": "P28440",
+"bleibt": "P4330",
+"deckung": 1.0,
+"verse": [
+4,
+7
+],
+"art": "Bruchstück",
+"vorher": [
+"0554b6e4b108313f00eed31e9af4140f2c1af705cd82d319b78c66e523b8f3b9",
+"4aa55290fb4694e02bd0433a0d5fd2136462813afd3133b5fd1a0decce45f02f"
+]
+},
+{
+"geht": "P12511",
+"bleibt": "P4330",
+"deckung": 1.0,
+"verse": [
+2,
+7
+],
+"art": "Bruchstück",
+"vorher": [
+"9b4a552b364cb9595a57a42eb882411634851dea3230bae9bb1e92f3b110772d",
+"4aa55290fb4694e02bd0433a0d5fd2136462813afd3133b5fd1a0decce45f02f"
+]
+},
+{
+"geht": "P13216",
+"bleibt": "P7585",
+"deckung": 1.0,
+"verse": [
+3,
+7
+],
+"art": "Bruchstück",
+"vorher": [
+"6525cc79412acfebc97948354d5d43e1c55a44e88b8d5cf6b40cd2cc670c0a52",
+"fdc787f7cda7d004aed8b7b88bef6d1fbc2017d503f13beeb218f7db7de8d92b"
+]
+},
+{
+"geht": "P28479",
+"bleibt": "P28431",
+"deckung": 1.0,
+"verse": [
+6,
+7
+],
+"art": "Nachdruck",
+"vorher": [
+"0c6c42d1c77560293c65674c7beccb2917f301d6e91cd01a41c7e5cb66c56a56",
+"54ae833ae492810cd064f91a07eea328d962ab65f58b254592adbf17ba4c7ab9"
+]
+},
+{
+"geht": "P28424",
+"bleibt": "P4316",
+"deckung": 1.0,
+"verse": [
+4,
+6
+],
+"art": "Nachdruck",
+"vorher": [
+"8da4e9b1a03330610645b38fb1ff0ff6f3d9159ee24bb0f81a11edd91ff8b34b",
+"49922bd8802b1420022597f70fd39372c70e8432d7c56714ce0689439ffc2741"
+]
+},
+{
+"geht": "P12483",
+"bleibt": "P4316",
+"deckung": 1.0,
+"verse": [
+2,
+6
+],
+"art": "Bruchstück",
+"vorher": [
+"b3b48b24b8656206148d8fb3c659dce6202f348eea51d2987e5a0e443454c049",
+"49922bd8802b1420022597f70fd39372c70e8432d7c56714ce0689439ffc2741"
+]
+},
+{
+"geht": "P12510",
+"bleibt": "P4326",
+"deckung": 1.0,
+"verse": [
+2,
+6
+],
+"art": "Bruchstück",
+"vorher": [
+"93924dfc2aa626826606ff8dbdda17c352fa9493c4119b1682492505c52ae719",
+"11259390468ea23b9666b0c60485f81396c22f3bbcb15bd72800e7f722b41096"
+]
+},
+{
+"geht": "P27275",
+"bleibt": "P2986",
+"deckung": 1.0,
+"verse": [
+4,
+5
+],
+"art": "Nachdruck",
+"vorher": [
+"e370867e6b8da9248aa10df013bd7bf176e3bf726688e668ec7a4b4f547f8faa",
+"34a2d4ff6b000704b0073708a715e08339590ac143c1b4c8d4f342d2e6463620"
+]
+},
+{
+"geht": "P27277",
+"bleibt": "P2988",
+"deckung": 1.0,
+"verse": [
+4,
+5
+],
+"art": "Nachdruck",
+"vorher": [
+"935c2b575256a3641a260eaacbb1be9875258160599bdb34460c7dd4cef03f3b",
+"8dd0b03e1952dc1fee5fc7f6b8a84a6f7b6db7eeb1b5143d4b969b98eefd28aa"
+]
+},
+{
+"geht": "P27282",
+"bleibt": "P2993",
+"deckung": 1.0,
+"verse": [
+4,
+5
+],
+"art": "Nachdruck",
+"vorher": [
+"8ad23f0acbff3082c235ccdbcbe82d956e100dfaf529e23b6a40a28388157f3e",
+"a194503cb44029c222633f53d68ec3e8063e661fe5d03cbed742687e4a816e00"
+]
+},
+{
+"geht": "P28457",
+"bleibt": "P4295",
+"deckung": 1.0,
+"verse": [
+3,
+5
+],
+"art": "Nachdruck",
+"vorher": [
+"1f51a4e21397ddace03156062de2130055f8737d92241ab421803234ee1b2d6b",
+"4a3a043013de1dcdb2d29fd38ecb616017ceeb5a356e735c8c87c29d0cd5fef2"
+]
+},
+{
+"geht": "P28422",
+"bleibt": "P4314",
+"deckung": 1.0,
+"verse": [
+4,
+5
+],
+"art": "Nachdruck",
+"vorher": [
+"b80d4f4ed58995f65abceb62d75ac50c535e5a52e80c38f682833d92f6d20928",
+"e0f75d4b3ad345a37739fc9684b64092c7c720c47c3411f3270daf22fe4f8f43"
+]
+},
+{
+"geht": "P28473",
+"bleibt": "P4314",
+"deckung": 1.0,
+"verse": [
+4,
+5
+],
+"art": "Nachdruck",
+"vorher": [
+"843761bb24a141063b1da450bc4f870a7159602418935def4fd73ef94656278e",
+"e0f75d4b3ad345a37739fc9684b64092c7c720c47c3411f3270daf22fe4f8f43"
+]
+},
+{
+"geht": "P13055",
+"bleibt": "P28444",
+"deckung": 1.0,
+"verse": [
+4,
+5
+],
+"art": "Nachdruck",
+"vorher": [
+"5632e9e7739e39ae95001d0fc3ce104f9cd7b022a8ee3c3d5c5c27c6788b59af",
+"c0f03a8affda055fd580d44b6234f58a8994d3a70739a8c3869338b393d3a020"
+]
+},
+{
+"geht": "P27261",
+"bleibt": "P2972",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"a4d3f093b55857f4ff266f7708d46426634f7c5949b01277276cef9c292b166b",
+"b14432e68059709f889f51960b496f78faca7758756209b39a0f021a278fd1c9"
+]
+},
+{
+"geht": "P27262",
+"bleibt": "P2973",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"c5a360df44ab0590334547984462c9a425a1ae81f7d9404b4d1acd8397e94d41",
+"c65b5751bd46504e4dccc05578dd2a4bb759133ebbfd5af8db60d63a1dca816a"
+]
+},
+{
+"geht": "P27266",
+"bleibt": "P2977",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"a65f905901792959189e0a5b53230b8ed51de89a1d9ad48aadf966ac2ffcdff0",
+"af68db10ce6bae625c52bfe5c3dbce08e3e36effa6bbb9ba6017dc3477e8a821"
+]
+},
+{
+"geht": "P27267",
+"bleibt": "P2978",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"fe3347fb3d4fae7baad4f513dff76cc927b60dc7ce29a30fae091f077a252752",
+"7d19eb932213aef6fbd3c3410b383b520b031d9a9ce7b6ba4a8c88d1fc18b0e4"
+]
+},
+{
+"geht": "P27271",
+"bleibt": "P2982",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"84696e78f10e645521873ae904990e107dbe62915467a849b1f3edfb2c922d6b",
+"33425dfea9abad35ced76147c20126245de8649cab62219b8c6b8558cb01ab3a"
+]
+},
+{
+"geht": "P27272",
+"bleibt": "P2983",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"412bfa5ccfd0f5f56f6f96ba61e22f985a41da6caf9f950cf3d546466a39ad6c",
+"e76b15e468e9fadb9c93da9f09384ffb605d053378390c9807eda0bfc1f4d6f5"
+]
+},
+{
+"geht": "P27273",
+"bleibt": "P2984",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"7279a35fc556429648070c9804ba089e4c40d02816deb313ae7f9115cf862d43",
+"2d3c0f4f605479a2829fefeecb3d4abad1a6ad1a2ab01f5dd4ea0e158f21988c"
+]
+},
+{
+"geht": "P27274",
+"bleibt": "P2985",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"811d463960afc98e620fe270416f3fd3787cc880330d06cfcdc3f8a69ea342e4",
+"63cc7d7171ecad9c9e222c570ebe83eb117f311d9a002cafd7f3cb0d1101b803"
+]
+},
+{
+"geht": "P27276",
+"bleibt": "P2987",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"2a886906a2b8b2749880ee2779d407d30265c0a4ca9a2eefb7098ef7ef16bea9",
+"a6a42beaa7f17524051f44367d1fd2e10e302e11a78ce21842ff2c20aa0ce43c"
+]
+},
+{
+"geht": "P27278",
+"bleibt": "P2989",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"06fd58d45fb9996fbacb1eecb5071452024f7497d7a05e8e29a0144b92ab8cd3",
+"beee98e628484b67a589c828471ebd14353a07fd05891385abb2ce0e47225d9d"
+]
+},
+{
+"geht": "P27279",
+"bleibt": "P2990",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"fc4c903ebb94b4579a823ed4f894fd37963c4309f9b4f9662e3bf23908b53ad1",
+"2abc77dc1932ac4ed3c527b0699b36f90b0bd2e878aa8eac6c37d2b5008e0d5e"
+]
+},
+{
+"geht": "P27280",
+"bleibt": "P2991",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"b27271b24a46d774a96cab4d996ed3f87f5edaa91fdaeb55c6bf5baffeb81abf",
+"267020cd73cfccda360213990a1c8611eaa39f67b4c2f1b0b149cdff45252c53"
+]
+},
+{
+"geht": "P27281",
+"bleibt": "P2992",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"04ff49c7f31bf6af767236efad86fed40334d6481067dae5444371ff79ac2ff3",
+"8b0af1febdd747bdd46f7dd42111dcbccff99f22f2d5075a7c3024e1e769d1e9"
+]
+},
+{
+"geht": "P27283",
+"bleibt": "P2994",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"1fdc12aad2b3890f6612952deb8d23e91b4e9641c9c8bd7fb38289bee6e951a4",
+"0238c91ba7102d973a441eebb2f364aaefc309d76d8e663cac76eab882e851ea"
+]
+},
+{
+"geht": "P27285",
+"bleibt": "P2996",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"e63f267dc0d1a91d50aa937016bc5c0144182bf0cb8d6465b261d5e143cf867c",
+"7113933ac13c1fe33e42be0ce27ab5b891da3c4fbcf1d604074c259625ae1040"
+]
+},
+{
+"geht": "P27286",
+"bleibt": "P2997",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"97522ffda99cf11f6d1deb216a851b555e3cfd69bccc53cebe0f3b87f612107f",
+"9452381980d548fa8ac56222310f0b9121d78f5fd71d8cb719f9f7a78641fc91"
+]
+},
+{
+"geht": "P27291",
+"bleibt": "P3002",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"5d98c8819b045824086a11245ea14b82fbaa96b67be4f0a7a344fbd09f34e68c",
+"d2ecf1b3cb90db49ef217a2efaaa91385f1790978e159ecbdfcaf32cddcccde6"
+]
+},
+{
+"geht": "P27292",
+"bleibt": "P3003",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"37a3e6544fa0cceda389b806434f246041afb58dd7aac2ba8989df0bcab1cc71",
+"5a799fba66aa466557c2d67cedc0784706858748728e2abff8ee84e53cee47ef"
+]
+},
+{
+"geht": "P27478",
+"bleibt": "P3004",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"fcea07f616192240876fbafa713cafd1fd1a4c33a5c816b343b0f55a053dc2ef",
+"d40a725b0ebe14923ac4867d833445b7c861ae9c314a9b12770898d7cefaf4c6"
+]
+},
+{
+"geht": "P27293",
+"bleibt": "P3005",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"2b0672200abf85c3231e4c8397f210387ca9ba5d316e83ea41e23105e41ba36d",
+"f99ed625a5e8b1e540ff4400de59b64bef632b15d16eee844a62d61f0a2e3f95"
+]
+},
+{
+"geht": "P27294",
+"bleibt": "P3006",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"0dcadf3ef2f4f7be7cbd910d41cd615a329fb3cc1023744c39c71db0583e08a2",
+"07c09b15ca9ebdad4bf601e72cf6a626d0030d57d1e0249f528dc45d1a572eec"
+]
+},
+{
+"geht": "P27296",
+"bleibt": "P3008",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"6a3839cc4b17feba0b16356a07e0d94cb2e41a25ea08186ca3e83edaee6be891",
+"945ab47b0020e2f523b5d28ca74d4841a2b0119e68c04eb360e547b097f2f7e8"
+]
+},
+{
+"geht": "P27298",
+"bleibt": "P3010",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"b6092e208d3b6a249965d8ad8130381194d7632be9d595683fd511d95c5debef",
+"b1df15e3fcdd561ae6ed0d8ca83075f1578079de60934ab334c9c8004d16ef27"
+]
+},
+{
+"geht": "P27301",
+"bleibt": "P3013",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"5df53715a7142fa0d45a45c21e146802dd7b65f8be5b129d897d9c2bb550a4e0",
+"b8c1daa1e57d8d7beb365d35f70de69185078e962afa8b7bf463b290d4c01035"
+]
+},
+{
+"geht": "P27306",
+"bleibt": "P3018",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"1f5d99e8d50c1dc2f4aa3c5410b8614d6708eabf6582faa95e988404ba12207c",
+"a0d0cf44e3823d4e60172ff7b0f1eb762e4c81fbff0e5fba9a502dcebb82d612"
+]
+},
+{
+"geht": "P27307",
+"bleibt": "P3020",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"8bd2f6922354a448305f4a8d4d09f7b42212c2391b34f2662fb5d2d602f244cb",
+"1672e11eea637c884a82f3c98b8ef7633bc9187a7ae4d30b2c3627646b4e514d"
+]
+},
+{
+"geht": "P27197",
+"bleibt": "P3021",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"ff1da79e8b8e36cea3591101916ec7b9ac2f78b7454b0182d5a996d2b27e62b5",
+"d06825de5d2cce2e8255edc397a0edda9e9c2857a35731e21f40f149582b4ee1"
+]
+},
+{
+"geht": "P27308",
+"bleibt": "P3022",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"f17894bd203b90388bb8ecbc200bc8cbb0eaaaa34f8cfaa04216d612ae802b4b",
+"b83a7b2996d0a06e8078b2b45e740d7c48a9dfd70ce1a062bc3522d7bb108a8b"
+]
+},
+{
+"geht": "P27311",
+"bleibt": "P3025",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"a31aa9ee239ea5b7b3a10ae77407cc3ff82116d6d96879e80ca0791e79ce6ece",
+"d137fa1d1a93932a79f626c5c01d0def9c399c3dd2e083ee0cc1e7c315b77235"
+]
+},
+{
+"geht": "P27312",
+"bleibt": "P3026",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"b90c1d146ea29220f465bf5528dbede17428f101240f521b38df9f8afee46e90",
+"3b3fbb6e7dbb32fdb00822dedec6a7caa3447fc85a208fa37867e527dd109210"
+]
+},
+{
+"geht": "P27313",
+"bleibt": "P3027",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"85f374f4564f9fb85d774a46c06fb3afb2b5e02749d60ac18f733a135898339f",
+"fc6862b50bef05179faa9ef19e5601bb2745b5cb381a0bd122a61c01228874ae"
+]
+},
+{
+"geht": "P27314",
+"bleibt": "P3028",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"433a0afa482061fb49e2674250d81a6e8c3c8ccf442ac02beb24bc0ae63c4316",
+"a7c1ae9536059f39a730cb823a3a2eec8cc50a93dc78e14843e1191890566bae"
+]
+},
+{
+"geht": "P27317",
+"bleibt": "P3032",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"0f0d10bfb125bd977c465d1fbfa360a14b7f8f945a090cd2364e414f934f1aa0",
+"4eea0dfd45dec7a98a0e480d70aca8bac48bb14d6a730378a2081d03a8b42100"
+]
+},
+{
+"geht": "P27319",
+"bleibt": "P3034",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"8301b6ab2d46fb64b42b6d13c1f926ca3abfde42f5159c852a14fa5f1cf4b84f",
+"80ca962def7cdd5f1fe9601079235eac2235beb08cc6d95d2e2bafe4ac3c9080"
+]
+},
+{
+"geht": "P27322",
+"bleibt": "P3037",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"a4008c034af06610a02d962f83fd7fcdc6869b3f672b412a5399edc17a2c52ac",
+"9d49d6dde15c552f2310a64a3fce4829006aeca1cb22d064b32dcb0472f2a4c7"
+]
+},
+{
+"geht": "P27324",
+"bleibt": "P3039",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"34e400408336fa10d21bbbc18d1204f421b6ac5a424231463ca0c0df986a2c2a",
+"94947d9e8c77cb205246160803aa7fbebd9cd5ccc5f0225ecf667dc40b0672ac"
+]
+},
+{
+"geht": "P27325",
+"bleibt": "P3040",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"f35ea16ef2ed4ac875e28742a0fca68992682970a353e7243ee39741b45b7c50",
+"dcf38a8fe839b90b1f006b117ed43fdfef8d3b24c2c434604148c8c5062d2602"
+]
+},
+{
+"geht": "P27479",
+"bleibt": "P3048",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"208cdf423b49d32fc51e1de2052a07d1ef837d8003b85515d87f36f881475aa7",
+"cba446097cbd61e5737ac89a1f3f98f07c4b97fb93f54418e0ac380d6ed8433d"
+]
+},
+{
+"geht": "P27332",
+"bleibt": "P3049",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"db6ae04de77cb15be30f8ce1111367d9011c4e6f9deb9e336fb603ca9b256167",
+"b33db4c88316546385a64541d8fb0bf46ae5f7c75f65e92f3981dbe1e1ebfe21"
+]
+},
+{
+"geht": "P27334",
+"bleibt": "P3051",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"dc00d777707d513e04d22176b4b64a8fdc4786b0b9cc7f8200bcfc53d855d5c7",
+"beddbc3d657f985e51024c4eb5bd8c0a8c92514f65db19a55f9333a0219ef6b4"
+]
+},
+{
+"geht": "P27336",
+"bleibt": "P3053",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"053faa461cb28a27486c450a12d2ff3830ae79c4f98f54ccb837f1ad22f6f284",
+"17d2ee1a1c3c973a04772d79db8c81785386f0eab9f61f3b4e8ce87a9e694f6c"
+]
+},
+{
+"geht": "P27337",
+"bleibt": "P3054",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"b8ef3e2b498c19494d2c084c9a4d607e14a0ed2fca74339033c773e515df89ed",
+"672ffccdfb6ca959421d785c9ee59f3cf89a0ef97948ce957d48cdeb65e6a34e"
+]
+},
+{
+"geht": "P27338",
+"bleibt": "P3055",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"648703187ffdf204a861dd84feee0cbb219e92cd09cd684939aa39061c060896",
+"b6add7113fa12cef655944d0005a570953daf441947cb8570b0acae41834ee12"
+]
+},
+{
+"geht": "P27340",
+"bleibt": "P3057",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"5115b42c62b7b7d3de5927df4b6c4ac92b2cb13824d5f843595537a487ed402c",
+"f4ec24c32402fc632c5cd60c1078ad13ee6fcacf4f21c9d2abeec3c60db809e5"
+]
+},
+{
+"geht": "P27343",
+"bleibt": "P3060",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"9982dc28aff79757d17f46288754ff0cb2344e11b3f5b6dfa40f17fa9e1f8f68",
+"1c7a40b7b3af267f08cd88a28ccd1df1dfe81cf9d153123403e8d6b7fa64dde2"
+]
+},
+{
+"geht": "P27344",
+"bleibt": "P3061",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"128c8dabcf1100b417d2281c005628622b8832e53c2ed251ff999ec3084ad446",
+"9d1f1e00e4ef4f3f0c8fe01bea47a5b0b2f8ec41b29f196a9fbd12f724b9aea3"
+]
+},
+{
+"geht": "P27345",
+"bleibt": "P3062",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"5b9225d6dcbf151f8735b27c61862440661045896565b25ad91fb5d412d87060",
+"b0afaad7d21e36d0762e1e7855eae0ab8cac4be10248471aa6eced7c4d346b05"
+]
+},
+{
+"geht": "P27346",
+"bleibt": "P3063",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"4768142028e5889538c65d8c342d3db867ada5336c8b3297e64d71bdc65352d0",
+"61a4ea31630d3ab9bccc86faa804aff6893e0b9580dd97fbcff4442629de7b57"
+]
+},
+{
+"geht": "P27348",
+"bleibt": "P3065",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"2b4a10de3a9ec010956af7f54092008828a5657acee03a44fd5ba22b17cae891",
+"7ebecaf2c6698b526a0877ee3e49f7a0cb3aef79d25e96728a17bbdb6be2b2f0"
+]
+},
+{
+"geht": "P27349",
+"bleibt": "P3066",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"e92eff6b6fe50080a0444353c9d3d555c731fb9410d28ddc66aa8fb07f1c0978",
+"651e96e7b0b8fb83eaf531dccb6ff9ba135765eb90012711ff0245584899cdd8"
+]
+},
+{
+"geht": "P27350",
+"bleibt": "P3067",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"caafa17d2b3642d3fe1d5f39355e68edd9c4613e333664786f96a39fa1ec4e00",
+"efede36120351a397307cab56ec1b61a5b6333ecc0c8a0f5892fe80ac0eaeb2d"
+]
+},
+{
+"geht": "P27351",
+"bleibt": "P3068",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"8e9c817980f34c616927cc93ed36c809001ba8cd212a0f6bfe2aaee755b3a143",
+"043bb7562ff2b848b348b3c9668470f58de637890831bb64007135f215965975"
+]
+},
+{
+"geht": "P27353",
+"bleibt": "P3070",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"59f5e05e93997e7118a212c60f5b9a4780d91cf0e6e11515b782fc03761b0ff1",
+"200198c178054353ae7ce098edc12a08b073a28bc767f374cfb9ae62b42979d3"
+]
+},
+{
+"geht": "P27354",
+"bleibt": "P3071",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"6a66d189209ca5ebe3f8f51639bb07152d83404e2e02ff2630c0a7bab563663b",
+"612278b9202b9c8636c397055e71b02d81b225937b29fe743bc72a2a9a0e5199"
+]
+},
+{
+"geht": "P27360",
+"bleibt": "P3078",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"9adb669235853303bad6a839b44f45b11c3b4576c1e5e0a6cf831b41212176df",
+"37a78b7e7312ad822266b0a60b0089344b0669db628e7a1be4837691158acfd1"
+]
+},
+{
+"geht": "P27361",
+"bleibt": "P3079",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"c72af5308ac75ba60041ef43c4fc3bed9cde7bc1c23310815d3b6cbbf9851985",
+"580499a7c57ea04dd94596b88459e5cec87a3c912d827dcc47653b55e6c13932"
+]
+},
+{
+"geht": "P27362",
+"bleibt": "P3080",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"08e77ae65ed5caccbb1b54fd724c31d27d90eec9cf915f74efa6e205dc4a8a6d",
+"1b61ed26afdc5c7a3561112e58e6ab8373354319b86d19184c523921d7611e6e"
+]
+},
+{
+"geht": "P27364",
+"bleibt": "P3082",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"ea103da44736b253bccafa445e8977144eab38e4b3d9e3a35589c11c47d59e36",
+"fe42e2b75920b15eda3cad6c1402b60ceb80185f5e8fc0ffdfa3ae0308ead5a7"
+]
+},
+{
+"geht": "P27365",
+"bleibt": "P3083",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"0e21e5ae9b81a26337b9275a52ff65e96ef1e2a0b5b685e3a85f3f44a84f8e7d",
+"da4a22f8b9a7d7df341dc805d35a97cdb4c8304043af1ed49115faf986ff165f"
+]
+},
+{
+"geht": "P27366",
+"bleibt": "P3084",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"702968a79baefa820a0cddeefeefd174391035b15c1c0c5f85c9605e5788caf1",
+"d383afb6d2e2d2a267149e3b8411c34ecde4dca60b967967f9d25812c9231785"
+]
+},
+{
+"geht": "P27369",
+"bleibt": "P3087",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"2fb26fa27fce9915fcdf78c559c0a1922739444f8f25e96bdb228c0da2fb38c0",
+"b18a626dc7821e58c2bb2476e6f3efcde405b489f5055cc88a42d7340d7ee7ef"
+]
+},
+{
+"geht": "P27373",
+"bleibt": "P3091",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"150be67d6892760065be830eb5b854827e87314425d2924ec4f4cc7469403525",
+"fc8e96ae42772046c4f436e014ed84d2f13e41e1a818a73baaef8cbe96a96c17"
+]
+},
+{
+"geht": "P27374",
+"bleibt": "P3092",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"3a2dbdd966f2a7bcad73811b783e822aafb4c4c8f5d513ffa17a08299300a8e0",
+"c82aad1cf078c04f964e36c7d8c6fb2a629cf11bbc3affb96916a7b324574761"
+]
+},
+{
+"geht": "P27376",
+"bleibt": "P3094",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"6b8277b429b7f0a54d8b238369368fbf729e6ad32cccef3ed43b11b6ba1dce8b",
+"85080f31d08879790c09e9d77f56b026146db02620f39470254984e5b09793fa"
+]
+},
+{
+"geht": "P27377",
+"bleibt": "P3095",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"eec19ada9473d6ca25c615655f7c49379a9e7acb30a0ddceb0303ed2fb97d06d",
+"c5c86678aa0d7ee0bc54d8747baffdee65f2868e246412c079b0e1ad0441548e"
+]
+},
+{
+"geht": "P27481",
+"bleibt": "P3098",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"0a35be55b9d17fbcef367efc8571abe0d9553cf0881dfe7a21c99288ec68cbe5",
+"d24fdb61d67ac18eadf53e54a00c7392e8672e4a823a5a1069c30f98071723f0"
+]
+},
+{
+"geht": "P27483",
+"bleibt": "P3099",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"47b23326c49f3b12965105a7c0e63df1e81cfda194a28c0f6ebceec59442724b",
+"e1206ddbad664247794bcce5e1194e5e0d17ff10af06faa84756e16b8fc1d233"
+]
+},
+{
+"geht": "P27384",
+"bleibt": "P3104",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"41285fd40f860fe5dc35b6392afe2e0ad3045486f7870444cd55d9f1742c5349",
+"713accb1cab91a268766aa68237fae7dbf0f81c7920a66dbe51b175b201e11dd"
+]
+},
+{
+"geht": "P27386",
+"bleibt": "P3106",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"fac4583dae00cf6998364b0f580afbb8db94112527f38d1f9527f2134f286797",
+"b41caf34c004821e252a81fbb1fcc938058a28f26870d2153b335dbc6b10ef32"
+]
+},
+{
+"geht": "P27390",
+"bleibt": "P3112",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"176b954d942fcf1f77b4bf099ab7de4baa28a02e275b8682fa4634ca4d7f42c7",
+"70bf03abdc6a1a8e7f4d930319680a745bc01806b71f4091153236532d3ba0f4"
+]
+},
+{
+"geht": "P27393",
+"bleibt": "P3115",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"47a79469d9a63ee26a47271b1464d69c0d9f7e34a39c4aa24d608467692d7320",
+"7767415e22997f350ca02e6fddfed1b027f439cff2b74a86356d2c75db78c7db"
+]
+},
+{
+"geht": "P27396",
+"bleibt": "P3118",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"9d7f6376b5a81147451d0395d4214a80dd688c712be4da17aa1454cba2ed21f8",
+"f74c98dc7dd698e8e9b7b8bf44d26809ea35d2fed76d95871e181064876936b7"
+]
+},
+{
+"geht": "P27397",
+"bleibt": "P3119",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"e9b3118274625334c2abcdbc0d9d1e2f3715173910ed5cc5eef22bfa3856d312",
+"596fcbf16241ac9f12d30d63e57373753d3598f49e9b3463b358beb7e4033bfd"
+]
+},
+{
+"geht": "P27398",
+"bleibt": "P3120",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"827e6570ce82f065e86f150a09458cc9f851c921cccb8c54f15e777b3aedc2d8",
+"67b236d2f751b82d20b263afaa6907c3804c72822705033a0002bebb3a347369"
+]
+},
+{
+"geht": "P27401",
+"bleibt": "P3123",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"cc77188e9f89aec9142b11a863357231ff9eeb38605086933f7e732d39ffa04f",
+"9625b70ab9799b96c34547d18441b0ab51487cf68e8ae930d053cca52ee393bc"
+]
+},
+{
+"geht": "P27408",
+"bleibt": "P3130",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"8571dce164d9fe7d2121cc381598b7c6c599ce63a8f931f67ef6113d1cec248f",
+"38ba0b885981847521e268275c573936f848b07a36366c781c66b94781be89a3"
+]
+},
+{
+"geht": "P27414",
+"bleibt": "P3138",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"48b5e3a9869dd5e9de0268f997d117884f16426282826aba2ef17ecbd8bd6f61",
+"dc32a95b76eecd1444dfaa6abe61c126d969d99b4e0ce8975a09db4d84d39032"
+]
+},
+{
+"geht": "P27420",
+"bleibt": "P3144",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"461f1a3be59e53b1c1badc94a5dd8009d3d8202764997005f458c0861acf042c",
+"c0114c3204655a1b296744c598d677521cb2a6b0207fdfd84600331b1465d81f"
+]
+},
+{
+"geht": "P27421",
+"bleibt": "P3145",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"fb24dcaf94acab36b03ff3fd8a47cb003f6b5149a5a8efc4008d1114a5eab485",
+"d5cd1bd03c138b257c8738328cfb5ead53693091f08f9cac26ff127f6e45ed0f"
+]
+},
+{
+"geht": "P27426",
+"bleibt": "P3150",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"b572ec1f1be68e2d86b0807d81b487ecff84db4f1f584d4eb8a81d585aa8bf29",
+"1d92b4809abc07377c447a60df8e2ecaf9cff053f5e7aeea2d0f61ee15f25427"
+]
+},
+{
+"geht": "P27427",
+"bleibt": "P3151",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"bbb7fce84deb62e94104ad708e6cf00ff288e2f246b10908554b883b1e4c92c3",
+"14478ed14b45983e9671a6ac3c827ad820bad2df1b182b78b1d26ba10e64f2de"
+]
+},
+{
+"geht": "P27436",
+"bleibt": "P3160",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"b3e282efe2b3a5ee677b53b7d3acff4c3628e87792b165d32e97a43c07562464",
+"1bc173eecb44f2276a60171480d7218bfdf8c6bc5970769a162bdcaf452ae2a5"
+]
+},
+{
+"geht": "P27437",
+"bleibt": "P3161",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"3db951afcba6f1740527ee7016f8d574fc48faa951aba6c12a276fc6ebebd30a",
+"1d90d448a3e24c7611984aa04c763c0316bed23e300ecef186102b921a20799e"
+]
+},
+{
+"geht": "P27439",
+"bleibt": "P3163",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"c1b95dc995935d29577f41a4bad154b34feb3f45808014d92087cf5b186de555",
+"813699ecda4dd9ff2f071807942d2298d6dc8d0ffb5dfa3defbbae14b5e2311f"
+]
+},
+{
+"geht": "P27444",
+"bleibt": "P3169",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"a861b703aa5e9d4b9f18aa327f4cadb543bad00f5776a10df1def9b3a974284d",
+"2feda2682c74c7442788ed89392aea2e73ed0b2a6dfae3f9eb1a2d5a1b7006e0"
+]
+},
+{
+"geht": "P27445",
+"bleibt": "P3170",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"18bdd60b941f3c6e4fe96f9aaab197ecb94bb883f180af1cbdf057adb77928a0",
+"558288bedcc383ee06815b7cea53a7ac29f686be6472ee61df35629d283b657e"
+]
+},
+{
+"geht": "P27448",
+"bleibt": "P3173",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"1819d71e293b349b7a0ef7dabc849f588fe3944f32bd55fd97f3ff3f294e56fb",
+"6c630f77dd15519f724783ed1d2dc8a04b77759a73c373180dfcabb2a9568630"
+]
+},
+{
+"geht": "P27450",
+"bleibt": "P3176",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"8a3b290ac7778ab09f6069b1dc38f6ae8dca17d164cac40319760ad837193c88",
+"fa5b0719e74760cf5a2d189fe5306df4fa1e0ccfdf6dbbb6a57a31ffeaf02357"
+]
+},
+{
+"geht": "P27452",
+"bleibt": "P3178",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"a880b83f60beb1f0128de49b8d99d2038caf0f693ff2162c21a408d1534ec00f",
+"c0459b0e7a6cba6e525c0f64ea2b9e7544bcae1361b36b4016bf7a23103d034a"
+]
+},
+{
+"geht": "P27453",
+"bleibt": "P3179",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"915ddd92207ffd4aca6160c2b812b9cd57d2dcee4ecd1d40b09ba4030f666fb7",
+"d0e6e4f2934d4d5457f78e9c3da17415fede9cb4bc3d40c0986c010b2e3d62e9"
+]
+},
+{
+"geht": "P27455",
+"bleibt": "P3181",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"089c958ebb6726fc122093911798a773df4f43aae98463137a116db9b50dc08c",
+"fd6be921140bcca9fca112aaed291a64422a8a738dffd2ef73607053990a3abf"
+]
+},
+{
+"geht": "P27456",
+"bleibt": "P3182",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"5380a74d737bc625423ec132b79bef26f4adc64eacd74e6a651b2d6049e921bb",
+"6552260dce495b244ea8c12d69c78578aa8c88bd3b77a07c43d0aadcdfc6b689"
+]
+},
+{
+"geht": "P27459",
+"bleibt": "P3185",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"3aa330e826f9032c1361cf6f86dd4bcc74d26891fcceaacb3f7b466f1561481f",
+"81277cc12a45138da3698733d7247e6f747a1ea01c9228200382fd53cd465a75"
+]
+},
+{
+"geht": "P27460",
+"bleibt": "P3186",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"d7a66fed9560237212f84b92515c3f102d2e70efe01d4c27be279db6dc2dd526",
+"e0ecd16a1086f760fa65be102b721d9eef4890e1e399c80d1ce7cf2352557599"
+]
+},
+{
+"geht": "P27461",
+"bleibt": "P3187",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"9543ddfe86aa18dc6b8c2f62b26cddf891dc4bcc0ce706fc0978afec0bb37159",
+"feaebc82149bdf4445dd15beba393ace1183ffa11b4e2c75634e086ab2077bc5"
+]
+},
+{
+"geht": "P27462",
+"bleibt": "P3188",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"020cc475925f9e6d50dbed26d341773d756a3f36c3c8800d1cf5f27444e151af",
+"8dcd07db19f5d809d8926e692dc6ee04591779ed4eb406a7dfabd7d5a5ac7378"
+]
+},
+{
+"geht": "P27463",
+"bleibt": "P3189",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"a3bd08a0f9e5ceedc0f5061bc0aa2a4f2643a93bc423d41640d2764e67c0eea6",
+"3be0f35b317a0d5e333dc8a0173978db31384b49589b1c0442baf68d17ead59a"
+]
+},
+{
+"geht": "P27464",
+"bleibt": "P3190",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"b30d0f17ebfd0d3eb2a270454ddd7932d03ac5f0d6f6705a8d14ea3639603d5c",
+"3b3809e3dd671a02a6716e050c7a171286556ee247a750f86970bbc76ed6697d"
+]
+},
+{
+"geht": "P27482",
+"bleibt": "P3191",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"e6fb1bc1303b022e5720f0319f88bb6b568f4fe00161b9cff095fd7e4f2c512a",
+"aa967e436c371cbc2781a536a7ddd94890aa66eb5433eb3ded086feeb39d8f26"
+]
+},
+{
+"geht": "P27467",
+"bleibt": "P3194",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"853135761f92c428f3081fbc83e6269c423cb5356e93a38e47707218447d56cd",
+"6bc380ea52e3213b651494358a2e106e8b793616c33cca2b5279cd19f078ea6e"
+]
+},
+{
+"geht": "P27470",
+"bleibt": "P3197",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"1dfc67429f5dab2064ed9167d380e96dc6df0b66eb8c68c20c549edf3bdfdcbf",
+"4b5f3a9665afc30a8a1a0db71341dc78ec67ecb9350850eb3b13bd25a344614c"
+]
+},
+{
+"geht": "P27475",
+"bleibt": "P3202",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"07f1db60e51065ab3f3aa3a7d50036efd54d5dc7de27cfd9d34d7e057d58b551",
+"c256df51bc2f0ad59c96808f7f9ff956677d99360746a1a7b7a1ecf4af073a7b"
+]
+},
+{
+"geht": "P27476",
+"bleibt": "P3203",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"a0e194a04f447c922ba1f4ec9e706ea158beb7a1eca0df19c4077f280fa60071",
+"f0f3d15034e1acc4139986b9b366dbda2772f952337e09dff36d5f67694c8a98"
+]
+},
+{
+"geht": "P12582",
+"bleibt": "P3396",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"9552e222c120d140354105cdc72417ca4f7001f93f1d8de74551fe6ac6e8830a",
+"23424c2cc393d332ce67c3a6ae85af7a3c595b50103f2344000d29a5cf44902f"
+]
+},
+{
+"geht": "P12583",
+"bleibt": "P3397",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"70dff876b540a6e54f96f62cf014e0d475d1c7bd237ba101852cbda79cd58ba5",
+"1bc491c87d3817fa82701d8abf81c3d41a89cf99cc160433caaebda88077a267"
+]
+},
+{
+"geht": "P12584",
+"bleibt": "P3403",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"8a16f501297674fb98a8a80c88ed1b7b156aedcae8046763e3c840c31a2548f5",
+"1bf37058963852b5f9b137b6257d259811468a0cf7f16c1de9d595df026710f7"
+]
+},
+{
+"geht": "P12585",
+"bleibt": "P3411",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"113baf265a7d3fa0b1e86e4bbefc478e0297f8c246d575f5130136e5e5446dee",
+"9c9b2c9199400fb3ffdb92f87b1c61012fdf23df82d5cdcb1c2f48679586b4ec"
+]
+},
+{
+"geht": "P12587",
+"bleibt": "P3419",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"b9c550e712691272399d379b6f18a565ec6900489f0d08d31b3677822c643c40",
+"9a7a182e23c8b64ab0f9a69df4ce451f6401d004e787467e480c42b8cef87e34"
+]
+},
+{
+"geht": "P12586",
+"bleibt": "P3419",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"7a1fa5ecc55988d62137ed0fd24eeb35184dd85908cde0a91f38c7266807b06b",
+"9a7a182e23c8b64ab0f9a69df4ce451f6401d004e787467e480c42b8cef87e34"
+]
+},
+{
+"geht": "P12588",
+"bleibt": "P3420",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"6e916fed5736d5b4611c21dcdd98b28251e12e0137846b26e30d308e92e6a8e8",
+"d9d79f7a08669326166787d024b658754523ce4cebe69a71b6b3e454091721b4"
+]
+},
+{
+"geht": "P12589",
+"bleibt": "P3426",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"68a57c9fdc4c233fa17fe2798c533fa937c654f670fb8b61baafe132b1fe39b6",
+"5fef79e1c1ea45d8d84f6c80e3c4cf7b4ac4747f7ed866f7bc91e6b0dd1af6bd"
+]
+},
+{
+"geht": "P12590",
+"bleibt": "P3434",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"23bed0b89eb5a19e09ab1ff72a5dad5eb773872f2a9421e5a69f5cf8a92b098d",
+"d098e4eda1a2c42d05c26c5c534d2a513116f9d116b9c06450a5c70e3a508195"
+]
+},
+{
+"geht": "P12591",
+"bleibt": "P3442",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"f04f6946c0ccb6716585c93e5a60978f7610947bb90491df696844f32074ec99",
+"8612d44c5fe9f1d08e43a29aaf517a5f5a4e1df2239e000c453d699fc09bc85c"
+]
+},
+{
+"geht": "P12592",
+"bleibt": "P3450",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"1be216c81a18fbcf97b5b04eecb8deccdcec6455ae16bca571ab6d12f2dc52c0",
+"6831e75951fdf7850de082d8d25de2fb4ec7a3cedfd46bcb989122698be37f94"
+]
+},
+{
+"geht": "P12593",
+"bleibt": "P3458",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"55efdc830d045749e55708833eda3f039aa422629325a7570dc0fdfe8669a771",
+"d94d5f4c3fb703407f5bf965c36fdd7553f8f8f531444b5d16def4ea58011bb5"
+]
+},
+{
+"geht": "P12594",
+"bleibt": "P3466",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"e481d2dae94791942156c47de2ae2f627fc76b75df9d6aaaebba26b398e2a50d",
+"abd939ccae5e6327d02ee4563c51f58e3c4231b41d69b6d262e7465b9fb0bfcd"
+]
+},
+{
+"geht": "P3472",
+"bleibt": "P12090",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"683ad54479be8e39c8304bb71aa75b54db9157ea71a58278860e6b5797bdb596",
+"7ac4281ffe425fcda91f30ca1fe9fc3a62ee5399479c950865f3706bfbeaf7b7"
+]
+},
+{
+"geht": "P12595",
+"bleibt": "P3474",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"0e20ea20a50734942b349590c6fcc4d3c7b81a77b3d5212eaa747eb3140a1018",
+"8c54cdf785f069a2ddd3862fb232c6824dabbc2b8154f4fb51cf36f66724b2c9"
+]
+},
+{
+"geht": "P12596",
+"bleibt": "P3482",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"677543cff2d47f274199bda881328eb3b796cca7a88d209f6927e0f0e5493ee0",
+"946b3f2d127389fbd5016ca147025fbfbcd6e270ee8deb4149fc5d9285336ff4"
+]
+},
+{
+"geht": "P12597",
+"bleibt": "P3490",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"1b5a46b76d8ec47d1595eee111da19f70830bac6ab9afa4a257f6b2b1a3620e1",
+"7c29780c2851c196205202728166f1c8da77ff2aa1881980fd68d614dcc6c495"
+]
+},
+{
+"geht": "P12598",
+"bleibt": "P3498",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"571ad3d21af15a82648300f223de96776feeabd03db045d6696c7d327af0dff7",
+"f16816311304def0f210984941a1b77c5dc580e0b611f551a4771a0ee05bcecd"
+]
+},
+{
+"geht": "P12599",
+"bleibt": "P3506",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"4b4b7d826d46e62263ccaf49c20c9fe1c675d6bc7194fa68c25bde7444d044ff",
+"6ec958eb4c344cc9af9b036fe01528e390b91a4f7a086cc3914bf383338cc5ea"
+]
+},
+{
+"geht": "P12601",
+"bleibt": "P3514",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"6f47914e711c70d1dc0c5d437c5d883656047d1e31a03f072e83f3cd8d8fcfcf",
+"019ee3ae54705981bfcb73c55c294e71c85c806dd59e8ba8bd37f880fb7b24d2"
+]
+},
+{
+"geht": "P12602",
+"bleibt": "P3522",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"cd65f086e6416b49837e7d9b5e0ce343c9e7ed6c71398e80938f359e14a15181",
+"6ea37cad867182ea9bf2324bb240b8f50a05dfc8d3387d9d38b2215730d86a3e"
+]
+},
+{
+"geht": "P12604",
+"bleibt": "P3530",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"10c984277920f834d1c7013d09ba1160d775675b86a66cd42c08ecef780e05e1",
+"425b8dff0e7ee676efdbe7c72924f81426a827a42e16d6c136f18f553419d033"
+]
+},
+{
+"geht": "P12605",
+"bleibt": "P3538",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"53b7ede1bee6852737f537c5275852808529162a8ae3b17c79f754f219afb5c1",
+"adb7a5bb48ba7276c496ab12e1008eae7e4b9b9dcb3417fb12a7564bd11f682e"
+]
+},
+{
+"geht": "P12606",
+"bleibt": "P3546",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"b67e0f16b70aebe52c04b5930d5c7f9509f74555dc5dee9547160184c76d2d5d",
+"a89a417f5b7efce6a59f4b50acf31a5282dd7a689c4d238f96a836edf66572b6"
+]
+},
+{
+"geht": "P12607",
+"bleibt": "P3554",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"5fffa2c9544e435b89394137ea4887357799381ae64c149a74779b28ff032c15",
+"256fc3931fed8155fc1626f1a9793523ed71c7d4730fcec6e3ae6c4a60c1b468"
+]
+},
+{
+"geht": "P12608",
+"bleibt": "P3562",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"4476ca6f2ca682b48bc85c3a388a782a7386e1603456596abdfab02bc4cd4270",
+"5acf67a17f4189df2c97031ac2990356db8eb4412392fc9787d9a501a045c28c"
+]
+},
+{
+"geht": "P12610",
+"bleibt": "P3578",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"8f1acb936b14ceeb7cc3bd4605aecd1d6e716dab8e2cac407ccdf3211c29ee65",
+"e3273e86d603dbcb4322e7b52aca55bb613c3347c8139c4d405a6d90dba97ac2"
+]
+},
+{
+"geht": "P12612",
+"bleibt": "P3594",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"dc4e49a276d2d12363f372a187097139e988ddd75efb7d77f44fd7f3236bc95f",
+"f40541afa0400f94067305becfe930458e0cadff74f49bd8a10bc1711bf44862"
+]
+},
+{
+"geht": "P12613",
+"bleibt": "P3602",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"73c93962fbdf6ee48c0ac0e0a6e320457ba67499ce2d1a833aed55fbbdabfd2c",
+"6631b7ba055882585c599add684c006eea872ad8a44e21409c827a6d222817a7"
+]
+},
+{
+"geht": "P12617",
+"bleibt": "P3636",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"010bfb940352dc3acc84d7e63f377c256a75e69c405c96ec27ca59f0c13a22bf",
+"cd72733dacbf77d7e11d92cb29aa5452a149d309805b77e0d8805dab5fd308e1"
+]
+},
+{
+"geht": "P12618",
+"bleibt": "P3644",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"50968f5c79f2e9b4d39bbc9aacb4c2dbf2e152da38f72306c174d176b6d9e45c",
+"c159d437f03e8315b59d4c2ddf8d35ac0b9320b734ca315e7c93f59685110a8a"
+]
+},
+{
+"geht": "P12619",
+"bleibt": "P3652",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"2e7d3f9eb29d12eacdad49d0f6180d693d29f978de725ffd12295be446629e20",
+"093f312f3b64e5558eabd3fec83456114b131bab625a22ff0918736f4079f58c"
+]
+},
+{
+"geht": "P12620",
+"bleibt": "P3660",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"2d19b01dec403c06e2b9520afc0ae5c70639dcafce36cad03cf8ec42def89869",
+"03ebce81c89c971ce6ffda7ab5d53a3fd6cc0d452f8cc50f6b91f0b31d6cd623"
+]
+},
+{
+"geht": "P12622",
+"bleibt": "P3676",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"74f441c7156db935ac2a73a8a212811dd38afb55a8024fa3841efd21198427e3",
+"6e5455d5fdb29d99da30af0d8f420ca79c3193ec356663fc341d4ba3c0507e81"
+]
+},
+{
+"geht": "P12624",
+"bleibt": "P3684",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"e42dc7f378ff51f4598c4c9c0e0cef7b466ca4ef47ee6abae9f3b19314e46efc",
+"b52953678124aa6e854281ef9ebd3e7a1ad6afd43d2ddab5801223bd9ed98344"
+]
+},
+{
+"geht": "P12625",
+"bleibt": "P3692",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"ffac354b5177a0b48f0e69b79019938e43a69fff0a0b880bfa72da9254c170a8",
+"5ed92b7795359f548fc4edb792c3884b1cff7d37b6cb4a034b7b96bdc2a2cc51"
+]
+},
+{
+"geht": "P12626",
+"bleibt": "P3700",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"4f8971bb925c6c748c2f226224071748d05f2b87b0de1ba4c7fe2539e83fc95c",
+"2e91f62e7cbbc3caf139e3ffa29151606c38844783f5e58e9bedb85acdebdfcb"
+]
+},
+{
+"geht": "P12628",
+"bleibt": "P3708",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"415e86353b829054cff02e770d0e692f65314b5a9bfce73e150ddbec07796ea1",
+"a1a77eee5c97b1e458a467ecfa171f3b8ae9a7c522c5d29952c273d5aa2eb98e"
+]
+},
+{
+"geht": "P12629",
+"bleibt": "P3711",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"e3fbd4f971ef0271016ba6764a609fac1b7f6c808335ddc0480d19c812b08648",
+"3d0a856044f8298a6960e722e6ec5960186e0cb7c007614d8a46d1ab3086d711"
+]
+},
+{
+"geht": "P12630",
+"bleibt": "P3715",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"d97fbc458a27d9e481908b6f56d119d3cad5496ead258fc2e2b12ca0fd25c769",
+"5f7c8eb93be1ba47414b5d9a24419b9f18b9fb1161255f18228093741b7b193d"
+]
+},
+{
+"geht": "P12631",
+"bleibt": "P3725",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"bc20ebd2c75d824f2646d3daca198340dd6c75b7e03999075cbc46d183ff0239",
+"678d3928d0f6397ee8d865583616e786bf8ddcfc1e0227651607624b6612a2ac"
+]
+},
+{
+"geht": "P12219",
+"bleibt": "P4053",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"3867ee015fa962875787b1273cc2ce345db1fc29b05888e080545acd1baa0217",
+"7566139946a8f35000ed14b2ca1c9d7ee9495df50dda7f0f89e10250efe7007c"
+]
+},
+{
+"geht": "P28414",
+"bleibt": "P4306",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"9a6876999bd3a4aa41fc001ace828bc557e1399b25597db7433b2ea5e10ad420",
+"4d9be6985e5526a6c14d421ab86a160fb2a69eb9d01e0c8d99514198a2e3d5d0"
+]
+},
+{
+"geht": "P28475",
+"bleibt": "P4317",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"fc55cc6260a47c561f1e6a7c850b415bdec80cf49eeebf6e4ee4d8b0f0a7ebb4",
+"b8fe9fe9e609a1bbd5cfc8c107cd7309eac8e9711b6f008fc1e7ee0b33b308e6"
+]
+},
+{
+"geht": "P28425",
+"bleibt": "P4317",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"d94a85dd560395476574d3651d867b8998c1f2c02db63d0cb5707528c85ca056",
+"b8fe9fe9e609a1bbd5cfc8c107cd7309eac8e9711b6f008fc1e7ee0b33b308e6"
+]
+},
+{
+"geht": "P28427",
+"bleibt": "P4319",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"b397711aa49ad061d00e9745a88ade92d05aee33c59b37568f8531dcb24ee2f1",
+"05cf8f413e649fb2eabf48c8cd6b30a002360ec617587b1b1d597e948dc5d80a"
+]
+},
+{
+"geht": "P12484",
+"bleibt": "P4319",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"26f4005a50a66d0c971302691c272169ad03f5be91e6cd6686b1739284364914",
+"05cf8f413e649fb2eabf48c8cd6b30a002360ec617587b1b1d597e948dc5d80a"
+]
+},
+{
+"geht": "P28434",
+"bleibt": "P4324",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"afcbe6780928f7fe060446dc0fa5549796653024f69f49ce840937949181c530",
+"d453daba7d394edf897e5037e2939dbc96b04694169224c9ae7b972e972a469d"
+]
+},
+{
+"geht": "P14877",
+"bleibt": "P8551",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"072b576053f27269187185c15712766c161538e023c078bd80d83d4c8c35ac59",
+"d5b6b57abc299022e406abfd610329ac148a98e468f264ce8ebd19eb292f9eba"
+]
+},
+{
+"geht": "P27079",
+"bleibt": "P9607",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"81c01d76c953def693bea9c8e9816e39ccbfd2b7e70655cb920445484ca0f436",
+"c1de39ec94d8325f0e21734d6b148aa2c25105872d39ea9a4a5f813c4976f78a"
+]
+},
+{
+"geht": "P27089",
+"bleibt": "P9658",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"22d6a3cb3988dd83086e271a922e70b3a44c671baad6cc665cb9361505066d1c",
+"5629b6cefd240c9b43a91c864a236356d80d5f8482550322c3f456cfae42d32d"
+]
+},
+{
+"geht": "P27141",
+"bleibt": "P9706",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"d26388f52ed550ec494de77bdb7239bda4e62dd4a6efc3bd9ab80c3b4abf6f22",
+"9c0f242e1caa45f01ebc830e7003b084e4c58cda738ca0b8d89619045815a9d8"
+]
+},
+{
+"geht": "P27059",
+"bleibt": "P9711",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"bfbb7a18ae8244b026acd4d686358e5b80a91f3bb3734c95a49a23b6b8ca437f",
+"28e8acce1496ffe9e11ef61494df8017155f119ffc87337a647f0ca7a001d6a5"
+]
+},
+{
+"geht": "P27167",
+"bleibt": "P9723",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"1b5f5bb7762ca6b0adb4dc595a2a55d0690da401c45227f2e906f72ca07520ad",
+"cd27012c307aedd9a391c135b7996ddf9f6d69955e6247811e6dc25261b73424"
+]
+},
+{
+"geht": "P27135",
+"bleibt": "P9737",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"fa96437f99b7f98780c7accfa3dd02aa26a8c97d66703532acfb5d048427e70d",
+"e6a6447b9cd2c5369d787e52bd2720767393f68dab9131c17f8c8c8912673941"
+]
+},
+{
+"geht": "P27509",
+"bleibt": "P12111",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"f0ac7b4cb3cd7ddce0553660734cd50372790e945978ff67543b2c2c731e7889",
+"f0ac7b4cb3cd7ddce0553660734cd50372790e945978ff67543b2c2c731e7889"
+]
+},
+{
+"geht": "P27543",
+"bleibt": "P12146",
+"deckung": 1.0,
+"verse": [
+3,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"a0bf754c04937db6196ffc1e8b4777b4182e06e3cd86a35afa1ca79879d205b4",
+"26f846b4e32645d45e68aaa33a9800fe5445d68c401c4ea9d1a4f315e9e48404"
+]
+},
+{
+"geht": "P27564",
+"bleibt": "P12166",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"b4d6a7f5d97943e93ea9e7135b0886fc3b6da07f3cfbf239b65e06acf6e824bf",
+"4a2ce66e0bd491ca04b18a1dc12afbb5b21fcf62d7671978d89be0fa0790dd96"
+]
+},
+{
+"geht": "P27593",
+"bleibt": "P12195",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"b071d7641c765420faf9166ff4b1f3b4da2b98bb7c2ad2bc24142a4dedc192b3",
+"1384f134b8f4fbe3b7fb101c70a7ee948442c2455b5475aba448dff083e29c2d"
+]
+},
+{
+"geht": "P27600",
+"bleibt": "P12202",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"bc8f0b59b2d7014e88f5e8bc3e26ba425d4a235f1f0e31dda125ab2c32e204b5",
+"39db84b3e141e92fe1c2efe2ae040717d518e258c8b0c96a611b768f2af87690"
+]
+},
+{
+"geht": "P27601",
+"bleibt": "P12203",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"f618d21c88293ff697a90d25fe2c54a1cc8883253c6ac4956b66ea807ad017d5",
+"72eca2e12e70101c75de81c61e9f01195945022b413939335f38abe6f252575a"
+]
+},
+{
+"geht": "P28350",
+"bleibt": "P12228",
+"deckung": 1.0,
+"verse": [
+2,
+4
+],
+"art": "Bruchstück",
+"vorher": [
+"140718193909181288d9c95438c36eb92b794c691eee69fd418561175b7396f6",
+"6b265a5c5bcc4309256a2cb6d565f975011887b4fb36f6c6ae26cb44c55a2840"
+]
+},
+{
+"geht": "P27699",
+"bleibt": "P12460",
+"deckung": 1.0,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"21df0cc733b50d82b28b5f72602c6af4fc8a8b1f67b4b5bd5d52cb96d5b20217",
+"d51d4cf47edb52273355a37e9ec4ae8c9b82b12cecf0624cef44a80af2a9badc"
+]
+},
+{
+"geht": "P28419",
+"bleibt": "P4311",
+"deckung": 1.0,
+"verse": [
+2,
+3
+],
+"art": "Nachdruck",
+"vorher": [
+"fc0a79348ce2de5200a0f9a6e92edb8c741b956f0ec48a7e640090359ed8a11f",
+"1c5c4a09a346a3a04ee3e34d649ff8dcf28e2a908b8fdd3e6137e130eaf2c011"
+]
+},
+{
+"geht": "P12623",
+"bleibt": "P3678",
+"deckung": 1.0,
+"verse": [
+2,
+2
+],
+"art": "Nachdruck",
+"vorher": [
+"8bb6a931bfdc4207552f09f98eb51d3cfa9db4c6d0e675c0f51424a730875196",
+"7b23960e11ec7e3c9d3f7c4ac8e26e9943dc29c22d191979786fc00fd262f66a"
+]
+},
+{
+"geht": "P28406",
+"bleibt": "P4298",
+"deckung": 1.0,
+"verse": [
+2,
+2
+],
+"art": "Nachdruck",
+"vorher": [
+"190c7f97cfdadc31a6bf879b20ab1bd6e9751bd5e37a8f76fce1cec7af7249ac",
+"bde3c4b0edc6c953dc83bbc18e45820ad1d8d2558531242674c88057ff5719cb"
+]
+},
+{
+"geht": "P12609",
+"bleibt": "P28345",
+"deckung": 1.0,
+"verse": [
+2,
+2
+],
+"art": "Nachdruck",
+"vorher": [
+"afd74de492c5841d4eecd1a92fd03640bf6fd51ff699025833909ab0f80e3572",
+"288f1e26a2ac069d2e4519b406d06ec66672655f71b6205b75e8b6b270539800"
+]
+},
+{
+"geht": "P12611",
+"bleibt": "P28346",
+"deckung": 1.0,
+"verse": [
+2,
+2
+],
+"art": "Nachdruck",
+"vorher": [
+"267d2dc7ac7442cf4e9160a9c0c927f172d71aeb84bd106cd8a4c8ca6c546b5e",
+"70cd693b91927f9960d97647a6d738bc1a4bd92493760fdfa4500b2666e3e12f"
+]
+},
+{
+"geht": "P12616",
+"bleibt": "P28348",
+"deckung": 1.0,
+"verse": [
+2,
+2
+],
+"art": "Nachdruck",
+"vorher": [
+"71897f5cf5d99e59b04122df672b0574698966b3c6000f6480985f6d7d42fa90",
+"33d2c299a00c9a76002f778a11bf8183c0830182cc10dbfc7d88b5047c2dfd61"
+]
+},
+{
+"geht": "P28489",
+"bleibt": "P28452",
+"deckung": 1.0,
+"verse": [
+2,
+2
+],
+"art": "Nachdruck",
+"vorher": [
+"5fba1b0b78d6cf933d75aecdcf7086189a285f0dc82da335493a6b36074fada8",
+"a1adf282dcc775e8cd0848b269654b6ce724c1384c4531288c02b9ae10c3fd24"
+]
+},
+{
+"geht": "P11305",
+"bleibt": "P3246",
+"deckung": 0.99,
+"verse": [
+171,
+244
+],
+"art": "Nachdruck",
+"vorher": [
+"634003de1f4211f97ed4453436c5df41efc67658cd1715e654eb2bab3cd88062",
+"51c74afed9592c6b7f6f195cf0f453f3f652d48cfa622626273e8adf4c3f7d40"
+]
+},
+{
+"geht": "P2694",
+"bleibt": "P14958",
+"deckung": 0.98,
+"verse": [
+90,
+752
+],
+"art": "Bruchstück",
+"vorher": [
+"215e097d2b921b4dc1dc501a52d261f720a9ae492454bf16a90811e5421df1e5",
+"9b247ccd36a58d6e65bcbc7bf60d00c8a3f9b5350e9ec0bc9db7275b6cdd03e5"
+]
+},
+{
+"geht": "P2697",
+"bleibt": "P14958",
+"deckung": 0.98,
+"verse": [
+126,
+752
+],
+"art": "Bruchstück",
+"vorher": [
+"1b2647db33f6fa30cdb2b377b710a38b84ea20bb0b3707fb193da1dba8ee94b7",
+"9b247ccd36a58d6e65bcbc7bf60d00c8a3f9b5350e9ec0bc9db7275b6cdd03e5"
+]
+},
+{
+"geht": "P5562",
+"bleibt": "P6847",
+"deckung": 0.98,
+"verse": [
+86,
+288
+],
+"art": "Bruchstück",
+"vorher": [
+"66ddcbabfb2cb19f14771bc0273d975e486e93e583f0aec46df96367145574a5",
+"5124bd75be362cd96d4498233d9d767fb4da97532d524e7056247b7d314a7d0b"
+]
+},
+{
+"geht": "P11312",
+"bleibt": "P2947",
+"deckung": 0.98,
+"verse": [
+43,
+64
+],
+"art": "Nachdruck",
+"vorher": [
+"0607984680d8edabc25c3749c1a565d79ddf227acaf4a90e2dc29d76df0100a0",
+"8da39fda1dcac20404cb875a5ba24a72904c5879f7d171cdf8dcd755856c288c"
+]
+},
+{
+"geht": "P1847",
+"bleibt": "P0412",
+"deckung": 0.98,
+"verse": [
+50,
+56
+],
+"art": "Nachdruck",
+"vorher": [
+"8cd6ef4b7bf29df8bce29cf9c2f818c7e2cbd2412125bb13e5f07fb2bef18b55",
+"df8a963b60daed6b338bde76bb8955eebd75a9fb1dacbdd811ad1b9c28940f4e"
+]
+},
+{
+"geht": "P12894",
+"bleibt": "P11489",
+"deckung": 0.98,
+"verse": [
+49,
+50
+],
+"art": "Nachdruck",
+"vorher": [
+"b03a3ed0ed1162ecd6672df2a6fda00de861920c3387c470e03aeb817dca0854",
+"bf9e1c984ef3e07cc4a3d8b1b69429180779e6cd87e4fc0479c514cddc79fc19"
+]
+},
+{
+"geht": "P11297",
+"bleibt": "P2844",
+"deckung": 0.98,
+"verse": [
+41,
+49
+],
+"art": "Nachdruck",
+"vorher": [
+"4c4452f93f5201cbd64d5ab6e7dd934d79d57e88480c6ba3aeb1f7ca5daad614",
+"a0efe359c0982af03a92072a2f2970e573b9ff88f7e4df419e95ec2ff8efdd4e"
+]
+},
+{
+"geht": "P14941",
+"bleibt": "P9154",
+"deckung": 0.97,
+"verse": [
+96,
+100
+],
+"art": "Nachdruck",
+"vorher": [
+"f2156773881a51a25f4383eaa58b199cc854f78ee448811e9f0b21596324a601",
+"dfd92b3e572cbed09f05998796fcfab081e230b028b1d4542a7660ab017d9b32"
+]
+},
+{
+"geht": "P2346",
+"bleibt": "P0454",
+"deckung": 0.97,
+"verse": [
+67,
+68
+],
+"art": "Nachdruck",
+"vorher": [
+"03cb2b5478d29779c23d7c623afee4a7fe6d00960c8a87bb34d94ea2419af994",
+"13b358ebb587076f9577bf04d522a159c26c688e8ed686e1db092307d5856da9"
+]
+},
+{
+"geht": "P15157",
+"bleibt": "P8276",
+"deckung": 0.97,
+"verse": [
+61,
+65
+],
+"art": "Nachdruck",
+"vorher": [
+"14a4c441df886505bfebca6cc68ddea4c137daa72c7aef4dbb6c6436c4782e73",
+"98e077552683ca1054a3324173e10a8eb3c37ed65e29bb5eaa0b2f6d4e637014"
+]
+},
+{
+"geht": "P11367",
+"bleibt": "P2892",
+"deckung": 0.97,
+"verse": [
+30,
+52
+],
+"art": "Bruchstück",
+"vorher": [
+"0fd6f624b278151e61ab48c496672b34e5ba08d5bdd11ddae12f5b0b1e0fc309",
+"cdda88f8e789d4894f2bf0d0b42b18c8664d1e88e558378933510340780492eb"
+]
+},
+{
+"geht": "P28385",
+"bleibt": "P2949",
+"deckung": 0.97,
+"verse": [
+40,
+44
+],
+"art": "Nachdruck",
+"vorher": [
+"93a3c7cef6ad2e2834dc685d78200c4d150bd04a034362a9cc6169c0cc9007e5",
+"5a76d1d2b87a75b501f5740dee457f5f85405e5f954c75b55667cb29272f883c"
+]
+},
+{
+"geht": "P1855",
+"bleibt": "P0820",
+"deckung": 0.97,
+"verse": [
+37,
+38
+],
+"art": "Nachdruck",
+"vorher": [
+"3b0b5c71fe6d0cb0b3201fa092d9c240914a1feb58fdef209b764f6f479c5cf3",
+"6b192948c853ee16977f9b3bc89c693bb53cd3a80a3e0ad7705ebfdb6dc0cf08"
+]
+},
+{
+"geht": "P5007",
+"bleibt": "P2787",
+"deckung": 0.97,
+"verse": [
+36,
+36
+],
+"art": "Nachdruck",
+"vorher": [
+"d05b7733c32993dd9c77ec166486fd17ce316c6c4378a27255c849133e9379d3",
+"17396e6ece3a729536699d11332d70fb770d2083809f7295884b7310e4663942"
+]
+},
+{
+"geht": "P11432",
+"bleibt": "P2911",
+"deckung": 0.97,
+"verse": [
+34,
+35
+],
+"art": "Nachdruck",
+"vorher": [
+"96deb6a6071910cddd394e5d76d7cf6155c1dadbd86d2e99e087a6b08391e8b3",
+"a5f2992eb9732bc59adb5a52f8be88a4e32a5ec04e66de063fae394e88f6b443"
+]
+},
+{
+"geht": "P7362",
+"bleibt": "P7135",
+"deckung": 0.97,
+"verse": [
+32,
+32
+],
+"art": "Nachdruck",
+"vorher": [
+"b1ec8ceef2ce800ff00d709e20d12d472ee34c8147ba3d629d97ebb06964d382",
+"7fd6588aea54c72ccc41939483302f72c1c5f601144aea96608c87359509bb02"
+]
+},
+{
+"geht": "P15165",
+"bleibt": "P8268",
+"deckung": 0.97,
+"verse": [
+29,
+29
+],
+"art": "Nachdruck",
+"vorher": [
+"5d381164832bcc522718ee100a191b699a5849a143a48e724d64b4ccd04527fb",
+"19a2c0844ff69e8c5c8e70574d4e436368866e04278b657ca27152d01c933936"
+]
+},
+{
+"geht": "P1872",
+"bleibt": "P0857",
+"deckung": 0.96,
+"verse": [
+49,
+50
+],
+"art": "Nachdruck",
+"vorher": [
+"402bf063070201cfda63b5ebaf6265f7735b84e1a8a8a727329f0ef4de5ec900",
+"400c15392ccfd168a6d1451829808964ef576b211839ca2f940dd8ed2620b680"
+]
+},
+{
+"geht": "P28389",
+"bleibt": "P2897",
+"deckung": 0.96,
+"verse": [
+26,
+35
+],
+"art": "Nachdruck",
+"vorher": [
+"68bbedef8ee7c045d3ac63aadd289119c6f378cefbf21d517afcfcf82b5c73b3",
+"b2daab73b35628239975f8091341ee1e2a681804e790341e41a17be8fa013241"
+]
+},
+{
+"geht": "P9313",
+"bleibt": "P14143",
+"deckung": 0.96,
+"verse": [
+23,
+31
+],
+"art": "Nachdruck",
+"vorher": [
+"91b61fc24a2a2cca5ae70c3c4e7b2727a6e277b606a4e181f6960e14105707b4",
+"c4ebb520845bbc4f75366754a9f0742eca54ae684b4485a7707d18600812b44b"
+]
+},
+{
+"geht": "P1846",
+"bleibt": "P0407",
+"deckung": 0.96,
+"verse": [
+28,
+29
+],
+"art": "Nachdruck",
+"vorher": [
+"2d040d5f2cb7b67b2efa4c11578671e4aaa1da4ffa4b4135d32570d3627e5891",
+"8466975597b7e9e5abbcdbf9db6d3046b9c5118e24879a78e4a124b59a181984"
+]
+},
+{
+"geht": "P7436",
+"bleibt": "P7086",
+"deckung": 0.96,
+"verse": [
+25,
+25
+],
+"art": "Nachdruck",
+"vorher": [
+"6a7066bfcb70d1931eea83cf2e82c3fd30d9179340651e9545021c12652cda25",
+"1d7835b88e2311272aff4997ece6f3d65f9fb2f324808ad05c9047e6675752b4"
+]
+},
+{
+"geht": "P7364",
+"bleibt": "P7253",
+"deckung": 0.96,
+"verse": [
+24,
+24
+],
+"art": "Nachdruck",
+"vorher": [
+"5c213becb82d1b39a3a8ffc5e51f89b0b887908dcbeff11a41b40809e142869f",
+"2fc79375a6b890c864c604d56748bfbb8f872499a7b0a8c102c6e6a5510d50c2"
+]
+},
+{
+"geht": "P12920",
+"bleibt": "P11713",
+"deckung": 0.96,
+"verse": [
+24,
+24
+],
+"art": "Nachdruck",
+"vorher": [
+"fad0cedb123d4b54153187715942fd14d2052dd6413e094db8af45a0752503f4",
+"f2ba4c9f202c8f20b70380f64a48176a023fe36065bce4a03f1036ec4e6d0437"
+]
+},
+{
+"geht": "P14944",
+"bleibt": "P9156",
+"deckung": 0.95,
+"verse": [
+556,
+634
+],
+"art": "Nachdruck",
+"vorher": [
+"812776408232992e2352a4371195e898cba48b67ab8a014d9f18dfc92bb4859f",
+"df932a8e048baf6a2426eb6a2d01193c6bad5fb28a37565bd53ab12ffc1e4587"
+]
+},
+{
+"geht": "P1853",
+"bleibt": "P0808",
+"deckung": 0.95,
+"verse": [
+42,
+44
+],
+"art": "Nachdruck",
+"vorher": [
+"aa2ac0be4635aec2625cc1c1d208dfd33356aa63d95f8d6145e25d3cfb7090ce",
+"4b737123d1bf7c4335c3f6057a623bcadcc1e1b2e683f150f27dcee81305c8ac"
+]
+},
+{
+"geht": "P15162",
+"bleibt": "P8314",
+"deckung": 0.95,
+"verse": [
+21,
+30
+],
+"art": "Nachdruck",
+"vorher": [
+"37952c59cae5a2785a029c58bacd3432dc357701f40a1b9454c14263337f1306",
+"ca768332d29f2216c518dcc00461da0e8b02dbd0a843453c1e50ba8fa5c0df84"
+]
+},
+{
+"geht": "P13178",
+"bleibt": "P9290",
+"deckung": 0.95,
+"verse": [
+21,
+28
+],
+"art": "Nachdruck",
+"vorher": [
+"1f5d30538c5d455431649a0525bb5f7ddb9ac46d6c665f32be266cacea65363a",
+"bad1026d94866bb4facd783c01421f3159a57b6ea18c4f8cccd6b72d3ac13348"
+]
+},
+{
+"geht": "P13219",
+"bleibt": "P7593",
+"deckung": 0.95,
+"verse": [
+20,
+21
+],
+"art": "Nachdruck",
+"vorher": [
+"2d89c23e88fabd0c5e62085f651af2b33f35ee2c5d01760a157917e7dcaf96f9",
+"c4274f3f416af1416643d407e40e60a868a7ffed8ee9e23522f5e531835959d3"
+]
+},
+{
+"geht": "P15148",
+"bleibt": "P8216",
+"deckung": 0.95,
+"verse": [
+20,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"9d4666645281ef48e1f307c9941af7e8e4c84eb606eb6273867f588699826386",
+"aeb034a049301fe977254b279cd6dd2c8e28f41af7ff776083d826f001087830"
+]
+},
+{
+"geht": "P28500",
+"bleibt": "P9153",
+"deckung": 0.94,
+"verse": [
+86,
+100
+],
+"art": "Nachdruck",
+"vorher": [
+"370e66d451211707a127a764297e53a4c07a17638d4ff5f89d357c75dc684d06",
+"bf841451c0232fb5f06cae4d616c56a0566ce0b57f6fbb37653a46596182f42d"
+]
+},
+{
+"geht": "P14926",
+"bleibt": "P9152",
+"deckung": 0.94,
+"verse": [
+68,
+88
+],
+"art": "Nachdruck",
+"vorher": [
+"3f153d9c605589f5ae0724a159e4c9bbaa4f9343b9d6ca7a724a607bc6db6def",
+"07b1cb8cbbccbe1105e5012c6216b2627aac869745ea4e02fb93a02c71127e32"
+]
+},
+{
+"geht": "P15949",
+"bleibt": "P4958",
+"deckung": 0.94,
+"verse": [
+32,
+79
+],
+"art": "Bruchstück",
+"vorher": [
+"9dba1949dc941c475272edfaee9317863dca55c19a41a79d113e271526edc9c5",
+"8250120ec3336ef33b559df1c548c8227e59bfa5225db9e6e7240463748f6a58"
+]
+},
+{
+"geht": "P12882",
+"bleibt": "P3239",
+"deckung": 0.94,
+"verse": [
+53,
+67
+],
+"art": "Nachdruck",
+"vorher": [
+"0ee4721106449ad490467fd34e35dad962ac857ffcde7a120ec53478a3e54964",
+"f3f8a4dc34a276cadd0789f61b76a5c9308caa9990ad180487ead32a726f7896"
+]
+},
+{
+"geht": "P11289",
+"bleibt": "P3277",
+"deckung": 0.94,
+"verse": [
+17,
+39
+],
+"art": "Bruchstück",
+"vorher": [
+"9290b31f48313c419c73a4875445d94ab50282f93173fb5bbabb1a8b04d9f3f7",
+"bedd313b4ceccee6d212684dcc1dcb15cac0f8818dddbb82f0cb14b56fe20369"
+]
+},
+{
+"geht": "P11662",
+"bleibt": "P3268",
+"deckung": 0.94,
+"verse": [
+16,
+37
+],
+"art": "Bruchstück",
+"vorher": [
+"74944754e85cfbe67fd4bbace64901e67e9409f9b096eb32c3bd1b0786fe621b",
+"c7951c517280cf69b8679477fd67aeacabfa7bc257d3be670b31d5b8615f7abc"
+]
+},
+{
+"geht": "P1873",
+"bleibt": "P0860",
+"deckung": 0.94,
+"verse": [
+36,
+36
+],
+"art": "Nachdruck",
+"vorher": [
+"eae876e2b67ed720ccc44ea53913ceb27c4e7f79fe7b22dfb2a8de1577b44ec7",
+"1caf929ae9809f89dafb6432b7ae2d5c9bc82a4078fceeae761f635d43f08870"
+]
+},
+{
+"geht": "P15977",
+"bleibt": "P5396",
+"deckung": 0.94,
+"verse": [
+34,
+36
+],
+"art": "Nachdruck",
+"vorher": [
+"49fbd106207e9e0d711fc06617eee1c1290ba9d39b520f16f3a4c68b6b9034e3",
+"97c252b4575ab32a7d90461e7dceaf9ca6ee25c95ab055f4dcc370aa2d4c548a"
+]
+},
+{
+"geht": "P11405",
+"bleibt": "P2933",
+"deckung": 0.94,
+"verse": [
+18,
+33
+],
+"art": "Bruchstück",
+"vorher": [
+"26d2f1e7a0baf44610856a84fd644fcb2ab03970b7b6b98deaee2ff3d9ea2493",
+"80a35a855eb07528c5eec1d10c0084c08140eb06f6fcf237ac3be130eebfcbd3"
+]
+},
+{
+"geht": "P15945",
+"bleibt": "P4861",
+"deckung": 0.94,
+"verse": [
+17,
+32
+],
+"art": "Bruchstück",
+"vorher": [
+"afd34da4180f4edff179586124d9dcb399df12e937f451b0dfc3b8702969e6a6",
+"6ce8c80d77195a5b6bb111dac28f71e14c19f6aeae584cd92058165041d603e6"
+]
+},
+{
+"geht": "P28390",
+"bleibt": "P2879",
+"deckung": 0.94,
+"verse": [
+16,
+28
+],
+"art": "Bruchstück",
+"vorher": [
+"203f5c664a9934c77530841fc63d5630ff9fda979239b952e0892a67481a4fbb",
+"ba99553fbf2d9b7416b8733e9580b14a2adeb8cd7a47e1c10cd36430a5f48cf4"
+]
+},
+{
+"geht": "P1827",
+"bleibt": "P0108",
+"deckung": 0.94,
+"verse": [
+18,
+23
+],
+"art": "Nachdruck",
+"vorher": [
+"f5c830474fbcf4562dd932eb5e889e0c7686591be20f214888731db87f59a81d",
+"8bc7940ad257bff71e21c9fd77d6acbcb99cb417572c09cddcfbeeab4cd1b903"
+]
+},
+{
+"geht": "P1671",
+"bleibt": "P0656",
+"deckung": 0.94,
+"verse": [
+16,
+17
+],
+"art": "Nachdruck",
+"vorher": [
+"50650e5f8b38b0a240dfe212cb1100047d5d944538e940bfcf0f1149f03ecff4",
+"06b0880c34c930cdd47e9e416d453e3ce58464527479af9fc3786f2061e06f86"
+]
+},
+{
+"geht": "P1831",
+"bleibt": "P0265",
+"deckung": 0.93,
+"verse": [
+43,
+88
+],
+"art": "Bruchstück",
+"vorher": [
+"bec2e7f547b1e2c422c820404419ef5d9fa8ec296203470de82cc48e6f4c16e9",
+"58f7e17796f0f3b60d95ce4e09830ccef7ca04303c2fc723db21612a0cf1db19"
+]
+},
+{
+"geht": "P28387",
+"bleibt": "P2849",
+"deckung": 0.93,
+"verse": [
+14,
+43
+],
+"art": "Bruchstück",
+"vorher": [
+"3f8fa0f7954711d23529efb20bbdcd9947fac6ee0f97395897c3aa48218d18fe",
+"1212fc2eb869d622dc7855df722fe134d95031382323b4afa79bc962a7f228ff"
+]
+},
+{
+"geht": "P11350",
+"bleibt": "P3756",
+"deckung": 0.93,
+"verse": [
+28,
+30
+],
+"art": "Nachdruck",
+"vorher": [
+"d04424d221a58b3755ed02bb177fe0ba6921c6e4ac3e3b2f67bb5b654ea8ef61",
+"3e971b7f89b19968f9155ac1fbacec0484b4544883b65d3ee32ea3de550bd874"
+]
+},
+{
+"geht": "P0813",
+"bleibt": "P0770",
+"deckung": 0.93,
+"verse": [
+28,
+29
+],
+"art": "Nachdruck",
+"vorher": [
+"b5538dc62398fa22aee08d5fba0d082875d0a5456bd930f2c35e4f505d5f6b68",
+"77514bcd9d58baae31be60c7bd02bf07373005f51a184ad515f81d844b0cf90b"
+]
+},
+{
+"geht": "P1676",
+"bleibt": "P0848",
+"deckung": 0.93,
+"verse": [
+14,
+24
+],
+"art": "Bruchstück",
+"vorher": [
+"a368baaa85a7ead7b56769bc5f56a2a8c624c32447f1774147ec41a96e4724c5",
+"18f77cbc2ba1ac4923abc8b40cc22ec14938405c237203dbc778bc054de998e1"
+]
+},
+{
+"geht": "P2344",
+"bleibt": "P1778",
+"deckung": 0.93,
+"verse": [
+14,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"a90fc759e2d0bae93cc350da148634de5ab0a0f6503eef2d23be4b88cc5767d8",
+"b26df6b899542f510f309504fa538cd6605f71d6270298dcd9275e90a42d6ad3"
+]
+},
+{
+"geht": "P1193",
+"bleibt": "P0738",
+"deckung": 0.93,
+"verse": [
+14,
+14
+],
+"art": "Nachdruck",
+"vorher": [
+"fd379ff8174a3a7420feb86236d7c542ca8e202ce3a297e6969a7f6d12e072eb",
+"b960691a52433ba36d5da70d3720e92ef012f8678a0cbabd4353cc2f4a8f7943"
+]
+},
+{
+"geht": "P1655",
+"bleibt": "P1225",
+"deckung": 0.93,
+"verse": [
+14,
+14
+],
+"art": "Nachdruck",
+"vorher": [
+"3089412be0dce40cfce8c0447088cc75387fca37120a713883d337a7e8950f95",
+"62b1eda4c9d295121ead870c5f6a4627ac2f1dd3ccc121ad9adcf4cca273beff"
+]
+},
+{
+"geht": "P15950",
+"bleibt": "P4958",
+"deckung": 0.92,
+"verse": [
+26,
+79
+],
+"art": "Bruchstück",
+"vorher": [
+"1531cb6e1a1432841915a7aa37bb3ebb9523bfd560e552fd4e386f2e35ba104d",
+"8250120ec3336ef33b559df1c548c8227e59bfa5225db9e6e7240463748f6a58"
+]
+},
+{
+"geht": "P11336",
+"bleibt": "P3762",
+"deckung": 0.92,
+"verse": [
+26,
+49
+],
+"art": "Bruchstück",
+"vorher": [
+"6f384229a93396ead1b5f0f6771060223f60cdf0c95da2c9c2a4e426578afb59",
+"3d9e784fe05cc084a5f5c10612a02b37103b63e8112dd20f91e827469aebd044"
+]
+},
+{
+"geht": "P12805",
+"bleibt": "P11558",
+"deckung": 0.92,
+"verse": [
+13,
+49
+],
+"art": "Bruchstück",
+"vorher": [
+"9e822978fcd93aa1af2ab4eab8056e2d7737f7060c92d0377f29e60b1102874d",
+"2e8ad17342c5a84a3e5949e61da0dbbc4cae4cb4ad3986b6d4819aac99e3577f"
+]
+},
+{
+"geht": "P11398",
+"bleibt": "P2901",
+"deckung": 0.92,
+"verse": [
+36,
+40
+],
+"art": "Nachdruck",
+"vorher": [
+"360b084297cc30719a0bf2c10e0d22936da4e684964ae65fff2081d003017d15",
+"66eb93eb5eddf4de229706c76e9ba7b8833fb27a7eb262b73fbd5cfc0be2ac9e"
+]
+},
+{
+"geht": "P5445",
+"bleibt": "P15974",
+"deckung": 0.92,
+"verse": [
+24,
+34
+],
+"art": "Nachdruck",
+"vorher": [
+"27fd018437eaf80c28dbe8ff8ef3d29de1f2e92848a54a9c2207a794dcc76ddc",
+"6b0ded0217aff84266b50034cfb673beccfe2a5c48cdb0ee3e4456c960406779"
+]
+},
+{
+"geht": "P1887",
+"bleibt": "P1315",
+"deckung": 0.92,
+"verse": [
+13,
+32
+],
+"art": "Bruchstück",
+"vorher": [
+"bf93e5b5a63d8622f028db952e885ae8a5cbd8098ecc2a4d466f1b61543164a0",
+"c09b5bb551a0377a226e13ffd5d1f92b973f0e359d16a3fe0128abce4a51822a"
+]
+},
+{
+"geht": "P11338",
+"bleibt": "P2934",
+"deckung": 0.92,
+"verse": [
+12,
+32
+],
+"art": "Bruchstück",
+"vorher": [
+"5824182f4378f1a6ced38bc718d0c0e3b1d54c6c47e7577cd50b02e04bffcb0e",
+"67f12e88969ef05d4978e5422f3eea02fcc20c94a28fdd70a5011b74f58e7c15"
+]
+},
+{
+"geht": "P11334",
+"bleibt": "P2937",
+"deckung": 0.92,
+"verse": [
+12,
+31
+],
+"art": "Bruchstück",
+"vorher": [
+"ae20a83db85b7f6d7d570d49fedfe02bd9caa0bc0157845c3ed364f2eb78e0e4",
+"9b919c30e8a9a92e6e1e53e3f3cf3a80a5a100ad6077ee640913c48a7c10865a"
+]
+},
+{
+"geht": "P5320",
+"bleibt": "P15978",
+"deckung": 0.92,
+"verse": [
+24,
+30
+],
+"art": "Nachdruck",
+"vorher": [
+"e3d378b706b74d5e2cb3b1478b25d4719ce94159ecbced6c27baa4c03fa58baa",
+"872d5054fbb4f31a9923629781731821d45a64df709f097fe43ac9ff67a02187"
+]
+},
+{
+"geht": "P15094",
+"bleibt": "P8125",
+"deckung": 0.92,
+"verse": [
+24,
+28
+],
+"art": "Nachdruck",
+"vorher": [
+"ff0f1b1418bb50f79d612bd46492f3843448c69d8b7caaafd48a4c743bf55d60",
+"17c0591d49e920f346d6e385fd692d8112d0e8438381b9f1aa2307e2e30e965c"
+]
+},
+{
+"geht": "P0713",
+"bleibt": "P1599",
+"deckung": 0.92,
+"verse": [
+12,
+24
+],
+"art": "Bruchstück",
+"vorher": [
+"3be002f716e43e3cf5b6884e46cadd432dd1de3c7029a0ebbdbeb5dab534f526",
+"5f43e6d1b128c02dc2f019223649ac819433389bf089229184d531c77fc09c75"
+]
+},
+{
+"geht": "P7363",
+"bleibt": "P7134",
+"deckung": 0.92,
+"verse": [
+12,
+14
+],
+"art": "Nachdruck",
+"vorher": [
+"44c9259714a5a343652b24a23c27666a4c596f8b47bb031aeb5a2b853fdd8f7a",
+"7d080d6fcd2faa23f56ff943e069b074da7177c2fcee5f99d6c3c4d5145d99dc"
+]
+},
+{
+"geht": "P1189",
+"bleibt": "P0316",
+"deckung": 0.92,
+"verse": [
+12,
+13
+],
+"art": "Nachdruck",
+"vorher": [
+"8ff5e96542604e824995d47c5a4cb4496c3af0a725e884cbac6129a964906a81",
+"25af2b5b6162a05e7eac9bfe7f36c3398ea579b61e2d3595bde5827a1c09273c"
+]
+},
+{
+"geht": "P1849",
+"bleibt": "P0159",
+"deckung": 0.92,
+"verse": [
+12,
+12
+],
+"art": "Nachdruck",
+"vorher": [
+"4da6a81438fae08485c624dfe8548c2ce5b23007ea20b9263c4d684799e4c284",
+"89393a204424a0902ff829ccefe62a8571a3de674c81a2060c8f26e31f721c83"
+]
+},
+{
+"geht": "P14987",
+"bleibt": "P4353",
+"deckung": 0.91,
+"verse": [
+47,
+47
+],
+"art": "Nachdruck",
+"vorher": [
+"566ef9304639b67b3ab81f085cb7d290dd27c565eae63323e5f7bdb6c4f9d1ac",
+"7582ee2ec2d0f18f725ee6ecde8a448a1b55ff50f7617c55ff53e37b92e826f2"
+]
+},
+{
+"geht": "P15099",
+"bleibt": "P8136",
+"deckung": 0.91,
+"verse": [
+23,
+36
+],
+"art": "Nachdruck",
+"vorher": [
+"0d20f9f018f920381be5e537e52eb47be90ab912ea6e1bfe389d421b5137a00b",
+"0744d1037705117283655f74e886ca6f7ef486e60c5cc79651f31f5ccf2e9811"
+]
+},
+{
+"geht": "P15072",
+"bleibt": "P8109",
+"deckung": 0.91,
+"verse": [
+22,
+25
+],
+"art": "Nachdruck",
+"vorher": [
+"cbc34849098e75f36482c58fb5e8718b4b72e3b0582a474422872bbba4101c65",
+"1c6b8bee913ccac02464053e6ab819c3f25f0fe9c79f3cb1e5d90074820148af"
+]
+},
+{
+"geht": "P7321",
+"bleibt": "P7292",
+"deckung": 0.91,
+"verse": [
+22,
+23
+],
+"art": "Nachdruck",
+"vorher": [
+"70cf4a92636bf27f674ebe7e3f5f0ad3dae1143ab6c204a120526564bb6cad92",
+"90500aaf560f811bf7fb10c001ee0669b67988546c2ba851a2273520e5afe83a"
+]
+},
+{
+"geht": "P2650",
+"bleibt": "P2604",
+"deckung": 0.9,
+"verse": [
+72,
+106
+],
+"art": "Nachdruck",
+"vorher": [
+"ffc93981af46b3d3690f1d5714840e2c76b0165014d09d55984756a930a895a0",
+"fce78a7ea360d90b744184ba0c2295482836b16c4a6605252e27ea37ca16ef11"
+]
+},
+{
+"geht": "P15941",
+"bleibt": "P4792",
+"deckung": 0.9,
+"verse": [
+10,
+81
+],
+"art": "Bruchstück",
+"vorher": [
+"f2b3996ed9d39f534bc7d2c84d81eb4bbec101dcd9267f5cd738041499dacab0",
+"1a735691e166ba13973bfdca711344be3f2f3e40166046f04c2327a97a62f32e"
+]
+},
+{
+"geht": "P11307",
+"bleibt": "P3245",
+"deckung": 0.9,
+"verse": [
+52,
+56
+],
+"art": "Nachdruck",
+"vorher": [
+"5d66f1b4e3b6a3fbdd0f5963af22e586e258d435067603963f6b14193799e9dc",
+"3aceb64fc345ecdc5912f59c688f2b36e23f969acae2d4b4748c5bb8f7a38b13"
+]
+},
+{
+"geht": "P1844",
+"bleibt": "P0681",
+"deckung": 0.9,
+"verse": [
+30,
+38
+],
+"art": "Nachdruck",
+"vorher": [
+"3a177f17442972fb0c6dd48ff0530ecc8613cb19962e08e1dd91b20e94c739cb",
+"8c4c241ec2baa0f214152593de970ddc912430d6130026533b0a1af1ea3e189d"
+]
+},
+{
+"geht": "P15987",
+"bleibt": "P5298",
+"deckung": 0.9,
+"verse": [
+30,
+32
+],
+"art": "Nachdruck",
+"vorher": [
+"80bd94becca46e4e391b2400d89e61b4807c9c3b549c9246542aa04af3c80031",
+"b367b414bcec9f8751db27084292905580978a7011974a799d17684549c93bb3"
+]
+},
+{
+"geht": "P1845",
+"bleibt": "P0391",
+"deckung": 0.9,
+"verse": [
+30,
+31
+],
+"art": "Nachdruck",
+"vorher": [
+"7ae1453a21adfcebc3022a290a1e97bf58c3fa171754a94313a8075805f7d1e3",
+"66703d1f47ff746cb5c4b9225632aabd5c93741d693aa1068979d0a7bb8868c4"
+]
+},
+{
+"geht": "P7353",
+"bleibt": "P7229",
+"deckung": 0.9,
+"verse": [
+20,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"b55160edcd07b2596b99bded5ea9be8ff5fea07ea58a62a4299438307ac2fd85",
+"1f261dc89217d974b3ced1ef5c63bdebd4a39ac87019e86f49a73594b1e03922"
+]
+},
+{
+"geht": "P15725",
+"bleibt": "P14929",
+"deckung": 0.89,
+"verse": [
+18,
+153
+],
+"art": "Bruchstück",
+"vorher": [
+"1ae7fe2cc0f3c57c6a96c704f32cdd1f4f810aabdd8cb0b427552f7d74b32197",
+"a05a475f12d204016ac6bab31c9bf8d44c39040eaa4976e5fde64624d99b0cae"
+]
+},
+{
+"geht": "P0788",
+"bleibt": "P1851",
+"deckung": 0.89,
+"verse": [
+38,
+68
+],
+"art": "Bruchstück",
+"vorher": [
+"4e34149667b01efb997c4f183099ca281dd60b13d4b95de168c308cbcec71ac5",
+"62295bfb5f6cd764183c0b4d0260ec25469b58e06289c6826aaf574ae637e13f"
+]
+},
+{
+"geht": "P2952",
+"bleibt": "P11315",
+"deckung": 0.89,
+"verse": [
+57,
+58
+],
+"art": "Nachdruck",
+"vorher": [
+"9fed55f46a028f874054366701ddcb32e7bcb3d846d7662fb7c422338da336ad",
+"f954f0f9779588ce2bc103cf9607a00d3e0d7c9b7804cbe0139fee91d79ee91e"
+]
+},
+{
+"geht": "P12996",
+"bleibt": "P11890",
+"deckung": 0.89,
+"verse": [
+47,
+48
+],
+"art": "Nachdruck",
+"vorher": [
+"726fe3f180bf54dcba13fe2a6799d502438ad51c33681245afb6f753d1c671ea",
+"d2c7f87a254cec6649fcf2917a82325046963005be132f26142c9b211aa5e749"
+]
+},
+{
+"geht": "P0758",
+"bleibt": "P0404",
+"deckung": 0.89,
+"verse": [
+37,
+38
+],
+"art": "Nachdruck",
+"vorher": [
+"871c20e69082fe3861ebbb01565d07c3192df7e4c2aecfba86461c521aea2542",
+"a652612caab2b5bd3f7d7d87a3570b673e69cc76640f31a8a34386aeeca2952e"
+]
+},
+{
+"geht": "P1829",
+"bleibt": "P0189",
+"deckung": 0.89,
+"verse": [
+28,
+32
+],
+"art": "Nachdruck",
+"vorher": [
+"287a9fb45345714afc8b6ceed77469740234f709a1dcc34216308f2fc18205c6",
+"44b217011aed82c676ac3498877df57c484eafa901e8ea83f77e4f2fcd0ef322"
+]
+},
+{
+"geht": "P1884",
+"bleibt": "P1220",
+"deckung": 0.89,
+"verse": [
+9,
+12
+],
+"art": "Nachdruck",
+"vorher": [
+"1ee1ac0f1935a2b4a4a98ec69f16228bec139b731bffccb6d658e2fd81f988e7",
+"fbe0a442ba77b896798a88bb10e7c30da32d32674ca1be427c66417b0c25dfec"
+]
+},
+{
+"geht": "P0789",
+"bleibt": "P1851",
+"deckung": 0.88,
+"verse": [
+24,
+68
+],
+"art": "Bruchstück",
+"vorher": [
+"89b567957544ad857102a7fefc9a935b93e4948e2f145f00013a007d790ad551",
+"62295bfb5f6cd764183c0b4d0260ec25469b58e06289c6826aaf574ae637e13f"
+]
+},
+{
+"geht": "P6980",
+"bleibt": "P6325",
+"deckung": 0.88,
+"verse": [
+58,
+68
+],
+"art": "Nachdruck",
+"vorher": [
+"ab10632cfa31e8644da48599879b364685a297a431bf5ef0ec2d1312d4f27927",
+"c7b24fa3c0294989c9ea07f9a22bf7e0fbcccc4aa809cd271cf7f243bfba1306"
+]
+},
+{
+"geht": "P12830",
+"bleibt": "P2875",
+"deckung": 0.88,
+"verse": [
+58,
+59
+],
+"art": "Nachdruck",
+"vorher": [
+"f6397df6705b7dcce3ef1e14d4651b3db77ff7eb2fcbebbb0fbd1a04c8364bc7",
+"ee65b5b42de235f60e3236058c38b22b89b17c7f509eaec74090f82ba172d66b"
+]
+},
+{
+"geht": "P12904",
+"bleibt": "P2841",
+"deckung": 0.88,
+"verse": [
+8,
+49
+],
+"art": "Bruchstück",
+"vorher": [
+"3f732a93e5bba6f4d800e5168ecea43d8d2504284dfa380e8940421368ba30fc",
+"1aefc385d52e16e96eb1ddf1eef1a57cda92dfe5b8ca189c48ac8d3ecbae8bb2"
+]
+},
+{
+"geht": "P16004",
+"bleibt": "P9201",
+"deckung": 0.88,
+"verse": [
+16,
+28
+],
+"art": "Bruchstück",
+"vorher": [
+"8aa89cffb0599841060ca668a38fb8c410dc07c63f12b6f59ca7a14c4bd561fa",
+"5fb22300d8a587352f9c1861bedd45c97463a7ae07f347fab415440f2064a6f2"
+]
+},
+{
+"geht": "P5402",
+"bleibt": "P15959",
+"deckung": 0.88,
+"verse": [
+16,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"1902ccc0dbc0cbeadcb64b7bd8e95c85b4456c1cf9dc34fa3d3541b838c0b07b",
+"18a462f77c91a6e55f9752d90a4bd5af3cba5e46633802a0537eff7fda631665"
+]
+},
+{
+"geht": "P4938",
+"bleibt": "P5448",
+"deckung": 0.88,
+"verse": [
+8,
+12
+],
+"art": "Nachdruck",
+"vorher": [
+"eb19eb9a2e8b25629575c581f25645716778c805d7b010acd645266fb7e6992d",
+"cb38962cc0a6c72505cadfe4f7f08c4823852a717c580a8afd1072490da945e8"
+]
+},
+{
+"geht": "P1848",
+"bleibt": "P0414",
+"deckung": 0.87,
+"verse": [
+30,
+39
+],
+"art": "Nachdruck",
+"vorher": [
+"12ae97ab69f12acfcee9e7aeb61e4175e4e088463f53472c96b249e36c73e9fa",
+"75b524fd018f28ae50a2810b8a52141d4f0e99a74c82b7e62e86210cb4927583"
+]
+},
+{
+"geht": "P0459",
+"bleibt": "P0752",
+"deckung": 0.87,
+"verse": [
+15,
+28
+],
+"art": "Bruchstück",
+"vorher": [
+"51c03e8bbd274633f421fdcc95fd31e85f312d1651e63f7f84684265a9af3b8d",
+"595bfd4d8726b050348def576f53dc3a53a07fb2dd491f6fb1c78e14949e7ce8"
+]
+},
+{
+"geht": "P15125",
+"bleibt": "P8178",
+"deckung": 0.86,
+"verse": [
+28,
+38
+],
+"art": "Nachdruck",
+"vorher": [
+"3161fd5734811faf2f1f2e255617e79bc9cb724c2da99cd2803833631b92d541",
+"be2b2ad6a67ec30f20fd069cde58298d8080a7d5464b8c3013fb0aa75e132235"
+]
+},
+{
+"geht": "P1828",
+"bleibt": "P0178",
+"deckung": 0.86,
+"verse": [
+28,
+28
+],
+"art": "Nachdruck",
+"vorher": [
+"d928451ca4342260b63aad89a3f1d2b96e42c02c003f32b3b21b6ebbbe3c7fc4",
+"792f26f9444e4aaa31fd88d6a1e158a19f1d974258cf64ff372ad6dcef2e8c98"
+]
+},
+{
+"geht": "P1191",
+"bleibt": "P0686",
+"deckung": 0.86,
+"verse": [
+14,
+17
+],
+"art": "Nachdruck",
+"vorher": [
+"0d9a37bce218c11534444f0cc48ce9e3558962d7a83771b3b4ab3fcb076b779c",
+"1eb5c1d4f19e94b11c292154473abe435c429fd7c93d0369f1efe3f5391a53eb"
+]
+},
+{
+"geht": "P15934",
+"bleibt": "P4770",
+"deckung": 0.86,
+"verse": [
+7,
+16
+],
+"art": "Bruchstück",
+"vorher": [
+"605e292775835e8d2e864c2207fa31ee0bf8c9d716b38b37953b53c71fdb777c",
+"90eddce80b5fd4c6950e9711139067e50acd1775f70ecead1172ea4f9dfc0ea8"
+]
+},
+{
+"geht": "P1662",
+"bleibt": "P0981",
+"deckung": 0.86,
+"verse": [
+14,
+14
+],
+"art": "Nachdruck",
+"vorher": [
+"6643c39c9f1327992664b42167b0c7b29d7c8f437f624441fd235dc04681c225",
+"cd8aa42e373efd96a6ea4101f505d16204278df412917fe9db46ffc2e19afca2"
+]
+},
+{
+"geht": "P15940",
+"bleibt": "P4792",
+"deckung": 0.85,
+"verse": [
+13,
+81
+],
+"art": "Bruchstück",
+"vorher": [
+"0ca95e2fd7272cc07687db566317a0a14871cf70edf315bda77b203f6ba0d5c1",
+"1a735691e166ba13973bfdca711344be3f2f3e40166046f04c2327a97a62f32e"
+]
+},
+{
+"geht": "P12917",
+"bleibt": "P11673",
+"deckung": 0.85,
+"verse": [
+20,
+23
+],
+"art": "Nachdruck",
+"vorher": [
+"29312cf6768b99d69e617aa2877dcd8cec960a870249d619d2f7d23067380567",
+"893714bdb2def2385f25d21c8a660d4ca2678e6f4d4011c96d1850977e1d26f0"
+]
+},
+{
+"geht": "P15935",
+"bleibt": "P4771",
+"deckung": 0.83,
+"verse": [
+12,
+60
+],
+"art": "Bruchstück",
+"vorher": [
+"a62c777b79d3046a6227770ce8e741edf57ffceb7844b63771234eb529e5da35",
+"0b68a463f685eb87ddcac479574264bc6ef7f366d2cafaa65244b7db6399c23c"
+]
+},
+{
+"geht": "P6915",
+"bleibt": "P6228",
+"deckung": 0.83,
+"verse": [
+29,
+39
+],
+"art": "Nachdruck",
+"vorher": [
+"1ca0825be55751d3e9825aa5a42ce835fbea1c5562221d244606890c5067a570",
+"b177d3cb3b5065e03ca441b22d49c149c8b1bcbc4e2265d31c712ba75a333535"
+]
+},
+{
+"geht": "P15948",
+"bleibt": "P4936",
+"deckung": 0.83,
+"verse": [
+6,
+32
+],
+"art": "Bruchstück",
+"vorher": [
+"ce5ad06feab71869391fb265c8d12d3b7dde07433148b054230d984a5df2ad3e",
+"75e79d0db7dbb4e02fc184ff595526677a3d28875cd256334357303198120f01"
+]
+},
+{
+"geht": "P14147",
+"bleibt": "P9321",
+"deckung": 0.83,
+"verse": [
+18,
+21
+],
+"art": "Nachdruck",
+"vorher": [
+"8eee0bc62770b2f4479ffb4b9c690ec05a2b76f50606d7678dde2565aeeb0811",
+"65ada23c52367a9a1bfeac06da7835678be294928e183b1cd025645575661c6b"
+]
+},
+{
+"geht": "P1856",
+"bleibt": "P0745",
+"deckung": 0.83,
+"verse": [
+18,
+18
+],
+"art": "Nachdruck",
+"vorher": [
+"f7c4d7fec77155edd692703c80b372b2eb38c9a038e8311d4b3eae6e39d6efb3",
+"6b448a4510bc8260400f1cc8a83a952e4f5395d6c095e5dcbf8302abfb8b324f"
+]
+},
+{
+"geht": "P1653",
+"bleibt": "P1295",
+"deckung": 0.83,
+"verse": [
+12,
+13
+],
+"art": "Nachdruck",
+"vorher": [
+"abc40963607561ba507f0dca4074c526f4e9fe444fd5e0a33c2bec42d874291b",
+"b23aa32863aad63c8deda20d9ced0e4791f76ab1a1cbc3ba1cc93f5ac6c00f8f"
+]
+},
+{
+"geht": "P1603",
+"bleibt": "P1219",
+"deckung": 0.83,
+"verse": [
+12,
+12
+],
+"art": "Nachdruck",
+"vorher": [
+"d37b982331fbbcea932e27bd5f19cc6bc20d5bd957352dab7ae616309bb92598",
+"bbc588d93ea13f2b86e3f6c7152c91e98596ef5ad4abab6a5f4d3cedcda8cd82"
+]
+},
+{
+"geht": "P15174",
+"bleibt": "P14287",
+"deckung": 0.83,
+"verse": [
+6,
+6
+],
+"art": "Nachdruck",
+"vorher": [
+"1d15a28cb084563627b34878914272c31b0fb4d0d26321a41cfc301cd22c6822",
+"e0c126d231eafebb857f1e2631ffb9fcb7e8a54a50305ec8abe474d9542404f3"
+]
+},
+{
+"geht": "P15939",
+"bleibt": "P4786",
+"deckung": 0.82,
+"verse": [
+11,
+39
+],
+"art": "Bruchstück",
+"vorher": [
+"8f254e0e089f131ba7cde8ba20411636d2fb45ed1f0431d2e7f616ac71d54ffc",
+"e1538e7743f2a337a9c36472c7bf0bb5c8e975fc51705308ad0146c494ad3fff"
+]
+},
+{
+"geht": "P15952",
+"bleibt": "P4968",
+"deckung": 0.82,
+"verse": [
+17,
+22
+],
+"art": "Nachdruck",
+"vorher": [
+"9e2bc98d133bf1561cf6ccbf93ece835f868d5e7b6ebf9944fcbb681131711bc",
+"f5ce2f3ea3dde62cdce8e228e475a7d77619fcb2eb4f3fd4b4cf2d840b056a9d"
+]
+},
+{
+"geht": "P13066",
+"bleibt": "P2862",
+"deckung": 0.8,
+"verse": [
+5,
+48
+],
+"art": "Bruchstück",
+"vorher": [
+"3596c968fa9af69c460eedf07323cdd769f55cda39fea501fd0300b4697ffad4",
+"b07539c036cdd5b275a682b95cdca34a2cb73e6ef312adea138f19a6c4aba0f6"
+]
+},
+{
+"geht": "P15965",
+"bleibt": "P5382",
+"deckung": 0.8,
+"verse": [
+20,
+35
+],
+"art": "Bruchstück",
+"vorher": [
+"9f24f84e49e38cbc0c96f10999236ded5cfebc138db82763f3d13cde72c979d6",
+"0a3ab152e2e1041b9c30e6b7f5232b46eda676f344b77707a05f9348c3a759a4"
+]
+},
+{
+"geht": "P7356",
+"bleibt": "P7226",
+"deckung": 0.8,
+"verse": [
+20,
+20
+],
+"art": "Nachdruck",
+"vorher": [
+"b018c41be0d15643c7bb1aa0c740aad7875646ddf9bba3a20e2b8c15363b48e3",
+"83c1e795565ac5567791a472441cb2f90eed248a1dc074094f03373ef720ae2d"
+]
+},
+{
+"geht": "P1197",
+"bleibt": "P0852",
+"deckung": 0.8,
+"verse": [
+10,
+15
+],
+"art": "Nachdruck",
+"vorher": [
+"e5c87cb697d0e7eb4aece4df85122b9d48af524f7d705608e6625325bc2cc75c",
+"4be3a6f62f6ce2d178e56a19c9afb3c6abe8e52e8626024ad49d61d160456d81"
+]
+},
+{
+"geht": "P11344",
+"bleibt": "P2876",
+"deckung": 0.79,
+"verse": [
+19,
+78
+],
+"art": "Bruchstück",
+"vorher": [
+"08516c6e9bdbc76740c67791b7186312d09ec480f1525e6e09fa77cf97ace4f4",
+"0f9916f8ef1b90fa3be36a1c257ba8d27b462fb7731599a938dc2ca69929055a"
+]
+},
+{
+"geht": "P15937",
+"bleibt": "P4783",
+"deckung": 0.79,
+"verse": [
+28,
+33
+],
+"art": "Nachdruck",
+"vorher": [
+"a7fb72eeb49ab38a536fc7ffac977c1db6caa2a4b5a6f7e652ef596426a8178d",
+"435d60e98e6af74f3fe8b574794f5675f267b570f2c38a1c5e8b19c00cead7bf"
+]
+},
+{
+"geht": "P12913",
+"bleibt": "P11670",
+"deckung": 0.79,
+"verse": [
+28,
+33
+],
+"art": "Nachdruck",
+"vorher": [
+"3500dbfa74104028c57c5492081518ed7c865d0d511bff80dd39466600b69fd4",
+"eb9770fbfc91c9f2124c9916a028416da61d6ff5456bcc3caaed31c7bf3e9cbe"
+]
+},
+{
+"geht": "P11526",
+"bleibt": "P2958",
+"deckung": 0.78,
+"verse": [
+32,
+36
+],
+"art": "Nachdruck",
+"vorher": [
+"5fd966577f508391f01129aa22891a8e49972885bfe93c8ed2c874c573f30b92",
+"c73a87ff2de3f29273dc3161a10030cb91153608f3f47effc77c821049e745c9"
+]
+},
+{
+"geht": "P15932",
+"bleibt": "P4747",
+"deckung": 0.78,
+"verse": [
+18,
+21
+],
+"art": "Nachdruck",
+"vorher": [
+"e8e5a82ea3041a2ad18daecc35533501909f1d0b573cdecbda5535113549df10",
+"47c55893e5a47d58e0a507933a4ff59c7abe4c5591ae78bb66b69fc56f4bb4a3"
+]
+},
+{
+"geht": "P15986",
+"bleibt": "P5353",
+"deckung": 0.76,
+"verse": [
+29,
+40
+],
+"art": "Nachdruck",
+"vorher": [
+"28a47f5affa8e3caad8c8f72c0358c9ce4279e356690edc20aefe34b23f5576f",
+"4737acd3cafb40c0165bcaa03b0589ad364e9ad2c289790c3bd3a7d2d60d2349"
+]
+},
+{
+"geht": "P5088",
+"bleibt": "P15990",
+"deckung": 0.76,
+"verse": [
+33,
+38
+],
+"art": "Nachdruck",
+"vorher": [
+"7cce69a9c4491a2e69f188aae2e483c2cd2586db0a804bc58c1a534f1d99a925",
+"ec7dd770d6e3aaecf0d4169aef2928f29c79f23a2463cab37ee987bd3cb8a767"
+]
+},
+{
+"geht": "P12373",
+"bleibt": "P12906",
+"deckung": 0.75,
+"verse": [
+4,
+48
+],
+"art": "Bruchstück",
+"vorher": [
+"a755ff0013c4caedaf5e37818eedb89cf32b32b6243e849a288c306dcbaaac87",
+"863516d0c65a157170a28742861291b327f85b7b498b04287e46e06e1d0c0494"
+]
+},
+{
+"geht": "P15982",
+"bleibt": "P5252",
+"deckung": 0.75,
+"verse": [
+16,
+24
+],
+"art": "Nachdruck",
+"vorher": [
+"02a64ae8543e77385a83b152b9a794f33a08b04d0691e38abd915ccfeb284021",
+"50bbdc8407e80da768b0816eaa061efedafb81c18e7ceebb85372becc3090db8"
+]
+},
+{
+"geht": "P15944",
+"bleibt": "P4837",
+"deckung": 0.75,
+"verse": [
+8,
+20
+],
+"art": "Bruchstück",
+"vorher": [
+"33e07add37b3d1b308cb01d8c34573cf020b5ad08aa09cdf36c9da2d56dd3dd6",
+"09a7fded3dfa575f4449091e3ba438f55775ff80aa98f8c968f1c05e42f5099a"
+]
+},
+{
+"geht": "P5436",
+"bleibt": "P15968",
+"deckung": 0.75,
+"verse": [
+16,
+19
+],
+"art": "Nachdruck",
+"vorher": [
+"0367086beb7a5c1a05d0b3df42dcb2c4208eb5c0016706bdc3963fd88690131a",
+"5753cb77d9d92e90722e36be03ff6e2f89fd9c78f1b7800590435e56423a42a6"
+]
+},
+{
+"geht": "P7341",
+"bleibt": "P7210",
+"deckung": 0.75,
+"verse": [
+16,
+17
+],
+"art": "Nachdruck",
+"vorher": [
+"b86f0b26eef98c57765cd6e6ea702389b45f40546ea0dd02970edbac8a1b08e7",
+"13657f450625e0c60dc90ed903e7fadd724fdd8d357ef2f2907e03ffafe81c0b"
+]
+},
+{
+"geht": "P16002",
+"bleibt": "P9202",
+"deckung": 0.75,
+"verse": [
+12,
+17
+],
+"art": "Nachdruck",
+"vorher": [
+"4f9a79c91e5a5ed30239398eeea21bb245982666db00fc77935e045a875237df",
+"1dd5bafdcf2182b0c774299f6a664f4c87b763c5ed9c0d01cd4e102dd24831e3"
+]
+},
+{
+"geht": "P1710",
+"bleibt": "P0849",
+"deckung": 0.75,
+"verse": [
+16,
+16
+],
+"art": "Nachdruck",
+"vorher": [
+"a073e8f6b9b6219d159f3b166a7260fc9948aa80245f3756a017e0eb44bba957",
+"449e3145ef9266bf2546d3d195f6d93e1446627faabbe27bb9b12c51d43dbff2"
+]
+},
+{
+"geht": "P16177",
+"bleibt": "P5435",
+"deckung": 0.75,
+"verse": [
+4,
+15
+],
+"art": "Bruchstück",
+"vorher": [
+"d89b32c950092dd8dec19ccfd5414bf6034c16dcaeb106497e2fc62a42ef5712",
+"5d3203e3677ae5fa84858fa1825a28fb8a8f0c515b75114b26e67213c200f241"
+]
+},
+{
+"geht": "P28416",
+"bleibt": "P4308",
+"deckung": 0.75,
+"verse": [
+4,
+14
+],
+"art": "Bruchstück",
+"vorher": [
+"6f4cd5d221d085b96dde74d51b8a9cba4d22aea90ca5a166df873d65e36024cf",
+"bd6da0a2e71c46945a4c2d9f428f4cc39c0e87baefb04e69891c9d766d046f46"
+]
+},
+{
+"geht": "P4315",
+"bleibt": "P9241",
+"deckung": 0.75,
+"verse": [
+4,
+8
+],
+"art": "Bruchstück",
+"vorher": [
+"bbe415a1af7259e1757ccdf224d383b96a4edf9ca0eac3d4716bc51b7fc60ab2",
+"0ad194fa6b07cc0a961e173d08bcafa859af189493c365178ffc675817102a7c"
+]
+},
+{
+"geht": "P27288",
+"bleibt": "P2999",
+"deckung": 0.75,
+"verse": [
+4,
+5
+],
+"art": "Nachdruck",
+"vorher": [
+"36b1e6ea56f6cf5bcc9511195e267267cd82a231d3aeafc1af1001d99ce6539e",
+"0d47c58476b113eaca14edec6a726d2572ef5db551366dc90f0202149c21833a"
+]
+},
+{
+"geht": "P27290",
+"bleibt": "P3001",
+"deckung": 0.75,
+"verse": [
+4,
+5
+],
+"art": "Nachdruck",
+"vorher": [
+"93c2965405bb3773201d5826b896eecaa1cf4e9c91a8e8a14f8d6465d12bc609",
+"7074c922178d2edee46f1b263217313519465183ae88cffa93342618a4da8595"
+]
+},
+{
+"geht": "P27300",
+"bleibt": "P3012",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"5971598ddbf23b21a2e675c1b449122a1bf645ad584a52ecfaec25651a2e8651",
+"e5e492b883fa5c04ef50f36f3fac98e40902d220aad5ff7bb5bc237439eaf715"
+]
+},
+{
+"geht": "P27310",
+"bleibt": "P3024",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"6fba508894ce099e76821a64395aa9cfa1e17e58380818cac25287255fead9ca",
+"dfb894aacb6f56ff15bbf628bebf8125092f4db25033d4fa5a3a30aea2ad440d"
+]
+},
+{
+"geht": "P12084",
+"bleibt": "P3030",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"8201da19efd95744f38d1a73372c93ec8454f7fb126f5f726277e13ae8e79259",
+"122b67a9bdbb922e0fcaf0ad2964f6b98e6d87c9eba42845f6f650246a7bc31b"
+]
+},
+{
+"geht": "P27320",
+"bleibt": "P3035",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"616f34d436e9de60d86257d53921cead5492a21eb8e97e574efb7c49e466255e",
+"953522e219759c713ba86a6aad647dfbbc89e95a0f86b953da33a202eb4b2a54"
+]
+},
+{
+"geht": "P12085",
+"bleibt": "P3041",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"11c5da572ab1223cf3678fc9717211313a94bbc4879324f5fc2417cae7a20b1c",
+"2f109ca9ae1e0723acb3179d05b8789c3cb9bb80a03d85f6dd92719ea7a2364f"
+]
+},
+{
+"geht": "P12086",
+"bleibt": "P3076",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"edc618e8612a17168ba69b093b38690d2ddfac34a3cbb258a2fb2506cd259c88",
+"31aa30858b1e1ece3809feecf25790ef16cf033dd8e5a32100113aafe990b6e9"
+]
+},
+{
+"geht": "P27363",
+"bleibt": "P3081",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"ca460e142f898f5df1418c743cfd1e24bb39c64d3e29dc3f35e450785244b1fb",
+"9f2b1d2818b32f9df0686e61998faa41eea4deea7f118aed93a7dbf1cb1a79e0"
+]
+},
+{
+"geht": "P12087",
+"bleibt": "P3085",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"c3a0aa2a7979d71d90594820b0771148cfc59ecc1e34f50c9f0f836c29fe4483",
+"bfb1142090d337272f7fb6847b73812f97c93ffd449150608fa6a2688e133646"
+]
+},
+{
+"geht": "P27372",
+"bleibt": "P3090",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"2b7cfca2a58f8a54821350265dd707bd502eace53ab68506d88618e35a544854",
+"a8f1fcf1203f24957cb0b0979040196a352a75ddc2f1219b195fbd1cd769af47"
+]
+},
+{
+"geht": "P27391",
+"bleibt": "P3113",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"69cc28cf5076e70c6dad54d3da88b04c7697b187afa68ee1b2d599fbe087b795",
+"cf2a20ff5a4361166c25b1a278132f58c4ebf5a3d42da64228a8082f288d603b"
+]
+},
+{
+"geht": "P27416",
+"bleibt": "P3140",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"ed66b5ec79c4000cbb08ae64c113d177eda43f4c978de632e10e0849f8785575",
+"374ffcb76819de880941bc5bcce916f699d0aa265cea53598ee4d02f716b9f8d"
+]
+},
+{
+"geht": "P27451",
+"bleibt": "P3177",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"95672c730068002b25769a4722d4eb120f2142e1fbdb7ee4e5d764dd6837e2b8",
+"22cc654c21321251b19ea493cc105ae413ebfc56b3ed5720bbefaaabbe15ab2f"
+]
+},
+{
+"geht": "P27458",
+"bleibt": "P3184",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"8941925f928dd976e2d3c77025c0df42e8583c7315843c60ab2c487268618a33",
+"32c99d5ce0bd65b0b1fbbec276a5a7144c96b0785e6d07c097f537cf4f36c676"
+]
+},
+{
+"geht": "P12089",
+"bleibt": "P3192",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"f3ac2a2744ebbde208d3c460d0c85b3773be4ae448812fec1ec82014a7b71f1f",
+"7b4072fc0da69e46217dfbc45f63c87bbc11cf0acbc0efb3c03f80e471a4f411"
+]
+},
+{
+"geht": "P9259",
+"bleibt": "P3900",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"d340424b13ad3ea473cb771a721b92515ca4b1b734d2266a96887e033fdc7a68",
+"ca2314c0a54d505faa3299d9ed19073bdf4e5716cf09785b3429fe908ff8640c"
+]
+},
+{
+"geht": "P12233",
+"bleibt": "P3922",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"386a7603bc57b0a1c27d0eb8a874dcc45474977e784fa6d7c26c0183a2a2e4c1",
+"1a0ba0a59e97143f7d33d83e96ebb8e640d0ab54284ac8eda4cce59fcbfd8aa1"
+]
+},
+{
+"geht": "P12231",
+"bleibt": "P3974",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"0da4119d5ddcd3add5275e18f7cac27c4086ea80de44478766d91023f38b4c32",
+"67a16d62531cd3937b7aca032d8bb4ae6764795d1aa8ef4c99d3fae3c5698db6"
+]
+},
+{
+"geht": "P12227",
+"bleibt": "P4095",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"5b779919301496de6201783ae9d12fe0ca39f58aadf6ced579355aeda54356c9",
+"50f0fc5b8c31508c2a42f9c8cd0b6591ae850817070b05442302a533ce38b70f"
+]
+},
+{
+"geht": "P12232",
+"bleibt": "P4198",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"08ae889f1b59441af79ea8a3559bdd8e842ef93746be4d11dedbabd2e1f5424e",
+"2e8340fdab6a3f3055f4ebc4e2f887b6dfd39c8ef155f070f132c22edb6a806c"
+]
+},
+{
+"geht": "P12230",
+"bleibt": "P4222",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"89aeea5817e76f98e469c1d24c1ee747bba375844b559a7c54f5dde496b4e995",
+"f728800ffeaf38c13175d459a80f06f8f4814c7e1d25559e0ee71b68a240cf30"
+]
+},
+{
+"geht": "P28408",
+"bleibt": "P4300",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"50ee87edba5ab027fb2e3fa4bb2ea23dd0a90cd07b9d7b22b02142e68aea8157",
+"9a26341558312ae18c5c64a5226520a06587cba38fdd8a7a594142ed69824504"
+]
+},
+{
+"geht": "P5634",
+"bleibt": "P6867",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"c749c471e86ffd55eeb7fbb69ad1ed39ff08891a021d0c1ab000ae7750b73ea5",
+"1e467068e6bafcede2d5a9cbc4caa448fdf338e0896015ad862977700e2b92aa"
+]
+},
+{
+"geht": "P15166",
+"bleibt": "P8274",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"c88f30af0d707315aecb2b2058b2c5cac50a5132144e7f224bb12553ade47618",
+"4bb5b31a28b435b06dba60bc14509dd5b36f41f27b1a06bfe43a44ac1abe8bb7"
+]
+},
+{
+"geht": "P14876",
+"bleibt": "P8437",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"70673d751b1a50112916e2c36ce761bf7fefa8824667ebebe6c9f15e6549e31a",
+"5f2f75a61184f5302ed843ca3dd238eeb0a1c5090c1578ae4299f9321c83abcf"
+]
+},
+{
+"geht": "P14878",
+"bleibt": "P8629",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"80d4305acb999078b0ec3084eeae08e8bcaf6c11f895a0170cb1fbf2841c850c",
+"726902af46836f9f78aa0e8fdc0a5a9c952d91aba2b99873cc56a38808787c7c"
+]
+},
+{
+"geht": "P14880",
+"bleibt": "P8701",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"3457fee3e0b79a25e16cbfd132c608b6b46bdc877a2af1dec670c995b2bcb947",
+"4e4d958bbec85e41547a81544cc2496ab2b0de5d589ecc464af325a8598d0474"
+]
+},
+{
+"geht": "P14881",
+"bleibt": "P8711",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"31f09d31f615ae295ff911a564a6119c2079ab472c83623b32b62bff095b9324",
+"490a3c26ce26261dac3267d5b847f02a55f47aad28eea979b5b64972ce707699"
+]
+},
+{
+"geht": "P14887",
+"bleibt": "P8884",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"f99c538baae15926b9075f8008a8a2be418a30d05640877d571d0af4cffc4836",
+"854d75ade0ffecd15e972e88f727083f85a7028e8fbd9ec5136eb22061b03075"
+]
+},
+{
+"geht": "P14889",
+"bleibt": "P9002",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"755b10308e50ef8023b032718735effdead083257213613a0659d6240cfdf1d8",
+"4d3b21f57f22208fd37763b6662f54932423309c5c180270ea5d11ee9bb2600a"
+]
+},
+{
+"geht": "P15270",
+"bleibt": "P9131",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"de35f01098f4e13b7caa2b8254feab79d3ef352d7cedad522248fd0868bffd22",
+"1d4a4ddb5de7183508ada75a10dce1dfbe780f002fa001772f4411cb1e427fb0"
+]
+},
+{
+"geht": "P27154",
+"bleibt": "P9715",
+"deckung": 0.75,
+"verse": [
+4,
+4
+],
+"art": "Nachdruck",
+"vorher": [
+"512a90cc8a9905148f7eb10e559f5f1e36a993a5151c002cc4106c14a99cd325",
+"4a796d55716b9fde9e23b103150d52b53114b0ad754f9791e90c31865abee1e6"
+]
+},
+{
+"geht": "P1881",
+"bleibt": "P0930",
+"deckung": 0.73,
+"verse": [
+30,
+41
+],
+"art": "Nachdruck",
+"vorher": [
+"0f93a374b04208f5b77ba6bcae330f4400c745377ffc755e9ce1e2afc7a0742f",
+"7e2751241e9dae8026cef4d140fcbb98cad0d17e68d4b97ea06680cb3a6298ac"
+]
+},
+{
+"geht": "P11313",
+"bleibt": "P2948",
+"deckung": 0.71,
+"verse": [
+14,
+56
+],
+"art": "Bruchstück",
+"vorher": [
+"53b44e50735ae174043a2019b3fa95d006e0526d695e754d18288d159494493a",
+"b2dd6f8d89fbe43d709f1e373be079be00e26b843d67bfca6d3be7e969d2e546"
+]
+},
+{
+"geht": "P15954",
+"bleibt": "P4974",
+"deckung": 0.71,
+"verse": [
+28,
+37
+],
+"art": "Nachdruck",
+"vorher": [
+"922d35f90a4b40e5c2ea0e647ab088366c18e754c46b939a2c63937795699a7e",
+"4c50dc429b7dee8e1063d6133c586eabc339174fd849330f3356ab85d504738b"
+]
+},
+{
+"geht": "P15988",
+"bleibt": "P5085",
+"deckung": 0.7,
+"verse": [
+10,
+10
+],
+"art": "Nachdruck",
+"vorher": [
+"4db14b39f2e8ff3b185c9f0ff7a88cb5c4c403a75d089e64ebb1bbea5e2a9333",
+"76ad58da4c828e49df4f49e9a4cfca2c112ebd370be7c4a96afd814481f38b13"
+]
+}
+],
+"selber_band": [
+{
+"kurz": "P13904",
+"lang": "P13896",
+"deckung": 1.0,
+"verse": [
+4,
+208
+]
+},
+{
+"kurz": "P19929",
+"lang": "P19925",
+"deckung": 1.0,
+"verse": [
+4,
+56
+]
+},
+{
+"kurz": "P14991",
+"lang": "P4643",
+"deckung": 1.0,
+"verse": [
+28,
+41
+]
+},
+{
+"kurz": "P10097",
+"lang": "P10005",
+"deckung": 1.0,
+"verse": [
+14,
+22
+]
+},
+{
+"kurz": "P10195",
+"lang": "P10079",
+"deckung": 1.0,
+"verse": [
+2,
+22
+]
+},
+{
+"kurz": "P11700",
+"lang": "P11699",
+"deckung": 1.0,
+"verse": [
+4,
+20
+]
+},
+{
+"kurz": "P15815",
+"lang": "P15814",
+"deckung": 1.0,
+"verse": [
+4,
+20
+]
+},
+{
+"kurz": "P19476",
+"lang": "P19475",
+"deckung": 1.0,
+"verse": [
+4,
+20
+]
+},
+{
+"kurz": "P28328",
+"lang": "P28068",
+"deckung": 1.0,
+"verse": [
+2,
+18
+]
+},
+{
+"kurz": "P11680",
+"lang": "P11679",
+"deckung": 1.0,
+"verse": [
+2,
+16
+]
+},
+{
+"kurz": "P19991",
+"lang": "P20134",
+"deckung": 1.0,
+"verse": [
+16,
+16
+]
+},
+{
+"kurz": "P23000",
+"lang": "P22828",
+"deckung": 1.0,
+"verse": [
+4,
+16
+]
+},
+{
+"kurz": "P28544",
+"lang": "P22828",
+"deckung": 1.0,
+"verse": [
+2,
+16
+]
+},
+{
+"kurz": "P28327",
+"lang": "P28046",
+"deckung": 1.0,
+"verse": [
+2,
+16
+]
+},
+{
+"kurz": "P28351",
+"lang": "P6442",
+"deckung": 1.0,
+"verse": [
+4,
+14
+]
+},
+{
+"kurz": "P22897",
+"lang": "P22784",
+"deckung": 1.0,
+"verse": [
+12,
+14
+]
+},
+{
+"kurz": "P22342",
+"lang": "P21602",
+"deckung": 1.0,
+"verse": [
+2,
+12
+]
+},
+{
+"kurz": "P22786",
+"lang": "P22817",
+"deckung": 1.0,
+"verse": [
+10,
+10
+]
+},
+{
+"kurz": "P22787",
+"lang": "P22815",
+"deckung": 1.0,
+"verse": [
+8,
+8
+]
+},
+{
+"kurz": "P22790",
+"lang": "P22804",
+"deckung": 1.0,
+"verse": [
+8,
+8
+]
+},
+{
+"kurz": "P9501",
+"lang": "P9513",
+"deckung": 1.0,
+"verse": [
+7,
+7
+]
+},
+{
+"kurz": "P4182",
+"lang": "P4316",
+"deckung": 1.0,
+"verse": [
+4,
+6
+]
+},
+{
+"kurz": "P21295",
+"lang": "P21450",
+"deckung": 1.0,
+"verse": [
+6,
+6
+]
+},
+{
+"kurz": "P13601",
+"lang": "P13796",
+"deckung": 1.0,
+"verse": [
+4,
+4
+]
+},
+{
+"kurz": "P20110",
+"lang": "P26263",
+"deckung": 1.0,
+"verse": [
+4,
+4
+]
+},
+{
+"kurz": "P22222",
+"lang": "P21885",
+"deckung": 1.0,
+"verse": [
+2,
+4
+]
+},
+{
+"kurz": "P22228",
+"lang": "P22604",
+"deckung": 1.0,
+"verse": [
+2,
+4
+]
+},
+{
+"kurz": "P23062",
+"lang": "P22988",
+"deckung": 1.0,
+"verse": [
+2,
+4
+]
+},
+{
+"kurz": "P28544",
+"lang": "P23000",
+"deckung": 1.0,
+"verse": [
+2,
+4
+]
+},
+{
+"kurz": "P26768",
+"lang": "P26998",
+"deckung": 1.0,
+"verse": [
+4,
+4
+]
+},
+{
+"kurz": "P27105",
+"lang": "P27181",
+"deckung": 1.0,
+"verse": [
+4,
+4
+]
+},
+{
+"kurz": "P13570",
+"lang": "P13797",
+"deckung": 1.0,
+"verse": [
+2,
+2
+]
+},
+{
+"kurz": "P13751",
+"lang": "P13799",
+"deckung": 1.0,
+"verse": [
+2,
+2
+]
+},
+{
+"kurz": "P21115",
+"lang": "P22659",
+"deckung": 1.0,
+"verse": [
+2,
+2
+]
+},
+{
+"kurz": "P22322",
+"lang": "P22448",
+"deckung": 1.0,
+"verse": [
+2,
+2
+]
+},
+{
+"kurz": "P22337",
+"lang": "P22526",
+"deckung": 1.0,
+"verse": [
+2,
+2
+]
+},
+{
+"kurz": "P23662",
+"lang": "P23678",
+"deckung": 0.94,
+"verse": [
+18,
+18
+]
+},
+{
+"kurz": "P5017",
+"lang": "P5034",
+"deckung": 0.94,
+"verse": [
+16,
+16
+]
+},
+{
+"kurz": "P23663",
+"lang": "P23702",
+"deckung": 0.88,
+"verse": [
+16,
+16
+]
+},
+{
+"kurz": "P21136",
+"lang": "P21465",
+"deckung": 0.83,
+"verse": [
+12,
+16
+]
+},
+{
+"kurz": "P21309",
+"lang": "P21572",
+"deckung": 0.8,
+"verse": [
+10,
+10
+]
+},
+{
+"kurz": "P6417",
+"lang": "P6425",
+"deckung": 0.75,
+"verse": [
+8,
+28
+]
+},
+{
+"kurz": "P26753",
+"lang": "P18973",
+"deckung": 0.75,
+"verse": [
+4,
+14
+]
+},
+{
+"kurz": "P8236",
+"lang": "P8237",
+"deckung": 0.75,
+"verse": [
+8,
+8
+]
+},
+{
+"kurz": "P22078",
+"lang": "P22319",
+"deckung": 0.75,
+"verse": [
+4,
+4
+]
+},
+{
+"kurz": "P24143",
+"lang": "P24413",
+"deckung": 0.75,
+"verse": [
+4,
+4
+]
+},
+{
+"kurz": "P24181",
+"lang": "P24412",
+"deckung": 0.75,
+"verse": [
+4,
+4
+]
+},
+{
+"kurz": "P17258",
+"lang": "P17256",
+"deckung": 0.74,
+"verse": [
+23,
+26
+]
+},
+{
+"kurz": "P22782",
+"lang": "P22863",
+"deckung": 0.72,
+"verse": [
+18,
+20
+]
+},
+{
+"kurz": "P23661",
+"lang": "P23676",
+"deckung": 0.72,
+"verse": [
+18,
+18
+]
+},
+{
+"kurz": "P19909",
+"lang": "P19908",
+"deckung": 0.71,
+"verse": [
+14,
+22
+]
+}
+]
+}
