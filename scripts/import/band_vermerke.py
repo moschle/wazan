@@ -3,7 +3,8 @@ with the printed table of contents, and how the pieces were checked.
 
 Aufruf: band_vermerke.py [--ausfuehren]
 Quellen: data/import/gattung.json, data/import/verzeichnis/uebersicht.tsv (vorher verzeichnis_abgleich.py ohne Ordner
-laufen lassen), data/import/pruefart_2026-12-19.tsv (Gedicht-ID, Prüfart).
+laufen lassen), data/import/abdeckung.tsv (zeilen_abdeckung.py), data/import/pruefart_2026-12-19.tsv (Gedicht-ID,
+Prüfart).
 Ausgabe: data/import/BAENDE.md (kein Verstext); mit --ausfuehren dazu das Feld "band" der Werke im lokalen Korpus,
 das die App auf der Bandseite zeigt. Vorher das Korpus sichern und die Sperre IMPORT.lock nehmen."""
 import csv
@@ -17,7 +18,7 @@ sys.path.insert(0, str(W / "src"))
 IMPORT = W / "data" / "import"
 
 
-def vermerke(corpus, gattung, uebersicht, pruefart):
+def vermerke(corpus, gattung, uebersicht, pruefart, abdeckung=None):
     """{folder: note} for every source folder that has poems in the corpus."""
     je = defaultdict(list)
     for p in corpus["poems"]:
@@ -33,6 +34,8 @@ def vermerke(corpus, gattung, uebersicht, pruefart):
             "verzeichnis": {"eintraege": 0, "fehlt": 0} if ohne else {
                 **{k: int(u.get(k) or 0) for k in ("eintraege", "anfang", "innen", "abschnitt", "stuecke_ohne_eintrag")},
                 "fehlt": int(u.get("druck") or 0) + int(u.get("fehlt") or 0)},
+            "verszeilen": {k: int(a[k]) for k in ("verszeilen", "im_korpus", "fehlend")}
+            if (a := (abdeckung or {}).get(ordner)) else None,
             "stuecke": len(ps), "pruefung": dict(Counter(pruefart.get(p["id"], "ohne Vermerk") for p in ps)),
             "werk": Counter(p["work_id"] for p in ps).most_common(1)[0][0]}
     return aus
@@ -56,6 +59,13 @@ def als_text(noten, werke, autoren):
                  f"- Inhaltsverzeichnis: {v['eintraege']} Einträge; bei {v['anfang']} beginnt ein Stück, {v['innen']} stehen in "
                  f"einem Stück, {v['abschnitt']} sind Abteilungen, {v['fehlt']} ohne Stück im Korpus. Stücke ohne Eintrag: "
                  f"{v['stuecke_ohne_eintrag']} (titellose Gedichte, Ghaselen, Vierzeiler).")
+        if v["eintraege"] and v["stuecke_ohne_eintrag"] > 3 * v["eintraege"]:
+            z.append("- Im Verzeichnis hat das Skript nur wenige Einträge erkannt, oder die meisten Stücke sind titellos; "
+                     "die Vollständigkeit belegt hier allein der Zeilenabgleich.")
+        a = n.get("verszeilen")
+        z.append(f"- Zeilenabgleich: {a['im_korpus']} von {a['verszeilen']} gedruckten Verszeilen im Korpus "
+                 f"({100 * a['im_korpus'] / max(1, a['verszeilen']):.1f} %); Stellen in `abdeckung.tsv`." if a
+                 else "- Zeilenabgleich: nicht möglich, keine Seitentexte zu dieser Quelle.")
         z.append(f"- Stücke im Korpus: {n['stuecke']}")
         z += [f"- Nicht im Korpus: {f['art']}, S. {f['seiten']}" for f in n["fremdteile"]]
         z += [f"- Hinweis: {n['hinweis']}"] if n.get("hinweis") else []
@@ -70,7 +80,9 @@ def main():
         ueb = {r["ordner"]: r for r in csv.DictReader(f, delimiter="\t")}
     with open(IMPORT / "pruefart_2026-12-19.tsv", encoding="utf-8") as f:
         art = {r["id"]: r["art"] for r in csv.DictReader(f, delimiter="\t")}
-    noten = vermerke(c.data, json.loads((IMPORT / "gattung.json").read_text(encoding="utf-8")), ueb, art)
+    with open(IMPORT / "abdeckung.tsv", encoding="utf-8") as f:
+        abd = {r["band"]: r for r in csv.DictReader(f, delimiter="\t")}
+    noten = vermerke(c.data, json.loads((IMPORT / "gattung.json").read_text(encoding="utf-8")), ueb, art, abd)
     werke, autoren = c.data["works"], c.data["authors"]
     autoren = {k: (a.get("name") if isinstance(a, dict) else a) for k, a in
                (autoren.items() if isinstance(autoren, dict) else ((a["id"], a) for a in autoren))}

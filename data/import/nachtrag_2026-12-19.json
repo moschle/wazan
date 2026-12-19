@@ -1,0 +1,2752 @@
+{
+ "quelle": "scripts/import/nachtrag_luecken.py",
+ "verlaengert": [
+  "P11502"
+ ],
+ "neu": [
+  {
+   "id": "P28584",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 87,
+   "zeilen": 8,
+   "reihe": null
+  },
+  {
+   "id": "P28585",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 87,
+   "zeilen": 4,
+   "reihe": null
+  },
+  {
+   "id": "P28586",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 88,
+   "zeilen": 6,
+   "reihe": null
+  },
+  {
+   "id": "P28587",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 89,
+   "zeilen": 4,
+   "reihe": null
+  },
+  {
+   "id": "P28588",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 92,
+   "zeilen": 6,
+   "reihe": null
+  },
+  {
+   "id": "P28589",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 93,
+   "zeilen": 4,
+   "reihe": null
+  },
+  {
+   "id": "P28590",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 95,
+   "zeilen": 8,
+   "reihe": null
+  },
+  {
+   "id": "P28591",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 96,
+   "zeilen": 4,
+   "reihe": null
+  },
+  {
+   "id": "P28592",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 97,
+   "zeilen": 8,
+   "reihe": null
+  },
+  {
+   "id": "P28593",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 98,
+   "zeilen": 4,
+   "reihe": null
+  },
+  {
+   "id": "P28594",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 98,
+   "zeilen": 8,
+   "reihe": null
+  },
+  {
+   "id": "P28595",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 99,
+   "zeilen": 4,
+   "reihe": null
+  },
+  {
+   "id": "P28596",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 99,
+   "zeilen": 4,
+   "reihe": null
+  },
+  {
+   "id": "P28597",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 99,
+   "zeilen": 4,
+   "reihe": null
+  },
+  {
+   "id": "P28598",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 100,
+   "zeilen": 4,
+   "reihe": null
+  },
+  {
+   "id": "P28599",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 100,
+   "zeilen": 7,
+   "reihe": null
+  },
+  {
+   "id": "P28600",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 101,
+   "zeilen": 6,
+   "reihe": null
+  },
+  {
+   "id": "P28601",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 102,
+   "zeilen": 5,
+   "reihe": null
+  },
+  {
+   "id": "P28602",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 102,
+   "zeilen": 6,
+   "reihe": null
+  },
+  {
+   "id": "P28603",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 102,
+   "zeilen": 4,
+   "reihe": null
+  },
+  {
+   "id": "P28604",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 103,
+   "zeilen": 4,
+   "reihe": null
+  },
+  {
+   "id": "P28605",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 103,
+   "zeilen": 4,
+   "reihe": null
+  },
+  {
+   "id": "P28606",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 103,
+   "zeilen": 7,
+   "reihe": null
+  },
+  {
+   "id": "P28607",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 104,
+   "zeilen": 4,
+   "reihe": null
+  },
+  {
+   "id": "P28608",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 104,
+   "zeilen": 4,
+   "reihe": null
+  },
+  {
+   "id": "P28609",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 105,
+   "zeilen": 5,
+   "reihe": null
+  },
+  {
+   "id": "P28610",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 105,
+   "zeilen": 8,
+   "reihe": null
+  },
+  {
+   "id": "P28611",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 106,
+   "zeilen": 12,
+   "reihe": null
+  },
+  {
+   "id": "P28612",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 119,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28613",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 122,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28614",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 122,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28615",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 128,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28616",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 129,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28617",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 135,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28618",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 135,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28619",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 135,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28620",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 135,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28621",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 135,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28622",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 135,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28623",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 135,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28624",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 136,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28625",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 136,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28626",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 136,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28627",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 136,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28628",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 136,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28629",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 136,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28630",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 136,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28631",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 137,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28632",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 137,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28633",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 137,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28634",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 137,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28635",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 137,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28636",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 137,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28637",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 137,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28638",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 137,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28639",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 138,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28640",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 138,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28641",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 138,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28642",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 138,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28643",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 138,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28644",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 138,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28645",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 138,
+   "zeilen": 4,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28646",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 139,
+   "zeilen": 4,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28647",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 139,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28648",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 139,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28649",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 139,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28650",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 139,
+   "zeilen": 4,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28651",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 139,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28652",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 139,
+   "zeilen": 4,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28653",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 140,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28654",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 140,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28655",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 140,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28656",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 140,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28657",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 140,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28658",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 140,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28659",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 140,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28660",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 140,
+   "zeilen": 4,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28661",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 141,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28662",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 141,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28663",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 141,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28664",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 141,
+   "zeilen": 4,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28665",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 141,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28666",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 141,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28667",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 141,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28668",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 142,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28669",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 143,
+   "zeilen": 488,
+   "reihe": "МАНЗУМАҲО"
+  },
+  {
+   "id": "P28670",
+   "band": "gulrukhsor-safieva__jovidona",
+   "seite": 161,
+   "zeilen": 268,
+   "reihe": "МАНЗУМАҲО"
+  },
+  {
+   "id": "P28671",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 279,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28672",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 279,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28673",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 279,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28674",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 279,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28675",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 279,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28676",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 279,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28677",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 280,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28678",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 280,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28679",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 280,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28680",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 281,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28681",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 281,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28682",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 281,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28683",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 281,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28684",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 281,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28685",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 281,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28686",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 281,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28687",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 282,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28688",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 282,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28689",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 282,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28690",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 282,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28691",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 282,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28692",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 282,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28693",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 282,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28694",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 283,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28695",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 283,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28696",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 283,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28697",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 283,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28698",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 283,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28699",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 283,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28700",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 283,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28701",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 284,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28702",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 284,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28703",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 284,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28704",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 285,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28705",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 285,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28706",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 285,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28707",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 285,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28708",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 286,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28709",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 286,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28710",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 286,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28711",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 286,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28712",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 286,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28713",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 286,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28714",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 286,
+   "zeilen": 4,
+   "reihe": "ЧОРПОРА"
+  },
+  {
+   "id": "P28715",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 287,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28716",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 287,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28717",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 287,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28718",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 287,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28719",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 288,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28720",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 288,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28721",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 288,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28722",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 288,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28723",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 288,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28724",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 288,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28725",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 288,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28726",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 289,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28727",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 289,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28728",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 289,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28729",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 289,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28730",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 289,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28731",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 289,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28732",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 289,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28733",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 290,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28734",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 290,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28735",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 290,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28736",
+   "band": "bozor-sobir__shokhi-kalam",
+   "seite": 290,
+   "zeilen": 4,
+   "reihe": "ГУЛҶӮШ"
+  },
+  {
+   "id": "P28737",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 462,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28738",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 462,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28739",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 462,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28740",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 463,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28741",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 469,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28742",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 469,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28743",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 469,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28744",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 470,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28745",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 470,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28746",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 471,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28747",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 471,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28748",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 471,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28749",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 472,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28750",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 472,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28751",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 472,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28752",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 473,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28753",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 473,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28754",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 473,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28755",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 474,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28756",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 474,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28757",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 474,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28758",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 474,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28759",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 475,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28760",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 476,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28761",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 476,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28762",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 477,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28763",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 477,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28764",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 478,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28765",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 478,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28766",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 478,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28767",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 479,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28768",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 479,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28769",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 480,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28770",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 480,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28771",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 481,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28772",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 481,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28773",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 481,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28774",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 481,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28775",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 482,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28776",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 482,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28777",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 483,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28778",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 483,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28779",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 483,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28780",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 483,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28781",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 484,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28782",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 484,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28783",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 484,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28784",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 484,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28785",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 485,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28786",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 485,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28787",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 485,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28788",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 486,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28789",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 486,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28790",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 486,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28791",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 487,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28792",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 487,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28793",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 487,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28794",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 487,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28795",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 487,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28796",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 488,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28797",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 489,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28798",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 491,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28799",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 498,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28800",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 499,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28801",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 503,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28802",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 503,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28803",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 503,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28804",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 503,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28805",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 503,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28806",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 503,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28807",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 503,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28808",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 503,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28809",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 503,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28810",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 503,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28811",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 503,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28812",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28813",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28814",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28815",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28816",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28817",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28818",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28819",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28820",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28821",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28822",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28823",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28824",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28825",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28826",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28827",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28828",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28829",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28830",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 504,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28831",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28832",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28833",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28834",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28835",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28836",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28837",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28838",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28839",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28840",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28841",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28842",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28843",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28844",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28845",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28846",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28847",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28848",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28849",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28850",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 505,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28851",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 506,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28852",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 506,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28853",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 506,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28854",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 506,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28855",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 506,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28856",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 506,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28857",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 506,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28858",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 506,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28859",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 506,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28860",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 506,
+   "zeilen": 4,
+   "reihe": "ДУБАЙТӢ"
+  },
+  {
+   "id": "P28861",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 521,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28862",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 521,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28863",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 521,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28864",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 522,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28865",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 522,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28866",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 522,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28867",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 522,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28868",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 522,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28869",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 522,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28870",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 522,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28871",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 522,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28872",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 522,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28873",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 523,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28874",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 523,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28875",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 523,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28876",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 523,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28877",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 523,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28878",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 523,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28879",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 523,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28880",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 523,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28881",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 523,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28882",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 524,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28883",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 524,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28884",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 524,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28885",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 524,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28886",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 524,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28887",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 524,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28888",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 524,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28889",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 524,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28890",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 524,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28891",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 525,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28892",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 525,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28893",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 525,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28894",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 525,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28895",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 525,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28896",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 525,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28897",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 525,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28898",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 526,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28899",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 526,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28900",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 526,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28901",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 526,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28902",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 526,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28903",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 526,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28904",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 526,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28905",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 526,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28906",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 526,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28907",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 526,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28908",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 526,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28909",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 527,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28910",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 527,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28911",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 527,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28912",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 527,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28913",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 527,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28914",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 527,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28915",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 527,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28916",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 527,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28917",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 527,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28918",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 527,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28919",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 527,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28920",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 527,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28921",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 527,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28922",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28923",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28924",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28925",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28926",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28927",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28928",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28929",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28930",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28931",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28932",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28933",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28934",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28935",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28936",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28937",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28938",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28939",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28940",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28941",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28942",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28943",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28944",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28945",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28946",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28947",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28948",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28949",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28950",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28951",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 528,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28952",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28953",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28954",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28955",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28956",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28957",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28958",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28959",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28960",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28961",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28962",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28963",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28964",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28965",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28966",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28967",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28968",
+   "band": "loik-sherali__kulliyot-ustod-loik",
+   "seite": 529,
+   "zeilen": 2,
+   "reihe": "БАЙТ"
+  },
+  {
+   "id": "P28969",
+   "band": "mumin-kanoat__yak-chaman-sukhan",
+   "seite": 47,
+   "zeilen": 62,
+   "reihe": "ТОҶИКИСТОН – ИСМИ МАН"
+  },
+  {
+   "id": "P28970",
+   "band": "mumin-kanoat__yak-chaman-sukhan",
+   "seite": 49,
+   "zeilen": 84,
+   "reihe": "ТОҶИКИСТОН – ИСМИ МАН"
+  },
+  {
+   "id": "P28971",
+   "band": "mumin-kanoat__yak-chaman-sukhan",
+   "seite": 52,
+   "zeilen": 94,
+   "reihe": "ТОҶИКИСТОН – ИСМИ МАН"
+  },
+  {
+   "id": "P28972",
+   "band": "mumin-kanoat__yak-chaman-sukhan",
+   "seite": 57,
+   "zeilen": 46,
+   "reihe": "ТОҶИКИСТОН – ИСМИ МАН"
+  },
+  {
+   "id": "P28973",
+   "band": "mumin-kanoat__oinai-beghubori-man",
+   "seite": 27,
+   "zeilen": 29,
+   "reihe": null
+  },
+  {
+   "id": "P28974",
+   "band": "karim-devona__satrhoi-otashin",
+   "seite": 13,
+   "zeilen": 26,
+   "reihe": null
+  },
+  {
+   "id": "P28975",
+   "band": "karim-devona__satrhoi-otashin",
+   "seite": 14,
+   "zeilen": 16,
+   "reihe": null
+  }
+ ]
+}

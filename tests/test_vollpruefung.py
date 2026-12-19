@@ -63,3 +63,19 @@ def test_jeder_band_hat_gattung():
     for ordner in [z.split("`")[1] for z in text.splitlines() if z.startswith("- Quelle: ")]:
         assert g[ordner]["gattung"] == "lyrik", ordner
         assert g[ordner].get("kein_verzeichnis") or (W / f"data/import/verzeichnis/{ordner}.tsv").exists(), ordner
+
+
+def test_reihe_wird_am_reim_geteilt():
+    import nachtrag_luecken
+    S = {1: ["7", "Аа баҳор", "Бб нигор", "Вв дарахт", "Гг диёр", "Дд сафар", "Ее хабар,", "кашида", "Жж сухан", "Зз гузар"]}
+    g = nachtrag_luecken.gruppen(S, [1], 4, "ЧОРПОРА")
+    assert [len(x["zeilen"]) for x in g] == [4, 4]
+    assert g[1]["zeilen"][1] == "Ее хабар, кашида"                 # klein beginnende Zeile setzt die vorige fort
+
+
+def test_zeilenabgleich_zaehlt_nur_versartiges():
+    import zeilen_abdeckung as z
+    b = {"баҳор", "омад", "чаман"}
+    assert z.versartig(["Баҳор омад,", "Чаман омад,", "Баҳор омад."], b)
+    assert not z.versartig(["баҳор омад", "чаман омад", "баҳор омад"], b)
+    assert z.fremdseiten({"fremdteile": [{"seiten": "3–5, 9"}, {"seiten": None}]}) == {3, 4, 5, 9}

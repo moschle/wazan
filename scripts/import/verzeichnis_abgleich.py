@@ -21,7 +21,7 @@ W = Path(__file__).resolve().parent.parent.parent
 AUS = W / "data" / "import" / "verzeichnis"
 BASEN = ["ocr_farzona", "dushanbe_neu_2026-12-17", "dushanbe_neu_2026-12-18", "dushanbe_neu_zufall_2026-12-18",
          "dushanbe_neu_zufall2_2026-12-18", "gemeinfrei_2026-12-18"]
-PUNKTE = re.compile(r"(?:[.·]\s?){3,}|…+|_{4,}|\s\.\s*$")
+PUNKTE = re.compile(r"(?:[.·]\s?){3,}|…+|_{4,}|(?:\s\.\s*$)")
 KOPF = re.compile(r"(?i)^\W*(м\s?[уў]\s?н\s?д\s?а\s?р\s?и\s?[ҷчч]\s?а|фе[ҳх]ристи?)\W*(\d+)?\W*$")
 ENDE = re.compile(r"(?i)муҳаррир|мусаҳҳе[ҳх]|мусаввир|ба матбаа|ба чоп|ISBN|ББК|супориш|адади нашр|теъдоди нашр|нашриёт|матбаа")
 
@@ -51,7 +51,7 @@ def seiten(basis, v):
     return {}
 
 
-LEIT = re.compile(r"(?:[.·]\s?){5,}|…{2,}|_{4,}|[а-яӣӯғқҳҷ»!?][\s.…]+\d{1,3}\s*$")
+LEIT = re.compile(r"(?:[.·]\s?){5,}|…{2,}|_{4,}|(?:[а-яӣӯғқҳҷ»!?][\s.…]+\d{1,3}\s*$)")
 
 
 def verzeichnisseiten(S):

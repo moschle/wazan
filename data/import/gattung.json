@@ -75,7 +75,14 @@
   "gattung": "lyrik",
   "beleg": "фарогири шеърҳои тоза ва тарҷумаҳои нав мебошад",
   "beleg_seite": 3,
-  "fremdteile": []
+  "fremdteile": [
+   {
+    "art": "Übersetzungen (Trennblatt ТАРҶУМАҲО)",
+    "seiten": "236–426",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
  },
  "ФАРЗОНАИ_ХУҶАНДӢ_ДЕВОН_Панҷсад_ғазали_дилангез": {
   "gattung": "lyrik",
@@ -102,7 +109,7 @@
   "fremdteile": [
    {
     "art": "Übersetzungen, darunter Prosa (Saint-Exupéry)",
-    "seiten": "293–323",
+    "seiten": "213–323",
     "behandlung": "herausgenommen",
     "umgang": "nicht im Korpus"
    }
@@ -126,7 +133,7 @@
   "beleg_seite": null,
   "fremdteile": [
    {
-    "art": "Verzeichniseinträge ab S. 78 ohne Stück im Korpus (vermutlich Übersetzungen, nicht nachgeprüft)",
+    "art": "Übersetzungen (Shakespeare, Heine, Mickiewicz, Schiller, Tagore, Musa Jalil)",
     "seiten": "78–100",
     "anzahl": null,
     "umgang": "nicht im Korpus"
@@ -172,6 +179,12 @@
     "art": "übersetztes Versdrama „Хусрав ва Ширин“ (G. Ptizyn)",
     "seiten": "432–515",
     "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   },
+   {
+    "art": "Übersetzungen",
+    "seiten": "393–431",
+    "anzahl": null,
     "umgang": "nicht im Korpus"
    }
   ]
@@ -362,7 +375,14 @@
   "gattung": "lyrik",
   "beleg": "Барги сабз аз ашъори Лоиқ",
   "beleg_seite": 3,
-  "fremdteile": []
+  "fremdteile": [
+   {
+    "art": "Geleitgedicht eines anderen",
+    "seiten": "4–6",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
  },
  "gulnazar-keldi__oghushi-sarshor": {
   "gattung": "lyrik",
@@ -392,6 +412,12 @@
     "art": "Aufsätze in Prosa",
     "seiten": "286–289",
     "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   },
+   {
+    "art": "Textvarianten und Anmerkungen der Herausgeber",
+    "seiten": "386–572",
+    "anzahl": null,
     "umgang": "nicht im Korpus"
    }
   ]
@@ -575,7 +601,14 @@
   "gattung": "lyrik",
   "beleg": "Маҷмӯаи ашъори шоир, ки бо номи «Самари умр» …",
   "beleg_seite": 3,
-  "fremdteile": []
+  "fremdteile": [
+   {
+    "art": "fünf Gedichte, deren Zeilen im Scan abgeschnitten sind (Lücke, kein Fremdtext)",
+    "seiten": "225–233",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
+   }
+  ]
  },
  "bahrom-firuz__rozhoi-mahtobshab": {
   "gattung": "lyrik",
@@ -593,6 +626,12 @@
     "seiten": "37, 78, 104",
     "anzahl": null,
     "umgang": "nicht im Korpus"
+   },
+   {
+    "art": "Geleitgedicht",
+    "seiten": "7–8",
+    "anzahl": null,
+    "umgang": "nicht im Korpus"
    }
   ]
  },
@@ -602,8 +641,8 @@
   "beleg_seite": 2,
   "fremdteile": [
    {
-    "art": "Übersetzungen (Lermontow; nur an den Titeln erkannt, keine Abteilungsüberschrift)",
-    "seiten": "337–380",
+    "art": "Übersetzungen (Trennblatt ПАРЧАҲО-ТАРҶУМАҲО; Lermontow)",
+    "seiten": "336–380",
     "anzahl": null,
     "umgang": "nicht im Korpus"
    }
@@ -773,8 +812,8 @@
   "beleg_seite": 2,
   "fremdteile": [
    {
-    "art": "„Ҳазор бадеҳа“: Sammlung einzelner Verse",
-    "seiten": "—",
+    "art": "„Ҳазор бадеҳа“: rund 340 Einzelverse des Dichters ohne Trennzeichen (Lücke, kein Fremdtext)",
+    "seiten": "226–249",
     "anzahl": null,
     "umgang": "nicht im Korpus"
    }
@@ -841,6 +880,12 @@
     "art": "Vorwort und Lebenslauf",
     "seiten": "4–11",
     "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   },
+   {
+    "art": "Gedichte anderer auf den Dichter (Widmungen und Trauergedichte)",
+    "seiten": "319–342",
+    "anzahl": null,
     "umgang": "nicht im Korpus"
    }
   ]
