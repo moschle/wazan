@@ -315,3 +315,21 @@ def test_lexikon_ordnung_ohne_lernabgleich(monkeypatch):
     monkeypatch.setattr(la, "_werte", nie)
     r = AruzMeterAnalyzer().analyze_meter("Чу он нома бар шоҳи Эрон бихонд")
     assert r.alternative_meters
+
+
+def test_kurzgedicht_ungleich(monkeypatch):
+    """3-4 lines with a metre are free verse if the metre covers < 70 % and a line deviates > 30 % in length;
+    even lines, alternating long and short lines (mustazād) and longer poems are left to the other rules."""
+    assert E._kurzgedicht_ungleich(zeilen(11, 5, 11))
+    assert E._kurzgedicht_ungleich(zeilen(11, 11, 5, 11))
+    assert not E._kurzgedicht_ungleich(zeilen(11, 11, 10, 12))
+    assert not E._kurzgedicht_ungleich(zeilen(11, 5, 11, 5))
+    assert not E._kurzgedicht_ungleich(zeilen(5, 11, 5, 11))
+    assert not E._kurzgedicht_ungleich(zeilen(11, 5))
+    assert not E._kurzgedicht_ungleich(zeilen(11, 5, 11, 11, 11))
+    text = "\n".join([RUDAKI[0], "Шаб омад", RUDAKI[3]])
+    f = status(text)
+    assert grundmass(f["meter"]).startswith("ramal") and f["meter_status"] == "free_verse"
+    assert status("\n".join([RUDAKI[0], RUDAKI[3]]))["meter_status"] == "identified"
+    monkeypatch.setenv("TPA_OHNE_KURZGEDICHT", "1")
+    assert status(text)["meter_status"] == "identified"

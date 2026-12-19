@@ -2638,6 +2638,10 @@ class EnhancedTajikPoemAnalyzer:
             # Nimaʾi also shows as interspersed short lines (< 60 % of the median length)
             is_free_verse = (abw >= 0.2 and anteil < 0.75) or \
                 (kurz >= 0.15 and anteil < 0.9)
+            if not is_free_verse and anteil < 0.7 and os.environ.get("TPA_OHNE_KURZGEDICHT") != "1":
+                # 3-4 lines: too few for the two shares above. Uneven lines of which only two carry the
+                # metre are short free verse (decided 2026-12-19). TPA_OHNE_KURZGEDICHT=1: off.
+                is_free_verse = self._kurzgedicht_ungleich(clean_content)
         else:
             is_free_verse = abw >= 0.1
         if not is_free_verse and structural.aruz_analysis.identified_meter not in ("unknown", "", None) \
@@ -2716,6 +2720,35 @@ class EnhancedTajikPoemAnalyzer:
             return 0.0
         med = sorted(n)[len(n) // 2]
         return sum(x < 0.6 * med for x in n) / len(n)
+
+    @staticmethod
+    def _kurzgedicht_ungleich(text: str) -> bool:
+        """3 or 4 lines (continuation lines joined) of which at least one deviates > 30 % from the median
+        vowel count. Not if long and short lines alternate with equal lengths (a b a b, mustazād): that
+        is a bound form, with the limits of _kurzzeilen_im_muster."""
+        vok = set("аеиоуӯӣяюёэ")
+        joined = []
+        for l in (x.strip() for x in text.split("\n")):
+            if not l:
+                continue
+            f = next((c for c in l if c.isalpha()), "")
+            if joined and f and f.islower():
+                joined[-1] += " " + l
+            else:
+                joined.append(l)
+        n = [sum(c in vok for c in l.lower()) for l in joined]
+        n = [x for x in n if x]
+        if len(n) not in (3, 4):
+            return False
+        med = statistics.median(n)
+        if not any(abs(x - med) > 0.3 * med for x in n):
+            return False
+        if len(n) == 4:
+            kurz, lang = sorted((n[0::2], n[1::2]), key=sum)
+            if (max(kurz) < 0.65 * min(lang) and statistics.pstdev(kurz) <= 1.2 and statistics.pstdev(lang) <= 1.7
+                    and statistics.mean(kurz) >= 4 and statistics.mean(lang) >= 10):
+                return False
+        return True
 
     @staticmethod
     def _einreimig(muster) -> bool:
@@ -2832,7 +2865,8 @@ class EnhancedTajikPoemAnalyzer:
         n = [x for x in n if x]
         if len(n) < 5:
             # Too few lines for a median. 2-4 lines count as deviating (0.1): without a metre such a
-            # short poem is free verse, with a metre it stays bound (0.1 < 0.2). One line: 0.0, so
+            # short poem is free verse, with a metre it stays bound (0.1 < 0.2; exception for 3-4
+            # uneven lines: _kurzgedicht_ungleich). One line: 0.0, so
             # without a metre 'detection_failed'. Documented in README (Method) and paper.md.
             return 0.0 if len(n) < 2 else 0.1
         med = sorted(n)[len(n) // 2]
