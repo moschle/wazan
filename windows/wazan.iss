@@ -131,7 +131,7 @@ begin
     ForceDirectories(ExtractFileDir(Log));
     if not Exec(ExpandConstant('{cmd}'),
                 '/c ""' + ExpandConstant('{app}\python\python.exe') + '" "' + ExpandConstant('{app}\wazan\wazan_app.py') +
-                '" --nur-einrichten "' + ExpandConstant('{app}\pakete') + '" >> "' + Log + '" 2>&1"',
+                '" --nur-einrichten >> "' + Log + '" 2>&1"',
                 ExpandConstant('{app}\wazan'), SW_HIDE, ewWaitUntilTerminated, Code) or (Code <> 0) then
       SuppressibleMsgBox(FmtMessage(CustomMessage('EinrichtenFehler'), [IntToStr(Code), Log]), mbError, MB_OK, IDOK);
     if not WebView2Vorhanden() then

@@ -52,11 +52,11 @@ $version = (Select-String -Path "$Bau\wazan\src\wazan\corpus_core.py" -Pattern '
 Write-Host "wazan $version, $(git -C "$Bau\wazan" rev-parse --short HEAD)"
 
 # --- wheels
-& "$Bau\python\python.exe" -m pip wheel --quiet --wheel-dir "$Bau\pakete" -r "$Bau\wazan\requirements.txt"; Pruefen "pip wheel"
-& "$Bau\python\python.exe" -m pip download --quiet --dest "$Bau\pakete" pip; Pruefen "pip download"
+# (with the Python running this script: the copy has no pip of its own, its venvs get pip from ensurepip)
+python -m pip wheel --quiet --wheel-dir "$Bau\pakete" -r "$Bau\wazan\requirements.txt"; Pruefen "pip wheel"
 
 # --- try the offline setup once, as the installer will run it; build the icon with its Pillow
-& "$Bau\python\python.exe" "$Bau\wazan\wazan_app.py" --nur-einrichten "$Bau\pakete"; Pruefen "Einrichten aus den Wheels"
+& "$Bau\python\python.exe" "$Bau\wazan\wazan_app.py" --nur-einrichten; Pruefen "Einrichten aus den Wheels"
 & "$Bau\wazan\.venv\Scripts\python.exe" -c @"
 from PIL import Image
 Image.open(r'$Bau\wazan\assets\wazan_1024.png').save(r'$Bau\wazan.ico', sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])

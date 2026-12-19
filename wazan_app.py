@@ -148,7 +148,8 @@ def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "", nur_commit: str 
 def einrichten(pakete: str = ""):
     """Create .venv and install requirements.txt whenever it differs from the last successful installation.
 
-    pakete: a folder of wheels (the Windows installer's); then nothing is fetched from the internet."""
+    pakete: the folder of wheels beside the app folder (Windows installer); then nothing is fetched
+    from the internet."""
     if not PY.exists():
         subprocess.check_call([sys.executable, "-m", "venv", str(VENV)], **STILL)
     quelle = ["--no-index", "--find-links", pakete] if pakete else []
@@ -182,8 +183,8 @@ def main():
     protokoll_umleiten()
     umgebung_einrichten()
     if "--nur-einrichten" in sys.argv:  # the Windows installer: set up .venv from its wheels, then stop
-        i = sys.argv.index("--nur-einrichten")
-        einrichten(sys.argv[i + 1] if len(sys.argv) > i + 1 else "")
+        pakete = BEIGABEN / "pakete"
+        einrichten(str(pakete) if pakete.is_dir() else "")
         return
     if not (os.environ.get("WAZAN_BEREIT") and Path(sys.prefix).resolve() == VENV.resolve()):
         if os.environ.get("WAZAN_UPDATE") == "1":
