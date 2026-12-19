@@ -29,6 +29,7 @@ def main():
             soll[d["vers_sha256"]] = d  # the latest reading of a line counts
     from wazan.analyzer import EnhancedTajikPoemAnalyzer, PoemPreprocessor
     from wazan.corpus_core import text_hash
+    from wazan.testanteil import held_out
     a = EnhancedTajikPoemAnalyzer(enable_corpus=False).structural_analyzer.aruz_analyzer
     korpus = json.loads(Path(os.path.join(W, "tajik_corpus", "corpus", "corpus.json")).read_text(encoding="utf-8"))
     texte = {p["text_sha256"]: p["text"] for p in korpus["poems"]}
@@ -44,7 +45,7 @@ def main():
         ist = "".join({"—": "L", "∪": "S", "×": "X"}.get(getattr(getattr(s, "weight", None), "value", None)
                       if not isinstance(s, dict) else getattr(s.get("weight"), "value", s.get("weight")), "?")
                       for s in r.line_scansion or [])
-        e = erg["test" if d["sha256"][0] in "ef" else "dev"]
+        e = erg["test" if held_out(d["sha256"]) else "dev"]
         e[0] += 1
         e[1] += len(ist) == len(d["soll"]) and all(gleich(x, y) for x, y in zip(ist, d["soll"]))
         e[2] += len(d["soll"])

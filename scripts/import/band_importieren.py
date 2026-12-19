@@ -35,6 +35,15 @@ def rechte(pm):
     if s: return s.get('verfasser'),{k:v for k,v in s.items() if k!='verfasser'}
     return pm.get('verfasser'),pm.get('rechte') or _r.get('baende',{}).get(V)
 from werke import werk
+def vorpruefung():
+    """Gründe, aus denen der Band noch nicht ins Korpus darf (leer: alles da)."""
+    g=json.loads((R/'data/import/gattung.json').read_text(encoding='utf-8')).get(V)
+    f=[]
+    if not g or g.get('gattung')!='lyrik': f.append('data/import/gattung.json nennt den Band nicht als Gedichtband (Impressum lesen, Wortlaut und Seite eintragen)')
+    if not (R/'data/import/verzeichnis'/f'{V}.tsv').exists() and not (g or {}).get('kein_verzeichnis'):
+        f.append('kein Abgleich mit dem Inhaltsverzeichnis: verzeichnis_abgleich.py --vor-import, oder "kein_verzeichnis": true in gattung.json')
+    return f
+if vorpruefung(): sys.exit(f'{V} wird nicht eingelesen:\n- '+'\n- '.join(vorpruefung()))
 c=Corpus(R/'tajik_corpus')
 def jl(v): return {f"{v}#{p['nr']}":p for p in (json.loads(l) for l in open(G/f'{v}.jsonl'))}
 cache={}
@@ -88,3 +97,6 @@ for k,pm in jl(V).items():
         next(p for p in c.data['poems'] if p['id']==pid)['teil_von']=pm['teil_von']
     new+=1
 c.save(); print('neu',new,'Belege',bel,'Erstbeleg nicht gefunden (als neu)',miss,'ohne Verszeile übergangen',leer,'Korpus',len(c.data['poems']))
+from unsicherheiten_liste import melden
+_n,_g=melden(V)   # zweiter Scan eines Werks: zuerst die vermerkten unsicheren Stellen der ersten Lesung dagegenhalten
+if _n: print(f'{_n} unsichere Stellen desselben Werks, {_g} in diesem Scan gefunden: tajik_corpus/corpus/gegenpruefung_{V}.tsv durchsehen')

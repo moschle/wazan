@@ -1,9 +1,9 @@
-"""Aufruf: zufall_ziehen.py [KORPUSDATEI]
+"""Aufruf: zufall_ziehen.py [KORPUSDATEI [ZIEL]]
 
 Liest data/vergleichsgruppe_zufall_2026-12-18/katalog_teil.jsonl (Angaben zu den Bänden der Rubrik Назм auf
 kitobkhon.net, lokal, nicht im Repository) und eine Korpusdatei aus tajik_corpus/corpus/ (Name, Vorgabe corpus.json;
 für die Ziehung vom 18.12.2026 corpus_vor_zufallsvergleich_2026-12-18.json). Schreibt ziehung_gerechnet.tsv daneben (ziehung.tsv ist die gesichtete Fassung).
-Draws the random comparison group: up to 5 poetry volumes per decade, one per author, authors not in the corpus."""
+Draws the random comparison group: up to ZIEL (default 5) poetry volumes per decade, one per author, authors not in the corpus."""
 import json, random, re, sys, unicodedata
 import os
 W = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -21,6 +21,8 @@ def eintrag(ordner, name):
 
 KAT = eintrag(GRUPPE, "katalog_teil.jsonl")
 KORPUS = eintrag(KORPUSORDNER, sys.argv[1] if len(sys.argv) > 1 else "corpus.json")
+# volumes per decade (5 on 18 Dec 2026, 10 for the extension decided the same evening); three replacements after them
+ZIEL = int(sys.argv[2]) if len(sys.argv) > 2 else 5
 AUS = os.path.join(GRUPPE, "ziehung_gerechnet.tsv")   # ziehung.tsv trägt zusätzlich die Rollen nach Sichtung (ersetzt, nachgerückt)
 SEED = 20261219
 WEG = {"Адабиёти классикӣ", "Адабиёти бачагона", "Барои кӯдакон", "Барои наврасон", "Адабиёти ҷаҳон", "Илмӣ",
@@ -58,12 +60,31 @@ for b in K:
 rng = random.Random(SEED)
 gut.sort(key=lambda b: b["s"]); rng.shuffle(gut)
 autoren, zeilen = set(), []
+# Extension (ZIEL > 5): the sifted draw stays as it is (ziehung.tsv); per decade the same shuffled order is
+# continued past it, skipping volumes found unsuitable and poets already in the group, until ZIEL are reached.
+fest, weg = {}, set()
+GESICHTET = os.path.join(GRUPPE, "ziehung.tsv")
+if ZIEL > 5 and os.path.exists(GESICHTET):
+    for z in open(GESICHTET, encoding="utf-8"):
+        z = z.rstrip("\n").split("\t")
+        if z[0].startswith("#") or z[0] == "jahrzehnt":
+            continue
+        if z[1] in ("gezogen", "nachgerückt"):
+            fest[z[3]] = z[4]
+        elif z[1].startswith("ersetzt"):
+            weg.add(z[3])
+    autoren.update(fest.values())
 for d in sorted({b["jahrzehnt"] for b in gut}):
-    rang = 0
+    rang = sum(1 for b in gut if b["jahrzehnt"] == d and b["s"] in fest)
     for b in gut:
-        if b["jahrzehnt"] != d or b["authors"][0][0] in autoren: continue
+        if b["jahrzehnt"] != d:
+            continue
+        if b["s"] in fest:
+            zeilen.append([str(d), "bisher", "", b["s"], b["authors"][0][0], b["authors"][0][1], b["title"], str(b["jahr"]), b.get("pages", ""), b.get("pub", "")])
+            continue
+        if b["s"] in weg or b["authors"][0][0] in autoren: continue
         rang += 1
-        rolle = "gezogen" if rang <= 5 else "ersatz" if rang <= 8 else None
+        rolle = "gezogen" if rang <= ZIEL else "ersatz" if rang <= ZIEL + 3 else None
         if not rolle: break
         autoren.add(b["authors"][0][0])
         zeilen.append([str(d), rolle, str(rang), b["s"], b["authors"][0][0], b["authors"][0][1], b["title"], str(b["jahr"]), b.get("pages", ""), b.get("pub", "")])

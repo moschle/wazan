@@ -73,13 +73,14 @@ def rechnen(aus):
 
 def lesungen():
     from wazan.corpus_core import reading_records
+    from wazan.testanteil import held_out
     gold7 = {x["sha256"] for x in json.loads((V / "farzona_metrum_gold.json").read_text(encoding="utf-8"))
              ["stichproben"].get("7", [])}
     out = {}
     for sha, (lab, quelle) in reading_records().items():
         if lab in ("?", "ocr"):
             continue
-        test = sha[0] in "ef" or (quelle != "human" and sha in gold7)
+        test = held_out(sha) or (quelle != "human" and sha in gold7)
         out[sha] = (lab == "frei", "hand" if quelle == "human" else "maschine", "test" if test else "entwicklung")
     return out
 

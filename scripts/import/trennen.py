@@ -151,7 +151,7 @@ def stream(ordner, pages, toc_pages, versatz=None, weg=()):
                     ev.append(("NUM", str(num), p))
                 prev_top = None
                 continue
-            if (IMPR.search(t) and re.search(r"\d", t)) or (TOCL.search(t) and l["n"] > 3):
+            if (IMPR.search(t) and re.search(r"\d", t)) or (TOCL.search(t) and re.search(r"\d\W*$", t) and l["n"] > 3):   # Punktreihe ohne Seitenzahl = Versende
                 continue
             if re.match(rf"^\s*[1-9¹²³*!|]\s*[{CYRL}]", t) and len(W3.findall(t)) >= 2 and prev_top is not None and step and \
                     l["top"] - prev_top > 2.5 * step and not grossschrift(t):   # "1 БӮИ НОН": Abschnittstitel
