@@ -1,9 +1,10 @@
 {
- "adresse": "wazan@moritzschlenstedt.de",
- "meldeadresse": "wazan@moritzschlenstedt.de",
+ "adresse": "forschung@moritzschlenstedt.de",
+ "meldeadresse": "rechte@moritzschlenstedt.de",
  "server": "https://moritzschlenstedt.de/forschungsdaten/",
  "eingang": "https://moritzschlenstedt.de/forschungsdaten/eingang.php",
  "verwaltung_kennung": "",
  "formular": "wazan-antrag/1",
- "hinweis": "adresse: Kontakt für Anträge. meldeadresse: Kontakt für Rechteinhaber (Sperrung einer Seite). server: Ablage der verschlüsselten Texte und Seiten. eingang: nimmt verschlüsselte Meldungen und Scans an. verwaltung_kennung: öffentlicher Schlüssel der Projektleitung (scripts/forschungszugang/verwaltung.py kennung)."
+ "hinweis": "adresse: Kontakt für Anträge. meldeadresse: Kontakt für Rechteinhaber (Sperrung einer Seite). server: Ablage der verschlüsselten Texte und Seiten. eingang: nimmt verschlüsselte Meldungen und Scans an. verwaltung_kennung: öffentlicher Schlüssel der Projektleitung (scripts/forschungszugang/verwaltung.py kennung).",
+ "scanadresse": "scans@moritzschlenstedt.de"
 }

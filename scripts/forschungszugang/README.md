@@ -8,7 +8,7 @@ Forschende im gemeinsamen Vorhaben wazan rufen Texte einzelner Gedichte und einz
 - **Ablage.** Auf dem Server liegt jedes Gedicht (`texte/<id>.json.age`) und jede Seite (`seiten/<werk>/<seite>.jpg.age`) als eigene Datei, verschlüsselt genau für die Mitglieder, die sie sehen dürfen. Dazu `forschungsdaten.json`: Fingerabdrücke der Mitglieder mit Umfang und Enddatum (keine Namen) und gesperrte Pfade.
 - **Abruf auf Klick.** Die App holt ein Gedicht oder eine Seite erst, wenn man darauf klickt. Abgerufene Seiten liegen im Zwischenspeicher und werden gelöscht, sobald der Zugang endet oder die Seite gesperrt wird.
 - **Umfang je Mitglied:** `voll` (alles), `gemeinfrei` (Dichter, die vor mehr als 50 Jahren starben), `auszug` (nur die genannten Gedichte und ihre Seiten, z. B. für Prüfaufgaben).
-- **Eigene Scans.** Wer einen besseren Scan hat, verlinkt ihn je Band (PDF, Ordner mit Seitenbildern oder Webadresse, mit Seitenversatz). Die App zeigt dann zuerst dessen Seiten. Komplette Scans lassen sich einreichen; sie kommen verschlüsselt im Eingang an.
+- **Eigene Scans.** Wer einen besseren Scan hat, verlinkt ihn je Band (PDF, Ordner mit Seitenbildern oder Webadresse, mit Seitenversatz). Die App zeigt dann zuerst dessen Seiten. Komplette Scans lassen sich einreichen; sie kommen verschlüsselt im Eingang an. Wer die App nicht nutzt, schreibt an scans@moritzschlenstedt.de.
 - **Meldungen.** Gedicht anzweifeln, falsches Wort (Zeile, Wort), andere Lesung, falsche Zuschreibung, besserer Scan. Die App sammelt sie und schickt sie verschlüsselt für die Projektleitung an `eingang.php`. Jede wird geprüft; bestätigte und verworfene landen im Feld `unsicherheiten` des Gedichts (Herkunft „gemeldet“ mit Fingerabdruck).
 
 ## Ablauf für die Projektleitung
@@ -38,3 +38,12 @@ Einmalig auf dem Server: `server/eingang.php` nach `forschungsdaten/eingang.php`
 Alle Unterlagen liegen verschlüsselt mit dem Schlüssel der Projektleitung in `~/wazan-zugang/` (nie im Repository): Mitgliederliste, Antrag und unterschriebenes Formular je Mitglied, abgelehnte Anträge, Meldungen, Sperrliste, Protokoll. Der Nachweis der Zugehörigkeit wird nicht gespeichert, nur ein Prüfvermerk. Fristen: Antrag und Vereinbarung bis drei Jahre nach Ende des Jahres, in dem der Zugang endet; abgelehnte Anträge sechs Monate. `fristen --loeschen` löscht Fälliges und schreibt ein Protokoll ohne Inhalt.
 
 Die Rechtslage (deutsches und tadschikisches Recht, Grenzen von § 60d) ist im Entwurf „wazan: Forschungszugang zu den Gesamtdaten“ zusammengefasst; sie ist recherchiert, nicht anwaltlich geprüft.
+
+## Adressen
+
+- Anträge: forschung@moritzschlenstedt.de
+- Sperranfragen von Rechteinhabern: rechte@moritzschlenstedt.de
+- Scans: scans@moritzschlenstedt.de
+- Allgemein: wazan@moritzschlenstedt.de
+
+Alle Adressen landen im selben Postfach. Antrag und Unterschrift werden nach Eingang verschlüsselt abgelegt (`verwaltung.py aufnehmen`), die Mail danach gelöscht.
