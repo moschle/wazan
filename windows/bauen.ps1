@@ -65,6 +65,8 @@ git -C "$Bau\wazan" config core.autocrlf false
 git -C "$Bau\wazan" fetch --quiet --depth 1 "file:///$($Repo -replace '\\','/')" HEAD; Pruefen "git fetch"
 git -C "$Bau\wazan" checkout --quiet -B main FETCH_HEAD; Pruefen "git checkout"
 git -C "$Bau\wazan" remote add origin https://github.com/moschle/wazan.git
+# git marks .git as hidden on Windows, and Inno Setup leaves hidden files out
+(Get-Item -Force "$Bau\wazan\.git").Attributes = "Directory"
 $version = (Select-String -Path "$Bau\wazan\src\wazan\corpus_core.py" -Pattern '^__version__ = "(.+)"').Matches[0].Groups[1].Value
 Write-Host "wazan $version, $(git -C "$Bau\wazan" rev-parse --short HEAD)"
 

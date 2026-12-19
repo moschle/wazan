@@ -45,8 +45,8 @@ jobs:
           # clean checkout on main, git found beside the app, update check runs
           # with the MinGit of the installation, as on a computer without Git
           $env:WAZAN_GIT = "$env:ZIEL\git\cmd\git.exe"
-          Get-ChildItem -Force "$env:ZIEL\wazan" | Select-Object -First 5 Name
-          & $py -c "import wazan_app as w; print(w.git_programm()); r = w.git('status', '--porcelain', '--untracked-files=no'); print(r.returncode, r.stdout[:800], r.stderr[:800]); assert r.returncode == 0 and not r.stdout.strip(); print('update:', repr(w.aktualisieren(nur_pruefen=True)))"
+          foreach ($muss in ".git\HEAD", ".gitignore", "wazan_app.py") { if (-not (Test-Path "$env:ZIEL\wazan\$muss")) { throw "missing: $muss" } }
+          & $py -c "import wazan_app as w; print(w.git_programm()); r = w.git('status', '--porcelain', '--untracked-files=no'); print(r.returncode, r.stdout[:800], r.stderr[:800]); assert r.returncode == 0 and not r.stdout.strip(); r = w.git('fetch', '--quiet', '--depth', '1', 'origin', 'main', timeout=60); print('fetch', r.returncode, r.stderr[:500]); assert r.returncode == 0"
           if ($LASTEXITCODE) { throw "git/update" }
           & $py -c "import pytesseract, pdf2image; import os, sys; sys.path.insert(0, '.'); import wazan_app as w; w.umgebung_einrichten(); print(pytesseract.get_tesseract_version()); assert 'tgk' in pytesseract.get_languages()"
           if ($LASTEXITCODE) { throw "OCR" }
