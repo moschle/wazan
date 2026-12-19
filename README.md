@@ -241,6 +241,8 @@ Please cite the version you used. Metadata are in [`CITATION.cff`](CITATION.cff)
 
 > Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.5.0, 2026. https://doi.org/10.5281/zenodo.25427626
 
+This example names 2.5.0; the DOI of 2.5.1 is added here once Zenodo has issued it.
+
 The DOI [10.5281/zenodo.22807228](https://doi.org/10.5281/zenodo.22807228) stands for all versions and always leads to the newest one; to name the state you worked with, cite the DOI of the version.
 
 ## Contributing
