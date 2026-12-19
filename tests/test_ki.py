@@ -215,3 +215,24 @@ def test_eintraege_ohne_seitenversatz_stehen_auf_der_liste():
     b = sv.abgleich(seiten)
     assert b["versatz"] is None
     assert "Einträge ohne Zuordnung (Seitenversatz nicht bestimmbar) (6)" in sv.pruefliste("band", b, seiten)
+
+
+def test_titel_ueber_dem_ersten_vers_wenn_das_modell_keine_titelzeile_nennt():
+    s = seite(1, ["12", "ОБИ РАВОН", "вожаи аввал ин ҷо", "вожаи дуюм ин ҷо"])
+    s["anfaenge"] = [{"titelzeile": None, "erste_verszeile": 3}]
+    f = seite(2, ["13", "вожаи севум ин ҷо", "вожаи чорум ин ҷо"])
+    f["anfaenge"] = [{"titelzeile": None, "erste_verszeile": 2}]       # continuation: only the page number above
+    sv.anfaenge_pruefen([s, f])
+    assert s["anfaenge_geprueft"] == [{"titelzeile": 2, "titel": "ОБИ РАВОН"}]
+    assert f["anfaenge_geprueft"] == [] and f["anfaenge_verworfen"][0]["grund"] == "ohne Titelzeile"
+
+
+def test_bildseite_eroeffnet_keine_paratext_zone():
+    seiten = [seite(1, ["1", "ОБИ РАВОН", "вожаи аввал ин ҷо", "вожаи дуюм ин ҷо"], anfaenge=[2]),
+              seite(2, [], art="bild_oder_leer"),
+              seite(3, ["3", "РОҲИ ДУР", "вожаи севум ин ҷо", "вожаи чорум ин ҷо"], anfaenge=[2]),
+              seite(4, ["Оби равон .... 1", "Роҳи дур .... 2"] + [f"Холӣ {c} .... 1" for c in "абвг"],
+                    art="inhaltsverzeichnis")]
+    b = sv.abgleich(seiten)
+    assert b["zonen"] == []
+    assert [a["status"] for a in b["anfaenge"]] == ["bestaetigt", "bestaetigt"]

@@ -94,7 +94,9 @@ def ist_abgesetzt(zeile, koepfe=()):
 
 def anfaenge_pruefen(seiten):
     """Keeps a reported start only if its title line, or one of the two lines above it, is set
-    apart (the model often names the dedication or the first verse instead). Writes
+    apart (the model often names the dedication or the first verse instead). Where the model names
+    a first verse but no title line, the three lines above that verse are searched for a set-apart
+    line with letters (a bare number there may be the page number). Writes
     s["anfaenge_geprueft"] and s["anfaenge_verworfen"]; returns the running heads found."""
     koepfe = kolumnentitel(seiten)
     for s in seiten:
@@ -102,13 +104,18 @@ def anfaenge_pruefen(seiten):
         z = s["zeilen"]
         for a in s.get("anfaenge") or []:
             t = a.get("titelzeile")
-            treffer = next((k for k in (t, t - 1, t - 2) if 1 <= k <= len(z) and ist_abgesetzt(z[k - 1], koepfe)),
-                           None) if t else None
+            v = a.get("erste_verszeile")
+            if t:
+                treffer = next((k for k in (t, t - 1, t - 2)
+                                if 1 <= k <= len(z) and ist_abgesetzt(z[k - 1], koepfe)), None)
+            else:
+                treffer = next((k for k in (v - 1, v - 2, v - 3) if 1 <= k <= len(z)
+                                and ist_abgesetzt(z[k - 1], koepfe) and not re.fullmatch(r"\W*\d+\W*", z[k - 1]["text"])
+                                ), None) if v else None
             if s.get("seitenart") == "gedicht" and treffer and treffer not in belegt:
                 belegt.add(treffer)
                 gut.append({"titelzeile": treffer, "titel": z[treffer - 1]["text"]})
             else:
-                v = a.get("erste_verszeile")
                 k = t or v
                 weg.append({"titelzeile": t, "erste_verszeile": v,
                             "text": z[k - 1]["text"] if k and 1 <= k <= len(z) else "",
@@ -175,8 +182,8 @@ def abgleich(seiten):
       off: the page number in the contents is to be checked) | 'fehlt' | 'paratext' | 'ausserhalb'
       (its page was not read);
     - a paratext zone runs from an entry that names a preface, biography, notes etc. (by its
-      title, because its page is prose, or because its page carries only a heading that is not a
-      genre word such as ШЕЪРҲО) to the next entry; verses quoted there are no poems;
+      title, because its page is prose, or because its page carries only this heading and it is
+      not a genre word such as ШЕЪРҲО) to the next entry; verses quoted there are no poems;
     - each start gets status 'bestaetigt' (entry on its page) | 'ohne_eintrag' | 'paratext_zone'.
     Without a table of contents every start is 'ohne_eintrag' and "versatz" is None: such a
     volume has to be read in full, as the corpus rule demands."""
@@ -196,7 +203,8 @@ def abgleich(seiten):
         art = s.get("seitenart") if s else None
         para = bool(PARATEXT.match(e["titel"].strip())) or art in TEXTARTEN_OHNE_GEDICHT or (
             art in SEITEN_NUR_UEBERSCHRIFT and not GATTUNG.match(e["titel"].strip())
-            and not any(gleicher_titel(a["titel"], e["titel"]) for a in (s or {}).get("anfaenge_geprueft") or []))
+            and any(gleicher_titel(zeile["text"], e["titel"]) for zeile in s["zeilen"])     # the heading stands there
+            and not any(gleicher_titel(a["titel"], e["titel"]) for a in s.get("anfaenge_geprueft") or []))
         if para:
             if i + 1 < len(geordnet):
                 bis = geordnet[i + 1]["pdfseite"] - 1
