@@ -137,8 +137,8 @@ with reiter[3]:
     try:
         from wazan.ansichten.daten import korpus
         werke = {w: f"{x.get('title')} ({x.get('publication_year') or '—'})" for w, x in korpus()["works"].items()}
-    except Exception:
-        pass
+    except Exception:  # no local corpus: the work id is typed in instead
+        werke = {}
     with st.form("fz_scan"):
         werk = (st.selectbox(t("work"), sorted(werke, key=werke.get), format_func=werke.get) if werke
                 else st.text_input(t("fz_werk_id")))
