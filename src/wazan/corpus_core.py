@@ -47,7 +47,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from wazan import WURZEL
 from wazan.typografie import berichtigen, vermerk
 
-__version__ = "2.5.0"
+__version__ = "2.5.1"
 
 
 _COMMIT: Optional[str] = None
