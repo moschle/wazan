@@ -96,7 +96,7 @@ def anfaenge_pruefen(seiten):
     """Keeps a reported start only if its title line, or one of the two lines above it, is set
     apart (the model often names the dedication or the first verse instead). Where the model names
     a first verse but no title line, the three lines above that verse are searched for a set-apart
-    line with letters (a bare number there may be the page number). Writes
+    line with letters (a bare number, Arabic or Roman, may be the page number). Writes
     s["anfaenge_geprueft"] and s["anfaenge_verworfen"]; returns the running heads found."""
     koepfe = kolumnentitel(seiten)
     for s in seiten:
@@ -110,7 +110,7 @@ def anfaenge_pruefen(seiten):
                                 if 1 <= k <= len(z) and ist_abgesetzt(z[k - 1], koepfe)), None)
             else:
                 treffer = next((k for k in (v - 1, v - 2, v - 3) if 1 <= k <= len(z)
-                                and ist_abgesetzt(z[k - 1], koepfe) and not re.fullmatch(r"\W*\d+\W*", z[k - 1]["text"])
+                                and ist_abgesetzt(z[k - 1], koepfe) and not re.fullmatch(r"\W*(\d+|[IVXLC]+)\W*", z[k - 1]["text"])
                                 ), None) if v else None
             if s.get("seitenart") == "gedicht" and treffer and treffer not in belegt:
                 belegt.add(treffer)

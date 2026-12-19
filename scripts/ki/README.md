@@ -91,7 +91,8 @@ Skript gegen diese Wahrheit.
 |---|---|---|---|---|---|---|
 | A | Qwen3-VL 4B (der Download), 4 Kerne ohne Grafikkarte | 17 von 17 | 0 (13 Meldungen im Vorwort fallen in die Paratext-Zone, 13 weitere verwirft die Satzprüfung) | 16 der 17 Anfänge einem Eintrag zugeordnet, bei 8 Seitenzahl um eins verrutscht | 1 Anfang ohne Eintrag und 1 Eintrag ohne Anfang (dasselbe Gedicht), 8 Seitenzahlen | 24,5 min |
 | A | Qwen3.5-9B in Bonsai, Apple M1 Pro | 17 von 17 | 0 (das Vorwort erkennt das Modell meist selbst als Prosa; 2 Meldungen dort fallen in die Paratext-Zone, 7 weitere verwirft die Satzprüfung) | alle 17 zugeordnet, alle Seitenzahlen richtig | nichts offen | 6,6 min |
-| B | Qwen3-VL 4B (der Download), 4 Kerne ohne Grafikkarte | 30 von 31 auf der richtigen Seite, davon 3 mit falscher Zeile als Titel (zweite Titelzeile, Seitenzahl, verlesene Zeile); 1 übersehen | 0 (34 Meldungen verwirft die Satzprüfung) | 25 von 31 Einträgen zugeordnet | 6 Einträge ohne Anfang, 5 Anfänge ohne Eintrag; darunter alle 4 Fehler | 48 min || B | Qwen3.5-9B in Bonsai, Apple M1 Pro | 29 von 31 auf der richtigen Seite, davon 2 mit falscher Zeile als Titel; 2 übersehen (das Modell meldet dort keinen Anfang) | 0 (2 Meldungen verwirft die Satzprüfung) | 24 von 31 Einträgen zugeordnet | 6 Einträge ohne Anfang, 5 Anfänge ohne Eintrag; darunter alle 4 Fehler | 20,5 min |
+| B | Qwen3-VL 4B (der Download), 4 Kerne ohne Grafikkarte | 30 von 31 auf der richtigen Seite, davon 3 mit falscher Zeile als Titel (zweite Titelzeile, Seitenzahl, verlesene Zeile); 1 übersehen | 0 (34 Meldungen verwirft die Satzprüfung) | 25 von 31 Einträgen zugeordnet | 6 Einträge ohne Anfang, 5 Anfänge ohne Eintrag; darunter alle 4 Fehler | 48 min |
+| B | Qwen3.5-9B in Bonsai, Apple M1 Pro | 29 von 31 auf der richtigen Seite, davon 2 mit falscher Zeile als Titel; 2 übersehen (das Modell meldet dort keinen Anfang) | 0 (2 Meldungen verwirft die Satzprüfung) | 24 von 31 Einträgen zugeordnet | 6 Einträge ohne Anfang, 5 Anfänge ohne Eintrag; darunter alle 4 Fehler | 20,5 min |
 
 Das größere Modell ist nicht in allem besser. Es nennt bei vielen Anfängen nur den ersten Vers und keine
 Titelzeile; mit der ersten Fassung der Satzprüfung blieben in Band B deshalb nur 20 von 31 Anfängen stehen.
@@ -118,6 +119,9 @@ Was die Skripte auffangen mussten:
 ## Grenzen
 
 - Das Modell kann nur Zeilen nennen, die die Texterkennung gefunden hat. Eine übersehene Titelzeile fehlt.
+- Nennt das Modell nur den ersten Vers, nimmt das Skript die abgesetzte Zeile darüber als Titel. Steht dort eine
+  Abschnittsüberschrift statt eines Titels, wird sie zum Titel; ein solcher Anfang hat dann keinen Eintrag im
+  Inhaltsverzeichnis und steht als „ohne Eintrag“ auf der Prüfliste.
 - Titel in gewöhnlicher Schrift (nicht versal, nicht größer, ohne `***` oder Nummer) besteht die Satzprüfung
   nicht. Solche Anfänge gehen nicht verloren, stehen aber nur als verworfene Meldung und als Eintrag ohne Anfang
   auf der Prüfliste.
