@@ -475,7 +475,7 @@ def ablage_hochladen(quelle: Optional[Path] = None) -> None:
     the old one and then moved into its place, so the server never serves a half-written store."""
     import subprocess
     s = server()
-    quelle = Path(quelle) if quelle else ablage_ordner()
+    quelle = (Path(quelle) if quelle else ablage_ordner()).resolve()  # absolute: never read as an option by tar
     if not (quelle / "forschungsdaten.json").exists():
         raise RuntimeError("Ablage noch nicht gebaut")
     teile = [n for n in ("texte", "seiten", "forschungsdaten.json") if (quelle / n).exists()]
