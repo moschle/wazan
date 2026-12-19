@@ -19,7 +19,7 @@ def test_klasse():
 
 
 def test_liste_ohne_text():
-    erlaubt = {"id", "quelle", "ort", "verse", "modell_mass", "modell_anteil", "wazan_17_12", "stichprobe"}
+    erlaubt = {"id", "quelle", "ort", "verse", "modell_mass", "modell_anteil", "wazan_17_12", "stichprobe", "id_vorher"}
     ids = [g["id"] for g in LISTE["gedichte"]]
     assert len(ids) == len(set(ids)) and len(ids) >= 200
     for g in LISTE["gedichte"]:

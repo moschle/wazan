@@ -81,6 +81,7 @@ def _tabelle(zeitpunkt: float) -> pd.DataFrame:
             "status": f.get("meter_status"), "source": f.get("meter_status_source", "automatic"),
             "meter": f.get("meter") if f.get("meter") not in (None, "unknown") else "",
             "form": form_label(f.get("stanza_form")) or "", "lines": f.get("lines"),
+            "single": p.get("form") == "einzelvers",
             "meter_share": f.get("meter_share"), "radif": f.get("radif_text") or "",
             "mtld": f.get("mtld"),
             "foot_share": f.get("foot_share"), "end_rhyme": f.get("end_rhyme"),
@@ -118,9 +119,15 @@ def _abdruck_tabelle(zeitpunkt: float) -> pd.DataFrame:
                          "year": w.get("composition_year") or w.get("publication_year"),
                          "draft": bool(w.get("is_draft")), "status": b["status"], "meter": b["meter"], "source": b["source"],
                          "lines": b["lines"], "mtld": b["mtld"], "foot_share": b["foot_share"],
-                         "end_rhyme": b["end_rhyme"],
+                         "end_rhyme": b["end_rhyme"], "single": b["single"],
                          "kind": art, "first": i == 0 and art != "wieder"})
     return pd.DataFrame(rows)
+
+
+def frei_ohne_einzelverse(g):
+    """Share of free verse among the rows that are not single verses (None if there is none left)."""
+    g = g[~g["single"].astype(bool)] if len(g) else g
+    return float((g["status"] == "free_verse").mean()) if len(g) else None
 
 
 def baende() -> pd.DataFrame:
@@ -151,6 +158,7 @@ def _baende(zeitpunkt: float) -> pd.DataFrame:
             "note": w.get("notes") or "", "n": n,
             **{k: int((g["kind"] == k).sum()) if n else 0 for k in ("erst", "fassung", "wieder")},
             "frei": anteil(g["status"] == "free_verse") if n else None,
+            "einzel": int(g["single"].sum()) if n else 0, "frei_ohne": frei_ohne_einzelverse(g),
             "metrisch": anteil(g["status"] == "identified") if n else None,
             "hand": anteil(g["source"] == "human") if n else None})
     df = pd.DataFrame(rows)

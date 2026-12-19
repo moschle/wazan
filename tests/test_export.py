@@ -17,7 +17,7 @@ def test_schema():
         keys = set(p["features"])
         assert PFLICHT <= keys, p["id"]
         assert not (VERALTET & keys), p["id"]
-        assert "text" not in p
+        assert not {"text", "beitext", "motto"} & set(p), p["id"]   # wording stays local
     roh = EXPORT.read_text(encoding="utf-8")
     for w in VERALTET:
         assert w not in roh

@@ -12,10 +12,11 @@ import pandas as pd
 import streamlit as st
 
 from wazan import WURZEL
+from wazan import unsicherheiten as us
 from wazan.ansichten import fassungsbaum as fb
 from wazan.ansichten import verweise as v
 from wazan.ansichten.analyse import zeige
-from wazan.ansichten.daten import baende, diagramm, korpus, tabelle
+from wazan.ansichten.daten import baende, diagramm, frei_ohne_einzelverse, korpus, tabelle
 from wazan.i18n import fehlt, prozent, sprache, t, zahl
 
 df = tabelle()
@@ -108,15 +109,15 @@ def anteil(x):
 
 def band_liste(b, key, mit_autor=True):
     """Volumes as a table; a click on the title opens the volume, on the author the author."""
-    spalten = (["author"] if mit_autor else []) + ["work", "year", "publisher", "city", "n", "frei", "metrisch", "hand"]
-    zeige_b = b[spalten].assign(year=jahreszahl(b["year"]), frei=b["frei"].map(anteil),
+    spalten = (["author"] if mit_autor else []) + ["work", "year", "publisher", "city", "n", "frei", "frei_ohne", "metrisch", "hand"]
+    zeige_b = b[spalten].assign(year=jahreszahl(b["year"]), frei=b["frei"].map(anteil), frei_ohne=b["frei_ohne"].map(anteil),
                                 metrisch=b["metrisch"].map(anteil), hand=b["hand"].map(anteil))
     v.tabelle(zeige_b, {"author": lambda i: ("autor", b.iloc[i]["aid"]), None: lambda i: ("band", b.iloc[i]["wid"])},
               key=key, hide_index=True, use_container_width=True,
               height=min(38 + 35 * len(zeige_b), 600),
               column_config={"author": t("author"), "work": t("work"), "year": JAHR_SPALTE,
                              "publisher": t("publisher"), "city": t("city"), "n": t("poems_cap"),
-                             "frei": t("status_free_verse"), "metrisch": t("status_identified"),
+                             "frei": t("status_free_verse"), "frei_ohne": t("free_share_single"), "metrisch": t("status_identified"),
                              "hand": t("hand_share")})
 
 
@@ -233,6 +234,21 @@ def baum(pid):
     st.caption(t("tree_note"))
 
 
+def band_vermerk(band):
+    """What the imprint calls the volume, which parts were left out, and how the poems were checked."""
+    if not band:
+        return
+    beleg = band.get("beleg")
+    zeilen = [f"{t('genre_imprint')}: " + (f"„{beleg}“" if beleg else t("genre_none"))]
+    for f in band.get("fremdteile") or []:
+        zeilen.append(f"{t('left_out')}: {f['art']}, {t('pages_short')} {f['seiten']}")
+    g = band.get("verzeichnis") or {}
+    if g:
+        zeilen.append(f"{t('contents_check')}: " + (t("contents_none") if not g.get("eintraege") else
+                      f"{g['eintraege']} {t('contents_entries')}, {g['fehlt']} {t('contents_missing')}"))
+    st.caption("  \n".join(zeilen))
+
+
 def band_seite(wid):
     w = WK.get(wid)
     if not w:
@@ -248,9 +264,14 @@ def band_seite(wid):
            (t("source_type"), t("st_" + b["source_type"]))])
     werte([(t("poems_cap"), b["n"]), (t("first_prints"), b["erst"]), (t("changed_versions"), b["fassung"]),
            (t("reprints"), b["wieder"]), (t("status_free_verse"), anteil(b["frei"])),
+           (t("single_verses"), b["einzel"] or ""), (t("free_share_single"), anteil(b["frei_ohne"]) if b["einzel"] else ""),
            (t("status_identified"), anteil(b["metrisch"])), (t("hand_share"), anteil(b["hand"]))])
     if b["note"]:
         st.caption(f"{t('note')}: {b['note']}")
+    band_vermerk(w.get("band"))
+    o = [len(us.offen(p)) for p in d.get("poems", []) if p.get("work_id") == wid and us.offen(p)]
+    if o:
+        st.caption(f"{t('uncertain')}: {sum(o)} {t('uncertain_vol')} {len(o)} {t('poems_cap')}")
 
     from wazan.ansichten.daten import abdruck_tabelle
     abd = abdruck_tabelle()
@@ -293,7 +314,8 @@ def autor_seite(aid):
            (t("also_called"), html.escape(a["auch"] or ""))])
     werte([(t("volumes"), len(b)), (t("poems_cap"), len(g)),
            (t("span"), f"{int(jahre.min())}–{int(jahre.max())}" if len(jahre) else ""),
-           (t("free_share"), anteil((g["status"] == "free_verse").mean() if len(g) else None))])
+           (t("free_share"), anteil((g["status"] == "free_verse").mean() if len(g) else None)),
+           (t("free_share_single"), anteil(frei_ohne_einzelverse(g)) if len(g) and g["single"].any() else "")])
     if a["text"]:
         st.markdown(f"<p class='vorstellung'>{html.escape(a['text'])}</p>", unsafe_allow_html=True)
     if a["quellen"]:
@@ -326,6 +348,15 @@ def autor_seite(aid):
     band_liste(b, f"k_autor_{aid}", mit_autor=False)
 
 
+def unsichere_stellen(p):
+    """The places whose wording could not be settled, with the line they stand in."""
+    o = us.offen(p)
+    if o:
+        st.markdown(f"**{t('uncertain')}**")
+        st.caption("  \n".join((f"{t('uncertain_line')} {e['zeile']}: „{us.stelle(p, e)}“, " if e["zeile"] else "") + (e["notiz"] or e["art"])
+                               for e in o))
+
+
 def gedicht_seite(pid):
     p = next((x for x in d.get("poems", []) if x["id"] == pid), None)
     if not p or not (df["id"] == pid).any():
@@ -337,6 +368,7 @@ def gedicht_seite(pid):
     st.title(p.get("title", "") or pid)
     baum(pid)
     zeige(p["text"], p)
+    unsichere_stellen(p)
     st.caption(t("local_note"))
 
 

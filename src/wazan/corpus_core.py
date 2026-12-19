@@ -286,6 +286,7 @@ class Work:
     notes: Optional[str] = None
     anthology: bool = False                      # poems by several poets; author_id is the editor
     gruppe: Optional[str] = None                 # sampling group, e.g. "zufallsvergleich": reported apart in statistics
+    band: Optional[dict] = None                  # genre with the wording of the imprint, parts left out, contents comparison, check
 
     @property
     def period(self) -> Optional[str]:
@@ -316,6 +317,13 @@ def free_verse_shares(poems: List[Dict]) -> Dict:
             "by_lines": round(sum(frei) / zeilen, 4) if zeilen else None,
             "without_continuous_rhyme_by_poems": round(len(ohne) / n, 4) if n else None,
             "without_continuous_rhyme_by_lines": round(sum(ohne) / zeilen, 4) if zeilen else None}
+
+
+def without_single_verses(poems: List[Dict]) -> List[Dict]:
+    """The poems without those of exactly two verse lines (form "einzelvers"): a single bayt can be a complete
+    poem, but two lines are too few to tell free verse from a metre that was not recognised."""
+    return [p for p in poems if p.get("form") != "einzelvers"]
+
 
 class Corpus:
     """Single entry point for reading and writing the corpus."""
@@ -502,7 +510,9 @@ class Corpus:
             "versions": sum(k == "fassung" for p in poems for _, k in abdruck_arten(p, self.data, index)),
             # sections of a doston and pieces of a quatrain series count as poems; teil_von names the whole
             "parts_of_larger_works": sum(1 for p in poems if p.get("teil_von")),
+            "single_verses": len(poems) - len(without_single_verses(poems)),
             "free_verse_share": free_verse_shares(poems),
+            "free_verse_share_without_single_verses": free_verse_shares(without_single_verses(poems)),
             "free_verse_share_by_author": {
                 self.data["authors"][aid]["name"]: free_verse_shares([p for p in poems if p["author_id"] == aid])
                 for aid in sorted({p["author_id"] for p in poems})},

@@ -16,8 +16,7 @@ HEUTE = dt.date(2026, 12, 19)
 
 @pytest.fixture
 def umgebung(tmp_path, monkeypatch):
-    """Own folders, no keychain (secrets in files), and a 'server' that is a local folder."""
-    monkeypatch.setenv("PYTHON_KEYRING_BACKEND", "keyring.backends.fail.Keyring")
+    """Own folders, no keychain (secrets in files, see conftest.py), and a 'server' that is a local folder."""
     monkeypatch.setenv("WAZAN_ZUGANG_BELEGE", str(tmp_path / "belege"))
     server = tmp_path / "server"
     server.mkdir()

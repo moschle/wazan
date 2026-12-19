@@ -12,6 +12,7 @@ from pathlib import Path
 W = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(W / "src")); logging.disable(logging.WARNING)
 from wazan.corpus_core import reading_records, extract_features
+from wazan.testanteil import held_out
 from wazan.analyzer import EnhancedTajikPoemAnalyzer
 MIT_MASCHINE = "--mit-maschine" in sys.argv
 PERSISCH = "--persisch" in sys.argv
@@ -31,7 +32,7 @@ for p in ps[a:b]:
     quelle = R[p["text_sha256"]][1]
     out.append({"id": p["id"], "frei": L[p["text_sha256"]] == "frei", "auto": f["meter_status"],
                 "quelle": quelle,
-                "test": p["text_sha256"][0] in "ef" or (quelle != "human" and p["text_sha256"] in gold7)})
+                "test": held_out(p["text_sha256"]) or (quelle != "human" and p["text_sha256"] in gold7)})
 Path(sys.argv[1]).write_text(json.dumps(out))
 if PERSISCH:
     import subprocess

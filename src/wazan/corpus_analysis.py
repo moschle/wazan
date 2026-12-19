@@ -26,7 +26,7 @@ import math
 from collections import Counter, defaultdict
 from typing import Any, Callable, Dict, List, Optional
 
-from wazan.corpus_core import Corpus, form_label
+from wazan.corpus_core import Corpus, form_label, without_single_verses
 
 logger = logging.getLogger(__name__)
 
@@ -163,6 +163,9 @@ def profile_groups(corpus: Corpus, by: str = "work", abdrucke: bool = False) -> 
                                    if f.get("meter") and f["meter"] != "unknown")),
             "radif_share": round(sum(1 for f in feats if f.get("has_radif")) / len(feats), 3),
             "lines_total": sum(f.get("lines") or 0 for f in feats),
+            "free_share_without_single": (round(sum(p["features"].get("meter_status") == "free_verse" for p in laenger)
+                                                / len(laenger), 3)
+                                          if (laenger := without_single_verses(poems)) else None),
             "free_lines_share": (round(sum(f.get("lines") or 0 for f in feats if f.get("meter_status") == "free_verse")
                                        / sum(f.get("lines") or 0 for f in feats), 3)
                                  if sum(f.get("lines") or 0 for f in feats) else None),
