@@ -38,7 +38,7 @@ cd wazan
 python3 wazan_app.py
 ```
 
-`wazan_app.py` sets up a virtual environment on first start and opens the app in its own window. On every start it looks for the newest published release; if there is one, the sidebar offers it, and nothing changes until you confirm (only on the branch `main`, only without local changes to tracked files, and never over a local file such as your corpus). The sidebar shows the version in use; exports and readings record it. `WAZAN_UPDATE=1` updates on start without asking, `WAZAN_KEIN_UPDATE=1` switches the check off. Releases are for changes to the app. Corrections to the public data (numbers, word index, public-domain texts) are published on `main` in between and applied on every start without a question, from the version after 2.5.1 on: the app follows `main` as far as the commits change nothing but data and stops at the first change to the program, which waits for its release. The date of the data is shown on the project page and stored in `docs/daten.json`.
+`wazan_app.py` sets up a virtual environment on first start and opens the app in its own window. On every start it looks for the newest published release; if there is one, the sidebar offers it, and nothing changes until you confirm (only on the branch `main`, only without local changes to tracked files, and never over a local file such as your corpus). The sidebar shows the version in use; exports and readings record it. `WAZAN_UPDATE=1` updates on start without asking, `WAZAN_KEIN_UPDATE=1` switches the check off. Releases are for changes to the app. Corrections to the public data (numbers, word index, public-domain texts) are published on `main` in between and applied on every start without a question, from version 2.5.2 on: the app follows `main` as far as the commits change nothing but data and stops at the first change to the program, which waits for its release. The date of the data is shown on the project page and stored in `docs/daten.json`.
 
 **Windows.** Each release from 2.5.1 on carries `wazan-setup-<version>.exe` under [Releases](https://github.com/moschle/wazan/releases). It installs wazan for the current user without administrator rights (into `%LOCALAPPDATA%\Programs\wazan`) together with its own Python, Git and all packages, so the first start needs no internet; text recognition for scanned PDFs (Tesseract with Tajik, Poppler) can be ticked during setup. wazan then appears in the Start menu and updates itself like the other installations. The installer is not yet signed: Windows warns on first opening it ("More info", then "Run anyway"). The window needs Microsoft Edge WebView2, which Windows 10 and 11 normally have; without it wazan opens in the browser. Uninstalling leaves the corpus in the app folder. Signing: [code signing policy](docs/code-signing-policy.md).
 
@@ -224,7 +224,8 @@ External data belong in `data/extern/`, which is git-ignored.
 
 | Version | DOI | Note |
 |---|---|---|
-| 2.5.1 (19 Dec 2026) | follows on publication | current version: installer for Windows; text recognition uses the Tajik model when it is installed |
+| 2.5.2 (20 Dec 2026) | follows on publication | current version: corrections to the public data reach the app without a release; data as of 20 Dec 2026 (24,888 poems, 135 missing verse lines added) |
+| 2.5.1 (19 Dec 2026) | follows on publication | installer for Windows; text recognition uses the Tajik model when it is installed |
 | 2.5.0 (19 Dec 2026) | [10.5281/zenodo.25427626](https://doi.org/10.5281/zenodo.25427626) | corpus of 24,889 poems, compared by script with the tables of contents and line by line with the volumes, wording checked in stages with a measured error rate, with a random comparison group of 36 volumes, syllable division without onset clusters, metre counted over the full line length, classical syllable weights, uneven poems of 3 or 4 lines read as free, 93.6 % right basic measure on the gold set; word index, research access, optional local vision model for scanned volumes |
 | 2.4.0 (18 Dec 2026) | [10.5281/zenodo.25378740](https://doi.org/10.5281/zenodo.25378740) | corpus of 9,088 poems, rules for mustazād, Nimāʾī, refrain and rubāʿī, typography rules, learned choice of pattern, public gold set in CI, results independent of the hash seed |
 | 2.3.0 (15 Dec 2026) | [10.5281/zenodo.25244414](https://doi.org/10.5281/zenodo.25244414) | reprints and versions counted apart, full comparison of printings |
@@ -241,7 +242,7 @@ Please cite the version you used. Metadata are in [`CITATION.cff`](CITATION.cff)
 
 > Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.5.0, 2026. https://doi.org/10.5281/zenodo.25427626
 
-This example names 2.5.0; the DOI of 2.5.1 is added here once Zenodo has issued it.
+This example names 2.5.0; the DOIs of 2.5.1 and 2.5.2 are added here once Zenodo has issued them.
 
 The DOI [10.5281/zenodo.22807228](https://doi.org/10.5281/zenodo.22807228) stands for all versions and always leads to the newest one; to name the state you worked with, cite the DOI of the version.
 
