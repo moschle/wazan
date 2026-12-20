@@ -9,7 +9,9 @@ Every start: if this is a Git checkout on the branch main without local changes 
 files and a newer published release exists, the app offers it in the sidebar; nothing changes
 until the user confirms, and only the confirmed release is applied; wazan then has to be restarted (never over a local file). WAZAN_UPDATE=1 applies it on start without
 asking (the behaviour of 2.1.1 and 2.1.2); WAZAN_KEIN_UPDATE=1 switches the check off. Packages are
-reinstalled when requirements.txt changed.
+reinstalled when requirements.txt changed. Corrections to the public data (commits on main that
+change nothing but data) are applied on every start without a question; releases are for changes
+to the app.
 
 On Windows the installer (windows/wazan.iss) puts Python, Git and, if chosen, Tesseract and Poppler
 beside this folder; they are found there without being on PATH. Started with pythonw.exe (the
@@ -150,6 +152,60 @@ def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "", nur_commit: str 
         return ""
 
 
+# what a data update may touch: computed public data and the texts about them, no code
+DATENPFADE = ("data/", "docs/daten.json", "tajik_corpus/exports/", "README.md", "paper.md",
+              "CITATION.cff", ".zenodo.json")
+
+
+def nur_daten(datei: str) -> bool:
+    return any(datei.startswith(pfad) if pfad.endswith("/") else datei == pfad for pfad in DATENPFADE)
+
+
+def daten_nachziehen() -> int:
+    """Fast-forward along main of origin as far as the commits change nothing but data.
+
+    Releases carry changes to the app; the public data (numbers, word index, public-domain texts)
+    are corrected in between and reach every installation this way, without a release and without
+    a question. Only commits that touch DATENPFADE alone are applied, in their order on main; the
+    first commit that changes anything else ends it (that one waits for its release). Same
+    conditions as the release update: branch main, no local change to tracked files, never over a
+    local file. Returns the number of commits applied."""
+    if os.environ.get("WAZAN_KEIN_UPDATE") or not (W / ".git").exists():
+        return 0
+    eigen = f"refs/wazan/{os.getpid()}/daten"
+    try:
+        if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
+            return 0
+        if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
+            return 0
+        try:
+            if git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--refmap=", "origin",
+                   f"+main:{eigen}", timeout=120).returncode:
+                return 0
+            if git("merge-base", "--is-ancestor", "HEAD", eigen).returncode:
+                return 0  # local commits, or a checkout that is not on main of origin
+            folge = git("rev-list", "--first-parent", "--reverse", f"HEAD..{eigen}").stdout.split()
+            ziel, zahl = "", 0
+            for commit in folge:
+                geaendert = git("diff", "--name-only", "-z", "--no-renames", f"{commit}^", commit)
+                dateien = [d for d in geaendert.stdout.split("\0") if d]
+                if geaendert.returncode or not dateien or not all(nur_daten(d) for d in dateien):
+                    break
+                ziel, zahl = commit, zahl + 1
+        finally:
+            git("update-ref", "-d", eigen)
+        if not ziel:
+            return 0
+        ergebnis = git("merge", "--ff-only", "--no-overwrite-ignore", "--quiet", ziel, timeout=120)
+        if ergebnis.returncode:
+            print(f"wazan: newer data were not applied: {ergebnis.stderr.strip()}")
+            return 0
+        print(f"wazan: data updated ({zahl} commit{'s' if zahl != 1 else ''} from main).")
+        return zahl
+    except (OSError, subprocess.SubprocessError):
+        return 0
+
+
 def einrichten(nur_beigaben: bool = False):
     """Create .venv and install requirements.txt whenever it differs from the last successful installation.
 
@@ -200,6 +256,7 @@ def main():
         else:
             os.environ["WAZAN_NEUES_RELEASE"] = aktualisieren(nur_pruefen=True)
             os.environ["WAZAN_NEUES_COMMIT"] = ZIEL
+        daten_nachziehen()
         einrichten()
         os.environ["WAZAN_BEREIT"] = "1"
         if WINDOWS:
