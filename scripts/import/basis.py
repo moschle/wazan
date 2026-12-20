@@ -15,11 +15,15 @@ Ausgaben (toc/, gedichte/, dubletten.json, datierung.json, pruefung/) liegen in 
 Von Hand erarbeitete Eingaben liegen versioniert in data/import/<name der basis>/ und gehen vor gleichnamigen
 Dateien in der Basis: baende.csv, korrekturen.json, toc_hand/<ordner>.txt, hand/<ordner>.json (Titel, Jahre,
 Zeichen, gestrichene Zeilen). Zeilenkorrekturen mit Verstext liegen nur lokal in <basis>/hand_text/<ordner>.json.
+korrekturen.json nennt Zeilen nur nach der Stelle: "zeile" (Zeile der OCR-Seite pNNNN.txt, ab 1) und "zeichen"
+(Länge des Zeilenanfangs); korrekturen() setzt daraus den Zeilenanfang "z" wieder ein. Wo die OCR-Seite die Zeile
+nicht wörtlich hat, steht der Wortlaut nur lokal in <basis>/korrekturen_text.json ("text").
 
 Die PDFs nennt die Umgebungsvariable WAZAN_PDF_QUELLE (nur fuer die Texterkennung noetig).
 """
 import csv
 import os
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -54,6 +58,32 @@ def hand(ordner):
     zeilen = d.get("zeilen", []) + (json.load(open(t, encoding="utf-8")).get("zeilen", []) if t.exists() else [])
     d["zeilen"] = [{k: v for k, v in z.items() if k != "i"} for z in sorted(zeilen, key=lambda z: z.get("i", 0))]
     d["ergaenzt_text"] = json.load(open(t, encoding="utf-8")).get("ergaenzt_text", {}) if t.exists() else {}
+    return d
+
+
+def korrekturen():
+    """korrekturen.json mit eingesetzten Zeilenanfängen ("z"). Ohne OCR-Seiten fehlt "z", die Einträge bleiben."""
+    import json
+    f, t = eingabe("korrekturen.json"), OUT / "korrekturen_text.json"
+    if not f.exists():
+        return {}
+    d = json.loads(f.read_text(encoding="utf-8"))
+    texte = json.loads(t.read_text(encoding="utf-8")) if t.exists() else {}
+    for ordner, eintraege in d.items():
+        for c in eintraege:
+            if "text" in c:
+                o, i = c["text"].rsplit(":", 1)
+                z = texte.get(o, {}).get(i)
+            elif "zeile" in c:
+                q = seiten(ordner) / f"p{c['s']:04d}.txt"
+                zeilen = q.read_text(encoding="utf-8").split("\n") if q.exists() else []
+                z = zeilen[c["zeile"] - 1][:c["zeichen"]] if c["zeile"] <= len(zeilen) else None
+            else:
+                continue
+            if z is None:
+                print(f"  Korrektur ohne Zeile: {ordner}, S. {c['s']}", file=sys.stderr)
+            else:
+                c["z"] = z
     return d
 
 

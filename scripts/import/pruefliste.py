@@ -11,7 +11,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from basis import OUT, eingabe  # noqa: E402
+from basis import OUT, eingabe, korrekturen  # noqa: E402
 from trennen import norm  # noqa: E402
 
 FREMD = re.compile(r"[A-Za-zІіЅѕЇїЉљЊњЌќЃѓЎў]")
@@ -33,8 +33,7 @@ def main():
     toc = toc_titel(ordner)
     eigen = [p for p in poems if not p.get("uebersetzung")]
     ueb = [p for p in poems if p.get("uebersetzung")]
-    korr = json.load(open(eingabe("korrekturen.json"), encoding="utf-8")).get(ordner, []) \
-        if eingabe("korrekturen.json").exists() else []
+    korr = korrekturen().get(ordner, [])
     z = [f"# Pruefung der Gedichttrennung: {ordner}", "",
          f"{len(eigen)} eigene Gedichte, {len(ueb)} Abschnitte im Uebersetzungsteil (werden nicht importiert), "
          f"{len(toc)} Eintraege im Inhaltsverzeichnis, {len(korr)} Korrekturen schon eingetragen.", "",

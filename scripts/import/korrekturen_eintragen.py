@@ -3,7 +3,8 @@
 Aufruf: korrekturen_eintragen.py PLAN.json [--ausfuehren]      (ohne --ausfuehren nur Prüfung und Zählung)
 
 Die Plandatei enthält Verstext und liegt in tajik_corpus/corpus/; angegeben wird nur ihr Name. Teile, in dieser Reihenfolge ausgeführt:
-  zeilen     [{id, zeile, alt, neu, worte, beleg}]   alt muss genau dastehen; neu = null streicht die Zeile
+  zeilen     [{id, zeile, alt, neu, worte, beleg}]   alt muss genau dastehen; neu = null streicht die Zeile; neu mit
+                                                     Umbruch ergänzt Zeilen (art "Zeilen ergänzt", worte = ihre Zahl)
   worte      [{id, zeile, alt, neu, beleg}]          Ersetzung innerhalb der (schon korrigierten) Zeile
   vermerke   [{id, zeile, wort, art}]                unsichere Stellen, gezählt am Text vor der Korrektur
   texte      [{id, art, anker, zeilen, beleg}]       ganze Zeilen ergänzen: vorn, ende, alles, nach (Anker),
@@ -73,7 +74,7 @@ def eintragen(c, plan, tag):
             weg.setdefault(e["id"], set()).add(e["zeile"])
         else:
             z[e["zeile"] - 1][1] = e["neu"]
-        log.append([band(ps[e["id"]]), e["id"], e["zeile"], "Zeile gestrichen" if e["neu"] is None else "Wort",
+        log.append([band(ps[e["id"]]), e["id"], e["zeile"], "Zeile gestrichen" if e["neu"] is None else e.get("art", "Wort"),
                     e.get("worte", 1), e["beleg"]])
     for e in plan.get("worte", []):
         z = zeilen[e["id"]][e["zeile"] - 1]
@@ -167,9 +168,12 @@ def main():
         print("  ", g, {k: e[k] for k in e if k in ("id", "zeile", "alt", "neu", "band")})
     if "--ausfuehren" in sys.argv:
         c.save()
-        with open(W / f"data/import/textkorrekturen_{tag}.tsv", "w", encoding="utf-8", newline="") as f:
+        ziel = W / f"data/import/textkorrekturen_{tag}.tsv"
+        neu = not ziel.exists()
+        with open(ziel, "a", encoding="utf-8", newline="") as f:      # ein zweiter Lauf am selben Tag hängt an
             s = csv.writer(f, delimiter="\t", lineterminator="\n")
-            s.writerow(["band", "gedicht", "zeile", "art", "anzahl", "beleg"])
+            if neu:
+                s.writerow(["band", "gedicht", "zeile", "art", "anzahl", "beleg"])
             s.writerows(sorted(log, key=lambda x: (x[0], x[1], x[2] or 0, x[3])))
 
 
