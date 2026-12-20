@@ -15,9 +15,8 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from basis import OUT, seiten, flags, eingabe, hand as hand_laden  # noqa: E402  (Standard: data/ocr_farzona)
+from basis import OUT, seiten, flags, eingabe, korrekturen, hand as hand_laden  # noqa: E402  (Standard: data/ocr_farzona)
 DEST = OUT / "gedichte"
-KORR = eingabe("korrekturen.json")
 CYRL = r"А-Яа-яЁёҒғӢӣҚқӮӯҲҳҶҷ"
 WORD = re.compile(rf"[{CYRL}]{{2,}}")
 W3 = re.compile(rf"[{CYRL}]{{3,}}")
@@ -646,7 +645,7 @@ def ergaenzen(poems, hand):
     return poems
 
 def load_korr():
-    return json.load(open(KORR, encoding="utf-8")) if KORR.exists() else {}
+    return korrekturen()
 
 def split_band(r, korr_all=None):
     korr_all = korr_all if korr_all is not None else load_korr()
