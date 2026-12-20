@@ -235,13 +235,13 @@
    {
     "id": "P0305",
     "label": "mujt",
-    "sha256": "360e2985260f8cea5cf04b860d3ff0b8b010d6ad8822b39e89b9778afe57357c",
+    "sha256": "3fb4899b523dbd7c2cba85ad8ed44cfcd80c49c307062d301f74f2cb09b3306f",
     "sha_vorher": "0ebdedc034b4facdd3494fc412db8531f1d30f27a35e30c5025b19bc88bf275f"
    },
    {
     "id": "P0404",
     "label": "frei",
-    "sha256": "f64e1e8e9c33c9c45f95fbf165ccd0e252118f9834b1a9bcfb4d00bf6d2d2794",
+    "sha256": "be82f41a5b40c395fc7bd6e46c250ce568b76cadd360d763ecc8381e5c1bacd5",
     "sha_vorher": "a652612caab2b5bd3f7d7d87a3570b673e69cc76640f31a8a34386aeeca2952e"
    },
    {

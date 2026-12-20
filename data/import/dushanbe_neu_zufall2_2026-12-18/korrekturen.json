@@ -324,57 +324,68 @@
   },
   {
    "s": 2,
-   "z": "«Номае аз роҳ» маҷмӯаи",
+   "zeile": 5,
+   "zeichen": 22,
    "a": "weg"
   },
   {
    "s": 2,
-   "z": "шоири ҷавон, узви",
+   "zeile": 6,
+   "zeichen": 17,
    "a": "weg"
   },
   {
    "s": 2,
-   "z": "Тоҷикистон Сафар",
+   "zeile": 7,
+   "zeichen": 16,
    "a": "weg"
   },
   {
    "s": 2,
-   "z": "дубайтиҳои дар",
+   "zeile": 8,
+   "zeichen": 14,
    "a": "weg"
   },
   {
    "s": 2,
-   "z": "мебошад",
+   "zeile": 9,
+   "zeichen": 7,
    "a": "weg"
   },
   {
    "s": 37,
-   "z": "* Ба равоншод",
+   "zeile": 21,
+   "zeichen": 13,
    "a": "weg"
   },
   {
    "s": 42,
-   "z": "* Дар с",
+   "zeile": 21,
+   "zeichen": 7,
    "a": "weg"
   },
   {
    "s": 50,
-   "z": "* Ба Шаҳболи",
+   "zeile": 21,
+   "zeichen": 12,
    "a": "weg"
   },
   {
    "s": 51,
-   "z": "Барои дастгирӣ",
+   "zeile": 2,
+   "zeichen": 14,
    "a": "weg"
   },
   {
    "s": 51,
-   "z": "ба бародари арҷманд",
+   "zeile": 3,
+   "zeichen": 19,
    "a": "weg"
   },
   {
    "s": 51,
-   "z": "арзи сипос",
+   "zeile": 4,
+   "zeichen": 10,
    "a": "weg"
   },
   {
@@ -404,42 +415,50 @@
   },
   {
    "s": 11,
-   "z": "Бубин, дилдода бо дил",
+   "zeile": 17,
+   "zeichen": 21,
    "a": "neu"
   },
   {
    "s": 25,
-   "z": "Ба мактаб рафтаам",
+   "zeile": 17,
+   "zeichen": 17,
    "a": "neu"
   },
   {
    "s": 26,
-   "z": "Ба дидорат агар",
+   "zeile": 17,
+   "zeichen": 15,
    "a": "neu"
   },
   {
    "s": 27,
-   "z": "Дигар парвои",
+   "zeile": 17,
+   "zeichen": 12,
    "a": "neu"
   },
   {
    "s": 35,
-   "z": "Ниҳони ман аёни",
+   "zeile": 17,
+   "zeichen": 15,
    "a": "neu"
   },
   {
    "s": 37,
-   "z": "Чу будӣ нангу",
+   "zeile": 17,
+   "zeichen": 13,
    "a": "neu"
   },
   {
    "s": 39,
-   "z": "Пур аст аз ғам",
+   "zeile": 12,
+   "zeichen": 14,
    "a": "neu"
   },
   {
    "s": 43,
-   "z": "Чаро аз ман ҷавонӣ",
+   "zeile": 17,
+   "zeichen": 18,
    "a": "neu"
   }
  ],
@@ -1116,28 +1135,32 @@
   },
   {
    "s": 11,
-   "z": "Ту ҳастиям, ту даргоҳи",
+   "zeile": 2,
+   "zeichen": 22,
    "a": "neu",
    "titel": "Ватан",
    "grund": "Titel steht nur im Inhaltsverzeichnis"
   },
   {
    "s": 13,
-   "z": "Ғарибам ман дар ин",
+   "zeile": 2,
+   "zeichen": 18,
    "a": "neu",
    "titel": "Қисмат",
    "grund": "Titel steht nur im Inhaltsverzeichnis"
   },
   {
    "s": 15,
-   "z": "Андар ин даҳри куҳан",
+   "zeile": 2,
+   "zeichen": 20,
    "a": "neu",
    "titel": "Шукр",
    "grund": "Titel steht nur im Inhaltsverzeichnis"
   },
   {
    "s": 29,
-   "z": "Аё мурғи сабукболи",
+   "zeile": 2,
+   "zeichen": 18,
    "a": "neu",
    "titel": "Орзу",
    "grund": "Titel steht nur im Inhaltsverzeichnis"
@@ -1381,211 +1404,246 @@
   },
   {
    "s": 51,
-   "z": "Гови бузурги парвоӣ",
+   "zeile": 21,
+   "zeichen": 19,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 70,
-   "z": "Мақсуд Саҳеҳи Бухороист",
+   "zeile": 25,
+   "zeichen": 23,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 71,
-   "z": "«Соғ»-и Бедил ҳам дар",
+   "zeile": 15,
+   "zeichen": 21,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 74,
-   "z": "Муносибат доштан",
+   "zeile": 23,
+   "zeichen": 16,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 77,
-   "z": "Байти аввали ин ғазал",
+   "zeile": 27,
+   "zeichen": 21,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 81,
-   "z": "Каду ё косаи",
+   "zeile": 23,
+   "zeichen": 12,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 83,
-   "z": "Ин ғазал бо хоҳиши",
+   "zeile": 21,
+   "zeichen": 18,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 91,
-   "z": "Таваққуф, истодан",
+   "zeile": 23,
+   "zeichen": 17,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 98,
-   "z": "Зарфе, ки дар он",
+   "zeile": 21,
+   "zeichen": 16,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 104,
-   "z": "Ҷои амн, паноҳгоҳ",
+   "zeile": 21,
+   "zeichen": 17,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 120,
-   "z": "Шарҳ ба «Занд»",
+   "zeile": 19,
+   "zeichen": 13,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 126,
-   "z": "Байти аввал аз бародарам",
+   "zeile": 21,
+   "zeichen": 24,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 135,
-   "z": "Дар сӯгвории ҳамсинфи",
+   "zeile": 17,
+   "zeichen": 21,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 159,
-   "z": "Байти аввали ин ғазал",
+   "zeile": 21,
+   "zeichen": 21,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 162,
-   "z": "Ин ғазал бо хоҳиши",
+   "zeile": 21,
+   "zeichen": 18,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 164,
-   "z": "Ин ғазал ба ёди",
+   "zeile": 17,
+   "zeichen": 15,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 193,
-   "z": "Ин ғазал бо хоҳиши",
+   "zeile": 21,
+   "zeichen": 18,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 200,
-   "z": "Сухан дар бораи Пирмуҳаммад",
+   "zeile": 19,
+   "zeichen": 27,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 201,
-   "z": "Ин ғазал бо хоҳиши",
+   "zeile": 19,
+   "zeichen": 18,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 202,
-   "z": "Асби Дулдул, хачири",
+   "zeile": 19,
+   "zeichen": 19,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 213,
-   "z": "Байти аввали ин ғазал",
+   "zeile": 23,
+   "zeichen": 21,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 228,
-   "z": "Чаҳор мисраи ин ғазал",
+   "zeile": 17,
+   "zeichen": 21,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 250,
-   "z": "Ин ғазал барои акои",
+   "zeile": 23,
+   "zeichen": 19,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 262,
-   "z": "Барои писарам Саидфозил",
+   "zeile": 17,
+   "zeichen": 23,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 263,
-   "z": "Навъе аз либос",
+   "zeile": 21,
+   "zeichen": 14,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 277,
-   "z": "Ин ғазал барои ҳоҷиёни",
+   "zeile": 21,
+   "zeichen": 22,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 280,
-   "z": "Беҳудагард, дайду",
+   "zeile": 21,
+   "zeichen": 17,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 282,
-   "z": "Ин ғазал бо хоҳиши",
+   "zeile": 23,
+   "zeichen": 18,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 283,
-   "z": "Сари девор, ки бо хасу",
+   "zeile": 23,
+   "zeichen": 22,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 305,
-   "z": "Зинокор.",
+   "zeile": 26,
+   "zeichen": 7,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 315,
-   "z": "Катиба бар дарвозаи мазори Белайдуз",
+   "zeile": 27,
+   "zeichen": 35,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 316,
-   "z": "Баҳлули Маҷнун – яке",
+   "zeile": 20,
+   "zeichen": 20,
    "a": "ab_weg",
    "grund": "Anmerkung des Verfassers unter dem Gedicht (am Text geprüft)"
   },
   {
    "s": 313,
-   "z": "Бо хоҳиши Мулкиябонуи",
+   "zeile": 25,
+   "zeichen": 21,
    "a": "weg",
    "grund": "Anmerkung des Verfassers"
   },
   {
    "s": 313,
-   "z": "(Муаллиф).",
+   "zeile": 26,
+   "zeichen": 8,
    "a": "weg",
    "grund": "Anmerkung des Verfassers"
   },
   {
    "s": 24,
-   "z": "Манна – ширинӣ",
+   "zeile": 23,
+   "zeichen": 14,
    "a": "ab_weg",
    "grund": "Worterklärung"
   },
