@@ -29,8 +29,8 @@ def stelle(zeilen, text):
 
 def main():
     f, lokal = eingabe("korrekturen.json"), OUT / "korrekturen_text.json"
-    d = json.load(open(f, encoding="utf-8"))
-    texte = json.load(open(lokal, encoding="utf-8")) if lokal.exists() else {}
+    d = json.loads(f.read_text(encoding="utf-8"))
+    texte = json.loads(lokal.read_text(encoding="utf-8")) if lokal.exists() else {}
     n = 0
     for ordner, eintraege in d.items():
         for j, c in enumerate(eintraege):

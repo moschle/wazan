@@ -67,8 +67,8 @@ def korrekturen():
     f, t = eingabe("korrekturen.json"), OUT / "korrekturen_text.json"
     if not f.exists():
         return {}
-    d = json.load(open(f, encoding="utf-8"))
-    texte = json.load(open(t, encoding="utf-8")) if t.exists() else {}
+    d = json.loads(f.read_text(encoding="utf-8"))
+    texte = json.loads(t.read_text(encoding="utf-8")) if t.exists() else {}
     for ordner, eintraege in d.items():
         for c in eintraege:
             if "text" in c:
