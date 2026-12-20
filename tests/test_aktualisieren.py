@@ -172,3 +172,57 @@ def test_bestaetigung_braucht_commit(repos, monkeypatch):
     assert kopf(lokal) == vorher
     assert wazan_app.aktualisieren(nur_tag="v2", nur_commit=kopf(up)) == "v2"
     assert kopf(lokal) == kopf(up)
+
+
+def test_daten_kommen_ohne_release(repos, monkeypatch):
+    """Commits on main that change only data are applied; the first other commit ends it."""
+    up, lokal = repos
+    (up / "data").mkdir()
+    (up / "data" / "zahlen.json").write_text("1")
+    (up / "README.md").write_text("Stand 1")
+    sh(up, "add", ".")
+    sh(up, "commit", "-qm", "Daten 1")
+    (up / "data" / "zahlen.json").write_text("2")
+    sh(up, "commit", "-qam", "Daten 2")
+    daten = kopf(up)
+    (up / "a.txt").write_text("App")
+    (up / "data" / "zahlen.json").write_text("3")
+    sh(up, "commit", "-qam", "App und Daten")
+    (up / "data" / "zahlen.json").write_text("4")
+    sh(up, "commit", "-qam", "Daten 4")  # behind an unreleased change to the app: waits
+    assert wazan_app.daten_nachziehen() == 2
+    assert kopf(lokal) == daten
+    assert (lokal / "data" / "zahlen.json").read_text() == "2" and (lokal / "a.txt").read_text() == "1"
+    assert wazan_app.daten_nachziehen() == 0
+    refs = subprocess.run(["git", "-C", str(lokal), "for-each-ref", "refs/wazan"], capture_output=True, text=True)
+    assert refs.stdout == ""
+    # the release that carries the app change is still offered and applied afterwards
+    sh(up, "tag", "v2")
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v2")
+    assert wazan_app.aktualisieren() == "v2"
+    assert kopf(lokal) == kopf(up)
+
+
+def test_daten_nie_ueber_lokale_aenderung(repos, monkeypatch):
+    up, lokal = repos
+    (up / "data").mkdir()
+    (up / "data" / "zahlen.json").write_text("1")
+    sh(up, "add", ".")
+    sh(up, "commit", "-qm", "Daten 1")
+    vorher = kopf(lokal)
+    (lokal / "a.txt").write_text("geaendert")
+    assert wazan_app.daten_nachziehen() == 0 and kopf(lokal) == vorher
+    sh(lokal, "checkout", "-q", "a.txt")
+    (lokal / "data").mkdir()
+    (lokal / "data" / "zahlen.json").write_text("lokal")  # untracked file in the way
+    assert wazan_app.daten_nachziehen() == 0
+    assert (lokal / "data" / "zahlen.json").read_text() == "lokal" and kopf(lokal) == vorher
+    monkeypatch.setenv("WAZAN_KEIN_UPDATE", "1")
+    (lokal / "data" / "zahlen.json").unlink()
+    assert wazan_app.daten_nachziehen() == 0
+
+
+def test_daten_nicht_ueber_codepfade(repos):
+    assert wazan_app.nur_daten("data/wortindex/gedichte.tsv") and wazan_app.nur_daten("docs/daten.json")
+    assert not wazan_app.nur_daten("docs/index.html") and not wazan_app.nur_daten("src/wazan/app.py")
+    assert not wazan_app.nur_daten("database/x") and not wazan_app.nur_daten("requirements.txt")
