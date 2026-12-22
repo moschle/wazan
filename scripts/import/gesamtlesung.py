@@ -182,7 +182,7 @@ def sperre():
         import fcntl
         fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except ImportError:
-        pass
+        pass                                              # kein fcntl (Windows): ohne Sperre weiter
     except OSError:
         sys.exit("Die Gesamtlesung läuft schon in einem anderen Fenster.")
     return f
