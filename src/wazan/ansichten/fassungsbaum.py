@@ -240,7 +240,7 @@ def svg(familie, aktuell=(), adresse=None) -> str:
                      + (f" \\ SHA-256 {k['hash'][:12]}" if k["hash"] else "") + "</title>"
                      f"<rect x='{x}' y='{y}' width='{BREITE}' height='{HOEHE}' fill='{'#e4e4e4' if an else '#fff'}' "
                      f"stroke='#000' stroke-width='{1.6 if k['basis'] else 0.8}'/>")
-        kopf = f"<text x='{x + 8}' y='{y + 20}' class='titel'>{html.escape(_kurz(k["titel"], 25))}</text>"
+        kopf = f"<text x='{x + 8}' y='{y + 20}' class='titel'>{html.escape(_kurz(k['titel'], 25))}</text>"
         if adresse:
             zwei = {"von": herkunft[n][1], "fassung": n[1]} if n in herkunft else {}
             kopf = f"<a href='{html.escape(adresse('gedicht', n[0], **zwei))}' target='_self'>{kopf}</a>"
