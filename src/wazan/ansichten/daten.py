@@ -113,7 +113,9 @@ def _abdruck_tabelle(zeitpunkt: float) -> pd.DataFrame:
     basis = {r["id"]: r for r in tabelle().to_dict("records")}
     rows = []
     for p in d.get("poems", []):
-        b = basis[p["id"]]
+        b = basis.get(p["id"])
+        if b is None:                            # not counted (NICHT_GEZAEHLT): no row in tabelle()
+            continue
         for i, (wid, art) in enumerate(abdruck_arten(p, d, index)):
             w = W_.get(wid, {})
             rows.append({"id": p["id"], "wid": wid, "aid": b["aid"], "title": b["title"],

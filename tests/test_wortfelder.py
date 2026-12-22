@@ -7,7 +7,7 @@ WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL / "src")); logging.disable(logging.WARNING)
 from wazan import wortfelder as wf
 KORPUS = WURZEL / "tajik_corpus" / "corpus" / "corpus.json"
-SOLL = {"Tūfonhoi sokit": {("садо",): 32, ("садо", "овоз", "сукут"): 41, ("шаб",): 25,
+SOLL = {"Tūfonhoi sokit": {("садо",): 32, ("садо", "овоз", "сукут"): 41, ("шаб",): 26,   # gedruckt 25: DT36 „Шаб мерасад“ beginnt mit dieser Zeile, bis 2.5.4 als Titel weggelassen
                            ("касе",): 17, ("ғам", "андӯҳ", "танҳо"): 28},
         "Бо аноре ҳамхун": {("шаб",): 7, ("ғам", "андӯҳ", "танҳо"): 14}}
 
