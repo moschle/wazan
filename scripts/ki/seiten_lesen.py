@@ -249,7 +249,8 @@ def stand():
     print(f"{time.strftime('%H:%M')} Uhr: Bonsai {n} von {alle} Seiten, letzte Stunde {je_std} Seiten"
           + (f", {sek} Sekunden je Seite, fertig in etwa {rest:.0f} Stunden" if rest else ", seit zehn Minuten keine Seite")
           + f", Seiten mit Funden {sum(bool(funde(x)) for x in E)}"
-          + f", nicht zu Ende gelesen {sum(bool(x.get('abgeschnitten')) for x in E)}")
+          + f", nicht zu Ende gelesen {sum(bool(x.get('abgeschnitten')) for x in E)}"
+          + f", Seiten als Prosa eingestuft {sum(prosaseite(x) for x in E)} (Liste: liste --prosa)")
 
 
 def zahl_aufgaben():
@@ -289,12 +290,57 @@ def art(z, schon=0, glossen=0):
     return "Vers"
 
 
+def trugbild(funde):
+    """Funde, die vielen anderen Funden der Seite sehr ähnlich sind, ohne gleich zu sein: So schreibt das Modell, wenn es
+    durchscheinende Schrift der Rückseite zu Zeilen ergänzt (Dehoti S. 224: 18 erfundene Abwandlungen von „дӯстони
+    миллати аҷнабӣ“). Mindestens fünf solche Zeilen und die Hälfte der Funde; echte Verse mit Kehrreim oder Radif
+    stehen meist im Korpus und sind dann keine Funde. In der ersten Nacht trifft das 4 von 1.256 Seiten, alle mit
+    erfundenen Zeilen; Bozor Sobir S. 47 (echte Verse mit Radif, 4 ähnliche) bleibt Vers."""
+    from difflib import SequenceMatcher
+    n = {z: " ".join(z.lower().split()) for z in funde}
+    lang = [z for z in dict.fromkeys(funde) if len(n[z]) >= MINDESTLAENGE]
+    aehnlich = {a for a in lang for b in lang if n[a] != n[b] and abs(len(n[a]) - len(n[b])) <= .3 * len(n[a])
+                and SequenceMatcher(None, n[a], n[b], autojunk=False).ratio() >= .75}
+    return aehnlich if len(aehnlich) >= 5 and len(aehnlich) >= .5 * len(lang) else set()
+
+
+def reimanteil(zeilen):
+    """Anteil der Zeilen, die mit einer Nachbarzeile (bis zwei weiter) auf dieselben zwei Buchstaben enden."""
+    e = ["".join(c for c in z.lower() if c.isalpha())[-2:] for z in zeilen]
+    return sum(any(e[i] == e[j] for j in range(max(0, i - 2), min(len(e), i + 3)) if j != i) for i in range(len(e))) / len(e)
+
+
+def prosaseite(x):
+    """Eine Prosaseite: viele Funde, fast nichts davon im Korpus, lang wie Prosazeilen, ohne Reime und mit
+    ungleich langen Zeilen (Absatzenden). Eine ganz fehlende Gedichtseite mit langen Zeilen bleibt Vers: Sie reimt
+    oder hat gleich lange Zeilen. Gemessen an Sonnets Lesung von 300 Seiten (22.12.2026): Von 11 Seiten mit langen
+    Zeilen waren 4 Prosa (Reimanteil höchstens 0,27, Streuung der Länge mindestens 0,25) und 7 Vers (Reimanteil
+    mindestens 0,56, Streuung höchstens 0,15); die Regel trennt alle 11 richtig."""
+    f = [z.strip() for z in x["funde"] if z.strip()]
+    if len(f) < 8 or x.get("im_korpus", 0) > .2 * max(x.get("gelesen", 0), 1):
+        return False
+    w = sorted(len(z.split()) for z in f)
+    laenge = [len(z) for z in f]
+    mittel = sum(laenge) / len(laenge)
+    streuung = (sum((n - mittel) ** 2 for n in laenge) / len(laenge)) ** .5 / mittel
+    return w[len(w) // 2] >= 8 and reimanteil(f) < .4 and streuung > .2
+
+
 def arten(x):
-    """[(Fund, Art)] einer Seite."""
+    """[(Fund, Art)] einer Seite. Eine klein beginnende Zeile nach einer Fußnote setzt die Fußnote fort."""
     gesehen, aus = {}, []
     glossen = sum(bool(WORTERKLAERUNG.match(z.strip())) for z in x["funde"])
+    trug = trugbild(x["funde"])
+    prosa, fussnote = prosaseite(x), False
     for z in x["funde"]:
-        aus.append((z, art(z, gesehen.get(z, 0), glossen)))
+        a = art(z, gesehen.get(z, 0), glossen)
+        if a == "Fußnote":
+            fussnote = True
+        elif a == "Vers" and fussnote and z.strip()[:1].islower():
+            a = "Fußnote"
+        elif a == "Vers" and prosa:
+            a = "Prosa"
+        aus.append((z, "Trugbild" if z in trug and a in ("Vers", "Prosa") else a))
         gesehen[z] = gesehen.get(z, 0) + 1
     return aus
 
@@ -306,6 +352,11 @@ def funde(x):
 
 def liste():
     alle = "--alle" in sys.argv
+    if "--prosa" in sys.argv:                       # Seiten als Prosa eingestuft: zum Durchsehen, nie stillschweigend
+        for x in fertig().values():
+            if prosaseite(x):
+                print(x["band"], x["seite"], "Seite als Prosa eingestuft", len(x["funde"]), sep="\t")
+        return
     for x in fertig().values():
         for z, a in arten(x):
             if alle or a == "Vers":

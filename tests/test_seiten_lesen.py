@@ -129,3 +129,42 @@ def test_zeile_einer_anderen_ausgabe_ist_lesart(tmp_path, monkeypatch):
     im, funde, lesarten = L.pruefen(K, "band", 1, {"P1"}, seite)
     assert lesarten == ["Ки фаро рафта ишқоҳанг аст."]                    # between lines the corpus has from a reprint
     assert funde == [FREMD, "Чашмаҳои куҳистон зи ман шаванд оғоз,"] and im == 2
+
+
+def test_trugbild_viele_aehnliche_erfundene_zeilen():
+    """Durchscheinende Rückseite: das Modell schreibt viele Abwandlungen einer Zeile (Dehoti S. 224)."""
+    kern = "дӯстони миллати аҷнабӣ"
+    erfunden = [f"{w}, {kern}." for w in ("Миллати мо", "Роҳи мо", "Пешниҳоди мо", "Дӯстони мо", "Аммо", "Насрибон")]
+    x = {"funde": erfunden + ["Ба чӯби хушк гуфтам рози ту,"]}
+    assert [a for _, a in L.arten(x)] == ["Trugbild"] * 6 + ["Vers"]
+    radif = ["Аз раг-раги ҷӯй ҷаста мерафт,", "Чун шиша ҳубоб баста мерафт,", "Лабташнагиат шикаста мерафт.",
+             "Яъне, дили хушкат об мехӯрд,", "Яъне, гили хушкат об мехӯрд."]
+    assert L.funde({"funde": radif}) == radif                                     # echte Verse mit Radif bleiben Vers
+
+
+def test_prosaseite_und_fortgesetzte_fussnote():
+    """Abgleich mit Sonnet (22.12.2026): Prosa und Fußnotenreste waren die häufigsten falschen Funde."""
+    prosa = ["Ин шарҳе буд, ки дар бораи ҳаёти шоир навишта шуд", "Вале иддае аз адибон ва суханварон низ ба он диққат доданд",
+             "Муаррифии онон ба василаи ҷавонони донишвар анҷом ёфт", "Зиндагонии онҳоро ба мо нишон медиҳад ва ҳамин тавр",
+             "Китоби аввалини ӯ дар соли ҳазору нӯҳсаду бист чоп шуд", "Мунаққидон гуфтаанд, ки забони ашъораш содаву равон аст",
+             "Баъд аз ҷанг вай ба Душанбе омада, дар рӯзнома кор кард", "Дар ин мақола танҳо чанд нуктаи муҳимро ёдовар мешавем",
+             "Хонандагон метавонанд маълумоти бештарро аз манбаъҳо гиранд",
+             "аст.", "мебошад.", "навишта буд."]                                         # Absatzenden
+    assert L.funde({"funde": prosa, "gelesen": 30, "im_korpus": 0}) == []
+    assert L.funde({"funde": prosa, "gelesen": 30, "im_korpus": 20}) == prosa       # Seite steht sonst im Korpus
+    verse = ["Истода ту дар муқобили тӯфон", "Як деҳаи муштипар дар оғӯшат.", "Эй Пири муроди банда, Лозуркӯҳ,",
+             "Ҳошо, ки даме кунам фаромӯшат.", "Селоб ба рӯи синаат канда", "Аз қарн ба қарн дарраҳои жарф.",
+             "Гаҳ ҷомаи сабзи хусравон дорӣ,", "Гаҳ хирқаи сӯфи сӯфиён аз барф."]                # kurze Zeilen bleiben Vers
+    assert L.funde({"funde": verse, "gelesen": 10, "im_korpus": 0}) == verse
+    # eine ganz fehlende Gedichtseite mit langen gereimten Zeilen (Bayt auf einer Zeile) bleibt Vers
+    beyt = ["Ватан аз ранҷбару коргарон обод аст, на зи ашхоси тавонгар",
+            "Ғаллаву ҷинс чу аз зореъу коргар аст, ба чӣ ҳақ анбор",
+            "Он касоне, ки зи ранҷи дигарон нон бихуранд, мардумхор",
+            "Бар сари роҳ нишастему ба ҳар сӯ дидем, гулзор",
+            "Дили мо аз ғами дунё нашавад озурда, ёри ғамхор",
+            "Шаб гузашту саҳар омад ба тамошои ҷаҳон, аз гулзор",
+            "Ҳар кӣ дар роҳи ватан ҷони азизашро дод, бисёр",
+            "Хуш бувад суҳбати ёрон ба канори дарё, ҳамвор"]
+    assert L.funde({"funde": beyt, "gelesen": 8, "im_korpus": 0}) == beyt
+    x = {"funde": ["* Обе, ки бо он дегу косаро мешӯянд,", "дар деҳот истифода мешуд.", "Пас биомад хунчакон бар пойи ӯ,"]}
+    assert [a for _, a in L.arten(x)] == ["Fußnote", "Fußnote", "Vers"]
