@@ -199,12 +199,9 @@ def text_hash(text: str) -> str:
 
 
 def _incipit(text: str, max_len: int = 60) -> str:
-    """First non-title line, truncated — standard scholarly identification."""
-    lines = [l.strip() for l in (text or "").split("\n") if l.strip()]
-    if not lines:
-        return ""
-    body = lines[1] if len(lines) > 1 else lines[0]
-    return body[:max_len]
+    """First line, truncated — standard scholarly identification."""
+    from wazan.corpus_core import incipit
+    return incipit(text, max_len)
 
 
 def _strip_private(obj):

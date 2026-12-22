@@ -175,7 +175,7 @@ def test_bestaetigung_braucht_commit(repos, monkeypatch):
 
 
 def test_daten_kommen_ohne_release(repos, monkeypatch):
-    """Commits on main that change only data are applied; the first other commit ends it."""
+    """Commits on main that change only data are applied by fast-forward."""
     up, lokal = repos
     (up / "data").mkdir()
     (up / "data" / "zahlen.json").write_text("1")
@@ -184,23 +184,84 @@ def test_daten_kommen_ohne_release(repos, monkeypatch):
     sh(up, "commit", "-qm", "Daten 1")
     (up / "data" / "zahlen.json").write_text("2")
     sh(up, "commit", "-qam", "Daten 2")
-    daten = kopf(up)
-    (up / "a.txt").write_text("App")
-    (up / "data" / "zahlen.json").write_text("3")
-    sh(up, "commit", "-qam", "App und Daten")
-    (up / "data" / "zahlen.json").write_text("4")
-    sh(up, "commit", "-qam", "Daten 4")  # behind an unreleased change to the app: waits
     assert wazan_app.daten_nachziehen() == 2
-    assert kopf(lokal) == daten
-    assert (lokal / "data" / "zahlen.json").read_text() == "2" and (lokal / "a.txt").read_text() == "1"
+    assert kopf(lokal) == kopf(up) and (lokal / "data" / "zahlen.json").read_text() == "2"
     assert wazan_app.daten_nachziehen() == 0
     refs = subprocess.run(["git", "-C", str(lokal), "for-each-ref", "refs/wazan"], capture_output=True, text=True)
     assert refs.stdout == ""
-    # the release that carries the app change is still offered and applied afterwards
-    sh(up, "tag", "v2")
+
+
+def test_daten_kommen_auch_hinter_code(repos, monkeypatch):
+    """Behind an unreleased change to the app the data still arrive; app, rule data and everything else wait."""
+    up, lokal = repos
+    (up / "data").mkdir()
+    (up / "data" / "zahlen.json").write_text("1")
+    (up / "data" / "ФАРЗОНА alt.tsv").write_text("weg")
+    sh(up, "add", ".")
+    sh(up, "commit", "-qm", "Daten 1")
+    daten1 = kopf(up)
+    (up / "a.txt").write_text("App")
+    (up / "data" / "zahlen.json").write_text("3")
+    (up / "data" / "vokallaengen.json").write_text("Regeln 2")
+    sh(up, "add", ".")
+    sh(up, "commit", "-qm", "App, Regeln und Daten")
+    (up / "data" / "zahlen.json").write_text("4")
+    (up / "data" / "ФАРЗОНА neu.tsv").write_text("neu")
+    sh(up, "rm", "-q", "data/ФАРЗОНА alt.tsv")
+    sh(up, "add", ".")
+    sh(up, "commit", "-qm", "Daten 4")
+    assert wazan_app.daten_nachziehen() == 2          # one fast-forward, one local commit on top
+    assert (lokal / "data" / "zahlen.json").read_text() == "4" and (lokal / "a.txt").read_text() == "1"
+    assert not (lokal / "data" / "vokallaengen.json").exists()  # rule data come with the release
+    assert (lokal / "data" / "ФАРЗОНА neu.tsv").read_text() == "neu" and not (lokal / "data" / "ФАРЗОНА alt.tsv").exists()
+    assert wazan_app.grundlage() == (kopf(lokal), daten1)
+    status = subprocess.run(["git", "-C", str(lokal), "status", "--porcelain"], capture_output=True, text=True)
+    assert status.stdout == ""
+    assert wazan_app.daten_nachziehen() == 0
+    (up / "data" / "zahlen.json").write_text("5")
+    sh(up, "commit", "-qam", "Daten 5")
+    assert wazan_app.daten_nachziehen() == 1 and (lokal / "data" / "zahlen.json").read_text() == "5"
+    assert wazan_app.grundlage()[1] == daten1
+    # the release that carries the app change is still offered and applied; the data follow again
+    sh(up, "tag", "v2", "HEAD~1")
     monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v2")
+    assert wazan_app.aktualisieren(nur_pruefen=True) == "v2"
     assert wazan_app.aktualisieren() == "v2"
-    assert kopf(lokal) == kopf(up)
+    assert (lokal / "a.txt").read_text() == "App" and (lokal / "data" / "vokallaengen.json").read_text() == "Regeln 2"
+    assert (lokal / "data" / "zahlen.json").read_text() == "4" and wazan_app.aktualisieren() == ""
+    assert wazan_app.daten_nachziehen() == 1 and kopf(lokal) == kopf(up)
+
+
+def test_daten_in_neuem_format_warten(repos):
+    up, lokal = repos
+    (up / "data").mkdir()
+    (up / "data" / "zahlen.json").write_text("neu")
+    (up / "data" / "datenformat").write_text(str(wazan_app.DATENFORMAT + 1))
+    (up / "a.txt").write_text("App")
+    sh(up, "add", ".")
+    sh(up, "commit", "-qm", "App und Daten in neuem Format")
+    vorher = kopf(lokal)
+    assert wazan_app.daten_nachziehen() == 0 and kopf(lokal) == vorher
+
+
+def test_daten_hinter_code_nie_ueber_lokale_datei(repos):
+    up, lokal = repos
+    (up / "data").mkdir()
+    (up / "data" / "zahlen.json").write_text("1")
+    (up / "a.txt").write_text("App")
+    sh(up, "add", ".")
+    sh(up, "commit", "-qm", "App und Daten")
+    vorher = kopf(lokal)
+    (lokal / "data").mkdir()
+    (lokal / "data" / "zahlen.json").write_text("lokal")
+    assert wazan_app.daten_nachziehen() == 0
+    assert (lokal / "data" / "zahlen.json").read_text() == "lokal" and kopf(lokal) == vorher
+
+
+def test_regeldaten_wie_im_kern():
+    from wazan.corpus_core import REGEL_DATEN
+    assert wazan_app.REGELDATEN == tuple(f"data/{n}" for n in REGEL_DATEN)
+    assert not wazan_app.nur_daten("data/vokallaengen.json")
 
 
 def test_daten_nie_ueber_lokale_aenderung(repos, monkeypatch):

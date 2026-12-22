@@ -81,3 +81,38 @@ def test_versiegelt_liest_schluessel():
     schluessel = list((W / "data" / "validierung").glob("testanteil_*/schluessel.json"))
     if schluessel:
         assert ids and all(i.startswith("P") for i in ids)
+
+
+def test_incipit_ist_die_erste_zeile():
+    from wazan.corpus_core import Corpus, incipit
+    assert incipit("\n  Erste Zeile \nZweite Zeile") == "Erste Zeile" == Corpus._incipit("Erste Zeile\nZweite")
+    assert incipit("") == "" and incipit("x" * 80) == "x" * 60
+
+
+def test_software_commit_unter_lokalem_datencommit(tmp_path, monkeypatch):
+    """Newer data lie on top of the release as a local commit; the software is the commit below."""
+    import os
+    import shutil
+    import subprocess
+
+    from wazan import corpus_core
+    if shutil.which("git") is None:
+        return
+    env = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t",
+           "PATH": os.environ["PATH"], "GIT_CONFIG_NOSYSTEM": "1"}
+
+    def sh(*args, **mehr):
+        return subprocess.run(["git", "-C", str(tmp_path), *args], check=True, capture_output=True, text=True,
+                              env={**env, **mehr}).stdout.strip()
+
+    sh("init", "-q", "-b", "main")
+    (tmp_path / "a").write_text("1")
+    sh("add", ".")
+    sh("commit", "-qm", "Release")
+    release = sh("rev-parse", "--short", "HEAD")
+    (tmp_path / "a").write_text("2")
+    sh("commit", "-qam", "wazan: data of main at 0123456789ab", GIT_AUTHOR_EMAIL="wazan@localhost")
+    monkeypatch.setattr(corpus_core, "__file__", str(tmp_path / "corpus_core.py"))
+    assert corpus_core._git_commit() == release
+    sh("commit", "-q", "--amend", "-m", "eigene Arbeit", "--reset-author")
+    assert corpus_core._git_commit() == sh("rev-parse", "--short", "HEAD")
