@@ -34,7 +34,7 @@ try:
     st.caption(t("start_index").format(gedichte=tausend(umfang["gedichte"]), woerter=tausend(umfang["woerter"]),
                                        datum=umfang.get("erstellt", "")))
 except (OSError, ValueError, KeyError):
-    pass
+    pass  # no index on this computer: the line with its size is left out
 for seite, name, wozu in (("woerter", "nav_words", "start_words"), ("bibliothek", "nav_library", "start_library"),
                           ("fassungen", "versions_tab", "start_versions"), ("vergleich", "nav_compare", "start_compare"),
                           ("pruefen", "nav_review", "start_review"), ("erklaerung", "nav_help", "start_help")):

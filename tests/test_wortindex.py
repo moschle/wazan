@@ -142,8 +142,6 @@ def test_woerter_auf_i_und_eigene_woerter():
 
 def test_eigene_wortfelder_liegen_neben_dem_korpus(tmp_path):
     """Ein eigenes oder geändertes Wortfeld steht in der lokalen Datei; die mitgelieferte bleibt, wie sie ist."""
-    import json
-
     from wazan import wortfelder as wf
     mit, eigen = tmp_path / "wortfelder.json", tmp_path / "eigene" / "wortfelder.json"
     mit.write_text(json.dumps({"felder": {"Nacht": {"woerter": ["шаб"]}, "Tag": {"woerter": ["рӯз"]}}}, ensure_ascii=False), encoding="utf-8")
