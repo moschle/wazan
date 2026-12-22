@@ -97,3 +97,23 @@ def test_durchsicht_ohne_verswoerter(tmp_path):
     assert "Таги" not in roh and "мурги" not in roh
     t = json.loads(roh)["poems"][0]["typografie"]
     assert t["durchsicht_seitenbild"] == {"ocr": 2, "rauschen": 1} and "durchsicht" not in t
+
+
+def test_restore_sichert_ersetzte_dateien(tmp_path):
+    """Was ein Snapshot ersetzt, liegt danach unter seinem Pfad im Sicherungsordner."""
+    import tarfile
+
+    from wazan.knowledge_export import restore_snapshot
+    ziel = tmp_path / "ziel"
+    (ziel / "exports").mkdir(parents=True)
+    (ziel / "exports" / "a.txt").write_text("alt")
+    quelle = tmp_path / "quelle" / "exports"
+    quelle.mkdir(parents=True)
+    (quelle / "a.txt").write_text("neu")
+    (quelle / "b.txt").write_text("dazu")
+    archiv = tmp_path / "s.tar.gz"
+    with tarfile.open(archiv, "w:gz") as tar:
+        tar.add(quelle, arcname="exports")
+    assert restore_snapshot(archiv, ziel, sicherung=tmp_path / "vorher") == 1
+    assert (ziel / "exports" / "a.txt").read_text() == "neu"
+    assert (tmp_path / "vorher" / "exports" / "a.txt").read_text() == "alt"

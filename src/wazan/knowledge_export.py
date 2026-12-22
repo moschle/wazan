@@ -358,8 +358,10 @@ def export_snapshot(out_dir: Path = SNAPSHOT_DIR) -> Path:
 ERLAUBT = {Path(p).parts[0] for p in SNAPSHOT_PATHS} | {"SNAPSHOT_MANIFEST.json"}
 
 
-def restore_snapshot(archive: Path, target: Path = ROOT) -> None:
-    """Restore a snapshot archive into the working directory."""
+def restore_snapshot(archive: Path, target: Path = ROOT, sicherung: Optional[Path] = None) -> int:
+    """Restore a snapshot archive into the working directory. With sicherung, every file the archive
+    replaces is first copied there under its path; returns how many files were kept that way."""
+    gesichert = 0
     archive = Path(archive)
     if not archive.exists():
         raise FileNotFoundError(archive)
@@ -382,12 +384,18 @@ def restore_snapshot(archive: Path, target: Path = ROOT) -> None:
                 pfad.mkdir(parents=True, exist_ok=True)
                 continue
             pfad.parent.mkdir(parents=True, exist_ok=True)
+            if sicherung is not None and pfad.is_file():
+                kopie = Path(sicherung) / pfad.relative_to(ziel)
+                kopie.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(pfad, kopie)
+                gesichert += 1
             quelle = tar.extractfile(member)
             if quelle is None:
                 raise RuntimeError(f"Unreadable entry in archive: {member.name}")
             with quelle, open(pfad, "wb") as aus:
                 shutil.copyfileobj(quelle, aus)
     logger.info("Snapshot restored into %s", target)
+    return gesichert
 
 
 if __name__ == "__main__":

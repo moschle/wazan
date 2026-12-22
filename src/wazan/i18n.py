@@ -404,6 +404,9 @@ T = {
     'wi_rebuild_sure': {'en': 'Replace the index that ships with wazan ({alt} poems) by one from the corpus on this computer ({neu} poems)', 'de': 'Den mitgelieferten Index ({alt} Gedichte) durch einen aus dem Korpus dieses Rechners ({neu} Gedichte) ersetzen', 'tg': 'Иваз кардани феҳристи ҳамроҳ ({alt} шеър) бо феҳрист аз корпуси ин компютер ({neu} шеър)'},
     'back_to_search': {'en': 'Back to the search', 'de': 'Zurück zur Suche', 'tg': 'Бозгашт ба ҷустуҷӯ'},
     'update_blocked': {'en': 'An update was not applied because files of the app were changed on this computer: {dateien}', 'de': 'Eine Aktualisierung wurde nicht eingespielt, weil Dateien der App auf diesem Rechner geändert sind: {dateien}', 'tg': 'Навсозӣ иҷро нашуд, зеро файлҳои барнома дар ин компютер тағйир ёфтаанд: {dateien}'},
+    'corpus_locked': {'en': 'The corpus is being imported or recomputed right now (IMPORT.lock). Nothing is saved until that has finished; please try again afterwards.', 'de': 'Das Korpus wird gerade eingelesen oder neu berechnet (IMPORT.lock). Bis das fertig ist, wird nichts gespeichert; bitte danach noch einmal versuchen.', 'tg': 'Ҳоло корпус ворид ё аз нав ҳисоб карда мешавад (IMPORT.lock). То анҷоми он чизе сабт намешавад; лутфан баъдтар бори дигар кӯшиш кунед.'},
+    'restore_sure': {'en': 'Replace the corpus and the files on this computer with those of the snapshot. What is replaced is kept as a copy first.', 'de': 'Korpus und Dateien auf diesem Rechner durch die des Snapshots ersetzen. Was ersetzt wird, bleibt vorher als Kopie erhalten.', 'tg': 'Корпус ва файлҳои ин компютер бо файлҳои нусха иваз карда шаванд. Он чи иваз мешавад, пешакӣ ҳамчун нусха нигоҳ дошта мешавад.'},
+    'restore_kept': {'en': '{n} replaced files are kept in {ordner}.', 'de': '{n} ersetzte Dateien liegen als Kopie in {ordner}.', 'tg': '{n} файли ивазшуда дар {ordner} нигоҳ дошта шудааст.'},
 }
 
 

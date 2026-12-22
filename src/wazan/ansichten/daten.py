@@ -182,3 +182,10 @@ def diagramm(chart):
                             labelFlush=False)  # the end labels sit on their lines, not pushed inward
             .configure_legend(labelFont=SCHRIFT, titleFont=SCHRIFT, labelFontSize=13, titleFontSize=13,
                               titleFontWeight="normal", symbolStrokeWidth=2))
+
+
+def korpus_gesperrt() -> bool:
+    """True while an import or a recompute holds the corpus (file IMPORT.lock beside it): the app then
+    writes nothing, since both sides read the whole file, change it and write it back."""
+    k = W / "tajik_corpus"
+    return any((o / "IMPORT.lock").exists() for o in (k, k / "corpus"))

@@ -49,7 +49,11 @@ with a_datei:
         art = c6.selectbox(t("source_type"), ARTEN, format_func=lambda a: t("st_" + a))
         entwurf = c7.checkbox(t("draft"))
 
-        if st.button(t("analyse_save"), disabled=not (autor.strip() and werk.strip() and gedichte)):
+        from wazan.ansichten.daten import korpus_gesperrt
+        gesperrt = korpus_gesperrt()
+        if gesperrt:
+            st.warning(t("corpus_locked"))
+        if st.button(t("analyse_save"), disabled=gesperrt or not (autor.strip() and werk.strip() and gedichte)):
             from wazan.corpus_core import Corpus, apply_reading_check
             c = Corpus(W / "tajik_corpus")
             fort = st.progress(0.0)

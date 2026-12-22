@@ -66,6 +66,10 @@ def lesung_formular(p: dict, weiter=None):
                        label_visibility="collapsed")
         wer = c2.text_input(t("initials"), key=f"kuerzel_{p['id']}", value=st.session_state.get("kuerzel", ""))
         if st.form_submit_button(t("save")) and lab:
+            from wazan.ansichten.daten import korpus_gesperrt
+            if korpus_gesperrt():
+                st.warning(t("corpus_locked"))
+                return
             st.session_state["kuerzel"] = wer
             add_hand_reading(p["text_sha256"], lab, p["id"], wer.strip())
             c = Corpus(W / "tajik_corpus")
