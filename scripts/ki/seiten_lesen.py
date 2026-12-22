@@ -303,13 +303,30 @@ def trugbild(funde):
     return aehnlich if len(aehnlich) >= 5 and len(aehnlich) >= .5 * len(lang) else set()
 
 
+def prosaseite(x):
+    """Eine Prosaseite: viele Funde, fast nichts davon im Korpus, und die Funde sind lang wie Prosazeilen. Gemessen
+    am Abgleich mit Sonnet (300 Seiten, 22.12.2026): Prosa war die häufigste falsche Art der Funde."""
+    f = [z for z in x["funde"] if z.strip()]
+    if len(f) < 8 or x.get("im_korpus", 0) > .2 * max(x.get("gelesen", 0), 1):
+        return False
+    w = sorted(len(z.split()) for z in f)
+    return w[len(w) // 2] >= 8
+
+
 def arten(x):
-    """[(Fund, Art)] einer Seite."""
+    """[(Fund, Art)] einer Seite. Eine klein beginnende Zeile nach einer Fußnote setzt die Fußnote fort."""
     gesehen, aus = {}, []
     glossen = sum(bool(WORTERKLAERUNG.match(z.strip())) for z in x["funde"])
     trug = trugbild(x["funde"])
+    prosa, fussnote = prosaseite(x), False
     for z in x["funde"]:
         a = art(z, gesehen.get(z, 0), glossen)
+        if a == "Fußnote":
+            fussnote = True
+        elif a == "Vers" and fussnote and z.strip()[:1].islower():
+            a = "Fußnote"
+        elif a == "Vers" and prosa:
+            a = "Prosa"
         aus.append((z, "Trugbild" if z in trug and a in ("Vers", "Prosa") else a))
         gesehen[z] = gesehen.get(z, 0) + 1
     return aus
