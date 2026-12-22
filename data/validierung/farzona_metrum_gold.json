@@ -127,7 +127,8 @@
    {
     "id": "P1735",
     "label": "mudari",
-    "sha256": "39eab7b1135a3906dff0d776a4e7a5046aa86cf0c9e6d1cac83e455e9d1ba443"
+    "sha256": "8e0a1391a00dd001a9dc1b8de8db46af8394fa94b2ead3084c6f05823eafc30e",
+    "sha_vorher": "39eab7b1135a3906dff0d776a4e7a5046aa86cf0c9e6d1cac83e455e9d1ba443"
    },
    {
     "id": "P1138",
@@ -230,7 +231,8 @@
    {
     "id": "P1725",
     "label": "mudari",
-    "sha256": "3506f29440e53a962983aec1f1992c5b723fbdfd6114dd9cf5be9cd5b3a9b772"
+    "sha256": "273a37e1ec8f756dcb23263a542e04c3e015c500bbf077f6929cb0758424b794",
+    "sha_vorher": "3506f29440e53a962983aec1f1992c5b723fbdfd6114dd9cf5be9cd5b3a9b772"
    },
    {
     "id": "P0305",
@@ -303,7 +305,7 @@
    {
     "id": "P1820",
     "label": "khafif",
-    "sha256": "c0fda34e5ee07057d5e84cae1d792e225fcdd89270e80f65ec580c4b73f629a4",
+    "sha256": "77e24b5a835f33c982ed2c3aa327103bb2929c8aa35b24622c2e6fe201a9d9ee",
     "sha_vorher": "690f5e709844f59dd78bf7786061d6252949ec6063a1921380c708e516a0d922"
    },
    {
@@ -366,7 +368,7 @@
    {
     "id": "P1732",
     "label": "mudari",
-    "sha256": "242f8b932834806f381651ea6c46702ddb167d9f622d6ba93af9fd29e7456477",
+    "sha256": "7b18c07638aed2ffe49dba5c8702d32f4f6fe22b04f17a228cef0dcad4bda845",
     "sha_vorher": "b54d5f04740335879c2da02d4a6734d125fc2768c26b2627915d0a3edf5fbb81"
    },
    {
@@ -403,7 +405,7 @@
    {
     "id": "P1824",
     "label": "sari",
-    "sha256": "1c172971fd13ddb31e9ffd6f14cf8d7acb81ab131e22d578cfd0200a72a9646b",
+    "sha256": "e3f2b17806415f1927adf45ffe45590cfcbfb5ca2016cbd57f11baaa00663b42",
     "sha_vorher": "c1bd5abd81c25b509b3a5b9f408056c0f82d87b5b53334c2f6ed6b47c2699208"
    },
    {
