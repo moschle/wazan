@@ -221,7 +221,7 @@ def seite_lesen(bild, url=None, kante=1400):
     a = _anfrage(adresse(url) + "/v1/chat/completions", {
         "messages": [{"role": "system", "content": system},
                      {"role": "user", "content": [{"type": "image_url", "image_url": {"url": _bild_url(bild, kante)}}]}],
-        "temperature": 0, "max_tokens": 1800, "chat_template_kwargs": {"enable_thinking": False}})
+        "temperature": 0, "max_tokens": 1800, "chat_template_kwargs": {"enable_thinking": False}}, zeit=300)
     modell = Path(a.get("model") or "unbekannt").name
     try:
         text = a["choices"][0]["message"]["content"]

@@ -48,13 +48,22 @@ def aufgaben():
     return [(k, Q[k]) for k in zuerst] + [(k, Q[k]) for k in Q if k not in set(zuerst)]
 
 
+APP = Path.home() / "Applications" / "Bonsai.app"
+
+
 def warten_auf_bonsai():
-    gemeldet = False
+    """Wartet, bis ein Server antwortet. Antwortet drei Minuten lang keiner, wird die Bonsai-App (macOS) einmal je
+    Viertelstunde geöffnet; eine laufende App öffnet das nicht ein zweites Mal."""
+    seit = None
     while not ki.erreichbar():
-        if not gemeldet:
+        if seit is None:
+            seit = time.time()
             print(time.strftime("%H:%M"), "Bonsai antwortet nicht; ich warte.", flush=True)
-            gemeldet = True
+        if APP.exists() and (time.time() - seit) % 900 >= 180 and (time.time() - seit) % 900 < 240:
+            subprocess.run(["open", str(APP)], capture_output=True)
         time.sleep(60)
+    if seit is not None:
+        print(time.strftime("%H:%M"), "Bonsai antwortet wieder.", flush=True)
 
 
 def pruefen(korpus, band, seite, gedichte, zeilen):
@@ -90,8 +99,9 @@ def lauf():
                                 G.pdf(band), d + "/s"], check=True, capture_output=True)
                 try:
                     r = ki.seite_lesen(Image.open(d + "/s.png"))
-                except ki.KiNichtErreichbar:
-                    continue                      # beim nächsten Start wieder dran
+                except (ki.KiNichtErreichbar, OSError, ValueError) as e:     # Seite bleibt offen, beim nächsten Start wieder dran
+                    print(time.strftime("%H:%M"), "übersprungen:", band, seite, type(e).__name__, flush=True)
+                    continue
             if r["zeilen"] is None:
                 continue
             im, funde = pruefen(korpus, band, seite, gedichte, r["zeilen"])
@@ -107,11 +117,12 @@ def stand():
     alle = zahl_aufgaben()
     n = len(E)
     neu = [x for x in E if x["zeit"] > time.time() - 3600]
-    dauer = time.time() - neu[0]["zeit"] if len(neu) > 1 else 0
-    je_std = round(len(neu) * 3600 / dauer) if dauer > 60 else 0
-    rest = (alle - n) / je_std if je_std else None
+    je_std = len(neu)
+    takt = sorted(b["zeit"] - a["zeit"] for a, b in zip(E[-51:], E[-50:]))      # Abstand zweier Seiten, ohne Pausen
+    sek = takt[len(takt) // 2] if takt else 0
+    rest = (alle - n) * sek / 3600 if sek and E[-1]["zeit"] > time.time() - 600 else None
     print(f"{time.strftime('%H:%M')} Uhr: Bonsai {n} von {alle} Seiten, letzte Stunde {je_std} Seiten"
-          + (f", fertig in etwa {rest:.0f} Stunden" if rest else ", läuft gerade nicht")
+          + (f", {sek} Sekunden je Seite, fertig in etwa {rest:.0f} Stunden" if rest else ", seit zehn Minuten keine Seite")
           + f", Seiten mit Funden {sum(bool(funde(x)) for x in E)}")
 
 
