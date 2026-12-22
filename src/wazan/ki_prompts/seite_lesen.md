@@ -1,0 +1,1 @@
+The image shows one page of a Tajik poetry book (Cyrillic with the letters ғ ӣ қ ӯ ҳ ҷ). Copy every printed row from top to bottom exactly as printed, one row per line, also short, indented and repeated rows. Do not correct, translate or complete anything. Leave out rows that cannot be read. If there is no Cyrillic text, answer with a single dash.

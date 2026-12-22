@@ -1,10 +1,12 @@
 """Optional local model ("Bonsai") for work on page images: one interface for the whole project.
 
-The model never supplies wording. It is shown an image together with numbered lines or numbered
+The model never supplies wording to the corpus. seite_lesen is the one call that returns text: a script holds
+it against the corpus to find printed rows without a counterpart, and the text goes nowhere else. Otherwise it is shown an image together with numbered lines or numbered
 candidate readings and answers with numbers only, forced by a JSON schema:
 
     seite_ordnen(bild, zeilen)        page type, poem starts, table-of-contents entries (line numbers)
     lesart_waehlen(bild, kandidaten)  number of the candidate reading the image shows, or None
+    seite_lesen(bild)                 the rows of a page as the model reads them: only to compare with the corpus
 
 Wording stays with the text recognition (Tesseract tgk) or the PDF text layer. Every answer carries
 its check type (model name and prompt hash), so a result can always be traced to model and prompt.
@@ -209,3 +211,22 @@ def lesart_waehlen(bild, kandidaten, url=None):
     wahl = a.get("choice") if isinstance(a, dict) else None
     ok = isinstance(wahl, int) and 1 <= wahl <= len(kandidaten)
     return {"wahl": wahl - 1 if ok else None, "pruefart": pruefart("lesart_waehlen", modell)}
+
+
+def seite_lesen(bild, url=None, kante=1400):
+    """The rows of one page as the model reads them, top to bottom. For comparison with the corpus only: a script
+    looks for rows without a counterpart there; the reading itself never enters the corpus (letters are not reliable,
+    see scripts/ki/README.md). Returns {"zeilen": [...], "pruefart", "tokens"}; zeilen None if no answer came back."""
+    system, _ = prompt("seite_lesen")
+    a = _anfrage(adresse(url) + "/v1/chat/completions", {
+        "messages": [{"role": "system", "content": system},
+                     {"role": "user", "content": [{"type": "image_url", "image_url": {"url": _bild_url(bild, kante)}}]}],
+        "temperature": 0, "max_tokens": 1800, "chat_template_kwargs": {"enable_thinking": False}})
+    modell = Path(a.get("model") or "unbekannt").name
+    try:
+        text = a["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, TypeError):
+        text = None
+    zeilen = None if text is None else [z.strip() for z in text.split("\n") if z.strip() and z.strip() != "-"]
+    return {"zeilen": zeilen, "pruefart": pruefart("seite_lesen", modell),
+            "tokens": (a.get("usage") or {}).get("completion_tokens")}
