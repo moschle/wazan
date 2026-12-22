@@ -6,16 +6,16 @@
   "script": "Cyrillic",
   "license_data": "CC-BY-4.0 (derived data only)",
   "description": "Tajik poetry research corpus",
-  "updated": "2026-12-22T15:10:15",
+  "updated": "2026-12-22T16:12:14",
   "export_type": "public_features",
-  "export_date": "2026-12-22T15:24:06",
+  "export_date": "2026-12-22T16:13:46",
   "note": "Derived data only. Poem texts are identified by SHA-256 hash and incipit; full texts are not part of this export.",
   "license": "CC-BY-4.0 (derived data)",
-  "software_version": "2.5.4 (ebdd5e7)",
-  "exported_with": "2.5.4 (ebdd5e7)",
+  "software_version": "mixed: see poems[].analysed_with",
+  "exported_with": "2.5.4 (5059c0b)",
   "exported_with_rules": {
    "version": "2.5.4",
-   "commit": "ebdd5e7",
+   "commit": "5059c0b",
    "schalter": {},
    "code": {
     "analyzer.py": "40150b93b4eb",
@@ -40,7 +40,7 @@
   "poems": 24890,
   "not_counted": 9,
   "unique_words": 139856,
-  "total_words": 1833380,
+  "total_words": 1833378,
   "by_source_type": {
    "printed": 24856,
    "manuscript": 34
@@ -155571,7 +155571,6 @@
    "рафтагонро": 1,
    "тӯи": 1,
    "аҷдодони": 1,
-   "кув": 1,
    "шишаи": 1,
    "санги": 1,
    "ҷаҳолати": 1,
@@ -156553,7 +156552,6 @@
    "аҷдодони": 1,
    "пирони": 1,
    "шод": 1,
-   "кув": 1,
    "ҷаҳолати": 1,
    "кули": 1,
    "ҳайф": 1,
@@ -167840,7 +167838,6 @@
    "рафтагонро": 1,
    "тӯи": 1,
    "аҷдодони": 1,
-   "кув": 1,
    "ҷаҳолати": 1,
    "кули": 1,
    "ҳайф": 1,
@@ -267446,7 +267443,6 @@
    "гӯи": 1,
    "саъдист": 1,
    "устод": 1,
-   "масли": 1,
    "номурод": 1,
    "хиёбон": 1,
    "бикорад": 1,
@@ -273935,7 +273931,6 @@
    "назода": 1,
    "гӯи": 1,
    "саъдист": 1,
-   "масли": 1,
    "номурод": 1,
    "хиёбон": 1,
    "бикорад": 1,
@@ -283706,6 +283701,7 @@
    "киштзор": 1,
    "орзуи": 1,
    "дидани": 1,
+   "қувваташ": 1,
    "дармону": 1,
    "мадор": 1,
    "гӯри": 1,
@@ -286458,7 +286454,6 @@
    "қабру": 1,
    "машқу": 1,
    "санҷиш": 1,
-   "масли": 1,
    "равған": 1,
    "фурӯзад": 1,
    "наҳангу": 1,
@@ -461992,6 +461987,7 @@
    "якчанд": 1,
    "оҷизу": 1,
    "бедармон": 1,
+   "қувваташ": 1,
    "авқоти": 1,
    "серие": 1,
    "алам": 1,
@@ -483526,21 +483522,21 @@
    "кирм": 1
   },
   "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981": {
-   "ба": 830,
+   "ба": 829,
    "аз": 686,
    "дар": 597,
-   "ин": 413,
-   "ки": 370,
+   "ин": 434,
+   "ки": 372,
    "ту": 348,
    "мо": 343,
    "шуд": 276,
    "аст": 247,
    "бар": 228,
+   "зи": 227,
    "бо": 222,
-   "зи": 222,
    "ҳар": 220,
+   "ман": 219,
    "он": 217,
-   "ман": 216,
    "ҳам": 166,
    "ӯ": 158,
    "то": 136,
@@ -483558,7 +483554,7 @@
    "ленин": 78,
    "сар": 75,
    "чу": 74,
-   "дил": 72,
+   "дил": 73,
    "халқ": 72,
    "ҷаҳон": 70,
    "кард": 65,
@@ -483591,16 +483587,16 @@
    "муборак": 47,
    "зафар": 45,
    "партия": 44,
+   "мисли": 43,
    "сулҳ": 43,
-   "мисли": 42,
+   "кун": 43,
    "агар": 42,
-   "кун": 42,
+   "дигар": 42,
    "омад": 41,
-   "дигар": 41,
    "дӯстон": 40,
-   "ё": 38,
    "роҳи": 38,
    "дод": 37,
+   "ё": 37,
    "хеш": 37,
    "саҳар": 36,
    "гуфт": 36,
@@ -483608,9 +483604,9 @@
    "дарьё": 36,
    "барои": 35,
    "кишвари": 35,
+   "меҳнати": 35,
    "бахти": 34,
    "мешавад": 34,
-   "меҳнати": 34,
    "байни": 33,
    "бод": 33,
    "меҳнат": 33,
@@ -483685,26 +483681,25 @@
    "башар": 21,
    "ёри": 21,
    "гирифта": 21,
+   "пеш": 21,
    "кунун": 21,
    "офарин": 21,
    "туст": 21,
-   "тӯй": 21,
    "калон": 20,
    "ояд": 20,
    "худро": 20,
    "сӯи": 20,
    "доимо": 20,
    "фатҳу": 20,
-   "пеш": 20,
    "ҷавон": 20,
    "васфи": 20,
    "ҳосили": 20,
    "омада": 20,
+   "тӯй": 20,
    "гап": 20,
    "ҳаёт": 19,
    "дода": 19,
    "ҷои": 19,
-   "пн": 19,
    "мардуми": 19,
    "сол": 19,
    "хона": 19,
@@ -483800,10 +483795,10 @@
    "кунам": 14,
    "вақт": 14,
    "миршакар": 14,
+   "нигар": 14,
    "бишнав": 14,
    "наравад": 14,
    "маҳмадалӣ": 14,
-   "куҷоӣ": 14,
    "мӯрак": 14,
    "бошаде": 14,
    "абдулмӯмин": 14,
@@ -483838,10 +483833,10 @@
    "кай": 13,
    "гуфта": 13,
    "кардам": 13,
-   "нигар": 13,
    "гуфтам": 13,
    "шоистаи": 13,
    "ҳадар": 13,
+   "куҷоӣ": 13,
    "эсуни": 13,
    "нафас": 12,
    "субҳи": 12,
@@ -483936,6 +483931,7 @@
    "дароз": 10,
    "аъло": 10,
    "байроқи": 10,
+   "по": 10,
    "саҳрои": 10,
    "ҷудо": 10,
    "партияи": 10,
@@ -484004,7 +484000,6 @@
    "таҳсин": 9,
    "чароғи": 9,
    "рафт": 9,
-   "по": 9,
    "ёр": 9,
    "дилрабо": 9,
    "инчунин": 9,
@@ -484349,6 +484344,7 @@
    "арақ": 6,
    "фаровон": 6,
    "коргар": 6,
+   "биёбон": 6,
    "рухи": 6,
    "меҳрубонӣ": 6,
    "қафо": 6,
@@ -484471,7 +484467,6 @@
    "боғ": 5,
    "меваҳои": 5,
    "шир": 5,
-   "зп": 5,
    "москва": 5,
    "хонем": 5,
    "замони": 5,
@@ -484521,7 +484516,6 @@
    "маҳтоб": 5,
    "чароғон": 5,
    "кушояд": 5,
-   "биёбон": 5,
    "тоҷикистонам": 5,
    "зафарҳои": 5,
    "ранги": 5,
@@ -484581,6 +484575,7 @@
    "ҷустуҷӯ": 4,
    "менамуд": 4,
    "хасм": 4,
+   "пагоҳӣ": 4,
    "фан": 4,
    "шоҳ": 4,
    "само": 4,
@@ -484616,6 +484611,7 @@
    "бино": 4,
    "устувор": 4,
    "далерони": 4,
+   "чашм": 4,
    "майдони": 4,
    "саҳни": 4,
    "сарфарозӣ": 4,
@@ -484877,7 +484873,6 @@
    "золиму": 3,
    "мулк": 3,
    "камин": 3,
-   "пагоҳӣ": 3,
    "азоб": 3,
    "барги": 3,
    "тақсир": 3,
@@ -484913,7 +484908,6 @@
    "иқрор": 3,
    "маҳбуби": 3,
    "доно": 3,
-   "чашм": 3,
    "фарзандҳои": 3,
    "кони": 3,
    "ҷавону": 3,
@@ -485098,7 +485092,6 @@
    "мамлакат": 3,
    "чашмонам": 3,
    "бӯи": 3,
-   "мав": 3,
    "вой": 3,
    "ҳифзат": 3,
    "гирифтам": 3,
@@ -485108,6 +485101,7 @@
    "бадан": 3,
    "ҷавонони": 3,
    "кӯшем": 3,
+   "навҷавонони": 3,
    "адлат": 3,
    "қавӣ": 3,
    "нақш": 3,
@@ -485227,6 +485221,7 @@
    "доноӣ": 3,
    "пешоҳангиву": 3,
    "тавоноӣ": 3,
+   "гӯй": 3,
    "киштӣ": 3,
    "латофат": 3,
    "шитобон": 3,
@@ -485641,7 +485636,6 @@
    "арҷманд": 2,
    "каманд": 2,
    "пурбаҳо": 2,
-   "ии": 2,
    "медод": 2,
    "умедам": 2,
    "медамид": 2,
@@ -485761,7 +485755,6 @@
    "бароят": 2,
    "ҷавонон": 2,
    "инсоният": 2,
-   "навҷавонони": 2,
    "баред": 2,
    "ноором": 2,
    "афзуну": 2,
@@ -486135,7 +486128,6 @@
    "фарьёд": 2,
    "бихон": 2,
    "бидон": 2,
-   "кув": 2,
    "ғолиб": 2,
    "санг": 2,
    "заҳмат": 2,
@@ -486321,7 +486313,6 @@
    "камтар": 2,
    "мизон": 2,
    "валекин": 2,
-   "кп": 2,
    "водӣ": 2,
    "дарьёи": 2,
    "нони": 2,
@@ -486843,7 +486834,6 @@
    "мақбули": 1,
    "ноқис": 1,
    "суханварон": 1,
-   "масли": 1,
    "соатам": 1,
    "гаштани": 1,
    "накӯи": 1,
@@ -487015,7 +487005,6 @@
    "офарину": 1,
    "набарди": 1,
    "анъанаи": 1,
-   "неш": 1,
    "кардаат": 1,
    "бузург": 1,
    "муборакат": 1,
@@ -487052,6 +487041,7 @@
    "фармонаш": 1,
    "посбон": 1,
    "душманҳо": 1,
+   "қувваташ": 1,
    "даҳҳо": 1,
    "тӯҳфаҳо": 1,
    "аҳволи": 1,
@@ -487345,6 +487335,7 @@
    "иқдоми": 1,
    "иффат": 1,
    "банда": 1,
+   "бирафту": 1,
    "бақо": 1,
    "шӯравӣ": 1,
    "чеҳрахандон": 1,
@@ -488382,7 +488373,6 @@
    "бозӯяш": 1,
    "талқон": 1,
    "имкон": 1,
-   "гӯй": 1,
    "оҳанге": 1,
    "сӯе": 1,
    "раҳмати": 1,
@@ -488500,6 +488490,7 @@
    "тамкин": 1,
    "ҷавонист": 1,
    "дамон": 1,
+   "ҷашн": 1,
    "анҷумани": 1,
    "ҳозири": 1,
    "имдоди": 1,
@@ -488542,7 +488533,7 @@
    "донистам": 1,
    "ғизо": 1,
    "синаам": 1,
-   "метанад": 1,
+   "метапад": 1,
    "ҳамсадо": 1,
    "садоқат": 1,
    "даман": 1,
@@ -488855,7 +488846,6 @@
    "интихоб": 1,
    "кӯдакаш": 1,
    "пӯшоки": 1,
-   "тўй": 1,
    "танбалу": 1,
    "қаллоб": 1,
    "ганҷи": 1,
@@ -489008,6 +488998,7 @@
    "гузашту": 1,
    "яхдон": 1,
    "хуршедам": 1,
+   "куҷой": 1,
    "даъво": 1,
    "фуромад": 1,
    "кӯра": 1,
@@ -489395,7 +489386,6 @@
    "таълим": 1,
    "гаштаст": 1,
    "нисфи": 1,
-   "но": 1,
    "дигарҳо": 1,
    "насибу": 1,
    "саҳфаи": 1,
@@ -489419,6 +489409,7 @@
    "деҳқонро": 1,
    "мӯза": 1,
    "манмой": 1,
+   "фаромӯш": 1,
    "дӯшаш": 1,
    "муқим": 1,
    "ҷову": 1,
@@ -712985,6 +712976,7 @@
    "шашьяки": 2,
    "ҳодии": 2,
    "фотеҳу": 2,
+   "пурбаҳо": 2,
    "бишкуфт": 2,
    "алҳақ": 2,
    "пурҷӯш": 2,
@@ -712994,6 +712986,7 @@
    "дилбаро": 2,
    "афзуну": 2,
    "бишкуфтаву": 2,
+   "маҳу": 2,
    "бозикунон": 2,
    "бикшояд": 2,
    "қудуми": 2,
@@ -713015,7 +713008,6 @@
    "бахтьёрам": 2,
    "чинад": 2,
    "бирафта": 2,
-   "кув": 2,
    "камнамоӣ": 2,
    "ленинчии": 2,
    "дилнавозӣ": 2,
@@ -713133,13 +713125,12 @@
    "хушклаб": 1,
    "бедуду": 1,
    "боҳашмати": 1,
-   "диля": 1,
    "лангараки": 1,
-   "масли": 1,
    "мевазид": 1,
    "медамид": 1,
    "надҳад": 1,
    "одамию": 1,
+   "шилдираси": 1,
    "авҷовар": 1,
    "аҳмаду": 1,
    "булаҷоиб": 1,
@@ -713204,7 +713195,6 @@
    "махзану": 1,
    "музаффарзода": 1,
    "қаҳрамонфарзанди": 1,
-   "қувватант": 1,
    "бичакид": 1,
    "пойзанон": 1,
    "ҷӯшзанон": 1,
@@ -713239,7 +713229,6 @@
    "абадмеҳрубону": 1,
    "амрик": 1,
    "бозафари": 1,
-   "дпгар": 1,
    "киромитар": 1,
    "ленинавлодам": 1,
    "анвор": 1,
@@ -713271,7 +713260,6 @@
    "пояндозҳо": 1,
    "бовафою": 1,
    "равнақафзо": 1,
-   "барафту": 1,
    "лӯъбатест": 1,
    "раҳнамост": 1,
    "киромулқадр": 1,
@@ -713512,7 +713500,6 @@
    "нахтаро": 1,
    "начида": 1,
    "обрӯра": 1,
-   "пурбаҳо": 1,
    "галлаву": 1,
    "нахтакорӣ": 1,
    "пахтаҷон": 1,
@@ -713667,27 +713654,21 @@
    "фармонбари": 1,
    "қавирӯҳу": 1,
    "ҷавонем": 1,
-   "ҷаши": 1,
    "нозед": 1,
    "баробарқадру": 1,
    "бахтэҷоди": 1,
    "баҳраёб": 1,
    "корҳову": 1,
-   "маҳу": 1,
    "мефиристонем": 1,
    "ҳамтақдир": 1,
    "парвард": 1,
-   "баёбон": 1,
-   "меҳват": 1,
    "илтифоту": 1,
    "ширинзабонӣ": 1,
    "ҷонакам": 1,
-   "метанад": 1,
    "роҳатфазо": 1,
    "асарҳост": 1,
    "барзану": 1,
    "зафарҳост": 1,
-   "нагар": 1,
    "назарҳост": 1,
    "пираҳан": 1,
    "ҳунарҳост": 1,
@@ -713730,6 +713711,7 @@
    "усуни": 1,
    "шалақ": 1,
    "завхоз": 1,
+   "кув": 1,
    "савдогарак": 1,
    "червонро": 1,
    "червонҷона": 1,
@@ -713763,7 +713745,6 @@
    "корчаллонӣ": 1,
    "сельсоветро": 1,
    "туфлиҳо": 1,
-   "шахгоҳӣ": 1,
    "бемеҳнат": 1,
    "мехом": 1,
    "намеход": 1,
@@ -2231943,7 +2231924,7 @@
    "title": "КӮЧАИ ЛЕНИН",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "8a9603d8785a5a5b15b094e72909e6a797f889ed704142368f06307c11d3d830",
+   "text_sha256": "17f88f6a808ed1ecae61970ac30dbf0bef9ab5dd5621b4f4eb876db94bd23487",
    "incipit": "Байни тӯфону дуду оташу тир",
    "added": "2026-12-18T18:39:00",
    "contributor": {
@@ -2231960,7 +2231941,7 @@
      "added": "2026-12-18T18:39:00"
     }
    ],
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2231971,7 +2231952,7 @@
    "features": {
     "lines": 48,
     "words": 241,
-    "unique_words": 158,
+    "unique_words": 157,
     "mtld": 107.655,
     "stanza_form": "unknown",
     "meter": "khafīf musaddas makhbūn aṣlam",
@@ -2232061,7 +2232042,7 @@
     "content": {
      "lexical_diversity": 107.655,
      "total_words": 241,
-     "unique_words": 158
+     "unique_words": 157
     }
    },
    "korrekturen": [
@@ -2233629,7 +2233610,7 @@
    "title": "БО НОМИ ДАҲО",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "fb843fe51ea68bf95ddc20d9caca18771ebcc63f772287f973d4daa9cc6676a2",
+   "text_sha256": "86819a673aaf0e6627ae3ead8f7bd54f13248a69c713646f77cc5f9f074eb26a",
    "incipit": "Аз марҳамати адли ту дуньё шуда равшан,",
    "added": "2026-12-18T18:39:02",
    "contributor": {
@@ -2233666,7 +2233647,7 @@
     "rhyme_pattern": "ABCDEFGHIJKKLCMNOOPQRRGHSTMURRVVWXYZKKW[Q\\]]^^_`",
     "has_radif": false,
     "radif_text": null,
-    "syllables_mean": 13.5,
+    "syllables_mean": 13.52,
     "syllables_variance": 0.42,
     "line_length_min": 12,
     "line_length_max": 15,
@@ -2233706,7 +2233687,7 @@
       14,
       14,
       14,
-      13,
+      14,
       13,
       13,
       14,
@@ -2233727,8 +2233708,8 @@
       12
      ],
      "rhyme_pattern": "ABCDEFGHIJKKLCMNOOPQRRGHSTMURRVVWXYZKKW[Q\\]]^^_`",
-     "avg_syllables": 13.5,
-     "syllable_std_dev": 0.6523280730534422,
+     "avg_syllables": 13.52,
+     "syllable_std_dev": 0.6519882303249572,
      "meter_share": 0.958,
      "aruz_analysis": {
       "identified_meter": "hazaj musamman akhrab makfūf maḥdhūf",
@@ -2233742,7 +2233723,7 @@
      "unique_words": 209
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2233890,7 +2233871,7 @@
    "title": "СИМОИ ҶОВИДОНӢ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "ebf7c3da2eb36e5b1b7d361d67da38b94714e8173035fa7d57758dd0da8b47a2",
+   "text_sha256": "6a5b09b65cc76b2bd9169f22f5d35ed55fde420e6f9821e315a592baa3d9132c",
    "incipit": "Тай менамуд шаб раҳи худро зи пушти рӯз,",
    "added": "2026-12-18T18:39:02",
    "contributor": {
@@ -2233910,8 +2233891,8 @@
    "features": {
     "lines": 37,
     "words": 231,
-    "unique_words": 178,
-    "mtld": 281.907,
+    "unique_words": 176,
+    "mtld": 271.656,
     "stanza_form": "no_fixed_form",
     "meter": "muḍāriʿ musamman akhrab makfūf maḥdhūf",
     "meter_status": "identified",
@@ -2233919,7 +2233900,7 @@
     "meter_errors": 0,
     "end_rhyme": "none",
     "end_rhyme_share": 0.36,
-    "meter_share": 0.944,
+    "meter_share": 0.972,
     "line_deviation": 0.0,
     "short_lines": 0.0,
     "foot_base": "mustafʿilun",
@@ -2233927,10 +2233908,10 @@
     "rhyme_pattern": "ABCBDEFGHIJKLMNONDDPDQRSTUVDVWBPXYZDZ",
     "has_radif": false,
     "radif_text": null,
-    "syllables_mean": 12.78,
-    "syllables_variance": 3.85,
+    "syllables_mean": 12.73,
+    "syllables_variance": 3.87,
     "line_length_min": 3,
-    "line_length_max": 15,
+    "line_length_max": 14,
     "enjambment_score": null,
     "line_variation_score": null,
     "meter_status_source": "automatic"
@@ -2233944,7 +2233925,7 @@
       14,
       13,
       13,
-      15,
+      14,
       13,
       3,
       9,
@@ -2233963,7 +2233944,7 @@
       13,
       14,
       14,
-      11,
+      10,
       13,
       14,
       12,
@@ -2233977,9 +2233958,9 @@
       13
      ],
      "rhyme_pattern": "ABCBDEFGHIJKLMNONDDPDQRSTUVDVWBPXYZDZ",
-     "avg_syllables": 12.78,
-     "syllable_std_dev": 1.9879516975902487,
-     "meter_share": 0.944,
+     "avg_syllables": 12.73,
+     "syllable_std_dev": 1.995114152243044,
+     "meter_share": 0.972,
      "aruz_analysis": {
       "identified_meter": "muḍāriʿ musamman akhrab makfūf maḥdhūf",
       "confidence": "MeterConfidence.HIGH",
@@ -2233987,12 +2233968,12 @@
      }
     },
     "content": {
-     "lexical_diversity": 281.907,
+     "lexical_diversity": 271.656,
      "total_words": 231,
-     "unique_words": 178
+     "unique_words": 176
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2234643,7 +2234624,7 @@
    "title": "СУЛҲ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "a60ddecdba86e71f1f56a8a633fdcd551e54ed4ac9edbba605e1b522e616ba59",
+   "text_sha256": "3e9bedf2d2ece4f4a1ebd245994991a6e9d209a7d22c26573a71a9f712161479",
    "incipit": "Хонаи умеди дуньё кишварам,",
    "added": "2026-12-18T18:39:02",
    "contributor": {
@@ -2234726,7 +2234707,7 @@
      "unique_words": 59
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8"
   },
   {
@@ -2235463,7 +2235444,7 @@
    "title": "ВАФО БА АҲД",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "1414b3edf57d4ca1c80b44d462417cc5f387d4e4cd45b8f5094790f6100164c9",
+   "text_sha256": "d99ae5cf92c1d02fb5174847ece335260acb2bf408a59b67bec214537dc07e8a",
    "incipit": "Расид мужда ба мо, Ҳодии ҳидояткор,",
    "added": "2026-12-18T18:39:02",
    "contributor": {
@@ -2235480,7 +2235461,7 @@
      "added": "2026-12-18T18:39:02"
     }
    ],
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2235500,16 +2235481,16 @@
     "meter_errors": 0,
     "end_rhyme": "continuous",
     "end_rhyme_share": 0.97,
-    "meter_share": 0.933,
+    "meter_share": 0.967,
     "line_deviation": 0.0,
     "short_lines": 0.0,
     "foot_base": "mafāʿīlun",
-    "foot_share": 0.233,
+    "foot_share": 0.267,
     "rhyme_pattern": "ABCDEFGHIJKLEMNOPPFQRFSTUVWXYZ",
     "has_radif": false,
     "radif_text": null,
-    "syllables_mean": 13.3,
-    "syllables_variance": 0.94,
+    "syllables_mean": 13.33,
+    "syllables_variance": 0.96,
     "line_length_min": 11,
     "line_length_max": 15,
     "enjambment_score": null,
@@ -2235533,7 +2235514,7 @@
       14,
       12,
       14,
-      13,
+      14,
       12,
       14,
       14,
@@ -2235551,9 +2235532,9 @@
       12
      ],
      "rhyme_pattern": "ABCDEFGHIJKLEMNOPPFQRFSTUVWXYZ",
-     "avg_syllables": 13.3,
-     "syllable_std_dev": 0.9878573120474016,
-     "meter_share": 0.933,
+     "avg_syllables": 13.33,
+     "syllable_std_dev": 0.9942362632324556,
+     "meter_share": 0.967,
      "aruz_analysis": {
       "identified_meter": "mujtathth musamman makhbūn aṣlam",
       "confidence": "MeterConfidence.HIGH",
@@ -2235572,7 +2235553,7 @@
    "title": "ҲОДӢ МЕҲМОН ОМАДАСТ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "ddb370ecefa1f8c18221490d271b07bc3bea5c0879ef5264d7a3ed7c6c4ac70b",
+   "text_sha256": "26e0b4301fed58fd8024e686f372ee8bed953c4c7367d4388867f17d3d54a69f",
    "incipit": "Қаҳрамонфарзанди тоҷик Ҳодӣ меҳмон омадаст,",
    "added": "2026-12-18T18:39:03",
    "contributor": {
@@ -2235601,11 +2235582,11 @@
     "meter_errors": 0,
     "end_rhyme": "continuous",
     "end_rhyme_share": 0.85,
-    "meter_share": 0.95,
+    "meter_share": 1.0,
     "line_deviation": 0.0,
     "short_lines": 0.0,
     "foot_base": "fāʿilātun",
-    "foot_share": 0.95,
+    "foot_share": 1.0,
     "rhyme_pattern": "AAAAABBBCADEEBABBFBA",
     "has_radif": true,
     "radif_text": "омадаст",
@@ -2235644,7 +2235625,7 @@
      "rhyme_pattern": "AAAAABBBCADEEBABBFBA",
      "avg_syllables": 14.6,
      "syllable_std_dev": 0.6805570473787206,
-     "meter_share": 0.95,
+     "meter_share": 1.0,
      "aruz_analysis": {
       "identified_meter": "ramal musamman maḥdhūf",
       "confidence": "MeterConfidence.HIGH",
@@ -2235657,7 +2235638,7 @@
      "unique_words": 105
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8"
   },
   {
@@ -2235874,7 +2235855,7 @@
    "title": "БА ҲАЛОКШУДАГОН",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "1798b5c120f147af20cb2628011b84ca58d3715894a1976e4598bfdc8de18131",
+   "text_sha256": "d844cdb2d058a09aa7d87daa37b525bd348467e1c80597d9e5c832ca875ee2a1",
    "incipit": "Кураи арз зери пои ман аст,",
    "added": "2026-12-18T18:39:03",
    "contributor": {
@@ -2235894,8 +2235875,8 @@
    "features": {
     "lines": 48,
     "words": 245,
-    "unique_words": 161,
-    "mtld": 181.997,
+    "unique_words": 160,
+    "mtld": 168.592,
     "stanza_form": "unknown",
     "meter": "khafīf musaddas makhbūn aṣlam",
     "meter_status": "identified",
@@ -2235982,12 +2235963,12 @@
      }
     },
     "content": {
-     "lexical_diversity": 181.997,
+     "lexical_diversity": 168.592,
      "total_words": 245,
-     "unique_words": 161
+     "unique_words": 160
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8"
   },
   {
@@ -2236425,7 +2236406,7 @@
    "title": "ХУШ ОМАДЕД",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "7780a838bb9c2905a41da9cedb24f8347cf3ac6ca0c00f43487a58aa92cc06dd",
+   "text_sha256": "f9b2491b3feb7bffe3a69c96a968afc37a5b8d8f8be6724cf5427b193eb969aa",
    "incipit": "Саломи пур зи вафову муҳаббат аз дилу ҷон,",
    "added": "2026-12-18T18:39:03",
    "contributor": {
@@ -2236445,8 +2236426,8 @@
    "features": {
     "lines": 41,
     "words": 262,
-    "unique_words": 189,
-    "mtld": 232.6,
+    "unique_words": 188,
+    "mtld": 212.106,
     "stanza_form": "unknown",
     "meter": "mujtathth musamman makhbūn aṣlam",
     "meter_status": "identified",
@@ -2236454,7 +2236435,7 @@
     "meter_errors": 0,
     "end_rhyme": "continuous",
     "end_rhyme_share": 0.9,
-    "meter_share": 0.975,
+    "meter_share": 1.0,
     "line_deviation": 0.0,
     "short_lines": 0.0,
     "foot_base": "mafāʿīlun",
@@ -2236462,8 +2236443,8 @@
     "rhyme_pattern": "ABCDBEFGFHIJKLGMGNONPQNQNMRLSTUNVBWBXYZNN",
     "has_radif": false,
     "radif_text": null,
-    "syllables_mean": 13.46,
-    "syllables_variance": 3.66,
+    "syllables_mean": 13.49,
+    "syllables_variance": 3.62,
     "line_length_min": 4,
     "line_length_max": 15,
     "enjambment_score": null,
@@ -2236506,7 +2236487,7 @@
       14,
       14,
       14,
-      12,
+      13,
       14,
       12,
       14,
@@ -2236516,9 +2236497,9 @@
       14
      ],
      "rhyme_pattern": "ABCDBEFGFHIJKLGMGNONPQNQNMRLSTUNVBWBXYZNN",
-     "avg_syllables": 13.46,
-     "syllable_std_dev": 1.9377507705534496,
-     "meter_share": 0.975,
+     "avg_syllables": 13.49,
+     "syllable_std_dev": 1.9251227391975843,
+     "meter_share": 1.0,
      "aruz_analysis": {
       "identified_meter": "mujtathth musamman makhbūn aṣlam",
       "confidence": "MeterConfidence.HIGH",
@@ -2236526,12 +2236507,12 @@
      }
     },
     "content": {
-     "lexical_diversity": 232.6,
+     "lexical_diversity": 212.106,
      "total_words": 262,
-     "unique_words": 189
+     "unique_words": 188
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2236875,7 +2236856,7 @@
    "title": "БА БАРОДАРОНИ ҚАЗОҚ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "5a040ccdb7201252b34551422288ba6ed3f7e0384248decdcba29ebee956d186",
+   "text_sha256": "b1cfac73f4e6c5458eb240f48227948c5bb9adeee667e315f9ee7e1fc80fd902",
    "incipit": "Ду бародар рӯ ба рӯ гардид дар Алма-Ато,",
    "added": "2026-12-18T18:39:03",
    "contributor": {
@@ -2236892,7 +2236873,7 @@
      "added": "2026-12-18T18:39:03"
     }
    ],
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2236903,8 +2236884,8 @@
    "features": {
     "lines": 61,
     "words": 388,
-    "unique_words": 272,
-    "mtld": 258.115,
+    "unique_words": 271,
+    "mtld": 233.524,
     "stanza_form": "unknown",
     "meter": "ramal musamman maḥdhūf",
     "meter_status": "identified",
@@ -2237004,9 +2236985,9 @@
      }
     },
     "content": {
-     "lexical_diversity": 258.115,
+     "lexical_diversity": 233.524,
      "total_words": 388,
-     "unique_words": 272
+     "unique_words": 271
     }
    }
   },
@@ -2237373,7 +2237354,7 @@
    "title": "БАҚО ГИРИФТ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "a42d7e5157e3d39638e322dde0f3f0f9673356122dfc5eba0084174941ad8e8a",
+   "text_sha256": "454badb8df3ca2197dc658a39d44064ff7561b0c2b14c9ae461712a1643e11a3",
    "incipit": "Рӯзе паёми сулҳ дар Эрон фазо гирифт,",
    "added": "2026-12-18T18:39:04",
    "contributor": {
@@ -2237448,7 +2237429,7 @@
      "unique_words": 55
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8"
   },
   {
@@ -2237456,8 +2237437,8 @@
    "title": "МЕҲМОН ОМАДЕМ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "a82a2bc9bfac56064c31f5ba8b40084397fbeda1ee53eaf005dc46127d3dad98",
-   "incipit": "Мо зп хоки Шӯравӣ — аз Тоҷикистон омадем,",
+   "text_sha256": "afe1e199e9900de22d7a8b102b0960d95e1c5ead2c4aead67a9f38eeb7dcca69",
+   "incipit": "Мо зи хоки Шӯравӣ — аз Тоҷикистон омадем,",
    "added": "2026-12-18T18:39:04",
    "contributor": {
     "anonymous": true,
@@ -2237545,7 +2237526,7 @@
      "unique_words": 98
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2237559,7 +2237540,7 @@
    "title": "БА ДӮСТАМ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "9cdda419d5e2ed858521388369972d8856d8b6958e38800a858c38d6498cc729",
+   "text_sha256": "b51e7c05734f6ce8627a73705992f4cc7a2186d125f55809033377504fa9cc8f",
    "incipit": "Қалам гирифта. рафиқи азиз,",
    "added": "2026-12-18T18:39:04",
    "contributor": {
@@ -2237579,8 +2237560,8 @@
    "features": {
     "lines": 45,
     "words": 306,
-    "unique_words": 201,
-    "mtld": 175.542,
+    "unique_words": 200,
+    "mtld": 171.366,
     "stanza_form": "no_fixed_form",
     "meter": "mujtathth musamman makhbūn aṣlam",
     "meter_status": "identified",
@@ -2237664,12 +2237645,12 @@
      }
     },
     "content": {
-     "lexical_diversity": 175.542,
+     "lexical_diversity": 171.366,
      "total_words": 306,
-     "unique_words": 201
+     "unique_words": 200
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8"
   },
   {
@@ -2238367,7 +2238348,7 @@
    "title": "БА ҶАВОНИ ПАПҶОҲСОЛА М. РАҲИМӢ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "6fd1e1db98aab360354fc2f6184eda5831115ef606eb91a9ee10b20be6a2ba4b",
+   "text_sha256": "06c6e999fad7306ac6afb5b546cb0ecbfb80473a8655935583159a75635f6b53",
    "incipit": "Табрику саломи гарму ҷӯшон ба шумо,",
    "added": "2026-12-18T18:39:04",
    "contributor": {
@@ -2238452,7 +2238433,7 @@
      "unique_words": 93
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8"
   },
   {
@@ -2239235,7 +2239216,7 @@
    "title": "ЗАРБДОР ОМАД",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "ec93c589d2ff1b1e4b2176235a114c8bcfe9830b2d04e985b348650259e92905",
+   "text_sha256": "5bd7b1817a99a5af8968313a8d3c1a53fcc16bf09abf256799842a1823725462",
    "incipit": "Кушо оғӯшат, эй шаҳри азизам, пахтакор омад,",
    "added": "2026-12-18T18:39:05",
    "contributor": {
@@ -2239255,8 +2239236,8 @@
    "features": {
     "lines": 36,
     "words": 250,
-    "unique_words": 146,
-    "mtld": 88.708,
+    "unique_words": 145,
+    "mtld": 86.562,
     "stanza_form": "unknown",
     "meter": "hazaj musamman sālim",
     "meter_status": "identified",
@@ -2239331,12 +2239312,12 @@
      }
     },
     "content": {
-     "lexical_diversity": 88.708,
+     "lexical_diversity": 86.562,
      "total_words": 250,
-     "unique_words": 146
+     "unique_words": 145
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2239530,7 +2239511,7 @@
    "title": "ГУСЕЛ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "88720251c58d74d6aae4d2c1e45fc07dd046eab2f6563fd5729b06e0f6c9bb41",
+   "text_sha256": "861e7cdc2ffa31baa9dad2003b5ddd26d03a4c4e1a0ced7590cc3211ed46bc8c",
    "incipit": "Хуршеди фурӯрафта паси қуллаи кӯҳсор,",
    "added": "2026-12-18T18:39:05",
    "contributor": {
@@ -2239547,7 +2239528,7 @@
      "added": "2026-12-18T18:39:05"
     }
    ],
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2239558,8 +2239539,8 @@
    "features": {
     "lines": 40,
     "words": 285,
-    "unique_words": 191,
-    "mtld": 154.258,
+    "unique_words": 190,
+    "mtld": 152.627,
     "stanza_form": "no_fixed_form",
     "meter": "hazaj musamman akhrab makfūf maḥdhūf",
     "meter_status": "identified",
@@ -2239638,9 +2239619,9 @@
      }
     },
     "content": {
-     "lexical_diversity": 154.258,
+     "lexical_diversity": 152.627,
      "total_words": 285,
-     "unique_words": 191
+     "unique_words": 190
     }
    }
   },
@@ -2239938,7 +2239919,7 @@
    "title": "БАҲОРИСТОНИ МО",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "111da7d2296c6088f978b686d8c08c7ceac152b910808bbcadeb2b9da016b4f8",
+   "text_sha256": "e492cbb5f6fda75c375477d501348d17433da6787f26b1cff1932883a1eef776",
    "incipit": "Ба истиқболи моҳи Май тамоми халқ дар кишвар,",
    "added": "2026-12-18T18:39:05",
    "contributor": {
@@ -2239958,8 +2239939,8 @@
    "features": {
     "lines": 24,
     "words": 169,
-    "unique_words": 116,
-    "mtld": 135.468,
+    "unique_words": 115,
+    "mtld": 125.24,
     "stanza_form": "unknown",
     "meter": "hazaj musamman sālim",
     "meter_status": "identified",
@@ -2239971,7 +2239952,7 @@
     "line_deviation": 0.0,
     "short_lines": 0.0,
     "foot_base": "mafāʿīlun",
-    "foot_share": 0.958,
+    "foot_share": 1.0,
     "rhyme_pattern": "ABCDEEFGFHEEIJJKEELLLLEE",
     "has_radif": false,
     "radif_text": null,
@@ -2240022,12 +2240003,12 @@
      }
     },
     "content": {
-     "lexical_diversity": 135.468,
+     "lexical_diversity": 125.24,
      "total_words": 169,
-     "unique_words": 116
+     "unique_words": 115
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8"
   },
   {
@@ -2240979,7 +2240960,7 @@
    "title": "МУБОҲИСА",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "16ca4770d031a9bc2e578116dec58add821f4e91f03396a04b74ed5bd1a1faab",
+   "text_sha256": "6069911895c535cb31e5e581eb2dc7b9681371f508c4c6c93eac4eba57884b27",
    "incipit": "Байни ману як рафиқи дигар,",
    "added": "2026-12-18T18:39:06",
    "contributor": {
@@ -2240996,13 +2240977,13 @@
      "added": "2026-12-18T18:39:06"
     }
    ],
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "features": {
     "lines": 64,
     "words": 306,
-    "unique_words": 205,
-    "mtld": 166.622,
+    "unique_words": 204,
+    "mtld": 164.053,
     "stanza_form": "unknown",
     "meter": "hazaj musaddas akhrab maqbūḍ maḥdhūf",
     "meter_status": "identified",
@@ -2241014,7 +2240995,7 @@
     "line_deviation": 0.0,
     "short_lines": 0.0,
     "foot_base": "mustafʿilun",
-    "foot_share": 0.371,
+    "foot_share": 0.355,
     "rhyme_pattern": "ABCCDDEEFFGGHIJKLMNOPQRSTUUITIVWWWWXYZ[UU\\\\]K^[__`IabcDDccdecfgg",
     "has_radif": false,
     "radif_text": null,
@@ -2241105,9 +2241086,9 @@
      }
     },
     "content": {
-     "lexical_diversity": 166.622,
+     "lexical_diversity": 164.053,
      "total_words": 306,
-     "unique_words": 205
+     "unique_words": 204
     }
    },
    "korrekturen": [
@@ -2241520,7 +2241501,7 @@
    "title": "ИН САҲАР",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "6ac28a68d4c76729adf859acf3c100f21743435c6ad54447d8acefbc65f38903",
+   "text_sha256": "b3bb611b49f38134e6a02711a246e312a0abac22feef8f1cd8d31db66a4dddfe",
    "incipit": "Рехт бар сар дурру гавҳар абри найсон ин саҳар.",
    "added": "2026-12-18T18:39:06",
    "contributor": {
@@ -2241540,15 +2241521,15 @@
    "features": {
     "lines": 34,
     "words": 248,
-    "unique_words": 180,
-    "mtld": 253.252,
+    "unique_words": 179,
+    "mtld": 249.581,
     "stanza_form": "unknown",
     "meter": "ramal musamman maḥdhūf",
     "meter_status": "identified",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "continuous",
-    "end_rhyme_share": 0.94,
+    "end_rhyme_share": 1.0,
     "meter_share": 0.971,
     "line_deviation": 0.0,
     "short_lines": 0.0,
@@ -2241614,12 +2241595,12 @@
      }
     },
     "content": {
-     "lexical_diversity": 253.252,
+     "lexical_diversity": 249.581,
      "total_words": 248,
-     "unique_words": 180
+     "unique_words": 179
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2241633,7 +2241614,7 @@
    "title": "БА ҲАШАР!",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "5e91c52dae31d6a9b02331dd856c0ddc4b5c85b0d94bb7c424d882ce8d138751",
+   "text_sha256": "237204d28f6bb78f17a9a7f148b49e8c43ba7f72d2c5a6a6eac3c4f2e423f969",
    "incipit": "Модару хоҳару падар,",
    "added": "2026-12-18T18:39:06",
    "contributor": {
@@ -2241653,7 +2241634,7 @@
    "features": {
     "lines": 73,
     "words": 281,
-    "unique_words": 152,
+    "unique_words": 151,
     "mtld": 46.228,
     "stanza_form": "unknown",
     "meter": "rajaz murabbaʿ sālim",
@@ -2241768,10 +2241749,10 @@
     "content": {
      "lexical_diversity": 46.228,
      "total_words": 281,
-     "unique_words": 152
+     "unique_words": 151
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2241785,7 +2241766,7 @@
    "title": "ТАРОНАИ СЕГОНА",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "04647deb1da60ad4f0a80634a9513106b34f2b72c21669052fbb99522f27f38e",
+   "text_sha256": "04db50ff88834ada489ebb73c8698a3615121e46a0d1226082f763652a2a145c",
    "incipit": "Пахтакор:",
    "added": "2026-12-18T18:39:06",
    "contributor": {
@@ -2241805,8 +2241786,8 @@
    "features": {
     "lines": 46,
     "words": 163,
-    "unique_words": 120,
-    "mtld": 173.007,
+    "unique_words": 119,
+    "mtld": 169.075,
     "stanza_form": "unknown",
     "meter": "rajaz murabbaʿ sālim",
     "meter_status": "identified",
@@ -2241891,12 +2241872,12 @@
      }
     },
     "content": {
-     "lexical_diversity": 173.007,
+     "lexical_diversity": 169.075,
      "total_words": 163,
-     "unique_words": 120
+     "unique_words": 119
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2242629,7 +2242610,7 @@
    "title": "БАХТЬЁРАМ КАРДАӢ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "ecc9f414dc55834422450446c6430a9372c2eb99b1aad8fecb1f11c060f91f6e",
+   "text_sha256": "686222c654668b56c3a3a85d1b100e26f9c04778e94a6ccbd62d061430a10fc7",
    "incipit": "Духтари тоҷик, ба сӯзи ишқ ёрам кардаӣ,",
    "added": "2026-12-18T18:39:07",
    "contributor": {
@@ -2242646,13 +2242627,13 @@
      "added": "2026-12-18T18:39:07"
     }
    ],
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "features": {
     "lines": 20,
     "words": 134,
-    "unique_words": 105,
-    "mtld": 173.368,
+    "unique_words": 104,
+    "mtld": 167.589,
     "stanza_form": "unknown",
     "meter": "ramal musamman maḥdhūf",
     "meter_status": "identified",
@@ -2242711,9 +2242692,9 @@
      }
     },
     "content": {
-     "lexical_diversity": 173.368,
+     "lexical_diversity": 167.589,
      "total_words": 134,
-     "unique_words": 105
+     "unique_words": 104
     }
    }
   },
@@ -2243811,7 +2243792,7 @@
    "title": "Ман шоирам, эй раиси колхоз бидон,",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "6f8b06de3a4b9f18cbb5ef4524e3eefa1077aed0fd88dd00a75fc4ca73f137e7",
+   "text_sha256": "5029313327e5bf45056a933b24a6cfcd47eee6be02421a00ac027041bc931a77",
    "incipit": "Ман шоирам, эй раиси колхоз бидон,",
    "added": "2026-12-18T18:39:07",
    "contributor": {
@@ -2243880,7 +2243861,7 @@
      "unique_words": 24
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8"
   },
   {
@@ -2244655,7 +2244636,7 @@
    "title": "ИДИ САНЪАТ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "611e09aba4f8088be133866509ae1e4f8b89074f7d54dc688d4d3280d680c3a5",
+   "text_sha256": "b7c8650c5c6bde752132ea640ce8ca7bab72a4cf56958d505c7d8d8f912d21ce",
    "incipit": "Имрӯз иди санъат,",
    "added": "2026-12-18T18:39:07",
    "contributor": {
@@ -2244672,13 +2244653,13 @@
      "added": "2026-12-18T18:39:07"
     }
    ],
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "features": {
     "lines": 29,
-    "words": 95,
-    "unique_words": 76,
-    "mtld": 133.0,
+    "words": 93,
+    "unique_words": 75,
+    "mtld": 134.54,
     "stanza_form": "no_fixed_form",
     "meter": "muḍāriʿ murabbaʿ akhrab",
     "meter_status": "identified",
@@ -2244686,18 +2244667,18 @@
     "meter_errors": 0,
     "end_rhyme": "none",
     "end_rhyme_share": 0.43,
-    "meter_share": 0.857,
+    "meter_share": 0.929,
     "line_deviation": 0.0,
     "short_lines": 0.0,
     "foot_base": "mustafʿilun",
-    "foot_share": 0.607,
+    "foot_share": 0.643,
     "rhyme_pattern": "ABCBDEFGHIJKLMNONMPQPRSTUVCWC",
     "has_radif": false,
     "radif_text": null,
-    "syllables_mean": 6.66,
-    "syllables_variance": 0.78,
+    "syllables_mean": 6.59,
+    "syllables_variance": 0.86,
     "line_length_min": 3,
-    "line_length_max": 8,
+    "line_length_max": 7,
     "enjambment_score": null,
     "line_variation_score": null,
     "meter_status_source": "automatic"
@@ -2244715,9 +2244696,9 @@
       7,
       7,
       7,
-      5,
+      4,
       3,
-      8,
+      7,
       7,
       7,
       7,
@@ -2244736,9 +2244717,9 @@
       7
      ],
      "rhyme_pattern": "ABCBDEFGHIJKLMNONMPQPRSTUVCWC",
-     "avg_syllables": 6.66,
-     "syllable_std_dev": 0.8974512350049013,
-     "meter_share": 0.857,
+     "avg_syllables": 6.59,
+     "syllable_std_dev": 0.9455626208510671,
+     "meter_share": 0.929,
      "aruz_analysis": {
       "identified_meter": "muḍāriʿ murabbaʿ akhrab",
       "confidence": "MeterConfidence.HIGH",
@@ -2244746,9 +2244727,9 @@
      }
     },
     "content": {
-     "lexical_diversity": 133.0,
-     "total_words": 95,
-     "unique_words": 76
+     "lexical_diversity": 134.54,
+     "total_words": 93,
+     "unique_words": 75
     }
    }
   },
@@ -2244757,7 +2244738,7 @@
    "title": "ДИЛБАРИ ФАРЗОНА",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "bcffa7bc29fa747792e1e43f93eb450803742eaf2b302b0e113b3bf3d0232120",
+   "text_sha256": "745979c9b3ae34b2a2564b334fb1f9f1cf563ac8b4bedf922e1fc38d3c894abc",
    "incipit": "Азизам, ҳаст дар дил орзуям,",
    "added": "2026-12-18T18:39:07",
    "contributor": {
@@ -2244777,8 +2244758,8 @@
    "features": {
     "lines": 28,
     "words": 147,
-    "unique_words": 116,
-    "mtld": 195.178,
+    "unique_words": 115,
+    "mtld": 189.079,
     "stanza_form": "unknown",
     "meter": "hazaj musaddas maḥdhūf",
     "meter_status": "identified",
@@ -2244845,12 +2244826,12 @@
      }
     },
     "content": {
-     "lexical_diversity": 195.178,
+     "lexical_diversity": 189.079,
      "total_words": 147,
-     "unique_words": 116
+     "unique_words": 115
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8"
   },
   {
@@ -2245922,7 +2245903,7 @@
    "title": "МОСКВАИ МАН",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "cb659cf6b2f11d08484122d97ca6a55563e735327195759a5a750ade885b8327",
+   "text_sha256": "d437162e0a71067add89adcf6874ce729b0f925c94b7ccb4f1595c39910a8ee2",
    "incipit": "Ту зеби тоза ҷаҳонӣ,",
    "added": "2026-12-18T18:39:08",
    "contributor": {
@@ -2245942,15 +2245923,15 @@
    "features": {
     "lines": 40,
     "words": 140,
-    "unique_words": 66,
-    "mtld": 21.542,
+    "unique_words": 65,
+    "mtld": 20.091,
     "stanza_form": "unknown",
     "meter": "rajaz murabbaʿ makhbūn",
     "meter_status": "identified",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "continuous",
-    "end_rhyme_share": 0.95,
+    "end_rhyme_share": 1.0,
     "meter_share": 0.65,
     "line_deviation": 0.0,
     "short_lines": 0.0,
@@ -2246022,12 +2246003,12 @@
      }
     },
     "content": {
-     "lexical_diversity": 21.542,
+     "lexical_diversity": 20.091,
      "total_words": 140,
-     "unique_words": 66
+     "unique_words": 65
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8"
   },
   {
@@ -2246035,7 +2246016,7 @@
    "title": "МО БАХТЬЁРЕМ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "4bca629162d7ccc04b2d352cd73e9b044949585ecc58681f14bfc26c571a21a9",
+   "text_sha256": "d30da1d80d4a172451e42556a74a8c03f2689f4da342bc55f137b9c79ac43e4a",
    "incipit": "Мо ҷавонони саодатманди мулки бахтьёр,",
    "added": "2026-12-18T18:39:08",
    "contributor": {
@@ -2246052,7 +2246033,7 @@
      "added": "2026-12-18T18:39:08"
     }
    ],
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "features": {
     "lines": 21,
@@ -2246066,16 +2246047,16 @@
     "meter_errors": 0,
     "end_rhyme": "continuous",
     "end_rhyme_share": 0.9,
-    "meter_share": 0.75,
-    "line_deviation": 0.1,
-    "short_lines": 0.05,
+    "meter_share": 0.714,
+    "line_deviation": 0.048,
+    "short_lines": 0.048,
     "foot_base": "fāʿilātun",
-    "foot_share": 0.7,
+    "foot_share": 0.75,
     "rhyme_pattern": "ABCBDDDDEFEEGHHHHIIJI",
     "has_radif": false,
     "radif_text": null,
-    "syllables_mean": 13.0,
-    "syllables_variance": 8.38,
+    "syllables_mean": 13.1,
+    "syllables_variance": 8.37,
     "line_length_min": 3,
     "line_length_max": 15,
     "enjambment_score": null,
@@ -2246102,15 +2246083,15 @@
       15,
       14,
       15,
-      12,
+      14,
       15,
       14,
       14
      ],
      "rhyme_pattern": "ABCBDDDDEFEEGHHHHIIJI",
-     "avg_syllables": 13.0,
-     "syllable_std_dev": 2.9664793948382653,
-     "meter_share": 0.75,
+     "avg_syllables": 13.1,
+     "syllable_std_dev": 2.9648737225177384,
+     "meter_share": 0.714,
      "aruz_analysis": {
       "identified_meter": "ramal musamman maḥdhūf",
       "confidence": "MeterConfidence.HIGH",
@@ -2246137,7 +2246118,7 @@
    "title": "ҶАВОНОНИ ЛЕНИНӢ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "55eeba1bf5fddbb7bb6aeeabe30a8db077ad6bc05fad762df7a90ec17c8c148c",
+   "text_sha256": "0bbe6596dbfe86b0c7b45930252016d9d75d2aac39e8992ca7868ecfed01d237",
    "incipit": "Бо пайкари пӯлодиву бо маслаки Ленин,",
    "added": "2026-12-18T18:39:08",
    "contributor": {
@@ -2246170,12 +2246151,12 @@
     "line_deviation": 0.0,
     "short_lines": 0.0,
     "foot_base": "mustafʿilun",
-    "foot_share": 0.722,
+    "foot_share": 0.778,
     "rhyme_pattern": "ABCDEEFFFFEEEEEEEE",
     "has_radif": false,
     "radif_text": null,
-    "syllables_mean": 13.78,
-    "syllables_variance": 0.17,
+    "syllables_mean": 13.72,
+    "syllables_variance": 0.2,
     "line_length_min": 13,
     "line_length_max": 14,
     "enjambment_score": null,
@@ -2246194,7 +2246175,7 @@
       13,
       14,
       13,
-      14,
+      13,
       14,
       14,
       14,
@@ -2246205,8 +2246186,8 @@
       14
      ],
      "rhyme_pattern": "ABCDEEFFFFEEEEEEEE",
-     "avg_syllables": 13.78,
-     "syllable_std_dev": 0.4277926319464986,
+     "avg_syllables": 13.72,
+     "syllable_std_dev": 0.4608885989624768,
      "meter_share": 1.0,
      "aruz_analysis": {
       "identified_meter": "hazaj musamman akhrab makfūf maḥdhūf",
@@ -2246220,7 +2246201,7 @@
      "unique_words": 70
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8"
   },
   {
@@ -2246533,7 +2246514,7 @@
    "title": "ИФТИХОР",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "78711fe031878630527419f0d48765fedc167cefb11c16bb0bbd6049e39a478d",
+   "text_sha256": "981011c16eb77b65301bca9c9021adba3901999fd7ed80b289723885d63c4da1",
    "incipit": "Марҳабо, дӯстон, паҳлавонон,",
    "added": "2026-12-18T18:39:08",
    "contributor": {
@@ -2246614,7 +2246595,7 @@
      "unique_words": 58
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8"
   },
   {
@@ -2246735,7 +2246716,7 @@
    "title": "САДОҚАТ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "826ecdce3145b62640ff4aa76c8be2ca664ce11bb0cd64bdab89175596d090d0",
+   "text_sha256": "88d70e3c1142ebab0fd806c3ae1a5dd0627a2ce3e171d8255c640ec33d92ff56",
    "incipit": "Мерасад ҳар субҳдам бар гӯши ман,",
    "added": "2026-12-18T18:39:08",
    "contributor": {
@@ -2246818,7 +2246799,7 @@
      "unique_words": 61
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8"
   },
   {
@@ -2246826,7 +2246807,7 @@
    "title": "ТЎЙ МУБОРАК",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "4cfefca806d94fbaf27f29cf715ba49ed2a1be7bafc29ba2284f40115f501de7",
+   "text_sha256": "ba4a9b9b7920fde118896961715471f536d3d837e22724abe186cfaea1a28b20",
    "incipit": "Водиву кӯҳу даман, барзану боғу чаман,",
    "added": "2026-12-18T18:39:08",
    "contributor": {
@@ -2246915,7 +2246896,7 @@
      "unique_words": 52
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "korrekturen": [
     {
@@ -2248347,7 +2248328,7 @@
    "title": "ЧӢ ТАВР ШУД? У/",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "f82c46e580b15099ed4df7296d230d99624f50e97a062287814b7ff43e2574c4",
+   "text_sha256": "f0548649695675316c66d146d7b101fe7b0ac78000d6c45eda616ad032c2be66",
    "incipit": "Ду ҳафта шуд, Дилбарҷон,",
    "added": "2026-12-18T18:39:08",
    "contributor": {
@@ -2248364,7 +2248345,7 @@
      "added": "2026-12-18T18:39:08"
     }
    ],
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "features": {
     "lines": 48,
@@ -2248982,7 +2248963,7 @@
    "title": "БА ВАЗИРИ ТОҶИКМАТЛУБОТ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "18405f6416e3fefeccc656ed777c79e50e7dc999fa15f4c263e6c83549066906",
+   "text_sha256": "79bfa657de33f2b5b6ddca8476ef0f5e78a00d84226cc7240184ad005158e333",
    "incipit": "«Зарра-зарра барф меборад сафед»,",
    "added": "2026-12-18T18:39:09",
    "contributor": {
@@ -2248999,7 +2248980,7 @@
      "added": "2026-12-18T18:39:09"
     }
    ],
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "features": {
     "lines": 65,
@@ -2249120,7 +2249101,7 @@
    "title": "ГАНҶИ БЕРАНҶ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "04d485c03d3227f4d3e0c6257c4af5dad8d225bce31ababf454db0a4404f305d",
+   "text_sha256": "7b21953e75ac2a4f966c3963a6004a8824026dba4f033e410e90b61c7bb3bbe4",
    "incipit": "Буд марде ба деҳаи Миртоб,",
    "added": "2026-12-18T18:39:09",
    "contributor": {
@@ -2249140,8 +2249121,8 @@
    "features": {
     "lines": 70,
     "words": 344,
-    "unique_words": 256,
-    "mtld": 376.524,
+    "unique_words": 255,
+    "mtld": 372.293,
     "stanza_form": "no_fixed_form",
     "meter": "khafīf musaddas makhbūn aṣlam",
     "meter_status": "identified",
@@ -2249149,7 +2249130,7 @@
     "meter_errors": 0,
     "end_rhyme": "partial",
     "end_rhyme_share": 0.79,
-    "meter_share": 0.941,
+    "meter_share": 0.956,
     "line_deviation": 0.0,
     "short_lines": 0.0,
     "foot_base": "fāʿilun",
@@ -2249157,8 +2249138,8 @@
     "rhyme_pattern": "ABCCDDEFGHICJKLMNOPQQRSTUVWXXYZ[\\]]^^_`abcdefggKLhiijklmnopqrrQQeOsOgg",
     "has_radif": false,
     "radif_text": null,
-    "syllables_mean": 9.4,
-    "syllables_variance": 2.41,
+    "syllables_mean": 9.39,
+    "syllables_variance": 2.38,
     "line_length_min": 2,
     "line_length_max": 11,
     "enjambment_score": null,
@@ -2249211,7 +2249192,7 @@
       9,
       10,
       10,
-      11,
+      10,
       11,
       9,
       10,
@@ -2249240,9 +2249221,9 @@
       10
      ],
      "rhyme_pattern": "ABCCDDEFGHICJKLMNOPQQRSTUVWXXYZ[\\]]^^_`abcdefggKLhiijklmnopqrrQQeOsOgg",
-     "avg_syllables": 9.4,
-     "syllable_std_dev": 1.5640897709512083,
-     "meter_share": 0.941,
+     "avg_syllables": 9.39,
+     "syllable_std_dev": 1.5537971921347118,
+     "meter_share": 0.956,
      "aruz_analysis": {
       "identified_meter": "khafīf musaddas makhbūn aṣlam",
       "confidence": "MeterConfidence.HIGH",
@@ -2249250,12 +2249231,12 @@
      }
     },
     "content": {
-     "lexical_diversity": 376.524,
+     "lexical_diversity": 372.293,
      "total_words": 344,
-     "unique_words": 256
+     "unique_words": 255
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2249536,7 +2249517,7 @@
    "title": "Шабонгаҳ бар сари мо барф борид,",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "1eb5cc3d55bf999755886a2f750138f0dc5589d3a95e30cfdb3a827adf05fdcc",
+   "text_sha256": "9047473d8589e694357299babe7d99436cf09da7a692bf44e78a19e61401135e",
    "incipit": "Шабонгаҳ бар сари мо барф борид,",
    "added": "2026-12-18T18:39:09",
    "contributor": {
@@ -2249565,7 +2249546,7 @@
     "meter_errors": 0,
     "end_rhyme": "partial",
     "end_rhyme_share": 0.75,
-    "meter_share": 0.961,
+    "meter_share": 0.947,
     "line_deviation": 0.0,
     "short_lines": 0.0,
     "foot_base": "mafāʿīlun",
@@ -2249573,8 +2249554,8 @@
     "rhyme_pattern": "AABACCDCDDEDFFGFHHIHJJKJLMNOPPQPRSSTSUUVUWWXYZ[\\]^^_^AA`A__a_FF_Fbcde^^f^gghi",
     "has_radif": false,
     "radif_text": null,
-    "syllables_mean": 10.36,
-    "syllables_variance": 1.09,
+    "syllables_mean": 10.35,
+    "syllables_variance": 1.11,
     "line_length_min": 4,
     "line_length_max": 11,
     "enjambment_score": null,
@@ -2249631,7 +2249612,7 @@
       11,
       11,
       11,
-      10,
+      9,
       11,
       10,
       11,
@@ -2249663,9 +2249644,9 @@
       11
      ],
      "rhyme_pattern": "AABACCDCDDEDFFGFHHIHJJKJLMNOPPQPRSSTSUUVUWWXYZ[\\]^^_^AA`A__a_FF_Fbcde^^f^gghi",
-     "avg_syllables": 10.36,
-     "syllable_std_dev": 1.0501765629631663,
-     "meter_share": 0.961,
+     "avg_syllables": 10.35,
+     "syllable_std_dev": 1.0608615387384788,
+     "meter_share": 0.947,
      "aruz_analysis": {
       "identified_meter": "hazaj musaddas maḥdhūf",
       "confidence": "MeterConfidence.HIGH",
@@ -2249678,7 +2249659,7 @@
      "unique_words": 275
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2250235,7 +2250216,7 @@
    "title": "МОҲИ МИЗОН",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "3fff3a8a184533b8a23011e3864c4c46bd723b4b148bb72506083197b8302007",
+   "text_sha256": "31587f18144a91f2335025fab2bc97b4ab81601709709a1a123cf91c1537f9f8",
    "incipit": "Магар дар моҳи мизон барф омад,",
    "added": "2026-12-18T18:39:10",
    "contributor": {
@@ -2250255,8 +2250236,8 @@
    "features": {
     "lines": 80,
     "words": 456,
-    "unique_words": 290,
-    "mtld": 107.193,
+    "unique_words": 288,
+    "mtld": 97.54,
     "stanza_form": "unknown",
     "meter": "hazaj musaddas maḥdhūf",
     "meter_status": "identified",
@@ -2250375,12 +2250356,12 @@
      }
     },
     "content": {
-     "lexical_diversity": 107.193,
+     "lexical_diversity": 97.54,
      "total_words": 456,
-     "unique_words": 290
+     "unique_words": 288
     }
    },
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2250669,7 +2250650,7 @@
    "title": "ҲИКОЯТ ДАР БОРАИ КОММУНИСТ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "c4d64ef688267288495f84ffe672ddbd05f6a5f09729e535b245c4b3c3c29709",
+   "text_sha256": "0ec8759f7dffe978fca780be124d316887854cf5df63630a60936ecb1f075c6a",
    "incipit": "Ҳикоят мекунад марди коммунист,",
    "added": "2026-12-18T18:39:10",
    "contributor": {
@@ -2250686,7 +2250667,7 @@
      "added": "2026-12-18T18:39:10"
     }
    ],
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "typografie": {
     "datum": "2026-12-18",
@@ -2250697,15 +2250678,15 @@
    "features": {
     "lines": 113,
     "words": 630,
-    "unique_words": 366,
-    "mtld": 76.028,
+    "unique_words": 364,
+    "mtld": 71.578,
     "stanza_form": "unknown",
     "meter": "hazaj musaddas maḥdhūf",
     "meter_status": "identified",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "continuous",
-    "end_rhyme_share": 0.96,
+    "end_rhyme_share": 0.98,
     "meter_share": 0.938,
     "line_deviation": 0.0,
     "short_lines": 0.0,
@@ -2250850,9 +2250831,9 @@
      }
     },
     "content": {
-     "lexical_diversity": 76.028,
+     "lexical_diversity": 71.578,
      "total_words": 630,
-     "unique_words": 366
+     "unique_words": 364
     }
    }
   },
@@ -2250861,7 +2250842,7 @@
    "title": "КИШТИИ ДӮСТИ",
    "author_id": "A_boki-rahimzoda",
    "work_id": "W_boki-rahimzoda_куллиет-ҷилди-1-шеърҳои-солҳои-гуногун_1981",
-   "text_sha256": "604e2dcb1ece0350624375e87dc487c790b1c2309ad2bebf8c2e9fc207c02aed",
+   "text_sha256": "66673e7d649b31fecf9f6409fc58a7d178a85c0fc157563ef14ae842cf336092",
    "incipit": "Бародар,",
    "added": "2026-12-18T18:39:11",
    "contributor": {
@@ -2250878,13 +2250859,13 @@
      "added": "2026-12-18T18:39:11"
     }
    ],
-   "analysed_with": "2.5.4 (ebdd5e7)",
+   "analysed_with": "2.5.4 (5059c0b)",
    "analysed_rules": "abe3cab503e8",
    "features": {
     "lines": 87,
     "words": 401,
-    "unique_words": 265,
-    "mtld": 117.385,
+    "unique_words": 264,
+    "mtld": 117.23,
     "stanza_form": "unknown",
     "meter": "hazaj musaddas maḥdhūf",
     "meter_status": "identified",
@@ -2251010,9 +2250991,9 @@
      }
     },
     "content": {
-     "lexical_diversity": 117.385,
+     "lexical_diversity": 117.23,
      "total_words": 401,
-     "unique_words": 265
+     "unique_words": 264
     }
    }
   },
