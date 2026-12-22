@@ -127,3 +127,14 @@ def test_index_zaehlt_wie_die_wortfelder(tmp_path):
     formen = w.groupby("wort")["n"].sum()
     for woerter, soll in [(("шаб",), 26), (("садо", "овоз", "сукут"), 41), (("касе",), 17)]:
         assert sum(n for f, n in formen.items() if any(wf.passt(f, x) for x in woerter)) == soll
+
+
+def test_woerter_auf_i_und_eigene_woerter():
+    """озодии gehört zu озодӣ, nicht zu озод; шабон (Hirte) ist kein Plural von шаб."""
+    assert wf.passt("озодии", "озодӣ") and wf.passt("зиндагиро", "зиндагӣ") and wf.passt("шодиҳо", "шодӣ")
+    assert not wf.passt("озоди", "озодӣ") and not wf.passt("дониш", "донӣ") and not wf.passt("навишт", "навӣ")
+    assert not wf.passt("шабон", "шаб") and not wf.passt("шабонро", "шаб") and wf.passt("шабонро", "шабон")
+    assert not wf.passt("борон", "бор") and not wf.passt("вагон", "ва") and wf.passt("шабҳо", "шаб")
+    gf = wi.Grundformen(lexikon=["озод", "озодӣ", "шаб", "шабон", "дон", "донӣ", "ҷавон", "ҷавонӣ"])
+    assert gf("озодии") == "озодӣ" and gf("озоди") == "озод" and gf("шабонро") == "шабон"
+    assert gf("шабҳо") == "шаб" and gf("ҷавонӣ") == "ҷавонӣ"

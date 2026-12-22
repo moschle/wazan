@@ -57,9 +57,43 @@ def _rest_ist_endung(rest: str, tiefe: int = 0) -> bool:
     return any(rest.startswith(e) and _rest_ist_endung(rest[len(e):], tiefe + 1) for e in ENDUNGEN)
 
 
+# Eigene Wörter, die wie ein kürzeres Wort mit Endung aussehen: шабон (Hirte) ist kein Plural von шаб,
+# борон (Regen) keiner von бор, равон (fließend) keine Form von рав. Sie und ihre Beugungen zählen
+# nicht zum kürzeren Wort. Die Liste ist von Hand geführt und nicht vollständig.
+EIGENE_WOERTER = frozenset("""
+замон борон ҳамон равон ҷавон чунон ҳамчунон ҷовидон гарон бимон намон даврон камон гардон сӯзон гумон арзон
+тобон гурезон даҳон чандон шабон печон гузарон девон шитобон дамон домон нигарон ногаҳон парешон ҷонон хонадон
+чароғон шодон вагон
+""".split())
+
+
+def _eigenes_wort(token: str, wort: str) -> bool:
+    """Gehört token zu einem eigenen Wort, das mit `wort` nur beginnt (шабонро zu шабон, nicht zu шаб)?"""
+    return any(len(e) > len(wort) and e.startswith(wort) and token.startswith(e)
+               and _rest_ist_endung(token[len(e):]) for e in EIGENE_WOERTER)
+
+
 def passt(token: str, wort: str) -> bool:
-    """Ist token die Grundform `wort` oder eine flektierte Form davon?"""
-    return token.startswith(wort) and _rest_ist_endung(token[len(wort):])
+    """Ist token die Grundform `wort` oder eine flektierte Form davon?
+
+    Ein Wort auf -ӣ (озодӣ, зиндагӣ) schreibt vor einer Endung -и-: озодии, озодиро, озодиам. Diese
+    Formen gehören zu ihm; das bloße озоди ist die Izofa von озод und gehört nicht dazu.
+    """
+    if token == wort:
+        return True
+    if _eigenes_wort(token, wort):
+        return False
+    if token.startswith(wort) and _rest_ist_endung(token[len(wort):]):
+        return True
+    return wort.endswith("ӣ") and token.startswith(wort[:-1] + "и") and nach_i(token[len(wort):])
+
+
+def nach_i(rest: str) -> bool:
+    """Folgen auf das -и- eines Wortes auf -ӣ nur Endungen? Ein einzelnes -м, -т, -ш gilt hier nicht:
+    дониш ist keine Form von донӣ, навишт keine von навӣ."""
+    if not rest or (rest[0] in "мтш" and not rest.startswith(("мон", "тон", "шон"))):
+        return False
+    return _rest_ist_endung(rest)
 
 
 TOKEN = re.compile(r"[\wӣӯҳқҷғ]+")

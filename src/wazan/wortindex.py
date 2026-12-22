@@ -111,6 +111,16 @@ class Grundformen:
         # das Lexikon führt auch gebeugte Formen (дили, сари): ein Stamm im Lexikon geht der Form vor.
         # Unter mehreren Stämmen der im Korpus häufigste als eigenes Wort (одамон -> одам, nicht ода),
         # bei Gleichstand der kürzeste (гулҳоям -> гул); ein -е allein bleibt am Wort, das selbst im Lexikon steht (бале)
+        from wazan.wortfelder import EIGENE_WOERTER, _rest_ist_endung, nach_i
+        # ein Wort auf -ӣ schreibt vor einer Endung -и- (озодии, озодиро): seine Form, nicht die von озод
+        for i in range(len(wort) - 1, 3, -1):
+            if wort[i - 1] == "и" and wort[:i - 1] + "ӣ" in self.lexikon and nach_i(wort[i:]):
+                return wort[:i - 1] + "ӣ"
+        # ein eigenes Wort, das wie ein kürzeres mit Endung aussieht (шабон, борон), bleibt es selbst;
+        # -ӣ bildet auch hier ein neues Wort (ҷавонӣ)
+        for e in EIGENE_WOERTER:
+            if wort.startswith(e) and "ӣ" not in wort[len(e):] and _rest_ist_endung(wort[len(e):]):
+                return e
         treffer = set(s for s in self._staemme(wort) if s in self.lexikon)
         if wort in self.lexikon and wort.endswith("е"):
             treffer.discard(wort[:-1])
