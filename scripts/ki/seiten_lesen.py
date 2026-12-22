@@ -14,7 +14,6 @@ Reihenfolge: zuerst Seiten, die die zweite Texterkennung nicht ganz erklären ko
 Ergebnis nur lokal: tajik_corpus/corpus/bonsai_seiten.jsonl (je Seite Band, PDF-Seite, Zahl der Zeilen, Funde mit Text,
 Prüfart). Nichts davon geht ins Repository."""
 import json
-import os
 import subprocess
 import sys
 import tempfile
