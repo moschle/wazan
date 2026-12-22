@@ -79,8 +79,8 @@ def test_seite_ohne_antwort_bleibt_offen(lauf, monkeypatch):
     assert L.fertig() == {} and len(gefragt) == 9                            # three pages with an image, three tries each
 
 
-def test_schleife_wird_mit_strafe_neu_gelesen(lauf, monkeypatch):
-    korpus, gefragt = lauf
+@pytest.mark.usefixtures("lauf")
+def test_schleife_wird_mit_strafe_neu_gelesen(monkeypatch):
     strafen = []
 
     def lesen(bild, url=None, kante=1400, laenge=1800, strafe=False):
@@ -99,9 +99,13 @@ def test_arten_der_funde():
     assert L.art("барои мутолиаи бештар ба сомонаи https://kitobkhon.net") == "Stempel"
     assert L.art(FREMD, schon=1) == "Wiederholung"
     assert L.art("². Дурҷ – сандукча, ҷойи зеварҳои занона.") == "Fußnote"
-    assert L.art("Ғориб – ғурубкунанда, дуршаванда.") == "Fußnote"
+    assert L.art("Ғориб – ғурубкунанда, дуршаванда.", glossen=2) == "Fußnote"      # Fußnotenblock, Wörterverzeichnis
+    assert L.art("Ватан — модар, ватан — ҷон аст,") == "Vers"                         # allein auf der Seite: ein Vers
     assert L.art("ЗАБОНИ ТОҶИКӢ") == "Überschrift"
-    assert L.art("(Ба Боқӣ Раҳимзода)") == "Widmung"
+    assert L.art("(Ба Боқӣ Раҳимзода)") == "Widmung" and L.art("Ба Боқӣ Раҳимзода") == "Widmung"
+    assert L.art("Ба чӯби хушк гуфтам рози ту,") == "Vers" and L.art("Ба арши ҷовидон барад.") == "Vers"
+    assert L.art("Ба муносибати биступанҷсолагии") == "Widmung" and L.art("(Ба сохтмони каналҳои нави") == "Widmung"
+    assert L.art("Баъди ман акнун кӣ бошад чорагар?!...”") == "Vers"
     assert L.art("Баҳор омад ...................... 23") == "Verzeichnis"
     assert L.art("Агар бихоҳем барои шиносонидани Шайх Шаҳобиддин чизе бинависем, маснавӣ ҳафтод ман қоғаз шавад") == "Prosa"
     assert L.art(FREMD) == "Vers" and L.art("Иззатталабӣ гувоҳи баднафсист.") == "Vers"

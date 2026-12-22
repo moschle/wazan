@@ -37,9 +37,18 @@ AUS = G.KORPUS / "bonsai_seiten.jsonl"
 MINDESTLAENGE = 8          # kürzere Lesungen (Seitenzahlen, Reste) zählen nicht als Fund
 LAENGE = 1800              # Token je Antwort; bei Abbruch einmal das Doppelte
 STEMPEL = re.compile(r"(?i)мутолиаи бештар|сомонаи|https?:|www\.|kitobkhon|китобхон")   # Stempel der Bibliothek
-FUSSNOTE = re.compile(r"^\s*(?:[¹²³⁴⁵⁶⁷⁸⁹*]|\d{1,2}\s*[.)]?\s+\S.{0,40}\s[–—-]\s)|^\S+(?:\s\S+){0,3}\s?[–—]\s")
-VERZEICHNIS = re.compile(r"\.{3,}|…{2,}|\s\d{1,3}\s*$")
-WIDMUNG = re.compile(r"(?i)^\(?\s*(?:ба|барои|бахшида|тақдим|эҳдо)\b|^\(.*\)$")
+# Fußnote: mit Zeichen am Anfang, oder Nummer, Stichwort, Gedankenstrich. Für sich allein ist „ein bis vier Wörter, dann
+# Gedankenstrich“ (Worterklärung) zu schwach, denn auch ein Vers fängt so an („Ватан — модар …“): Das gilt nur, wenn die
+# Seite mindestens zwei solche Zeilen hat (Fußnotenblock, Wörterverzeichnis).
+FUSSNOTE_ZEICHEN = re.compile(r"^[¹²³⁴⁵⁶⁷⁸⁹*]")
+FUSSNOTE_NUMMER = re.compile(r"^\d{1,2}[.)]?\s+[^\s–—-][^–—-]{0,40}\s[–—-]\s")
+WORTERKLAERUNG = re.compile(r"^[^\s–—]+(?:\s[^\s–—]+){0,3}\s?[–—]\s")
+VERZEICHNIS = re.compile(r"(?:\.\s?){4,}|…{2,}|\.{3}\s*\d|\s\d{1,3}$")   # Punktleiste oder Seitenzahl am Ende
+# Widmung: eine Zeile ganz in Klammern, ein Wort der Widmung, oder kurz „Ба/Барои“ mit einem Namen und ohne Satzzeichen
+# eines Verses am Ende. Ein Vers, der mit „Ба“ anfängt, bleibt ein Fund.
+WIDMUNG_KLAMMER = re.compile(r"^\(")                       # auch wenn die Klammer erst in der nächsten Zeile schließt
+WIDMUNG_WORT = re.compile(r"(?i)^(?:бахшида|тақдим|эҳдо|(?:ба|барои)\s(?:ёди|хотири|муносибати))\b")
+WIDMUNG_BA = re.compile(r"(?i)^(?:ба|барои)\s")
 
 
 def fertig():
@@ -250,24 +259,30 @@ def zahl_aufgaben():
     return int(f.read_text())
 
 
-def art(z, schon=0):
+def widmung_ba(z):
+    w = z.split()
+    return bool(WIDMUNG_BA.match(z)) and len(w) <= 5 and z[-1:] not in ",.!?;:…" and any(x[:1].isupper() for x in w[1:])
+
+
+def art(z, schon=0, glossen=0):
     """Art eines Fundes ohne Korpus und ohne Modell. Nur „Vers“ ist ein Kandidat für eine fehlende Zeile; die übrigen
     Arten sind Beitext der Seite (Stempel, Fußnote, Verzeichnis, Überschrift, Widmung, Prosa) oder ein Fehler des
     Modells (dieselbe Zeile noch einmal: das Modell hängt in einer Schleife). schon: wie oft die Zeile auf der Seite
-    vorher schon stand. Bewertet an 932 Seiten der ersten Nacht (22.12.2026)."""
+    vorher schon stand; glossen: wie viele Funde der Seite wie eine Worterklärung aussehen. Bewertet an 932 Seiten der
+    ersten Nacht (22.12.2026), nachgeschärft an einer Stichprobe von 166 aussortierten Zeilen am Seitenbild."""
     roh = z.strip()
     buch = [c for c in roh if c.isalpha()]
     if STEMPEL.search(roh):
         return "Stempel"
     if schon:
         return "Wiederholung"
-    if FUSSNOTE.match(roh):
+    if FUSSNOTE_ZEICHEN.match(roh) or FUSSNOTE_NUMMER.match(roh) or (glossen >= 2 and WORTERKLAERUNG.match(roh)):
         return "Fußnote"
     if VERZEICHNIS.search(roh):
         return "Verzeichnis"
     if buch and sum(c.isupper() for c in buch) > .8 * len(buch):
         return "Überschrift"
-    if WIDMUNG.match(roh):
+    if WIDMUNG_KLAMMER.match(roh) or WIDMUNG_WORT.match(roh) or widmung_ba(roh):
         return "Widmung"
     if len(roh.split()) > 12 or roh.endswith("-"):
         return "Prosa"
@@ -277,8 +292,9 @@ def art(z, schon=0):
 def arten(x):
     """[(Fund, Art)] einer Seite."""
     gesehen, aus = {}, []
+    glossen = sum(bool(WORTERKLAERUNG.match(z.strip())) for z in x["funde"])
     for z in x["funde"]:
-        aus.append((z, art(z, gesehen.get(z, 0))))
+        aus.append((z, art(z, gesehen.get(z, 0), glossen)))
         gesehen[z] = gesehen.get(z, 0) + 1
     return aus
 
