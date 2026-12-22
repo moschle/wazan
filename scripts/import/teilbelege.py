@@ -19,6 +19,7 @@ from pathlib import Path
 
 W = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(W / "src"))
+from wazan.abgleich import beleg_vergleichen  # noqa: E402
 from wazan.corpus_core import Corpus  # noqa: E402
 
 IMPORT = W / "data" / "import"
@@ -132,6 +133,8 @@ def main():
         for a in g["attestations"]:
             if a["work_id"] not in werke:
                 b["attestations"].append({**a, "match": "fuzzy_incipit"})
+                if a["work_id"] == g["work_id"] and x["art"] == "Nachdruck":   # a fragment is no version
+                    beleg_vergleichen(b, b["attestations"][-1], g["text"])
                 werke.add(a["work_id"])
     weg = {x["geht"] for x in f}
     c.data["poems"] = [p for p in c.data["poems"] if p["id"] not in weg]

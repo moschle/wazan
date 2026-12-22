@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "src"))
 logging.disable(logging.WARNING)
 from wazan.analyzer import EnhancedTajikPoemAnalyzer
+from wazan.abgleich import beleg_vergleichen
 from wazan.corpus_core import Corpus
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -82,6 +83,7 @@ def main():
                                     notes=f"{art}; Auflage {run}; OCR tgk")
                 rec["attestations"].append({"work_id": wid, "title_as_given": pm["title"] or pm["lines"][0][:50],
                                             "page": pm["page"], "match": "fuzzy_incipit"})
+                beleg_vergleichen(rec, rec["attestations"][-1], text)
                 pid_of[k] = rec["id"]; belege += 1; continue
             try:
                 res = an.analyze_poem(text)

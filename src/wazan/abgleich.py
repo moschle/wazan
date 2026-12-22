@@ -19,6 +19,7 @@ from functools import lru_cache
 from typing import Callable, Dict, List, Optional
 
 from wazan import WURZEL
+from wazan.corpus_core import text_hash
 
 _GLEICH = str.maketrans("ҷҳӯӣғқёў", "чхуигкеу")
 OCR_AEHNLICH = 0.7      # letters agreeing in a differing stretch: still the same words, misread
@@ -55,6 +56,32 @@ def _aehnlich(a: str, b: str) -> float:
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
 
+def _ausrichten(wa: List[str], wb: List[str], bekannt: Optional[Callable[[str], bool]] = None):
+    """Align two word lists: the matcher and its stretches as (kind, i1, i2, j1, j2).
+
+    kind: 'gleich' the same words, 'lesung' a difference taken for a reading error of the
+    text recognition, 'anders' a change of wording.
+    """
+    if bekannt is None:
+        lex = lexikon()
+        bekannt = (lambda w: w in lex) if lex else (lambda w: True)
+
+    def lesung(op, i1, i2, j1, j2):
+        x, y = "".join(wa[i1:i2]), "".join(wb[j1:j2])
+        if op == "replace" and _aehnlich(x, y) >= OCR_AEHNLICH:
+            return True                                # misread letters, split or joined words
+        if op != "replace" and len(x or y) <= RAUSCHEN:
+            return True                                # stray letters
+        seg = wa[i1:i2] + wb[j1:j2]
+        if i2 - i1 == 1 and j2 - j1 == 1 and (_ein_buchstabe(x, y) or _abgeschnitten(x, y)):
+            return True                                # one letter (б/з, о/е) or a cut-off word: not decidable
+        # debris of the text recognition
+        return sum(map(bekannt, seg)) < (len(seg) if len(seg) <= KURZ else len(seg) / 2)
+    sm = difflib.SequenceMatcher(None, wa, wb, autojunk=False)
+    return sm, [("gleich" if op == "equal" else "lesung" if lesung(op, *g) else "anders", *g)
+                for op, *g in sm.get_opcodes()]
+
+
 def vergleiche(a: str, b: str, bekannt: Optional[Callable[[str], bool]] = None) -> Dict:
     """Compare text a (earlier printing) with text b (later printing).
 
@@ -66,27 +93,13 @@ def vergleiche(a: str, b: str, bekannt: Optional[Callable[[str], bool]] = None) 
     a word of the language; by default the lexicon decides (no lexicon: every
     word counts as known).
     """
-    if bekannt is None:
-        lex = lexikon()
-        bekannt = (lambda w: w in lex) if lex else (lambda w: True)
     wa, wb = woerter(a), woerter(b)
-    sm = difflib.SequenceMatcher(None, wa, wb, autojunk=False)
+    sm, gruppen = _ausrichten(wa, wb, bekannt)
     stellen, n = [], 0
-    for op, i1, i2, j1, j2 in sm.get_opcodes():
-        if op == "equal":
-            continue
-        x, y = "".join(wa[i1:i2]), "".join(wb[j1:j2])
-        if op == "replace" and _aehnlich(x, y) >= OCR_AEHNLICH:
-            continue                                   # misread letters, split or joined words
-        if op != "replace" and len(x or y) <= RAUSCHEN:
-            continue                                   # stray letters
-        seg = wa[i1:i2] + wb[j1:j2]
-        if i2 - i1 == 1 and j2 - j1 == 1 and (_ein_buchstabe(x, y) or _abgeschnitten(x, y)):
-            continue                                   # one letter (б/з, о/е) or a cut-off word: not decidable
-        if sum(map(bekannt, seg)) < (len(seg) if len(seg) <= KURZ else len(seg) / 2):
-            continue                                   # debris of the text recognition
-        n += max(i2 - i1, j2 - j1)
-        stellen.append((" ".join(wa[i1:i2]), " ".join(wb[j1:j2])))
+    for art, i1, i2, j1, j2 in gruppen:
+        if art == "anders":
+            n += max(i2 - i1, j2 - j1)
+            stellen.append((" ".join(wa[i1:i2]), " ".join(wb[j1:j2])))
     laenge = max(len(wa), len(wb))
     anteil = min(1.0, n / laenge) if laenge else 0.0
     beziehung = "neufassung"
@@ -124,7 +137,8 @@ def kandidaten(texte: Dict[str, str], schwelle: float = 0.5, haeufig: int = 20) 
     return sorted(out, key=lambda x: -x[2])
 
 
-FELDER = ("beziehung", "geaendert", "wortuebereinstimmung", "stellen", "entschieden", "text")
+FELDER = ("beziehung", "geaendert", "wortuebereinstimmung", "stellen", "entschieden", "text",
+          "text_sha256", "verglichen_mit")
 
 
 def beleg_vergleichen(poem: Dict, beleg: Dict, text: str) -> Dict:
@@ -133,13 +147,24 @@ def beleg_vergleichen(poem: Dict, beleg: Dict, text: str) -> Dict:
     The corpus keeps a reprint as an attestation without its wording. Whoever builds a corpus
     passes the text of the later printing here; the attestation then carries the relation,
     the share of changed words, up to twelve changed stretches, the text itself (local, never
-    exported) and entschieden: False, since the result is computed and not read.
+    exported) and entschieden: False, since the result is computed and not read. text_sha256 is the
+    hash of this printing, verglichen_mit the hash of the poem text it was compared with: if the poem
+    is corrected later, the two no longer agree and the comparison is due again (beleg_veraltet).
+    A relation decided by a reading is kept.
     """
     r = vergleiche(poem.get("text", ""), text)
+    if beleg.get("entschieden"):
+        r["beziehung"] = beleg["beziehung"]
     beleg.update({"beziehung": r["beziehung"], "geaendert": r["geaendert"],
                   "wortuebereinstimmung": r["wortuebereinstimmung"], "stellen": r["stellen"][:12],
-                  "entschieden": False, "text": text})
+                  "entschieden": bool(beleg.get("entschieden")), "text": text,
+                  "text_sha256": text_hash(text), "verglichen_mit": text_hash(poem.get("text", ""))})
     return r
+
+
+def beleg_veraltet(poem: Dict, beleg: Dict) -> bool:
+    """Whether a printing with its own wording was compared with another state of the poem's text."""
+    return bool(beleg.get("text")) and beleg.get("verglichen_mit") != text_hash(poem.get("text", ""))
 
 
 def fassungen_suchen(data: Dict, schwelle: float = 0.5) -> List[tuple]:

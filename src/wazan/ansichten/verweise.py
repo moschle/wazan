@@ -7,9 +7,12 @@ import streamlit as st
 BIBLIOTHEK = "src/wazan/ansichten/bibliothek.py"
 
 
-def oeffnen(art: str, schluessel: str):
-    """Go to the library page of a volume ('band'), an author ('autor') or a poem ('gedicht')."""
-    st.switch_page(BIBLIOTHEK, query_params={art: schluessel, "lang": st.session_state.get("lang", "de")})
+def oeffnen(art: str, schluessel: str, **weitere):
+    """Go to the library page of a volume ('band'), an author ('autor') or a poem ('gedicht').
+
+    weitere: further parameters of the address, e.g. the printings to compare (von, fassung).
+    """
+    st.switch_page(BIBLIOTHEK, query_params={art: schluessel, **weitere, "lang": st.session_state.get("lang", "de")})
 
 
 def link(text, art: str = "", schluessel: str = "") -> str:
@@ -20,9 +23,9 @@ def link(text, art: str = "", schluessel: str = "") -> str:
     return f"<a href='{html.escape(adresse(art, schluessel))}' target='_self'>{html.escape(str(text))}</a>"
 
 
-def adresse(art: str = "", schluessel: str = "") -> str:
+def adresse(art: str = "", schluessel: str = "", **weitere) -> str:
     """The address of a page of the library, with the language of the interface."""
-    q = {art: schluessel} if art else {}
+    q = {art: schluessel, **weitere} if art else {}
     q["lang"] = st.session_state.get("lang", "de")
     return "bibliothek?" + urlencode(q)
 
@@ -30,8 +33,8 @@ def adresse(art: str = "", schluessel: str = "") -> str:
 def tabelle(daten, ziele: dict, key: str, **kw):
     """st.dataframe whose cells lead into the library.
 
-    ziele maps a column of daten to a function of the row position that gives (art, schluessel)
-    or None; the entry None stands for every other column.
+    ziele maps a column of daten to a function of the row position that gives (art, schluessel),
+    (art, schluessel, further parameters) or None; the entry None stands for every other column.
     """
     ereignis = st.dataframe(daten, on_select="rerun", selection_mode="single-cell", key=key, **kw)
     zellen = ereignis.selection.cells if ereignis else []
@@ -42,4 +45,4 @@ def tabelle(daten, ziele: dict, key: str, **kw):
     ziel = f(zeile) if f else None
     if ziel and ziel[0] and ziel[1]:
         st.session_state.pop(key, None)  # back on this page the table starts without a selection
-        oeffnen(*ziel)
+        oeffnen(*ziel[:2], **(ziel[2] if len(ziel) > 2 else {}))

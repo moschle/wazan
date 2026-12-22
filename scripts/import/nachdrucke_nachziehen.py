@@ -12,6 +12,7 @@ import basis
 from importieren import ALLE, autor
 from trennen import norm
 sys.path.insert(0, str(basis.ROOT / "src"))
+from wazan.abgleich import beleg_vergleichen
 from wazan.corpus_core import Corpus
 
 G = basis.OUT / "gedichte"
@@ -58,6 +59,7 @@ if "--ausfuehren" in sys.argv and faelle:
                             city=ort, publisher=verlag, notes=f"eigenstaendiger Band; Auflage {auflage}; OCR tgk")
         b["attestations"].append({"work_id": wid, "title_as_given": a["title"], "page": a["contributor"]["page"],
                                   "match": "fassung_hand" if k in fassungen else "fuzzy_incipit"})
+        beleg_vergleichen(b, b["attestations"][-1], a["text"])
         b["attestations"] += [x for x in a.get("attestations", []) if x.get("work_id") != wid]
         weg.add(a["id"])
     c.data["poems"] = [p for p in c.data["poems"] if p["id"] not in weg]
