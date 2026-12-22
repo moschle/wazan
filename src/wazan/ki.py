@@ -213,16 +213,19 @@ def lesart_waehlen(bild, kandidaten, url=None):
     return {"wahl": wahl - 1 if ok else None, "pruefart": pruefart("lesart_waehlen", modell)}
 
 
-def seite_lesen(bild, url=None, kante=1400, laenge=1800):
+def seite_lesen(bild, url=None, kante=1400, laenge=1800, strafe=False):
     """The rows of one page as the model reads them, top to bottom. For comparison with the corpus only: a script
     looks for rows without a counterpart there; the reading itself never enters the corpus (letters are not reliable,
     see scripts/ki/README.md). Returns {"zeilen": [...], "pruefart", "tokens", "abgeschnitten"}; zeilen None if no answer
-    came back, abgeschnitten True if the answer ran into the limit of laenge tokens (the page is then not read to its end)."""
+    came back, abgeschnitten True if the answer ran into the limit of laenge tokens (the page is then not read to its end).
+    strafe: penalise repeated sequences (llama.cpp DRY sampler), for a second reading of a page on which the model ran
+    into a loop; refrains are short, so the penalty starts at repeats of more than eight tokens."""
     system, _ = prompt("seite_lesen")
     a = _anfrage(adresse(url) + "/v1/chat/completions", {
         "messages": [{"role": "system", "content": system},
                      {"role": "user", "content": [{"type": "image_url", "image_url": {"url": _bild_url(bild, kante)}}]}],
-        "temperature": 0, "max_tokens": laenge, "chat_template_kwargs": {"enable_thinking": False}}, zeit=300)
+        "temperature": 0, "max_tokens": laenge, "chat_template_kwargs": {"enable_thinking": False},
+        **({"dry_multiplier": 0.8, "dry_allowed_length": 8} if strafe else {})}, zeit=300)
     modell = Path(a.get("model") or "unbekannt").name
     try:
         text, ende = a["choices"][0]["message"]["content"], a["choices"][0].get("finish_reason")
