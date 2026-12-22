@@ -75,11 +75,14 @@ def lesen(band, seite):
     with tempfile.TemporaryDirectory() as d:
         bild = Image.open(seitenbild(band, seite, d))
         bild.load()
-    laenge = LAENGE
+    laenge, fehlversuche = LAENGE, 0
     while True:
         try:
             r = ki.seite_lesen(bild, laenge=laenge)
         except ki.KiNichtErreichbar:
+            fehlversuche += 1
+            if fehlversuche >= 3:                 # der Server antwortet, aber nicht auf diese Seite: sie bleibt offen
+                raise OSError("dreimal keine Antwort in der Wartezeit") from None
             time.sleep(10)
             warten_auf_bonsai()
             continue
