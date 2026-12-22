@@ -64,3 +64,16 @@ def test_funde_abbruch_und_fortsetzen(lauf):
     L.AUS.write_text(L.AUS.read_text(encoding="utf-8").split("\n", 1)[1], encoding="utf-8")
     L.lauf()                                                                 # page 1 is read again, on a line of its own
     assert len(gefragt) == 5 and len(L.fertig()) == 3
+
+
+def test_seite_ohne_antwort_bleibt_offen(lauf, monkeypatch):
+    korpus, gefragt = lauf
+    monkeypatch.setattr(L.time, "sleep", lambda s: None)
+
+    def stumm(bild, url=None, kante=1400, laenge=1800):
+        gefragt.append(laenge)
+        raise L.ki.KiNichtErreichbar("Zeit abgelaufen")
+
+    monkeypatch.setattr(L.ki, "seite_lesen", stumm)
+    L.lauf()                                                                 # ends instead of asking one page for ever
+    assert L.fertig() == {} and len(gefragt) == 9                            # three pages with an image, three tries each
