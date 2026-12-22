@@ -107,7 +107,8 @@ ansicht = c[0].radio(t("tl_view"), ["gedichte", "aenderungen"], horizontal=True,
                      format_func=lambda k: t("poems_cap") if k == "gedichte" else t("view_changes"))
 wer = c[1].multiselect(t("author"), sorted(f["author"].unique()), placeholder=t("all"), key="f_au")
 if ansicht == "aenderungen":
-    f = aenderungen(stand())
+    with st.spinner(t("view_changes")):   # about 20 s for the full corpus, once per state of it
+        f = aenderungen(stand())
 if f.empty:
     st.info(t("no_versions"))
     st.stop()
