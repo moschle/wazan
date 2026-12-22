@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from wazan import WURZEL as W
-from wazan.corpus_core import abdrucke, form_label
+from wazan.corpus_core import NICHT_GEZAEHLT, abdrucke, form_label
 
 
 _STAND = [float("-inf"), 0.0]  # when last looked, what was found
@@ -71,6 +71,8 @@ def _tabelle(zeitpunkt: float) -> pd.DataFrame:
     W_, A = d.get("works", {}), d.get("authors", {})
     rows = []
     for p in d.get("poems", []):
+        if p.get("form") in NICHT_GEZAEHLT:      # stays in the corpus, counts nowhere
+            continue
         alle = abdrucke(p, W_)
         w, f = W_.get(alle[0], {}), p.get("features", {})
         rows.append({

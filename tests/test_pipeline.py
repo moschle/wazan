@@ -89,8 +89,9 @@ def test_incipit_ist_die_erste_zeile():
     assert incipit("") == "" and incipit("x" * 80) == "x" * 60
 
 
-def test_software_commit_unter_lokalem_datencommit(tmp_path, monkeypatch):
-    """Newer data lie on top of the release as a local commit; the software is the commit below."""
+def test_software_commit_ist_der_letzte_mit_programm(tmp_path, monkeypatch):
+    """The software is the last commit that changed a program file or the data the rules read: data commits
+    on main and the local data commit of the app on top of a release are passed over."""
     import os
     import shutil
     import subprocess
@@ -105,14 +106,22 @@ def test_software_commit_unter_lokalem_datencommit(tmp_path, monkeypatch):
         return subprocess.run(["git", "-C", str(tmp_path), *args], check=True, capture_output=True, text=True,
                               env={**env, **mehr}).stdout.strip()
 
+    def commit(datei, inhalt, betreff, **mehr):
+        (tmp_path / datei).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / datei).write_text(inhalt)
+        sh("add", ".")
+        sh("commit", "-qm", betreff, **mehr)
+        return sh("rev-parse", "--short", "HEAD")
+
     sh("init", "-q", "-b", "main")
-    (tmp_path / "a").write_text("1")
-    sh("add", ".")
-    sh("commit", "-qm", "Release")
-    release = sh("rev-parse", "--short", "HEAD")
-    (tmp_path / "a").write_text("2")
-    sh("commit", "-qam", "wazan: data of main at 0123456789ab", GIT_AUTHOR_EMAIL="wazan@localhost")
-    monkeypatch.setattr(corpus_core, "__file__", str(tmp_path / "corpus_core.py"))
+    (tmp_path / "src").mkdir()
+    release = commit("src/a.py", "1", "Release")
+    monkeypatch.setattr(corpus_core, "__file__", str(tmp_path / "src" / "corpus_core.py"))
+    commit("data/import/liste.tsv", "1", "Daten auf main")
+    commit("docs/daten.json", "{}", "wazan: data of main at 0123456789ab", GIT_AUTHOR_EMAIL="wazan@localhost")
     assert corpus_core._git_commit() == release
-    sh("commit", "-q", "--amend", "-m", "eigene Arbeit", "--reset-author")
-    assert corpus_core._git_commit() == sh("rev-parse", "--short", "HEAD")
+    code = commit("src/a.py", "2", "Programm")
+    commit("tajik_corpus/exports/features_public.json", "{}", "Daten")
+    assert corpus_core._git_commit() == code
+    regeln = commit("data/vokallaengen.json", "{}", "Regeldaten")              # read by the rules: software
+    assert corpus_core._git_commit() == regeln
