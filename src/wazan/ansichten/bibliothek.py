@@ -13,6 +13,7 @@ import streamlit as st
 
 from wazan import WURZEL, synopse
 from wazan import unsicherheiten as us
+from wazan.abgleich import dichternamen
 from wazan.ansichten import fassungsbaum as fb
 from wazan.ansichten import verweise as v
 from wazan.ansichten.analyse import zeige
@@ -234,7 +235,7 @@ def baum(pid):
     b = c[1].selectbox(t("later_text"), folge, index=folge.index(zwei[1]), format_func=name, key=f"k_spaeter_{basis}")
     if a == b:
         return
-    reihen = synopse.gegenueberstellen(texte[a], texte[b])
+    reihen = synopse.gegenueberstellen(texte[a], texte[b], namen=dichternamen(d, fb.gedicht(pid)))
     st.caption((fb.verse_text(synopse.zaehlen(reihen)) or t("rel_wiederabdruck"))
                + f" \\ SHA-256 {knoten[a]['hash'][:12]} → {knoten[b]['hash'][:12]}")
     st.markdown(synopse_html(reihen), unsafe_allow_html=True)

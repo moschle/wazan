@@ -99,19 +99,70 @@ def korpus(tmp_path):
     return c, c.data["poems"][0]
 
 
+def baende(tmp_path, titel, stuecke, seiten=()):
+    """Split volumes as files: {ordner: [(page, title, verses)]} and recognised pages {(ordner, page): lines}."""
+    import json
+    from nachdrucke_wortlaut import Baende
+    d = tmp_path / "daten" / "basis"
+    (d / "gedichte").mkdir(parents=True)
+    for o, st in stuecke.items():
+        (d / "gedichte" / f"{o}.jsonl").write_text("\n".join(
+            json.dumps({"page": s, "title": t, "lines": z}) for s, t, z in st), encoding="utf-8")
+    for (o, s), z in dict(seiten).items():
+        (d / o / "ocr").mkdir(parents=True, exist_ok=True)
+        (d / o / "ocr" / f"p{s:04d}.txt").write_text("\n".join(z), encoding="utf-8")
+    return Baende(tmp_path / "daten", titel)
+
+
 def test_wortlaut_der_nachdrucke_wird_geholt(tmp_path):
     from nachdrucke_wortlaut import nachtragen
     c, p = korpus(tmp_path)
-    for a, s in zip(p["attestations"][1:], (5, 6, 7)):
-        a["page"] = s
-    teile = {(5, "Шеър"): [("d", "\n".join(VERSE[1:])), ("fremd", "дигар")],
-             (6, "Шеър"): [("s", "якум"), ("s", "дигар")]}
-    zahl = nachtragen(c.data, teile, {"d": "Дуюм", "s": "Сеюм", "fremd": "Бегона"})
-    assert p["attestations"][1]["text"] == "\n".join(VERSE[1:])
-    assert zahl["Сеюм", "mehrdeutig"] == 1 and zahl["Чорум", "ohne Wortlaut"] == 1
-    assert "text" not in p["attestations"][2] and "beziehung" not in p["attestations"][3]
+    zwei, drei, vier = p["attestations"][1:]
+    zwei["page"], drei["page"], vier["page"] = 5, 6, 7
+    b = baende(tmp_path, {"d": "Дуюм", "s": "Сеюм", "v": "Чорум", "fremd": "Бегона"},
+               {"d": [(5, "Шеър", VERSE[1:])], "fremd": [(5, "Шеър", ["дигар"])],
+                "s": [(6, "Шеър", ["якум"]), (6, "Шеър", ["дигар"])], "v": [(1, "Дигар", ["дигар"])]},
+               {("v", 7): ["7", *VERSE[:4], "ватан модари азизи мост", "сатри шеъри дигаре ки баъд меояд"]})
+    zahl = nachtragen(c.data, b)
+    assert zwei["text"] == "\n".join(VERSE[1:]) and zwei["wortlaut_aus"] == "stueck"
+    assert zahl["Сеюм", "mehrdeutig"] == 1 and "text" not in drei
+    assert vier["wortlaut_aus"] == "seite" and vier["text"].splitlines() == [*VERSE[:4], "ватан модари азизи мост"]
     p["text"] += "\nсатри нав"
-    assert nachtragen(c.data, teile, {})["Дуюм", "neu verglichen"] == 1
+    assert sum(n for (_, was), n in nachtragen(c.data, b).items() if was.startswith("neu verglichen")) == 2
+
+
+def test_nachdruck_ohne_seite_wird_an_seinen_versen_gefunden(tmp_path):
+    from nachdrucke_wortlaut import nachtragen
+    c, p = korpus(tmp_path)
+    b = baende(tmp_path, {"d": "Дуюм"}, {"d": [(8, "Сарлавҳаи дигар", VERSE[:4]), (9, "Бегона", ["чизи дигар дар ин ҷо", VERSE[4]])]})
+    nachtragen(c.data, b)
+    assert p["attestations"][1]["text"] == "\n".join(VERSE[:4]) and p["attestations"][1]["wortlaut_aus"] == "verse"
+
+
+def test_anders_geschnittenes_stueck_ist_keine_fassung(tmp_path):
+    from nachdrucke_wortlaut import nachtragen
+    c, p = korpus(tmp_path)
+    p["attestations"][1]["page"] = 5
+    p["text"] = "\n".join(VERSE + [f"{v} дигарбора" for v in VERSE])
+    teile = p["text"].splitlines()
+    b = baende(tmp_path, {"d": "Дуюм"}, {"d": [(5, "Шеър", teile[:3]), (6, "Идома", teile[3:])]})
+    assert nachtragen(c.data, b)["Дуюм", "anders geschnitten"] == 1 and "text" not in p["attestations"][1]
+
+
+def test_beitext_ist_keine_aenderung():
+    spaeter = ["Ба Лоиқ Шералӣ", *VERSE, "Аскар Ҳаким", "Душанбе, 1997"]
+    r = gegenueberstellen("\n".join(VERSE), "\n".join(spaeter), bekannt, namen=("Аскар Ҳаким",))
+    assert arten(r) == {} and [x["art"] for x in r].count("beitext") == 3
+    p, a = {"text": "\n".join(VERSE)}, {}
+    beleg_vergleichen(p, a, "\n".join(spaeter), ("Аскар Ҳаким",))
+    assert a["beziehung"] == "wiederabdruck" and a["text"].startswith("Ба Лоиқ")
+
+
+def test_wort_in_die_naechste_zeile_gerutscht():
+    neu = [VERSE[0].rsplit(" ", 1)[0], VERSE[0].rsplit(" ", 1)[1] + " " + VERSE[1], *VERSE[2:]]
+    r = vergleich(neu)
+    assert arten(r) == {}
+    pruefe_vollstaendig(r, VERSE, neu)
 
 
 def test_baum_haengt_nachdruck_an_die_naechste_fassung(tmp_path, monkeypatch):

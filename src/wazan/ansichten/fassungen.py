@@ -6,12 +6,13 @@ import pandas as pd
 import streamlit as st
 
 from wazan import synopse
-from wazan.abgleich import woerter
+from wazan.abgleich import dichternamen, woerter
 from wazan.ansichten import fassungsbaum as fb
 from wazan.ansichten import verweise as v
 from wazan.ansichten.daten import korpus, stand
 from wazan.i18n import t
 
+ARTEN = (*synopse.ARTEN, "beitext")
 RELATIONEN = ("ueberarbeitung", "starke_ueberarbeitung", "neufassung", "wiederabdruck", "offen")
 
 
@@ -31,8 +32,8 @@ def aenderungen(zeitpunkt: float) -> pd.DataFrame:
             if not any(k["verse"].values()):
                 continue
             p = P[b[0]]
-            for r in synopse.gegenueberstellen(texte[a], texte[b]):
-                if r["art"] not in synopse.ARTEN or (r["art"] == "umgestellt" and r["a"]):
+            for r in synopse.gegenueberstellen(texte[a], texte[b], namen=dichternamen(d, p)):
+                if r["art"] not in ARTEN or (r["art"] == "umgestellt" and r["a"]):
                     continue
                 frueher = synopse.wortlaut(r["a"])
                 if r["art"] == "umgestellt":   # the earlier place of the verse, for its wording there
@@ -68,7 +69,7 @@ def einzeln(f):
     c = st.columns([2, 2, 2, 3])
     fr = c[0].multiselect(t("earlier_volume"), sorted(f["band_a"].unique()), placeholder=t("all"), key="f_a")
     sp = c[1].multiselect(t("later_volume"), sorted(f["band_b"].unique()), placeholder=t("all"), key="f_b")
-    ar = c[2].multiselect(t("kind_change"), synopse.ARTEN, format_func=lambda k: t("art_" + k), placeholder=t("all"), key="f_art")
+    ar = c[2].multiselect(t("kind_change"), ARTEN, format_func=lambda k: t("art_" + k), placeholder=t("all"), key="f_art")
     such = woerter(c[3].text_input(t("search_wording"), key="f_such"))
     for spalte, wahl in (("band_a", fr), ("band_b", sp), ("art", ar)):
         if wahl:

@@ -11,14 +11,15 @@ happened to the verse:
     umgestellt   stands at another place of the poem (its wording may have changed as well)
     entfallen    not in the later printing
     neu          not in the earlier printing
+    beitext      a line that frames the poem (name, date, dedication, note) differs; no change of the poem
 """
 from __future__ import annotations
 
 import re
 from collections import Counter
-from typing import Callable, Dict, List, Optional
+from typing import Callable, Dict, Iterable, List, Optional
 
-from wazan.abgleich import _GLEICH, _aehnlich, _ausrichten
+from wazan.abgleich import _GLEICH, _aehnlich, _ausrichten, beitext
 
 ARTEN = ("geaendert", "umgestellt", "entfallen", "neu")   # what counts as a change
 ANTEIL = 1 / 3          # aligned words of the shorter verse from which on two verses belong together
@@ -76,13 +77,15 @@ def _markieren(a: _Text, b: _Text, ia, ib, bekannt):
             b.art[k] = art
 
 
-def gegenueberstellen(frueher: str, spaeter: str, bekannt: Optional[Callable[[str], bool]] = None) -> List[Dict]:
+def gegenueberstellen(frueher: str, spaeter: str, bekannt: Optional[Callable[[str], bool]] = None,
+                      namen: Iterable[str] = ()) -> List[Dict]:
     """The rows of the synopsis: {'art', 'a': [(verse number, pieces)], 'b': [...], 'ziel'}.
 
     pieces are (text, kind) with kind 'gleich', 'lesung' or 'anders'; ziel is, for a moved verse, its
     number in the other printing. Every verse of both texts stands in exactly one row.
     """
     a, b = _Text(frueher), _Text(spaeter)
+    rand = {"a": beitext(frueher, namen), "b": beitext(spaeter, namen)}
     _, gruppen = _ausrichten(a.woerter, b.woerter, bekannt)
     gewicht: Counter = Counter()
     for art, i1, i2, j1, j2 in gruppen:
@@ -120,7 +123,12 @@ def gegenueberstellen(frueher: str, spaeter: str, bekannt: Optional[Callable[[st
         t_, ziel = (a, ziel_a) if seite == "a" else (b, ziel_b)
         if i in ziel:
             return {"art": "umgestellt", "a": [], "b": [], seite: [(i + 1, t_.teile(i))], "ziel": ziel[i] + 1}
-        art = "gleich" if not t_.zahl(i) else "entfallen" if seite == "a" else "neu"   # a line without words
+        if i in rand[seite]:
+            art = "beitext"
+        elif all(t_.art[k] == "lesung" for k in t_.von[i]):   # stray letters or debris of the text recognition
+            return {"art": "lesung", "a": [], "b": [], seite: [(i + 1, t_.teile(i))], "ziel": None}
+        else:
+            art = "entfallen" if seite == "a" else "neu"
         return {"art": art, "a": [], "b": [], seite: [(i + 1, t_.teile(i, "anders"))], "ziel": None}
 
     reihen, i, j = [], 0, 0
@@ -139,12 +147,21 @@ def gegenueberstellen(frueher: str, spaeter: str, bekannt: Optional[Callable[[st
                 if (ni, nj) == (bis_i, bis_j):
                     break
                 bis_i, bis_j = ni, nj
-            # The alignment of the whole text can break off at a moved verse and miss equal words beside it.
-            _markieren(a, b, [k for v in range(i, bis_i + 1) for k in a.von.get(v, ())],
-                       [k for v in range(j, bis_j + 1) for k in b.von.get(v, ())], bekannt)
-            worte = [a.art[k] for v in range(i, bis_i + 1) for k in a.von.get(v, ())] + \
-                    [b.art[k] for v in range(j, bis_j + 1) for k in b.von.get(v, ())]
+            # The alignment of the whole text can break off at a moved verse and miss equal words beside it;
+            # that of the row alone misses words the other volume carries over to the next line. The better counts.
+            ia = [k for v in range(i, bis_i + 1) for k in a.von.get(v, ())]
+            ib = [k for v in range(j, bis_j + 1) for k in b.von.get(v, ())]
+            vorher = [a.art[k] for k in ia], [b.art[k] for k in ib]
+            _markieren(a, b, ia, ib, bekannt)
+            worte = [a.art[k] for k in ia] + [b.art[k] for k in ib]
+            if (vorher[0] + vorher[1]).count("anders") <= worte.count("anders"):
+                for t_, ks, alt in ((a, ia, vorher[0]), (b, ib, vorher[1])):
+                    for k, x in zip(ks, alt):
+                        t_.art[k] = x
+                worte = vorher[0] + vorher[1]
             art = "geaendert" if "anders" in worte else "lesung" if "lesung" in worte else "gleich"
+            if art == "geaendert" and set(range(i, bis_i + 1)) <= rand["a"] and set(range(j, bis_j + 1)) <= rand["b"]:
+                art = "beitext"
             reihen.append({"art": art, "a": [(v + 1, a.teile(v)) for v in range(i, bis_i + 1)],
                            "b": [(v + 1, b.teile(v)) for v in range(j, bis_j + 1)], "ziel": None})
             i, j = bis_i + 1, bis_j + 1

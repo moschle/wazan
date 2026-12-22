@@ -257,6 +257,7 @@ T = {
     'art_umgestellt': {'en': 'moved', 'de': 'umgestellt', 'tg': 'ҷойивазшуда'},
     'art_entfallen': {'en': 'dropped', 'de': 'entfallen', 'tg': 'афтода'},
     'art_neu': {'en': 'new', 'de': 'neu', 'tg': 'нав'},
+    'art_beitext': {'en': 'frame', 'de': 'Beitext', 'tg': 'иловаи матн'},
     'art_lesung': {'en': 'misread?', 'de': 'Lesefehler?', 'tg': 'хатои хониш?'},
     'text_missing': {'en': 'Printings whose wording is not at hand: {n}.', 'de': 'Drucke, deren Wortlaut nicht vorliegt: {n}.', 'tg': 'Нашрҳое, ки матнашон дастрас нест: {n}.'},
     'earlier_text': {'en': 'Earlier text', 'de': 'Früherer Text', 'tg': 'Матни пештара'},

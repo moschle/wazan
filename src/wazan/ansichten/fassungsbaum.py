@@ -14,7 +14,7 @@ import html
 import streamlit as st
 
 from wazan import synopse
-from wazan.abgleich import vergleiche
+from wazan.abgleich import dichternamen, ohne_beitext, vergleiche
 from wazan.ansichten.daten import korpus, stand
 from wazan.corpus_core import GEAENDERT, text_hash
 from wazan.i18n import prozent, t
@@ -68,6 +68,11 @@ def _daten():
     return korpus(), _index(stand())
 
 
+def gedicht(pid) -> dict:
+    """The poem record (read only)."""
+    return _daten()[1][pid]
+
+
 def textzeugen(familie) -> dict:
     """The printings of a family whose wording is at hand: (poem id, work id) -> text."""
     _, P = _daten()
@@ -82,11 +87,11 @@ def textzeugen(familie) -> dict:
 
 
 @st.cache_data(show_spinner=False, max_entries=2000)
-def vergleich(a: str, b: str) -> dict:
+def vergleich(a: str, b: str, namen: tuple = ()) -> dict:
     """The relation of two texts and the number of verses changed, moved, dropped and new."""
-    r = vergleiche(a, b)
+    r = vergleiche(ohne_beitext(a, namen), ohne_beitext(b, namen))
     return {**{k: r[k] for k in ("beziehung", "geaendert", "woerter_geaendert")},
-            "verse": synopse.zaehlen(synopse.gegenueberstellen(a, b))}
+            "verse": synopse.zaehlen(synopse.gegenueberstellen(a, b, namen=namen))}
 
 
 def verse_kurz(verse) -> str:
@@ -114,7 +119,7 @@ def graph(familie, genau=True):
         return _jahr(W.get(n[1], {})) or 9999
     for pid in familie:
         p = P[pid]
-        basis = (pid, p["work_id"])
+        basis, namen = (pid, p["work_id"]), dichternamen(d, p)
         belege = {a.get("work_id"): a for a in reversed(p.get("attestations") or [])}
         for wid in sorted([p["work_id"]] + [w for w in belege if w != p["work_id"]],
                           key=lambda w: (w != p["work_id"], jahr((pid, w)), w)):
@@ -129,12 +134,12 @@ def graph(familie, genau=True):
             k = {"von": basis, "nach": n, "beziehung": a.get("beziehung"), "geaendert": a.get("geaendert"),
                  "entschieden": bool(a.get("entschieden")), "verse": {}}
             if n in texte:
-                r = vergleich(texte[basis], texte[n])
+                r = vergleich(texte[basis], texte[n], namen)
                 k.update(geaendert=r["geaendert"], verse=r["verse"],
                          beziehung=a["beziehung"] if k["entschieden"] else r["beziehung"])
                 wenigste = r["woerter_geaendert"]
                 for m in [m for m in knoten if m[0] == pid and m not in (basis, n) and m in texte and jahr(m) < jahr(n)]:
-                    r = vergleich(texte[m], texte[n])
+                    r = vergleich(texte[m], texte[n], namen)
                     if r["woerter_geaendert"] < wenigste:
                         wenigste = r["woerter_geaendert"]
                         k.update(von=m, beziehung=r["beziehung"], geaendert=r["geaendert"], verse=r["verse"], entschieden=False)
@@ -146,7 +151,7 @@ def graph(familie, genau=True):
                 continue
             gesehen.add(k)
             a, b = sorted((basis, (o["id"], o["work_id"])), key=lambda n: (jahr(n), n))
-            verse = vergleich(texte[a], texte[b])["verse"] if a in texte and b in texte else {}
+            verse = vergleich(texte[a], texte[b], namen)["verse"] if a in texte and b in texte else {}
             kanten.append({"von": a, "nach": b, "beziehung": v.get("beziehung"), "geaendert": v.get("geaendert"),
                            "gleich": v.get("wortuebereinstimmung"), "entschieden": bool(v.get("entschieden")), "verse": verse})
     return knoten, kanten

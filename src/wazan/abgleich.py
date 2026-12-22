@@ -16,7 +16,7 @@ import difflib
 import json
 import re
 from functools import lru_cache
-from typing import Callable, Dict, List, Optional
+from typing import Callable, Dict, Iterable, List, Optional
 
 from wazan import WURZEL
 from wazan.corpus_core import text_hash
@@ -75,11 +75,49 @@ def _ausrichten(wa: List[str], wb: List[str], bekannt: Optional[Callable[[str], 
         seg = wa[i1:i2] + wb[j1:j2]
         if i2 - i1 == 1 and j2 - j1 == 1 and (_ein_buchstabe(x, y) or _abgeschnitten(x, y)):
             return True                                # one letter (б/з, о/е) or a cut-off word: not decidable
-        # debris of the text recognition
-        return sum(map(bekannt, seg)) < (len(seg) if len(seg) <= KURZ else len(seg) / 2)
+        # debris of the text recognition; a longer stretch only one printing has (a verse) may hold a rare word
+        alle = len(seg) <= (KURZ if op == "replace" else 2)
+        return sum(map(bekannt, seg)) < (len(seg) if alle else len(seg) / 2)
     sm = difflib.SequenceMatcher(None, wa, wb, autojunk=False)
     return sm, [("gleich" if op == "equal" else "lesung" if lesung(op, *g) else "anders", *g)
                 for op, *g in sm.get_opcodes()]
+
+
+_JAHR = re.compile(r"\b(1[89]|20)\d\d\b")
+_WIDMUNG = re.compile(r"(Ба|Барои|Бахшида ба|Эҳдо ба|Ба ёди|Ба хотираи)\s+[А-ЯЁҒӢҚӮҲҶ]")
+RAND = 3                # lines at the start and the end of a text in which a frame line is looked for
+
+
+def beitext(text: str, namen: Iterable[str] = ()) -> set:
+    """Numbers (from 0) of the lines that frame a poem and are no verses: the poet's name, place and date,
+    a dedication or a heading in capitals at the edge of the text, notes and lines without a word.
+
+    namen: the names of the poet. Volumes differ in these lines without the poem having been revised.
+    """
+    zeilen = [z.strip() for z in (text or "").splitlines() if z.strip()]
+    teile = {w for n in namen for w in woerter(n)}
+    aus = set()
+    for i, z in enumerate(zeilen):
+        w, vorn, hinten = woerter(z), i < RAND, i >= len(zeilen) - RAND
+        if (not w or z.startswith("*") or (z.startswith("(") and z.rstrip(".").endswith(")"))
+                or ((vorn or hinten) and w and len(w) <= 3 and teile
+                    and all(any(_aehnlich(x, n) >= OCR_AEHNLICH for n in teile) for x in w))
+                or (hinten and len(w) <= 5 and _JAHR.search(z))
+                or (vorn and len(w) <= 6 and not z.endswith(",") and (_WIDMUNG.match(z) or z.isupper()))):
+            aus.add(i)
+    return aus if len(aus) < len(zeilen) else set()
+
+
+def ohne_beitext(text: str, namen: Iterable[str] = ()) -> str:
+    """The verses of a text without the lines that frame it (beitext)."""
+    zeilen, weg = [z for z in (text or "").splitlines() if z.strip()], beitext(text, namen)
+    return "\n".join(z for i, z in enumerate(zeilen) if i not in weg)
+
+
+def dichternamen(data: Dict, poem: Dict) -> tuple:
+    """The names under which the poet of a poem appears in the volumes."""
+    a = data.get("authors", {}).get(poem.get("author_id"), {})
+    return tuple(n for n in [a.get("name"), *(a.get("name_variants") or [])] if n)
 
 
 def vergleiche(a: str, b: str, bekannt: Optional[Callable[[str], bool]] = None) -> Dict:
@@ -141,7 +179,7 @@ FELDER = ("beziehung", "geaendert", "wortuebereinstimmung", "stellen", "entschie
           "text_sha256", "verglichen_mit")
 
 
-def beleg_vergleichen(poem: Dict, beleg: Dict, text: str) -> Dict:
+def beleg_vergleichen(poem: Dict, beleg: Dict, text: str, namen: Iterable[str] = ()) -> Dict:
     """Compare a later printing with the poem's own text and note the result at its attestation.
 
     The corpus keeps a reprint as an attestation without its wording. Whoever builds a corpus
@@ -150,9 +188,10 @@ def beleg_vergleichen(poem: Dict, beleg: Dict, text: str) -> Dict:
     exported) and entschieden: False, since the result is computed and not read. text_sha256 is the
     hash of this printing, verglichen_mit the hash of the poem text it was compared with: if the poem
     is corrected later, the two no longer agree and the comparison is due again (beleg_veraltet).
-    A relation decided by a reading is kept.
+    A relation decided by a reading is kept. Lines that only frame the poem (beitext, namen: names of
+    the poet) do not count for the relation.
     """
-    r = vergleiche(poem.get("text", ""), text)
+    r = vergleiche(ohne_beitext(poem.get("text", ""), namen), ohne_beitext(text, namen))
     if beleg.get("entschieden"):
         r["beziehung"] = beleg["beziehung"]
     beleg.update({"beziehung": r["beziehung"], "geaendert": r["geaendert"],
