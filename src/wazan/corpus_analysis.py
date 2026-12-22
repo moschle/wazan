@@ -26,7 +26,7 @@ import math
 from collections import Counter, defaultdict
 from typing import Any, Callable, Dict, List, Optional
 
-from wazan.corpus_core import Corpus, form_label, without_single_verses
+from wazan.corpus_core import Corpus, counted, form_label, without_single_verses
 
 logger = logging.getLogger(__name__)
 
@@ -128,7 +128,7 @@ def group_poems(corpus: Corpus, by: str, abdrucke: bool = False) -> Dict[str, Li
         raise ValueError(f"Unknown grouping '{by}'. Options: {sorted(keyfns)}")
     out: Dict[str, List[Dict]] = defaultdict(list)
     index = {p["id"]: p for p in corpus.data["poems"]}
-    for p in corpus.data["poems"]:
+    for p in counted(corpus.data["poems"]):
         if not abdrucke and frueherer_druck(p, corpus.data, index) == "wiederabdruck":
             continue
         for wid in werke_von(p, works)[:None if abdrucke else 1]:

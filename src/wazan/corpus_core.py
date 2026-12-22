@@ -336,6 +336,18 @@ def free_verse_shares(poems: List[Dict]) -> Dict:
             "without_continuous_rhyme_by_lines": round(sum(ohne) / zeilen, 4) if zeilen else None}
 
 
+# Forms that stay in the corpus, marked, but count in no figure (shares, groups, time series). A form here is
+# exported from version NICHT_GEZAEHLT_AB on: older versions do not know the mark and would count the poems.
+NICHT_GEZAEHLT = {"aphorismus"}
+NICHT_GEZAEHLT_AB = (2, 5, 5)
+
+
+def counted(poems: List[Dict]) -> List[Dict]:
+    """The poems that count: without those whose form is marked as not counted (NICHT_GEZAEHLT), e.g. the
+    aphorisms of a volume of poems, which stay in the corpus but are no poems."""
+    return [p for p in poems if p.get("form") not in NICHT_GEZAEHLT]
+
+
 def without_single_verses(poems: List[Dict]) -> List[Dict]:
     """The poems without those of exactly two verse lines (form "einzelvers"): a single bayt can be a complete
     poem, but two lines are too few to tell free verse from a metre that was not recognised."""
@@ -506,12 +518,13 @@ class Corpus:
     # -------------------------------------------------------- statistics
 
     def statistics(self) -> Dict:
-        poems = self.data["poems"]
-        index = {p["id"]: p for p in poems}
+        index = {p["id"]: p for p in self.data["poems"]}
+        poems = counted(self.data["poems"])
         return {
             "authors": len(self.data["authors"]),
             "works": len(self.data["works"]),
             "poems": len(poems),
+            "not_counted": len(self.data["poems"]) - len(poems),
             "unique_words": len(self.data.get("vocabulary", {})),
             "total_words": sum(p["features"].get("words") or 0 for p in poems),
             "by_source_type": self._count(lambda p: self.work_of(p).get("source_type")),
@@ -534,7 +547,7 @@ class Corpus:
 
     def _count(self, key) -> Dict[str, int]:
         out: Dict[str, int] = {}
-        for p in self.data["poems"]:
+        for p in counted(self.data["poems"]):
             k = str(key(p) or "unknown")
             out[k] = out.get(k, 0) + 1
         return dict(sorted(out.items(), key=lambda kv: -kv[1]))
@@ -563,11 +576,11 @@ class Corpus:
                 "is_draft": w.get("is_draft", False),
                 "dated_by": "composition" if w.get("composition_year") else "publication",
             })
-            n = sum(1 for p in self.data["poems"]
+            n = sum(1 for p in counted(self.data["poems"])
                     if any(a["work_id"] == wid for a in p.get("attestations",
                                                               [{"work_id": p["work_id"]}])))
             b["poem_count"] += n
-            dichter = {p["author_id"] for p in self.data["poems"]
+            dichter = {p["author_id"] for p in counted(self.data["poems"])
                        if any(a["work_id"] == wid for a in p.get("attestations", [{"work_id": p["work_id"]}]))}
             for aid in dichter or {w["author_id"]}:   # an anthology counts its poets, not its editor
                 b["authors"].add(self.data["authors"].get(aid, {}).get("name", "?"))
