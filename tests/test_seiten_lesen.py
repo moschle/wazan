@@ -129,3 +129,14 @@ def test_zeile_einer_anderen_ausgabe_ist_lesart(tmp_path, monkeypatch):
     im, funde, lesarten = L.pruefen(K, "band", 1, {"P1"}, seite)
     assert lesarten == ["Ки фаро рафта ишқоҳанг аст."]                    # between lines the corpus has from a reprint
     assert funde == [FREMD, "Чашмаҳои куҳистон зи ман шаванд оғоз,"] and im == 2
+
+
+def test_trugbild_viele_aehnliche_erfundene_zeilen():
+    """Durchscheinende Rückseite: das Modell schreibt viele Abwandlungen einer Zeile (Dehoti S. 224)."""
+    kern = "дӯстони миллати аҷнабӣ"
+    erfunden = [f"{w}, {kern}." for w in ("Миллати мо", "Роҳи мо", "Пешниҳоди мо", "Дӯстони мо", "Аммо", "Насрибон")]
+    x = {"funde": erfunden + ["Ба чӯби хушк гуфтам рози ту,"]}
+    assert [a for _, a in L.arten(x)] == ["Trugbild"] * 6 + ["Vers"]
+    radif = ["Аз раг-раги ҷӯй ҷаста мерафт,", "Чун шиша ҳубоб баста мерафт,", "Лабташнагиат шикаста мерафт.",
+             "Яъне, дили хушкат об мехӯрд,", "Яъне, гили хушкат об мехӯрд."]
+    assert L.funde({"funde": radif}) == radif                                     # echte Verse mit Radif bleiben Vers

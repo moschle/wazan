@@ -289,12 +289,28 @@ def art(z, schon=0, glossen=0):
     return "Vers"
 
 
+def trugbild(funde):
+    """Funde, die vielen anderen Funden der Seite sehr ähnlich sind, ohne gleich zu sein: So schreibt das Modell, wenn es
+    durchscheinende Schrift der Rückseite zu Zeilen ergänzt (Dehoti S. 224: 18 erfundene Abwandlungen von „дӯстони
+    миллати аҷнабӣ“). Mindestens fünf solche Zeilen und die Hälfte der Funde; echte Verse mit Kehrreim oder Radif
+    stehen meist im Korpus und sind dann keine Funde. In der ersten Nacht trifft das 4 von 1.256 Seiten, alle mit
+    erfundenen Zeilen; Bozor Sobir S. 47 (echte Verse mit Radif, 4 ähnliche) bleibt Vers."""
+    from difflib import SequenceMatcher
+    n = {z: " ".join(z.lower().split()) for z in funde}
+    lang = [z for z in dict.fromkeys(funde) if len(n[z]) >= MINDESTLAENGE]
+    aehnlich = {a for a in lang for b in lang if n[a] != n[b] and abs(len(n[a]) - len(n[b])) <= .3 * len(n[a])
+                and SequenceMatcher(None, n[a], n[b], autojunk=False).ratio() >= .75}
+    return aehnlich if len(aehnlich) >= 5 and len(aehnlich) >= .5 * len(lang) else set()
+
+
 def arten(x):
     """[(Fund, Art)] einer Seite."""
     gesehen, aus = {}, []
     glossen = sum(bool(WORTERKLAERUNG.match(z.strip())) for z in x["funde"])
+    trug = trugbild(x["funde"])
     for z in x["funde"]:
-        aus.append((z, art(z, gesehen.get(z, 0), glossen)))
+        a = art(z, gesehen.get(z, 0), glossen)
+        aus.append((z, "Trugbild" if z in trug and a in ("Vers", "Prosa") else a))
         gesehen[z] = gesehen.get(z, 0) + 1
     return aus
 
