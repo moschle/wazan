@@ -305,13 +305,13 @@ def _uebersicht(zeitpunkt: float) -> list:
         if ablage.get("stand") == schluessel:
             return ablage["zeilen"]
     except (OSError, ValueError):
-        pass
+        pass  # nothing kept yet, or not readable: compute
     zeilen = _uebersicht_rechnen()
     try:
         ABLAGE.parent.mkdir(parents=True, exist_ok=True)
         ABLAGE.write_text(json.dumps({"stand": schluessel, "zeilen": zeilen}, ensure_ascii=False), encoding="utf-8")
     except OSError:
-        pass
+        pass  # cannot be kept here: computed again next time
     return zeilen
 
 
