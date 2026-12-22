@@ -58,13 +58,13 @@ code { color: #000 !important; background: #f1f1f1 !important; border-radius: 0 
 [data-testid="stFileUploaderDropzone"] button [data-testid="stMarkdownContainer"] p { font-size: 0; }
 [data-testid="stFileUploaderDropzone"] button [data-testid="stMarkdownContainer"] p::after {
   content: var(--wazan-datei); font-size: 1rem; }
-table.diff { border-collapse: collapse; width: 100%; font-size: 1rem; }
-table.diff td, table.diff th { border: 0 !important; padding: .1rem .6rem !important; vertical-align: top; }
-table.diff th.diff_header { font-weight: 700; text-align: left; padding-bottom: .5rem !important; }
-table.diff td.diff_header { color: #666; font-size: .8125rem; text-align: right; }
-table.diff .diff_next { display: none; }
-table.diff .diff_add, table.diff .diff_chg { background: #e4e4e4; }
-table.diff .diff_sub { background: none; text-decoration: line-through; color: #666; }
+table.synopse { border-collapse: collapse; width: 100%; margin: .5rem 0; }
+table.synopse td { border: 0 !important; padding: .15rem .75rem .15rem 0 !important; vertical-align: top; width: 43%; font-size: 1.0625rem; }
+table.synopse td.was { width: 14%; font-size: .8125rem; color: #666; padding-top: .3rem !important; }
+table.synopse .nr { display: inline-block; min-width: 1.9rem; color: #666; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+table.synopse .weg { color: #666; text-decoration: line-through; }
+table.synopse .dazu { background: #e4e4e4; }
+table.synopse .lesung { text-decoration: underline dotted #888; text-underline-offset: .2em; }
 table.werte { border-collapse: collapse; margin: .5rem 0 1.5rem; }
 table.werte th, table.werte td { border: 0 !important; background: none !important; text-align: left; white-space: nowrap; padding: 0 2.5rem .15rem 0 !important; }
 table.werte th { font-weight: 400 !important; font-size: .875rem !important; }
@@ -121,6 +121,7 @@ if os.environ.get("WAZAN_NEUSTART"):
 seiten = [
     st.Page("src/wazan/ansichten/start.py", title=t("nav_start"), default=True),
     st.Page("src/wazan/ansichten/bibliothek.py", title=t("nav_library"), url_path="bibliothek"),
+    st.Page("src/wazan/ansichten/fassungen.py", title=t("versions_tab"), url_path="fassungen"),
     st.Page("src/wazan/ansichten/pruefen.py", title=t("nav_review"), url_path="pruefen"),
     st.Page("src/wazan/ansichten/vergleich.py", title=t("nav_compare"), url_path="vergleich"),
     st.Page("src/wazan/ansichten/woerter.py", title=t("nav_words"), url_path="woerter"),

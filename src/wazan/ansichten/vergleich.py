@@ -1,5 +1,3 @@
-import difflib
-import html
 from collections import Counter
 
 import altair as alt
@@ -10,7 +8,7 @@ from wazan import wortfelder as wf
 from wazan.ansichten import verweise
 from wazan.ansichten.daten import SCHRIFT, abdruck_tabelle, diagramm, korpus, korpus_objekt, stand
 from wazan.corpus_analysis import compare_groups, group_poems, profile_groups
-from wazan.corpus_core import GEAENDERT, abdruck_arten
+from wazan.corpus_core import abdruck_arten
 from wazan.i18n import prozent, t, zahl
 
 
@@ -68,27 +66,6 @@ def wortfeld_zaehlung(zeitpunkt, aktiv, by, alle):
     return z, treffer
 
 
-@st.cache_resource(show_spinner=False, max_entries=1)
-def fassungs_paare(zeitpunkt):
-    """One entry per pair: title, earlier work, later work, both texts, the relation, the ids (read only)."""
-    d = korpus()
-    P, WK = {p["id"]: p for p in d["poems"]}, d["works"]
-    paare, gesehen = [], set()
-    for p in d["poems"]:
-        for v in p.get("fassungen") or []:
-            k = tuple(sorted((p["id"], v["poem_id"])))
-            if k not in gesehen and v["poem_id"] in P:
-                gesehen.add(k)
-                o = P[v["poem_id"]]
-                paare.append((p["title"], WK[p["work_id"]]["title"], WK[o["work_id"]]["title"], p["text"], o["text"], v,
-                              (p["id"], p["work_id"], o["work_id"])))
-        for a in p.get("attestations") or []:  # reprints whose wording changed (full comparison)
-            if a.get("beziehung") in GEAENDERT and a.get("text"):
-                paare.append((p["title"], WK[p["work_id"]]["title"], WK.get(a["work_id"], {}).get("title", "?"),
-                              p["text"], a["text"], a, (p["id"], p["work_id"], a["work_id"])))
-    return paare
-
-
 ZEIT = stand()
 
 st.title(t("nav_compare"))
@@ -103,8 +80,8 @@ zaehlung = st.radio(t("counting"), ["first", "all"], format_func=lambda k: t("co
 alle = zaehlung == "all"
 st.caption(t("count_txt_" + zaehlung))
 # only the open tab runs: on a corpus of thousands of poems every tab costs seconds
-a_ueb, a_prof, a_vgl, a_wf, a_fas = st.tabs([t("overview"), t("profiles"), t("two_groups"), t("word_fields"), t("versions")],
-                                            key="v_reiter", on_change="rerun")
+a_ueb, a_prof, a_vgl, a_wf = st.tabs([t("overview"), t("profiles"), t("two_groups"), t("word_fields")],
+                                     key="v_reiter", on_change="rerun")
 
 with a_ueb:
     if a_ueb.open:
@@ -391,31 +368,3 @@ with a_wf:
                 neu[name.strip()] = [w for w in woerter.replace(",", "\n").splitlines() if w.strip()]
                 wf.speichern(neu)
                 st.rerun()
-
-with a_fas:
-    if a_fas.open:
-        st.write(t("versions_txt"))
-        paare = list(fassungs_paare(ZEIT))
-        if paare:
-            arten = sorted({x[5]["beziehung"] for x in paare})
-            wahl = st.multiselect(t("relation"), arten, format_func=lambda k: t("rel_" + k), placeholder=t("all"), key="f_art")
-            paare = [x for x in paare if not wahl or x[5]["beziehung"] in wahl]
-            paare.sort(key=lambda x: -(x[5].get("geaendert") or 1 - x[5].get("wortuebereinstimmung", 0)))
-        if paare:
-            st.caption(t("click_opens"))
-            verweise.tabelle(pd.DataFrame([{
-                t("poems"): titel, "a": wa, "b": wb,
-                t("relation"): t("rel_" + v["beziehung"]),
-                "": t("decided") if v.get("entschieden") else t("provisional"),
-                t("words_changed"): None if v.get("geaendert") is None else prozent(v["geaendert"], 1),
-                t("matching"): prozent(v.get("wortuebereinstimmung"))} for titel, wa, wb, _, _, v, _ in paare]),
-                {"a": lambda i: ("band", paare[i][6][1]), "b": lambda i: ("band", paare[i][6][2]),
-                 None: lambda i: ("gedicht", paare[i][6][0])},
-                key="f_tab", hide_index=True, use_container_width=True)
-            i = st.selectbox(t("line_by_line"), range(len(paare)),
-                             format_func=lambda k: f"{paare[k][0]} \\ {paare[k][1]} \\ {paare[k][2]}")
-            _, wa, wb, ta, tb, _, _ = paare[i]
-            st.markdown(difflib.HtmlDiff(wrapcolumn=60).make_table(
-                [z for z in ta.splitlines() if z.strip()], [z for z in tb.splitlines() if z.strip()],
-                html.escape(wa), html.escape(wb)), unsafe_allow_html=True)
-            st.caption(t("local_note"))

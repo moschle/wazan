@@ -11,8 +11,9 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from wazan import WURZEL
+from wazan import WURZEL, synopse
 from wazan import unsicherheiten as us
+from wazan.abgleich import dichternamen
 from wazan.ansichten import fassungsbaum as fb
 from wazan.ansichten import verweise as v
 from wazan.ansichten.analyse import zeige
@@ -143,8 +144,7 @@ def uebersicht():
     st.title(t("nav_library"))
     st.markdown(f"{len(AU)} {t('authors')} \\ {len(WK)} {t('volumes')} \\ {len(df)} {t('poems')}")
     # only the open tab runs
-    a_b, a_a, a_g, a_f = st.tabs([t("volumes"), t("authors_cap"), t("poems_cap"), t("versions_tab")],
-                                 key="b_reiter", on_change="rerun")
+    a_b, a_a, a_g = st.tabs([t("volumes"), t("authors_cap"), t("poems_cap")], key="b_reiter", on_change="rerun")
 
     with a_b:
         if a_b.open:
@@ -195,43 +195,67 @@ def uebersicht():
             gedicht_liste(f.reset_index(drop=True), "k_tab", list(GEDICHT_SPALTEN), GEDICHT_SPALTEN)
 
 
-    with a_f:
-        if a_f.open:
-            st.write(t("tree_txt"))
-            f = pd.DataFrame(fb.uebersicht())
-            if f.empty:
-                st.info(t("no_versions"))
-                return
-            c = st.columns([2, 2])
-            au = c[0].multiselect(t("author"), sorted(f["author"].unique()), placeholder=t("all"), key="k_f_au")
-            nur = c[1].checkbox(t("only_changed"), value=True, key="k_f_nur")
-            if au:
-                f = f[f["author"].isin(au)]
-            if nur:
-                f = f[f["ueberarbeitung"] + f["starke_ueberarbeitung"] + f["neufassung"] > 0]
-            f = f.reset_index(drop=True)
-            st.caption(f"{len(f)} {t('families')} \\ {t('click_tree')}")
-            zeige_f = f.rename(columns={"wieder": "wiederabdruck"}).assign(span=[f"{jahr(a)}–{jahr(b)}" if jahr(a) != jahr(b) else jahr(a) for a, b in zip(f["von"], f["bis"])])[
-                ["title", "author", "drucke", "gedichte", "ueberarbeitung", "starke_ueberarbeitung", "neufassung", "wiederabdruck", "span"]]
-            v.tabelle(zeige_f, {"author": lambda i: ("autor", f.iloc[i]["aid"]), None: lambda i: ("gedicht", f.iloc[i]["id"])},
-                      key="k_familien", hide_index=True, use_container_width=True, height=min(38 + 35 * len(zeige_f), 600),
-                      column_config={"title": st.column_config.TextColumn(t("poem"), width="large"),
-                                     "author": t("author"), "drucke": t("printings"), "gedichte": t("poems_cap"),
-                                     **{k: t("kurz_" + k) for k in ("ueberarbeitung", "starke_ueberarbeitung",
-                                                                     "neufassung", "wiederabdruck")},
-                                     "span": t("span")})
-
-
 def baum(pid):
-    """The versions and printings of a poem as a tree, if it has more than one printing."""
+    """The versions and printings of a poem as a tree, and two of them verse by verse."""
     familie = fb.familien().get(pid, (pid,))
-    knoten, _ = fb.graph(familie)
+    knoten, kanten = fb.graph(familie)
     if len(knoten) < 2:
         return
+    texte = fb.textzeugen(familie)
+    folge = sorted(texte, key=lambda n: (knoten[n]["jahr"] or 9999, not knoten[n]["basis"], n))
+    zwei = None
+    if len(folge) > 1:
+        # the printing the address names, else the first one of this poem whose wording changed
+        gewaehlt = [(k["von"], k["nach"]) for k in kanten if k["von"] in texte and k["nach"] in texte
+                    and pid in (k["von"][0], k["nach"][0])]
+        gewaehlt.sort(key=lambda x: (x[1] != (pid, q.get("fassung")), knoten[x[1]]["jahr"] or 9999))
+        veraendert = [(k["von"], k["nach"]) for k in kanten if any(k["verse"].values())]
+        zwei = next((x for x in gewaehlt if x[1] == (pid, q.get("fassung")) or x in veraendert),
+                    gewaehlt[0] if gewaehlt else (folge[0], folge[1]))
+        basis = f"{pid}_{q.get('von')}_{q.get('fassung')}"
+        zwei = tuple(st.session_state.get(f"k_{s_}_{basis}", v_) for s_, v_ in zip(("frueher", "spaeter"), zwei))
+        zwei = tuple(n if n in texte else folge[0] for n in zwei)
     st.markdown(f"### {t('versions_tab')}")
-    st.markdown("<div class='baum-rahmen'>" + fb.svg(familie, aktuell=pid, adresse=v.adresse) + "</div>" + fb.legende(),
+    aktuell = zwei or [n for n in knoten if n[0] == pid]
+    st.markdown("<div class='baum-rahmen'>" + fb.svg(familie, aktuell=aktuell, adresse=v.adresse) + "</div>" + fb.legende(),
                 unsafe_allow_html=True)
     st.caption(t("tree_note"))
+    ohne = len(knoten) - len(texte)
+    if ohne:
+        st.caption(t("text_missing").format(n=ohne))
+    if not zwei:
+        return
+
+    def name(n):
+        k = knoten[n]
+        return " \\ ".join(str(x) for x in (k["jahr"], k["band"], f"{t('page')} {k['seite']}" if k["seite"] else "") if x)
+    st.markdown(f"### {t('line_by_line')}")
+    c = st.columns(2)
+    a = c[0].selectbox(t("earlier_text"), folge, index=folge.index(zwei[0]), format_func=name, key=f"k_frueher_{basis}")
+    b = c[1].selectbox(t("later_text"), folge, index=folge.index(zwei[1]), format_func=name, key=f"k_spaeter_{basis}")
+    if a == b:
+        return
+    reihen = synopse.gegenueberstellen(texte[a], texte[b], namen=dichternamen(d, fb.gedicht(pid)))
+    st.caption((fb.verse_text(synopse.zaehlen(reihen)) or t("rel_wiederabdruck"))
+               + f" \\ SHA-256 {knoten[a]['hash'][:12]} → {knoten[b]['hash'][:12]}")
+    st.markdown(synopse_html(reihen), unsafe_allow_html=True)
+    st.caption(t("synopsis_note"))
+
+
+def synopse_html(reihen) -> str:
+    """The rows of wazan.synopse as a table: earlier verse, what happened, later verse."""
+    def seite(verse, klasse):
+        return "<br>".join(f"<span class='nr'>{nr}</span>" + "".join(
+            html.escape(x) if art == "gleich" else f"<span class='{'lesung' if art == 'lesung' else klasse}'>{html.escape(x)}</span>"
+            for x, art in teile) for nr, teile in verse)
+    zeilen = []
+    for r in reihen:
+        was = "" if r["art"] == "gleich" else t("art_" + r["art"])
+        if r["ziel"]:
+            was = f"{was} ({'→' if r['a'] else '←'} {r['ziel']})"
+        zeilen.append(f"<tr class='{r['art']}'><td>{seite(r['a'], 'weg')}</td><td class='was'>{html.escape(was)}</td>"
+                      f"<td>{seite(r['b'], 'dazu')}</td></tr>")
+    return "<table class='synopse'>" + "".join(zeilen) + "</table>"
 
 
 def band_vermerk(band):

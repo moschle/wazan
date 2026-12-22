@@ -3,21 +3,29 @@ from the text a printing was compared with to the printing, drawn by the relatio
 (unchanged reprint, revision, heavy revision, new version).
 
 Two kinds of links make up a family: the attestations of one poem record (reprints, compared
-in full with the poem's own text) and the `fassungen` between poem records (versions kept as
+in full, verse by verse where their wording is at hand) and the `fassungen` between poem records (versions kept as
 poems of their own). Families are the connected parts of the `fassungen` links.
+
+A printing hangs from the poem's own text, or from an earlier printing if its wording is closer to
+that one: a reprint of a revised version is a reprint of the revision, not a second revision.
 """
 import html
 
 import streamlit as st
 
+from wazan import synopse
+from wazan.abgleich import dichternamen, ohne_beitext, vergleiche
 from wazan.ansichten.daten import korpus, stand
-from wazan.corpus_core import GEAENDERT
+from wazan.corpus_core import GEAENDERT, text_hash
 from wazan.i18n import prozent, t
 
-BREITE, HOEHE, SPALTE, ZEILE = 200, 50, 330, 74
+BREITE, HOEHE, SPALTE, ZEILE = 200, 50, 295, 74
 STRICH = {"wiederabdruck": ("#999", "1", ""), "ueberarbeitung": ("#000", "1.3", ""),
           "starke_ueberarbeitung": ("#000", "1.3", "6 4"), "neufassung": ("#000", "1.3", "1.5 4"),
           None: ("#bbb", "1", "2 3")}
+
+
+ZEICHEN = {"geaendert": "~", "umgestellt": "↕", "entfallen": "−", "neu": "+"}
 
 
 def _jahr(w):
@@ -60,35 +68,92 @@ def _daten():
     return korpus(), _index(stand())
 
 
-def graph(familie):
-    """Nodes {(poem id, work id): data} and edges [(from, to, relation, share text, decided)]."""
-    d, P = _daten()
-    W = d.get("works", {})
-    knoten, kanten, gesehen = {}, [], set()
+def gedicht(pid) -> dict:
+    """The poem record (read only)."""
+    return _daten()[1][pid]
+
+
+def textzeugen(familie) -> dict:
+    """The printings of a family whose wording is at hand: (poem id, work id) -> text."""
+    _, P = _daten()
+    aus = {}
     for pid in familie:
         p = P[pid]
-        basis = (pid, p["work_id"])
+        aus[(pid, p["work_id"])] = p.get("text", "")
+        for a in p.get("attestations") or []:
+            if a.get("text") and a.get("work_id") != p["work_id"]:
+                aus[(pid, a["work_id"])] = a["text"]
+    return aus
+
+
+@st.cache_data(show_spinner=False, max_entries=2000)
+def vergleich(a: str, b: str, namen: tuple = ()) -> dict:
+    """The relation of two texts and the number of verses changed, moved, dropped and new."""
+    r = vergleiche(ohne_beitext(a, namen), ohne_beitext(b, namen))
+    return {**{k: r[k] for k in ("beziehung", "geaendert", "woerter_geaendert")},
+            "verse": synopse.zaehlen(synopse.gegenueberstellen(a, b, namen=namen))}
+
+
+def verse_kurz(verse) -> str:
+    """The same in signs for the narrow space at an edge: '~3 ↕2 −1 +2'."""
+    return " ".join(ZEICHEN[k] + str(n) for k, n in (verse or {}).items() if n)
+
+
+def verse_text(verse) -> str:
+    """'3 geändert, 2 umgestellt' or ''."""
+    return ", ".join(f"{n} {t('art_' + k)}" for k, n in (verse or {}).items() if n)
+
+
+def graph(familie, genau=True):
+    """Nodes {(poem id, work id): data} and edges, each {von, nach, beziehung, anteil, entschieden, verse}.
+
+    beziehung None: the wording of the printing is not at hand, nothing was compared. genau=False keeps to
+    what the corpus has stored and hangs every printing from the poem's own text (for counts over all families).
+    """
+    d, P = _daten()
+    W = d.get("works", {})
+    texte = textzeugen(familie) if genau else {}
+    knoten, kanten, gesehen = {}, [], set()
+
+    def jahr(n):
+        return _jahr(W.get(n[1], {})) or 9999
+    for pid in familie:
+        p = P[pid]
+        basis, namen = (pid, p["work_id"]), dichternamen(d, p)
         belege = {a.get("work_id"): a for a in reversed(p.get("attestations") or [])}
-        for wid in [p["work_id"]] + [w for w in belege if w != p["work_id"]]:
-            w = W.get(wid, {})
-            knoten[(pid, wid)] = {"titel": belege.get(wid, {}).get("title_as_given") or p.get("title", ""),
-                                  "band": w.get("title", wid), "jahr": _jahr(w), "entwurf": bool(w.get("is_draft")),
-                                  "basis": wid == p["work_id"]}
-            if wid != p["work_id"]:
-                a = belege[wid]
-                anteil = f"{prozent(a['geaendert'], 1)} {t('words_changed_of')}" if a.get("geaendert") is not None else ""
-                kanten.append((basis, (pid, wid), a.get("beziehung"), anteil, bool(a.get("entschieden"))))
+        for wid in sorted([p["work_id"]] + [w for w in belege if w != p["work_id"]],
+                          key=lambda w: (w != p["work_id"], jahr((pid, w)), w)):
+            w, n = W.get(wid, {}), (pid, wid)
+            knoten[n] = {"titel": belege.get(wid, {}).get("title_as_given") or p.get("title", ""),
+                         "band": w.get("title", wid), "jahr": _jahr(w), "entwurf": bool(w.get("is_draft")),
+                         "basis": wid == p["work_id"], "seite": belege.get(wid, {}).get("page"),
+                         "hash": text_hash(texte[n]) if n in texte else ""}
+            if n == basis:
+                continue
+            a = belege[wid]
+            k = {"von": basis, "nach": n, "beziehung": a.get("beziehung"), "geaendert": a.get("geaendert"),
+                 "entschieden": bool(a.get("entschieden")), "verse": {}}
+            if n in texte:
+                r = vergleich(texte[basis], texte[n], namen)
+                k.update(geaendert=r["geaendert"], verse=r["verse"],
+                         beziehung=a["beziehung"] if k["entschieden"] else r["beziehung"])
+                wenigste = r["woerter_geaendert"]
+                for m in [m for m in knoten if m[0] == pid and m not in (basis, n) and m in texte and jahr(m) < jahr(n)]:
+                    r = vergleich(texte[m], texte[n], namen)
+                    if r["woerter_geaendert"] < wenigste:
+                        wenigste = r["woerter_geaendert"]
+                        k.update(von=m, beziehung=r["beziehung"], geaendert=r["geaendert"], verse=r["verse"], entschieden=False)
+            kanten.append(k)
         for v in p.get("fassungen") or []:
             o = P.get(v.get("poem_id"))
             k = tuple(sorted((pid, v.get("poem_id"))))
             if not o or k in gesehen:
                 continue
             gesehen.add(k)
-            a, b = basis, (o["id"], o["work_id"])
-            if (_jahr(W.get(b[1], {})) or 9999, b) < (_jahr(W.get(a[1], {})) or 9999, a):
-                a, b = b, a
-            anteil = f"{prozent(v['wortuebereinstimmung'])} {t('matching')}" if v.get("wortuebereinstimmung") is not None else ""
-            kanten.append((a, b, v.get("beziehung"), anteil, bool(v.get("entschieden"))))
+            a, b = sorted((basis, (o["id"], o["work_id"])), key=lambda n: (jahr(n), n))
+            verse = vergleich(texte[a], texte[b], namen)["verse"] if a in texte and b in texte else {}
+            kanten.append({"von": a, "nach": b, "beziehung": v.get("beziehung"), "geaendert": v.get("geaendert"),
+                           "gleich": v.get("wortuebereinstimmung"), "entschieden": bool(v.get("entschieden")), "verse": verse})
     return knoten, kanten
 
 
@@ -97,8 +162,8 @@ def anordnen(knoten, kanten):
     jahre = sorted({k["jahr"] for k in knoten.values() if k["jahr"]})
     spalte = {n: jahre.index(k["jahr"]) if k["jahr"] else len(jahre) for n, k in knoten.items()}
     quellen = {}
-    for a, b, *_ in kanten:
-        quellen.setdefault(b, []).append(a)
+    for k in kanten:
+        quellen.setdefault(k["nach"], []).append(k["von"])
     lage, belegt = {}, {}
     # A printing takes the row of its source if the row is free from the source to it, else the next
     # row that is; the row is then taken in every column the edge crosses, so no line runs through a box.
@@ -120,8 +185,18 @@ def _kurz(s, n):
     return s if len(s) <= n else s[:n - 1].rstrip() + "…"
 
 
-def svg(familie, aktuell=None, adresse=None) -> str:
-    """The tree as inline SVG. adresse(art, key) gives the address a node links to (see verweise.adresse)."""
+def _anteil(k) -> str:
+    if k.get("geaendert") is not None:
+        return f"{prozent(k['geaendert'], 1)} {t('words_changed_of')}"
+    return f"{prozent(k['gleich'])} {t('matching')}" if k.get("gleich") is not None else ""
+
+
+def svg(familie, aktuell=(), adresse=None) -> str:
+    """The tree as inline SVG.
+
+    aktuell: the printings shown below the tree, drawn grey. adresse(art, key, **more) gives the address a
+    node links to (see verweise.adresse): the poem with this printing beside the text it derives from.
+    """
     knoten, kanten = graph(familie)
     lage, jahre = anordnen(knoten, kanten)
     spalten = max(s for s, _ in lage.values()) + 1
@@ -136,7 +211,9 @@ def svg(familie, aktuell=None, adresse=None) -> str:
     for s in range(spalten):
         j = jahre[s] if s < len(jahre) else "o. J."
         teile.append(f"<text x='{10 + s * SPALTE}' y='16' class='jahr'>{j}</text>")
-    for a, b, rel, anteil, entschieden in kanten:
+    herkunft = {k["nach"]: k["von"] for k in kanten if k["von"][0] == k["nach"][0]}
+    for k in kanten:
+        a, b, rel, anteil = k["von"], k["nach"], k["beziehung"], _anteil(k)
         (x1, y1), (x2, y2) = xy(a), xy(b)
         x1, y1, y2 = x1 + BREITE, y1 + HOEHE / 2, y2 + HOEHE / 2
         farbe, staerke, muster = STRICH.get(rel, STRICH[None])
@@ -154,20 +231,25 @@ def svg(familie, aktuell=None, adresse=None) -> str:
             lx, ly, anker = (x1 + x2) / 2, (y1 + y2) / 2 - 6, "middle"
         teile.append(f"<path d='{weg}' fill='none' stroke='{farbe}' "
                      f"stroke-width='{staerke}'" + (f" stroke-dasharray='{muster}'" if muster else "") + "/>")
-        titel = (t("rel_" + rel) if rel else t("reprint")) + (f", {anteil}" if anteil else "") + \
-            (f" \\ {t('decided')}" if entschieden else "")
-        teile.append(f"<text x='{lx}' y='{ly}' class='kante' text-anchor='{anker}'>"
-                     f"<title>{html.escape(titel)}</title>{html.escape(t('kurz_' + (rel or 'wiederabdruck')))}</text>")
+        zahlen = verse_text(k["verse"])
+        titel = " \\ ".join(x for x in (t("rel_" + rel) if rel else t("rel_offen"), zahlen, anteil,
+                                       t("decided") if k["entschieden"] else "") if x)
+        kante = f"<title>{html.escape(titel)}</title>{html.escape(t('kurz_' + (rel or 'offen')))}"
+        if zahlen:  # the verses concerned, below the line
+            kante += f"</text><text x='{lx}' y='{ly + 19}' class='kante' text-anchor='{anker}'>{html.escape(_kurz(verse_kurz(k['verse']), 22))}"
+        teile.append(f"<text x='{lx}' y='{ly}' class='kante' text-anchor='{anker}'>{kante}</text>")
     for n, k in knoten.items():
         x, y = xy(n)
-        an = n[0] == aktuell
-        teile.append(f"<g><title>{html.escape(k['titel'])} \\ {html.escape(k['band'])}</title>"
+        an = n in aktuell
+        teile.append(f"<g><title>{html.escape(k['titel'])} \\ {html.escape(k['band'])}"
+                     + (f" \\ SHA-256 {k['hash'][:12]}" if k["hash"] else "") + "</title>"
                      f"<rect x='{x}' y='{y}' width='{BREITE}' height='{HOEHE}' fill='{'#e4e4e4' if an else '#fff'}' "
                      f"stroke='#000' stroke-width='{1.6 if k['basis'] else 0.8}'/>")
-        kopf = f"<text x='{x + 8}' y='{y + 20}' class='titel'>{html.escape(_kurz(k['titel'], 28))}</text>"
-        if adresse and not an:
-            kopf = f"<a href='{html.escape(adresse('gedicht', n[0]))}' target='_self'>{kopf}</a>"
-        band = _kurz(k["band"], 30) + (f" ({t('draft')})" if k["entwurf"] and t("draft") not in k["band"] else "")
+        kopf = f"<text x='{x + 8}' y='{y + 20}' class='titel'>{html.escape(_kurz(k['titel'], 25))}</text>"
+        if adresse:
+            zwei = {"von": herkunft[n][1], "fassung": n[1]} if n in herkunft else {}
+            kopf = f"<a href='{html.escape(adresse('gedicht', n[0], **zwei))}' target='_self'>{kopf}</a>"
+        band = _kurz(k["band"], 27) + (f" ({t('draft')})" if k["entwurf"] and t("draft") not in k["band"] else "")
         teile.append(kopf + f"<text x='{x + 8}' y='{y + 38}' class='band'>{html.escape(band)}</text></g>")
     teile.append("</svg>")
     return "".join(teile)
@@ -175,21 +257,22 @@ def svg(familie, aktuell=None, adresse=None) -> str:
 
 def legende() -> str:
     eintraege = []
-    for rel in ("wiederabdruck", "ueberarbeitung", "starke_ueberarbeitung", "neufassung"):
-        farbe, staerke, muster = STRICH[rel]
+    for rel in ("wiederabdruck", "ueberarbeitung", "starke_ueberarbeitung", "neufassung", "offen"):
+        farbe, staerke, muster = STRICH.get(rel, STRICH[None])
         eintraege.append(f"<span><svg width='36' height='8'><line x1='0' y1='4' x2='36' y2='4' stroke='{farbe}' "
                          f"stroke-width='{staerke}'" + (f" stroke-dasharray='{muster}'" if muster else "") +
                          f"/></svg> {html.escape(t('rel_' + rel))}</span>")
+    eintraege.append("<span>" + " ".join(f"{z} {html.escape(t('art_' + k))}" for k, z in ZEICHEN.items()) + "</span>")
     return "<div class='baum-legende'>" + "".join(eintraege) + "</div>"
 
 
 def kennzahlen(familie) -> dict:
     """Counts of a family for the overview table."""
-    knoten, kanten = graph(familie)
-    rel = [k[2] for k in kanten]
+    knoten, kanten = graph(familie, genau=False)
+    rel = [k["beziehung"] for k in kanten]
     jahre = [k["jahr"] for k in knoten.values() if k["jahr"]]
     return {"drucke": len(knoten), "gedichte": len(familie),
-            **{r: rel.count(r) for r in GEAENDERT}, "wieder": rel.count("wiederabdruck") + rel.count(None),
+            **{r: rel.count(r) for r in GEAENDERT}, "wieder": rel.count("wiederabdruck"), "offen": rel.count(None),
             "von": min(jahre) if jahre else None, "bis": max(jahre) if jahre else None}
 
 

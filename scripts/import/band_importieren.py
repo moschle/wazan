@@ -11,6 +11,7 @@ sys.path.insert(0,str(R/"src"))
 logging.disable(logging.WARNING)
 from wazan.analyzer import EnhancedTajikPoemAnalyzer
 from wazan.corpus_core import Corpus
+from wazan.abgleich import beleg_vergleichen, dichternamen   # der Wortlaut jedes Nachdrucks bleibt beim Gedicht
 from importieren import autor
 from trennen import norm
 G=basis.OUT/'gedichte'
@@ -67,14 +68,14 @@ for k,pm in jl(V).items():
         if rec:
             wt,wa,wkw=werk(V)
             wid=c.upsert_work(c.find_author_by_name(wa) or c.upsert_author(wa),wt,**wkw)
-            rec['attestations'].append({"work_id":wid,"title_as_given":pm['title'] or pm['lines'][0][:50],"page":pm['page'],"match":"fuzzy_incipit_korpus"}); bel+=1; continue
+            rec['attestations'].append({"work_id":wid,"title_as_given":pm['title'] or pm['lines'][0][:50],"page":pm['page'],"match":"fuzzy_incipit_korpus"}); beleg_vergleichen(rec,rec['attestations'][-1],"\n".join(pm['lines']).strip(), dichternamen(c.data, rec)); bel+=1; continue
     e=erst.get(k)
     if e and e!=k:
         rec=find(e)
         if rec:
             wt,wa,wkw=werk(V)
             wid=c.upsert_work(c.find_author_by_name(wa) or c.upsert_author(wa),wt,**wkw)
-            rec['attestations'].append({"work_id":wid,"title_as_given":pm['title'] or pm['lines'][0][:50],"page":pm['page'],"match":"fassung_hand" if k in fassungen else "fuzzy_incipit"}); bel+=1; continue
+            rec['attestations'].append({"work_id":wid,"title_as_given":pm['title'] or pm['lines'][0][:50],"page":pm['page'],"match":"fassung_hand" if k in fassungen else "fuzzy_incipit"}); beleg_vergleichen(rec,rec['attestations'][-1],"\n".join(pm['lines']).strip(), dichternamen(c.data, rec)); bel+=1; continue
         miss+=1
     text="\n".join(pm['lines']).strip()
     try: analysis=json.loads(json.dumps(asdict(an.analyze_poem(text)),default=str))

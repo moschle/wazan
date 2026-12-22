@@ -7,7 +7,7 @@ W = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(W / "src"))
 from streamlit.testing.v1 import AppTest
 
-SEITEN = ["start", "bibliothek", "pruefen", "vergleich", "erklaerung", "daten_seite", "forschungszugang"]
+SEITEN = ["start", "bibliothek", "fassungen", "pruefen", "vergleich", "erklaerung", "daten_seite", "forschungszugang"]
 
 
 def test_app():

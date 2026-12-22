@@ -16,6 +16,7 @@ from trennen import norm
 sys.path.insert(0, str(basis.ROOT / "src"))
 logging.disable(logging.WARNING)
 from wazan.analyzer import EnhancedTajikPoemAnalyzer
+from wazan.abgleich import beleg_vergleichen, dichternamen  # noqa: E402
 from wazan.corpus_core import Corpus
 
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -66,6 +67,7 @@ for V in args:
             if ausfuehren:
                 da.setdefault("attestations", []).append({"work_id": wid, "title_as_given": pm["title"] or pm["lines"][0][:50],
                                                           "page": pm["page"], "match": "ergaenzt", "ergaenzt": e})
+                beleg_vergleichen(da, da["attestations"][-1], text, dichternamen(c.data, da))
             continue
         if any((p.get("contributor") or {}).get("source_filename") == V and p.get("ergaenzt") and kopf(p["text"].split("\n")) == k
                for p in c.data["poems"]):
