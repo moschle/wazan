@@ -195,10 +195,3 @@ die Messung der ganzen Seite auf der anderen Hälfte steht noch aus. Kein Mensch
 - Für kein kleines Bildmodell gibt es veröffentlichte Messungen zu tadschikischen Buchseiten. Deshalb liest das
   Modell keine Wörter, und deshalb ersetzt die Vorarbeit keine Prüfung.
 
-## Alle Seiten einmal lesen (ohne Internet)
-
-macOS: `scripts/ki/Gesamtlesung.command` doppelklicken. Sonst: `python3 scripts/import/gesamtlesung.py` (mit dem Python aus `.venv`).
-
-Das Modell liest jede gescannte Seite jedes Bandes (`seite_ordnen`: Seitenart und Gedichtanfänge), das Skript vergleicht mit dem Korpus und sammelt Verdachtsfälle in `tajik_corpus/corpus/gesamtlesung_funde.tsv`. Fenster schließen oder Strg+C hält an, der nächste Start setzt fort. Läuft Bonsai nicht, startet das Skript `~/Applications/Bonsai.app`. Stand: `python3 scripts/import/gesamtlesung.py stand`.
-
-Als Prüfverfahren ist dieser Vergleich nicht gemessen: Die Funde sind Verdachtsfälle für eine Gegenlese. Einzelne Buchstaben prüft er nicht, und das Korpus ändert er nie.
