@@ -3,7 +3,8 @@
 
 Aufruf: seiten_lesen.py lauf     alle Seiten, setzt nach Abbruch fort; wartet, solange Bonsai nicht antwortet
         seiten_lesen.py stand    eine Zeile: Seiten fertig, Tempo, voraussichtliches Ende, Funde
-        seiten_lesen.py liste    Seiten mit gedruckten Zeilen ohne Gegenstück im Korpus (lokal, mit Text)
+        seiten_lesen.py liste    Verszeilen ohne Gegenstück im Korpus (lokal, mit Text); mit --alle auch Beitext und
+                                 Wiederholungen, jede Zeile mit ihrer Art
 
 Das Modell schreibt jede Seite ab (wazan.ki.seite_lesen). Jede gelesene Zeile wird im Korpus gesucht: in den Gedichten
 der Seite (auch Titel, Widmung, Motto) und, für Nachdrucke, im ganzen Korpus. Was nirgends steht, ist ein Fund: eine
@@ -36,6 +37,9 @@ AUS = G.KORPUS / "bonsai_seiten.jsonl"
 MINDESTLAENGE = 8          # kürzere Lesungen (Seitenzahlen, Reste) zählen nicht als Fund
 LAENGE = 1800              # Token je Antwort; bei Abbruch einmal das Doppelte
 STEMPEL = re.compile(r"(?i)мутолиаи бештар|сомонаи|https?:|www\.|kitobkhon|китобхон")   # Stempel der Bibliothek
+FUSSNOTE = re.compile(r"^\s*(?:[¹²³⁴⁵⁶⁷⁸⁹*]|\d{1,2}\s*[.)]?\s+\S.{0,40}\s[–—-]\s)|^\S+(?:\s\S+){0,3}\s?[–—]\s")
+VERZEICHNIS = re.compile(r"\.{3,}|…{2,}|\s\d{1,3}\s*$")
+WIDMUNG = re.compile(r"(?i)^\(?\s*(?:ба|барои|бахшида|тақдим|эҳдо)\b|^\(.*\)$")
 
 
 def fertig():
@@ -75,10 +79,10 @@ def lesen(band, seite):
     with tempfile.TemporaryDirectory() as d:
         bild = Image.open(seitenbild(band, seite, d))
         bild.load()
-    laenge, fehlversuche = LAENGE, 0
+    laenge, fehlversuche, strafe = LAENGE, 0, False
     while True:
         try:
-            r = ki.seite_lesen(bild, laenge=laenge)
+            r = ki.seite_lesen(bild, laenge=laenge, strafe=strafe)
         except ki.KiNichtErreichbar:
             fehlversuche += 1
             if fehlversuche >= 3:                 # der Server antwortet, aber nicht auf diese Seite: sie bleibt offen
@@ -86,10 +90,22 @@ def lesen(band, seite):
             time.sleep(10)
             warten_auf_bonsai()
             continue
-        if r.get("abgeschnitten") and laenge == LAENGE:
+        if r.get("abgeschnitten") and laenge == LAENGE and not strafe:
             laenge = 2 * LAENGE
             continue
+        if not strafe and haengt(r.get("zeilen")):
+            strafe = True                         # das Modell hängt in einer Schleife: einmal mit Strafe neu lesen
+            continue
+        if strafe:
+            r["wiederholung"] = True
         return r
+
+
+def haengt(zeilen):
+    """Dieselbe Zeile viermal oder öfter auf einer Seite: so schreibt das Modell, wenn es in einer Schleife hängt
+    (erste Nacht: zwei Seiten mit 169 und 75 Wiederholungen). Kehrreime stehen selten so oft auf einer Seite."""
+    from collections import Counter
+    return bool(zeilen) and max(Counter(A.norm(z) for z in zeilen if len(A.norm(z)) >= MINDESTLAENGE).values(), default=0) >= 4
 
 
 def aufgaben():
@@ -120,20 +136,58 @@ def warten_auf_bonsai():
         print(time.strftime("%H:%M"), "Bonsai antwortet wieder.", flush=True)
 
 
+def schreibweise(n):
+    """Genormte Zeile; ältere Drucke setzen й für ӣ."""
+    return n.replace("й", "и")
+
+
+def lesart(korpus, n):
+    """Steht die Zeile mit anderen Wörtern in einem Gedicht des Korpus (andere Ausgabe, Nachdruck)? Kandidaten über die
+    Fünf-Zeichen-Folgen, dann Ähnlichkeit der ganzen Zeile mindestens 0,7."""
+    from collections import Counter
+    from difflib import SequenceMatcher
+    q = Z.f5(n)
+    c = Counter(g for t in q for g in korpus.inv.get(t, ()))
+    for g, _ in c.most_common(20):
+        for z in korpus.zeilen[g]:
+            if abs(len(z) - len(n)) <= .4 * len(n) and SequenceMatcher(None, n, z, autojunk=False).ratio() >= .7:
+                return True
+    return False
+
+
 def pruefen(korpus, band, seite, gedichte, zeilen):
+    """(im Korpus, Funde, Lesarten). Lesart: die Zeile steht mit anderen Wörtern in einem Gedicht des Korpus, oder sie
+    steht zwischen Zeilen (davor und danach), die das Korpus nur aus einer anderen Ausgabe hat (der Dichter hat das Gedicht für eine
+    Ausgabe umgearbeitet; das Korpus führt jedes Gedicht nur einmal)."""
     auf_seite = {korpus.nr[g] for g in gedichte if g in korpus.nr}
     verse = {z for g in auf_seite for z in korpus.zeilen[g]}
     kopf = korpus.kolumnentitel(band)
-    funde, im = [], 0
+    im, wo = 0, []                                # je Zeile: "eigen", "fremd" (andere Ausgabe), None (kein Gegenstück)
     for z in zeilen:
         n = A.norm(z)
         if len(n) < MINDESTLAENGE or n in kopf:
+            wo.append("-")
             continue
-        if Z.aehnlich(n, verse) or korpus.gedicht(n) is not None:
-            im += 1
+        g = korpus.gedicht(n)
+        if g is None and schreibweise(n) != n:
+            g = korpus.gedicht(schreibweise(n))
+        if Z.aehnlich(n, verse) or Z.aehnlich(schreibweise(n), {schreibweise(v) for v in verse}):
+            wo.append("eigen")
+        elif g is not None:
+            wo.append("eigen" if korpus.K[g]["contributor"].get("source_filename") == band else "fremd")
+        else:
+            wo.append(None)
+        im += wo[-1] in ("eigen", "fremd")
+    funde, lesarten = [], []
+    for i, z in enumerate(zeilen):
+        if wo[i] is not None:
+            continue
+        zwischen = "fremd" in wo[max(0, i - 2):i] and "fremd" in wo[i + 1:i + 3]    # davor und danach der Nachdruck
+        if art(z) == "Vers" and (zwischen or lesart(korpus, A.norm(z))):
+            lesarten.append(z)
         else:
             funde.append(z)
-    return im, funde
+    return im, funde, lesarten
 
 
 def lauf():
@@ -162,8 +216,9 @@ def lauf():
                 print(time.strftime("%H:%M"), f"keine Antwort: {band} S. {seite}", flush=True)
                 ungelesen += 1
                 continue
-            im, funde = pruefen(korpus, band, seite, gedichte, r["zeilen"])
+            im, funde, lesarten = pruefen(korpus, band, seite, gedichte, r["zeilen"])
             x = {"band": band, "seite": seite, "gelesen": len(r["zeilen"]), "im_korpus": im, "funde": funde,
+                 "lesarten": lesarten, "wiederholung": bool(r.get("wiederholung")),
                  "pruefart": r["pruefart"], "sekunden": round(time.time() - t, 1), "zeit": int(time.time())}
             if r.get("abgeschnitten"):
                 x["abgeschnitten"] = True
@@ -195,15 +250,50 @@ def zahl_aufgaben():
     return int(f.read_text())
 
 
+def art(z, schon=0):
+    """Art eines Fundes ohne Korpus und ohne Modell. Nur „Vers“ ist ein Kandidat für eine fehlende Zeile; die übrigen
+    Arten sind Beitext der Seite (Stempel, Fußnote, Verzeichnis, Überschrift, Widmung, Prosa) oder ein Fehler des
+    Modells (dieselbe Zeile noch einmal: das Modell hängt in einer Schleife). schon: wie oft die Zeile auf der Seite
+    vorher schon stand. Bewertet an 932 Seiten der ersten Nacht (22.12.2026)."""
+    roh = z.strip()
+    buch = [c for c in roh if c.isalpha()]
+    if STEMPEL.search(roh):
+        return "Stempel"
+    if schon:
+        return "Wiederholung"
+    if FUSSNOTE.match(roh):
+        return "Fußnote"
+    if VERZEICHNIS.search(roh):
+        return "Verzeichnis"
+    if buch and sum(c.isupper() for c in buch) > .8 * len(buch):
+        return "Überschrift"
+    if WIDMUNG.match(roh):
+        return "Widmung"
+    if len(roh.split()) > 12 or roh.endswith("-"):
+        return "Prosa"
+    return "Vers"
+
+
+def arten(x):
+    """[(Fund, Art)] einer Seite."""
+    gesehen, aus = {}, []
+    for z in x["funde"]:
+        aus.append((z, art(z, gesehen.get(z, 0))))
+        gesehen[z] = gesehen.get(z, 0) + 1
+    return aus
+
+
 def funde(x):
-    """Funde ohne den Stempel der Bibliothek, der unten auf jeder Seite steht."""
-    return [z for z in x["funde"] if not STEMPEL.search(z)]
+    """Funde, die eine fehlende Verszeile sein können: ohne Stempel, Beitext und Wiederholungen des Modells."""
+    return [z for z, a in arten(x) if a == "Vers"]
 
 
 def liste():
+    alle = "--alle" in sys.argv
     for x in fertig().values():
-        for z in funde(x):
-            print(x["band"], x["seite"], z, sep="\t")
+        for z, a in arten(x):
+            if alle or a == "Vers":
+                print(x["band"], x["seite"], a, z, sep="\t")
         if x.get("abgeschnitten"):
             print(x["band"], x["seite"], "(nicht zu Ende gelesen)", sep="\t")
 

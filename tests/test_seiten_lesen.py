@@ -39,7 +39,7 @@ def lauf(tmp_path, monkeypatch):
     monkeypatch.setattr(L, "seitenbild", bild)
     gefragt = []
 
-    def lesen(bild, url=None, kante=1400, laenge=1800):
+    def lesen(bild, url=None, kante=1400, laenge=1800, strafe=False):
         gefragt.append(laenge)
         n = sum(1 for x in gefragt if x == 1800)
         zeilen = {1: VERSE, 2: [*VERSE, FREMD], 3: VERSE}.get(n, VERSE[:2])
@@ -70,10 +70,58 @@ def test_seite_ohne_antwort_bleibt_offen(lauf, monkeypatch):
     korpus, gefragt = lauf
     monkeypatch.setattr(L.time, "sleep", lambda s: None)
 
-    def stumm(bild, url=None, kante=1400, laenge=1800):
+    def stumm(bild, url=None, kante=1400, laenge=1800, strafe=False):
         gefragt.append(laenge)
         raise L.ki.KiNichtErreichbar("Zeit abgelaufen")
 
     monkeypatch.setattr(L.ki, "seite_lesen", stumm)
     L.lauf()                                                                 # ends instead of asking one page for ever
     assert L.fertig() == {} and len(gefragt) == 9                            # three pages with an image, three tries each
+
+
+def test_schleife_wird_mit_strafe_neu_gelesen(lauf, monkeypatch):
+    korpus, gefragt = lauf
+    strafen = []
+
+    def lesen(bild, url=None, kante=1400, laenge=1800, strafe=False):
+        strafen.append(strafe)
+        zeilen = VERSE if strafe else [*VERSE, *[FREMD] * 6]                  # without penalty the model runs in a loop
+        return {"zeilen": zeilen, "pruefart": "probe", "tokens": 1, "abgeschnitten": False}
+
+    monkeypatch.setattr(L.ki, "seite_lesen", lesen)
+    monkeypatch.setattr(L, "aufgaben", lambda: [(("band", 1), {"P1"})])
+    L.lauf()
+    x = L.fertig()["band", 1]
+    assert strafen == [False, True] and x["funde"] == [] and x["wiederholung"]
+
+
+def test_arten_der_funde():
+    assert L.art("барои мутолиаи бештар ба сомонаи https://kitobkhon.net") == "Stempel"
+    assert L.art(FREMD, schon=1) == "Wiederholung"
+    assert L.art("². Дурҷ – сандукча, ҷойи зеварҳои занона.") == "Fußnote"
+    assert L.art("Ғориб – ғурубкунанда, дуршаванда.") == "Fußnote"
+    assert L.art("ЗАБОНИ ТОҶИКӢ") == "Überschrift"
+    assert L.art("(Ба Боқӣ Раҳимзода)") == "Widmung"
+    assert L.art("Баҳор омад ...................... 23") == "Verzeichnis"
+    assert L.art("Агар бихоҳем барои шиносонидани Шайх Шаҳобиддин чизе бинависем, маснавӣ ҳафтод ман қоғаз шавад") == "Prosa"
+    assert L.art(FREMD) == "Vers" and L.art("Иззатталабӣ гувоҳи баднафсист.") == "Vers"
+    x = {"funde": [FREMD, FREMD, "ЗАБОНИ ТОҶИКӢ"]}
+    assert L.funde(x) == [FREMD]
+
+
+def test_zeile_einer_anderen_ausgabe_ist_lesart(tmp_path, monkeypatch):
+    anders = ["Кош, умрам кунад вафову мадад,", "Ки кашам бори дигар оғӯшат.",
+              "Бишнавӣ, набзи дашту ҳомунро,", "Ки фалаксайру ишқоҳанг аст.", "Медиҳем авҷи ишқ гардунро,"]
+    korpus = tmp_path / "corpus"
+    korpus.mkdir()
+    (korpus / "corpus.json").write_text(json.dumps({"poems": [
+        {"id": "P1", "title": "", "text": "\n".join(VERSE), "contributor": {"source_filename": "band", "page": 1}},
+        {"id": "P2", "title": "", "text": "\n".join(anders), "contributor": {"source_filename": "nachdruck", "page": 9}}]}),
+        encoding="utf-8")
+    monkeypatch.setattr(L.G, "KORPUS", korpus)
+    monkeypatch.setattr(L.Z.Korpus, "kolumnentitel", lambda self, band: set())
+    K = L.Z.Korpus()
+    seite = [anders[2], "Ки фаро рафта ишқоҳанг аст.", anders[4], FREMD, "Чашмаҳои куҳистон зи ман шаванд оғоз,"]
+    im, funde, lesarten = L.pruefen(K, "band", 1, {"P1"}, seite)
+    assert lesarten == ["Ки фаро рафта ишқоҳанг аст."]                    # between lines the corpus has from a reprint
+    assert funde == [FREMD, "Чашмаҳои куҳистон зи ман шаванд оғоз,"] and im == 2
