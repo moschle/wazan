@@ -177,3 +177,20 @@ def test_baum_haengt_nachdruck_an_die_naechste_fassung(tmp_path, monkeypatch):
     assert zwei["von"] == (p["id"], p["work_id"]) and zwei["verse"] == {"geaendert": 0, "umgestellt": 0, "entfallen": 1, "neu": 1}
     assert drei["von"] == zwei["nach"] and drei["beziehung"] == "wiederabdruck"
     assert vier["beziehung"] is None
+
+
+def test_baum_haengt_den_korpustext_an_den_frueheren_druck(tmp_path, monkeypatch):
+    """Führt das Korpus den späteren Druck als Text, so läuft die Kante trotzdem vom früheren zum späteren."""
+    from wazan.ansichten import fassungsbaum as fb
+    c, p = korpus(tmp_path)
+    alt = "\n".join([VERSE[0], "ситораҳо дар осмони кабуд медурахшанд", *VERSE[2:]])
+    beleg_vergleichen(p, p["attestations"][1], alt)
+    werke = c.data["works"]
+    frueh, eigen = p["attestations"][1]["work_id"], p["work_id"]
+    werke[frueh]["publication_year"] = werke[eigen]["publication_year"] - 10
+    monkeypatch.setattr(fb, "_daten", lambda: (c.data, {p["id"]: p}))
+    _, kanten = fb.graph((p["id"],))
+    k = next(k for k in kanten if (p["id"], frueh) in (k["von"], k["nach"]))
+    assert k["von"] == (p["id"], frueh) and k["nach"] == (p["id"], eigen)
+    assert k["verse"] == {"geaendert": 0, "umgestellt": 0, "entfallen": 1, "neu": 1}
+    assert not any(k["nach"] == (p["id"], frueh) for k in kanten)
