@@ -218,82 +218,46 @@ class PoemPreprocessor:
             out.append(l[m.end():] if m and l[m.end()].isupper() else l)
         return "\n".join(out)
 
+    _MOTTO = re.compile(r'^\s*[«"“„].*[»"”“]\s*[.!?…]*\s*$')
+    _KLAMMER = re.compile(r'^\s*[(\[].*[)\]]\s*$')
+
+    def kopf(self, zeilen: List[str]) -> int:
+        """How many of the first lines are no verse. Only a printed heading (capitals only, at most six words, or a
+        heading pattern such as a number), a dedication (Ба/Барои + name, short), a line wholly in brackets, and a
+        quotation with a short attribution under it count, among the first four lines; the first line that is none
+        of these is the first verse, and nothing after it is removed. A short first line is a verse (until 2.5.4 a
+        first line under about five words counted as a title and was left out of the analysis)."""
+        n = 0
+        while n < min(4, len(zeilen)):
+            z = zeilen[n].strip()
+            buchst = [ch for ch in z if ch.isalpha()]
+            if buchst and all(ch.isupper() for ch in buchst) and len(z.split()) <= 6:
+                n += 1                                    # heading in capitals (also with ! or ?)
+            elif any(re.match(m, z) for m in self.TITLE_PATTERNS):
+                n += 1
+            elif self.is_dedication_line(z) or self._KLAMMER.match(z):
+                n += 1
+            elif self._MOTTO.match(z) and n + 1 < len(zeilen) - 1 and len(zeilen[n + 1].split()) <= 4 \
+                    and not self._MOTTO.match(zeilen[n + 1]):
+                n += 2                                    # motto and its author
+            else:
+                break
+        return n
+
     def extract_poem_body(self, text: str) -> dict:
-        """
-        Extract the actual poem body, separating metadata.
-        
+        """The poem body without the lines before the first verse (kopf): heading, dedication, motto.
+
         Returns:
-            dict with title, dedication, epigraph, body_lines, etc.
+            dict with title (the first line left out, if any), body_lines, body, counts
         """
         if os.environ.get("TPA_MIT_RANDZEICHEN") != "1":
             text = self.randzeichen_weg(text)
-        all_lines = [l for l in text.split('\n')]  # Keep empty lines for structure
-        non_empty_lines = [(i, l.strip()) for i, l in enumerate(all_lines) if l.strip()]
-        
-        if not non_empty_lines:
-            return {
-                'title': '',
-                'dedication': '',
-                'epigraph': '',
-                'body_lines': [],
-                'body': '',
-                'original': text,
-                'metadata_lines': [],
-                'effective_line_count': 0
-            }
-        
-        title = ''
-        dedication = ''
-        epigraph = ''
-        metadata_indices = set()
-        
-        # Check first few lines for metadata
-        check_limit = min(4, len(non_empty_lines))
-        
-        for pos in range(check_limit):
-            orig_idx, line = non_empty_lines[pos]
-            
-            if pos == 0 and self.is_title_line(line, pos):
-                title = line
-                metadata_indices.add(orig_idx)
-                self.logger.debug("Detected title: %s", _einzeilig(line))
-                
-            elif self.is_dedication_line(line):
-                dedication = line
-                metadata_indices.add(orig_idx)
-                self.logger.debug("Detected dedication: %s", _einzeilig(line))
-                
-            elif self.is_epigraph_line(line):
-                epigraph = line
-                metadata_indices.add(orig_idx)
-                self.logger.debug("Detected epigraph: %s", _einzeilig(line))
-                
-            elif pos > 0 and self.is_title_line(line, pos):
-                # Secondary title/subtitle
-                if not title:
-                    title = line
-                else:
-                    title += ' — ' + line
-                metadata_indices.add(orig_idx)
-        
-        # Extract body (non-metadata lines)
-        body_lines = []
-        for i, line in enumerate(all_lines):
-            if i not in metadata_indices and line.strip():
-                body_lines.append(line.strip())
-        
-        return {
-            'title': title,
-            'dedication': dedication,
-            'epigraph': epigraph,
-            'body_lines': body_lines,
-            'body': '\n'.join(body_lines),
-            'original': text,
-            'original_line_count': len([l for l in all_lines if l.strip()]),
-            'effective_line_count': len(body_lines),
-            'metadata_lines': list(metadata_indices),
-            'lines_removed': len(metadata_indices)
-        }
+        zeilen = [l.strip() for l in text.split('\n') if l.strip()]
+        k = self.kopf(zeilen)
+        rumpf = zeilen[k:]
+        return {'title': zeilen[0] if k else '', 'dedication': '', 'epigraph': '', 'body_lines': rumpf,
+                'body': '\n'.join(rumpf), 'original': text, 'original_line_count': len(zeilen),
+                'effective_line_count': len(rumpf), 'metadata_lines': list(range(k)), 'lines_removed': k}
     
 
 # =============================================================================

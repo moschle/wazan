@@ -93,9 +93,11 @@ def _git_commit() -> str:
 
 
 def incipit(text: str, max_len: int = 60) -> str:
-    """First line of the poem, truncated. The text of a poem holds its verses only; the title stands in its
-    own field (and is the first verse itself where a poem has none)."""
-    return next((l.strip()[:max_len] for l in (text or "").split("\n") if l.strip()), "")
+    """First verse of the poem, truncated: the first line of the body the analysis reads (PoemPreprocessor.kopf), so
+    a heading, dedication or motto printed above the verses is never the beginning of a poem."""
+    from wazan.analyzer import PoemPreprocessor
+    rumpf = PoemPreprocessor().extract_poem_body(text or "")["body_lines"]
+    return rumpf[0][:max_len] if rumpf else ""
 
 
 def regelschalter() -> Dict[str, str]:

@@ -125,5 +125,5 @@ def test_index_zaehlt_wie_die_wortfelder(tmp_path):
     wi.schreiben(dict(c, poems=[p for p in c["poems"] if p["work_id"] in werke]), tmp_path)
     w = wi.laden(tmp_path)[0]
     formen = w.groupby("wort")["n"].sum()
-    for woerter, soll in [(("шаб",), 25), (("садо", "овоз", "сукут"), 41), (("касе",), 17)]:
+    for woerter, soll in [(("шаб",), 26), (("садо", "овоз", "сукут"), 41), (("касе",), 17)]:
         assert sum(n for f, n in formen.items() if any(wf.passt(f, x) for x in woerter)) == soll
