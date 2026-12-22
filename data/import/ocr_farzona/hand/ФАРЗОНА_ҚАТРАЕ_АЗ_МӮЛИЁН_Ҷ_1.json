@@ -1,0 +1,92 @@
+{
+ "_hinweis": "Auswahlausgabe 2003, Bd. 1 von 3. Scan der Nationalbibliothek (Datei vom 22.12.2026): Druckseiten 296-297 doppelt, Druckseite 420 fehlt (Ende von „Ҷӯ мекашад зи гӯшаи чашмони осмон“). Beschädigte Zeilen S. 124, 261, 283, 423 am Bild und am früheren bzw. späteren Druck gelesen.",
+ "zeichen": {
+  "Ш|і": "Ш",
+  "Ш|": "Ш",
+  "ў": "ӯ",
+  "Ў": "Ӯ"
+ },
+ "zeilen": [
+  {
+   "i": 0,
+   "s": 9,
+   "z": "оғоз",
+   "neu": null
+  },
+  {
+   "i": 1,
+   "s": 15,
+   "z": "сезта",
+   "neu": null
+  },
+  {
+   "i": 2,
+   "s": 56,
+   "z": "интиҳо",
+   "neu": null
+  },
+  {
+   "i": 9,
+   "s": 124,
+   "z": "КӢ ё",
+   "neu": null
+  },
+  {
+   "i": 19,
+   "s": 260,
+   "z": "Сс",
+   "neu": null
+  },
+  {
+   "i": 21,
+   "s": 278,
+   "z": "аЗ вад",
+   "neu": null
+  },
+  {
+   "i": 23,
+   "s": 284,
+   "z": "“сед.",
+   "neu": null
+  },
+  {
+   "i": 25,
+   "s": 307,
+   "z": "кер?",
+   "neu": null
+  },
+  {
+   "i": 26,
+   "s": 313,
+   "z": "Ка мед.",
+   "neu": null
+  },
+  {
+   "i": 27,
+   "s": 314,
+   "z": "“ев”",
+   "neu": null
+  },
+  {
+   "i": 32,
+   "s": 393,
+   "z": "Ка Бад",
+   "neu": null
+  },
+  {
+   "i": 34,
+   "s": 437,
+   "z": "аас?",
+   "neu": null
+  },
+  {
+   "i": 35,
+   "s": 487,
+   "z": "аЗ аад",
+   "neu": null
+  }
+ ],
+ "titel": {
+  "154": "Рамз"
+ }
+}

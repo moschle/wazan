@@ -35,6 +35,8 @@ BAENDE = {
 # gehen vorlaeufig mit Erstbeleg 2014 ein und sind als 'erstbeleg_sammelausgabe' markiert (Erstdruck unbekannt).
 # Bei gleichem Jahr gehen eigenstaendige Baende vor.
 SAMMELBAENDE = {
+    # Auswahl in drei Bänden (Мунтахаби ашъор дар се муҷаллад); nur Band 1 liegt vor
+    "ФАРЗОНА_ҚАТРАЕ_АЗ_МӮЛИЁН_Ҷ_1": ("Қатрае аз Мӯлиён. Ҷ. 1", 2003, "Хуҷанд", "Нури маърифат", 500),
     "ФАРЗОНА_ҲАМА_ГУЛ_ҲАМА_ТАРОНА_Ҷ_1": ("Ҳама гул, ҳама тарона. Ҷ. 1", 2014, "Хуҷанд", "Хуросон-Медиа", 1200),
     "ФАРЗОНА_ҲАМА_ГУЛ_ҲАМА_ТАРОНА_Ҷ_2": ("Ҳама гул, ҳама тарона. Ҷ. 2", 2014, "Хуҷанд", "Хуросон-Медиа", 1200),
 }

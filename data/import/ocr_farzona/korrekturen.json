@@ -26,30 +26,6 @@
    "a": "weiter"
   },
   {
-   "s": 171,
-   "a": "seite_weg"
-  },
-  {
-   "s": 172,
-   "a": "seite_weg"
-  },
-  {
-   "s": 173,
-   "a": "seite_weg"
-  },
-  {
-   "s": 174,
-   "a": "seite_weg"
-  },
-  {
-   "s": 175,
-   "a": "seite_weg"
-  },
-  {
-   "s": 176,
-   "a": "seite_weg"
-  },
-  {
    "s": 37,
    "zeile": 3,
    "zeichen": 18,
@@ -140,6 +116,12 @@
    "a": "weiter"
   },
   {
+   "s": 92,
+   "zeile": 38,
+   "zeichen": 10,
+   "a": "weiter"
+  },
+  {
    "s": 93,
    "zeile": 1,
    "zeichen": 13,
@@ -195,10 +177,22 @@
    "a": "weiter"
   },
   {
+   "s": 130,
+   "zeile": 3,
+   "zeichen": 20,
+   "a": "neu"
+  },
+  {
    "s": 131,
    "zeile": 1,
    "zeichen": 12,
    "a": "weiter"
+  },
+  {
+   "s": 132,
+   "zeile": 2,
+   "zeichen": 10,
+   "a": "weg"
   },
   {
    "s": 133,
@@ -211,6 +205,24 @@
    "zeile": 4,
    "zeichen": 12,
    "a": "weiter"
+  },
+  {
+   "s": 142,
+   "zeile": 3,
+   "zeichen": 16,
+   "a": "titel"
+  },
+  {
+   "s": 142,
+   "zeile": 4,
+   "zeichen": 16,
+   "a": "weg"
+  },
+  {
+   "s": 142,
+   "zeile": 6,
+   "zeichen": 6,
+   "a": "weg"
   },
   {
    "s": 144,
@@ -230,34 +242,28 @@
    "a": "neu"
   },
   {
-   "s": 92,
-   "zeile": 38,
-   "zeichen": 10,
-   "a": "weiter"
+   "s": 171,
+   "a": "seite_weg"
   },
   {
-   "s": 132,
-   "zeile": 2,
-   "zeichen": 10,
-   "a": "weg"
+   "s": 172,
+   "a": "seite_weg"
   },
   {
-   "s": 142,
-   "zeile": 3,
-   "zeichen": 16,
-   "a": "titel"
+   "s": 173,
+   "a": "seite_weg"
   },
   {
-   "s": 142,
-   "zeile": 4,
-   "zeichen": 16,
-   "a": "weg"
+   "s": 174,
+   "a": "seite_weg"
   },
   {
-   "s": 142,
-   "zeile": 6,
-   "zeichen": 6,
-   "a": "weg"
+   "s": 175,
+   "a": "seite_weg"
+  },
+  {
+   "s": 176,
+   "a": "seite_weg"
   }
  ],
  "ФАРЗОНАИ_ХУҶАНДӢ_ДЕВОН_Панҷсад_ғазали_дилангез": [
@@ -3421,537 +3427,80 @@
  ],
  "ФАРЗОНА_ҚАТРАЕ_АЗ_МӮЛИЁН_Ҷ_1": [
   {
+   "s": 1,
+   "a": "seite_weg"
+  },
+  {
    "s": 2,
-   "zeile": 7,
-   "zeichen": 15,
-   "a": "weg"
+   "a": "seite_weg"
+  },
+  {
+   "s": 3,
+   "a": "seite_weg"
   },
   {
    "s": 4,
-   "zeile": 7,
-   "zeichen": 10,
-   "a": "weg"
+   "a": "seite_weg"
+  },
+  {
+   "s": 5,
+   "a": "seite_weg"
   },
   {
    "s": 6,
-   "text": "ФАРЗОНА_ҚАТРАЕ_АЗ_МӮЛИЁН_Ҷ_1:2",
-   "a": "weiter"
-  },
-  {
-   "s": 8,
-   "zeile": 1,
-   "zeichen": 20,
-   "a": "weiter"
+   "a": "seite_weg"
   },
   {
    "s": 9,
+   "zeile": 3,
+   "zeichen": 31,
+   "a": "neu"
+  },
+  {
+   "s": 66,
+   "a": "seite_weg"
+  },
+  {
+   "s": 86,
+   "zeile": 1,
+   "zeichen": 31,
+   "a": "neu"
+  },
+  {
+   "s": 163,
    "zeile": 5,
-   "zeichen": 20,
-   "a": "weiter"
+   "zeichen": 33,
+   "a": "neu"
   },
   {
-   "s": 10,
-   "zeile": 1,
-   "zeichen": 20,
-   "a": "weiter"
+   "s": 246,
+   "a": "seite_weg"
   },
   {
-   "s": 12,
-   "zeile": 1,
-   "zeichen": 21,
-   "a": "weiter"
+   "s": 299,
+   "a": "seite_weg"
   },
   {
-   "s": 14,
-   "zeile": 1,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 18,
-   "zeile": 1,
-   "zeichen": 18,
-   "a": "weiter"
-  },
-  {
-   "s": 21,
-   "zeile": 1,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 23,
-   "zeile": 1,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 35,
-   "zeile": 1,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 51,
-   "zeile": 4,
-   "zeichen": 18,
-   "a": "weiter"
-  },
-  {
-   "s": 58,
-   "zeile": 9,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 63,
-   "zeile": 1,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 64,
-   "zeile": 5,
-   "zeichen": 13,
-   "a": "weiter"
-  },
-  {
-   "s": 67,
-   "zeile": 3,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 68,
-   "zeile": 3,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 75,
-   "zeile": 5,
-   "zeichen": 17,
-   "a": "weiter"
-  },
-  {
-   "s": 76,
-   "zeile": 8,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 88,
-   "zeile": 3,
-   "zeichen": 14,
-   "a": "weiter"
-  },
-  {
-   "s": 103,
-   "zeile": 6,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 117,
-   "zeile": 12,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 118,
-   "zeile": 1,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 124,
-   "zeile": 25,
-   "zeichen": 16,
-   "a": "weiter"
-  },
-  {
-   "s": 127,
-   "zeile": 1,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 141,
-   "zeile": 1,
-   "zeichen": 6,
-   "a": "weiter"
-  },
-  {
-   "s": 142,
-   "zeile": 34,
-   "zeichen": 16,
-   "a": "weiter"
-  },
-  {
-   "s": 153,
-   "zeile": 1,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 155,
-   "zeile": 7,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 159,
-   "zeile": 1,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 162,
-   "zeile": 3,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 167,
-   "zeile": 1,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 181,
-   "zeile": 1,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 208,
-   "zeile": 27,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 216,
-   "zeile": 5,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 259,
-   "zeile": 5,
-   "zeichen": 15,
-   "a": "weiter"
-  },
-  {
-   "s": 260,
-   "zeile": 9,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 275,
-   "zeile": 1,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 281,
-   "zeile": 1,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 282,
-   "zeile": 10,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 286,
-   "zeile": 9,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 287,
-   "zeile": 4,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 291,
-   "zeile": 7,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 292,
-   "zeile": 3,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 297,
-   "zeile": 5,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 298,
-   "zeile": 3,
-   "zeichen": 11,
-   "a": "weiter"
-  },
-  {
-   "s": 301,
-   "zeile": 1,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 304,
-   "zeile": 3,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 304,
-   "zeile": 14,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 312,
-   "zeile": 6,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 316,
-   "zeile": 8,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 325,
-   "zeile": 4,
-   "zeichen": 13,
-   "a": "weiter"
-  },
-  {
-   "s": 327,
-   "zeile": 3,
-   "zeichen": 18,
-   "a": "weiter"
-  },
-  {
-   "s": 337,
-   "zeile": 1,
-   "zeichen": 15,
-   "a": "weiter"
-  },
-  {
-   "s": 341,
-   "zeile": 11,
-   "zeichen": 18,
-   "a": "weiter"
+   "s": 300,
+   "a": "seite_weg"
   },
   {
    "s": 342,
-   "zeile": 7,
-   "zeichen": 20,
-   "a": "weiter"
+   "zeile": 1,
+   "zeichen": 33,
+   "a": "neu"
   },
   {
-   "s": 343,
+   "s": 412,
    "zeile": 1,
    "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 344,
-   "zeile": 5,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 350,
-   "zeile": 6,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 350,
-   "zeile": 13,
-   "zeichen": 13,
-   "a": "weiter"
-  },
-  {
-   "s": 350,
-   "zeile": 20,
-   "zeichen": 18,
-   "a": "weiter"
-  },
-  {
-   "s": 350,
-   "zeile": 24,
-   "zeichen": 18,
-   "a": "weiter"
-  },
-  {
-   "s": 351,
-   "zeile": 1,
-   "zeichen": 11,
-   "a": "weiter"
-  },
-  {
-   "s": 355,
-   "zeile": 3,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 356,
-   "zeile": 7,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 357,
-   "zeile": 5,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 360,
-   "zeile": 17,
-   "zeichen": 16,
-   "a": "weiter"
-  },
-  {
-   "s": 372,
-   "zeile": 18,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 373,
-   "zeile": 1,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 374,
-   "zeile": 14,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 375,
-   "zeile": 1,
-   "zeichen": 16,
-   "a": "weiter"
-  },
-  {
-   "s": 377,
-   "zeile": 3,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 383,
-   "zeile": 3,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 383,
-   "zeile": 14,
-   "zeichen": 11,
-   "a": "weiter"
-  },
-  {
-   "s": 386,
-   "zeile": 3,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 388,
-   "zeile": 5,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 420,
-   "zeile": 23,
-   "zeichen": 20,
-   "a": "weiter"
+   "a": "neu"
   },
   {
    "s": 423,
    "zeile": 1,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 423,
-   "zeile": 14,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 431,
-   "zeile": 11,
-   "zeichen": 19,
-   "a": "weiter"
-  },
-  {
-   "s": 434,
-   "zeile": 1,
-   "zeichen": 9,
-   "a": "weiter"
-  },
-  {
-   "s": 438,
-   "zeile": 10,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 445,
-   "zeile": 9,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 447,
-   "zeile": 5,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 465,
-   "zeile": 1,
-   "zeichen": 17,
-   "a": "weiter"
-  },
-  {
-   "s": 514,
-   "zeile": 4,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 514,
-   "zeile": 7,
-   "zeichen": 20,
-   "a": "weiter"
-  },
-  {
-   "s": 514,
-   "zeile": 20,
-   "zeichen": 17,
-   "a": "weiter"
+   "zeichen": 30,
+   "a": "neu"
   }
  ]
 }
