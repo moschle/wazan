@@ -63,18 +63,31 @@ def software_commit() -> str:
     return _COMMIT
 
 
+# what a data update may touch (as wazan_app.DATENPFADE): commits that change only these are no new software
+DATENPFADE = ("data/", "docs/daten.json", "tajik_corpus/exports/", "README.md", "paper.md", "CITATION.cff", ".zenodo.json")
+
+
 def _git_commit() -> str:
+    """The last commit that changed the software: commits that change only data (public data on main, and the
+    local data commit of wazan_app.daten_nachziehen) are passed over, the data the rules read are software."""
     import subprocess
     try:
         def git(*args):
             r = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), *args],
                                capture_output=True, text=True, timeout=5)
             return r.stdout.strip() if r.returncode == 0 else ""
-        # newer data from main lie on top of the release as a local commit (wazan_app.daten_nachziehen):
-        # the software is the commit below it
-        wer, _, betreff = git("log", "-1", "--format=%ae%n%s", "HEAD").partition("\n")
-        daten = wer == "wazan@localhost" and betreff.startswith("wazan: data of main at ")
-        return git("rev-parse", "--short", "HEAD^" if daten else "HEAD")
+        wurzel = git("rev-parse", "--show-toplevel")
+        if not wurzel:
+            return ""
+        nicht = [f":(top,exclude){x}" for x in DATENPFADE]
+        code = git("rev-list", "-1", "HEAD", "--", ":(top)", *nicht)
+        regeln = git("rev-list", "-1", "HEAD", "--", *[f":(top)data/{x}" for x in REGEL_DATEN])
+        neuer = code or regeln
+        if code and regeln and code != regeln and subprocess.run(
+                ["git", "-C", wurzel, "merge-base", "--is-ancestor", code, regeln],
+                capture_output=True, timeout=5).returncode == 0:
+            neuer = regeln                            # the rule data changed after the code
+        return git("rev-parse", "--short", neuer or "HEAD")
     except (OSError, subprocess.SubprocessError):
         return ""
 

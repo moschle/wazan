@@ -44,7 +44,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 import numpy as np
 
 from wazan import WURZEL
-from wazan.corpus_core import abdruck_arten
+from wazan.corpus_core import abdruck_arten, counted
 
 ORDNER = WURZEL / "data" / "wortindex"
 WOERTER, FORMEN, GEDICHTE, DRUCKE, STAND = ("woerter.tsv.gz", "formen.tsv", "gedichte.tsv", "drucke.tsv",
@@ -143,7 +143,7 @@ def zaehlen(data: Dict) -> Dict[str, List[Dict]]:
     tab: Dict[str, List[Dict]] = {WOERTER: [], GEDICHTE: [], DRUCKE: []}
     formen: Counter = Counter()
     gesehen = set()
-    for p in data.get("poems", []):
+    for p in counted(data.get("poems", [])):      # marked aphorisms count nowhere, not in word rates either
         h = p.get("text_sha256")
         if not h or h in gesehen:
             continue
