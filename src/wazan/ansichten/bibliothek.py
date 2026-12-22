@@ -88,8 +88,12 @@ def jahr(x) -> str:
 
 def pfad(*teile):
     """The way back: Library \\ author \\ volume, each a link."""
-    st.markdown("<p class='pfad'>" + " \\ ".join([v.link(t("nav_library"))] + list(teile)) + "</p>",
-                unsafe_allow_html=True)
+    kopf = [v.link(t("nav_library"))]
+    wort = st.query_params.get("wort")
+    if wort:  # reached from a search: the way back to its list of poems comes first
+        kopf.insert(0, f"<a href='{html.escape(v.adresse_woerter(wort, st.query_params.get('modus', '')))}' target='_self'>"
+                       f"{html.escape(t('back_to_search'))}: {html.escape(wort)}</a>")
+    st.markdown("<p class='pfad'>" + " \\ ".join(kopf + list(teile)) + "</p>", unsafe_allow_html=True)
 
 
 def werte(paare):

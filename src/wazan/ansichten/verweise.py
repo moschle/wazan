@@ -30,6 +30,12 @@ def adresse(art: str = "", schluessel: str = "", **weitere) -> str:
     return "bibliothek?" + urlencode(q)
 
 
+def adresse_woerter(wort: str, modus: str = "") -> str:
+    """The address of the search for a word on the page "Wörter"."""
+    q = {"wort": wort, **({"modus": modus} if modus else {}), "lang": st.session_state.get("lang", "de")}
+    return "woerter?" + urlencode(q)
+
+
 def tabelle(daten, ziele: dict, key: str, **kw):
     """st.dataframe whose cells lead into the library.
 

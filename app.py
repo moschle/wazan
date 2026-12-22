@@ -112,6 +112,8 @@ with st.sidebar:
                 os.environ["WAZAN_NEUSTART"] = neu
             else:
                 st.error(t("update_failed"))
+    if os.environ.get("WAZAN_GESPERRT"):
+        st.caption(t("update_blocked").format(dateien=os.environ["WAZAN_GESPERRT"]))
     st.caption(f"wazan {software_version()}")
 
 if os.environ.get("WAZAN_NEUSTART"):

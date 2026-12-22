@@ -4,11 +4,9 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from wazan import wortfelder as wf
 from wazan.ansichten import verweise
 from wazan.ansichten.daten import SCHRIFT, abdruck_tabelle, diagramm, korpus, korpus_objekt, stand
 from wazan.corpus_analysis import compare_groups, group_poems, profile_groups
-from wazan.corpus_core import abdruck_arten
 from wazan.i18n import prozent, t, zahl
 
 
@@ -28,44 +26,6 @@ def zwei_gruppen(zeitpunkt, by, a, b, alle):
     return compare_groups(korpus_objekt(), by, a, b, alle)
 
 
-@st.cache_resource(show_spinner=False, max_entries=2)
-def drucke(zeitpunkt, alle):
-    """Every poem once per printing that counts, with the text of that printing (read only)."""
-    d = korpus()
-    index = {p["id"]: p for p in d["poems"]}
-    gedichte = []
-    for p in d["poems"]:
-        belege = {a.get("work_id"): a for a in reversed(p.get("attestations") or [])}
-        arten = abdruck_arten(p, d, index)
-        if not alle:
-            arten = [x for x in arten[:1] if x[1] != "wieder"]
-        for i, (w, art) in enumerate(arten):
-            text = belege.get(w, {}).get("text") if i and art == "fassung" else None
-            gedichte.append({"id": p["id"], "title": p["title"], "author_id": p["author_id"], "work_id": w,
-                             "text": text or p["text"]})
-    return gedichte
-
-
-@st.cache_data(show_spinner=False, max_entries=20)
-def wortfeld_zaehlung(zeitpunkt, aktiv, by, alle):
-    """Hits per group and the list of every hit, for the chosen fields."""
-    WK = korpus()["works"]
-    gedichte = drucke(zeitpunkt, alle)
-
-    def gruppe(p):
-        """Volumes and authors by their id, so that two volumes of the same title stay apart."""
-        w = WK.get(p["work_id"], {})
-        return {"work": p["work_id"], "author": p["author_id"],
-                "year": w.get("composition_year") or w.get("publication_year") or "?"}[by]
-    z = wf.korpus_zaehlung(gedichte, aktiv, gruppe)
-    treffer = [{"id": p["id"], "wid": p["work_id"], "title": p["title"],
-                "work": WK.get(p["work_id"], {}).get("title", ""), "nr": nr, "feld": f, "vers": vers,
-                "formen": ", ".join(formen)}
-               for p in gedichte for f, r in wf.treffer(p["text"], aktiv).items()
-               for nr, vers, formen in r["verse"]]
-    return z, treffer
-
-
 ZEIT = stand()
 
 st.title(t("nav_compare"))
@@ -80,7 +40,7 @@ zaehlung = st.radio(t("counting"), ["first", "all"], format_func=lambda k: t("co
 alle = zaehlung == "all"
 st.caption(t("count_txt_" + zaehlung))
 # only the open tab runs: on a corpus of thousands of poems every tab costs seconds
-a_ueb, a_prof, a_vgl, a_wf = st.tabs([t("overview"), t("profiles"), t("two_groups"), t("word_fields")],
+a_ueb, a_prof, a_vgl = st.tabs([t("overview"), t("profiles"), t("two_groups")],
                                      key="v_reiter", on_change="rerun")
 
 with a_ueb:
@@ -315,56 +275,3 @@ with a_vgl:
                              column_config={"groesse": t("feature"), "a": f"A \\ {a}", "b": f"B \\ {b}"},
                              hide_index=True, use_container_width=True)
                 st.caption(t("mean_values") + (" " + t("cohen") if mit_d else ""))
-
-with a_wf:
-    if a_wf.open:
-        st.write(t("wf_txt"))
-        felder = wf.laden()
-        namen = list(felder)
-        c1, c2 = st.columns([2, 1])
-        wahl = c1.multiselect(t("fields"), namen, default=namen[-4:], key="wf_wahl")
-        by = c2.selectbox(t("group_by"), ["work", "author", "year"],
-                          format_func=lambda k: {"work": t("work"), "author": t("author"), "year": t("year")}[k], key="wf_by")
-        suche = st.text_input(t("search"), key="wf_suche")
-        aktiv = {n: felder[n] for n in wahl}
-        if suche.strip():
-            aktiv[suche.strip()] = [w.strip() for w in suche.split(",") if w.strip()]
-        d = korpus()
-        WK, AU = d["works"], d["authors"]
-
-        def gruppen_name(g):
-            return {"work": lambda: WK.get(g, {}).get("title", "?"),
-                    "author": lambda: AU.get(g, {}).get("name", "?")}.get(by, lambda: str(g))()
-        if aktiv:
-            # counted by printing, a poem counts once in every work that carries it
-            # (a version kept as an attestation with its own wording); else each poem once, at its first printing
-            z, treffer = wortfeld_zaehlung(ZEIT, aktiv, by, alle)
-            spalten = {f"f{i}": f for i, f in enumerate(aktiv)}  # internal keys: a search may be called like a header
-            reihen = sorted(z, key=lambda g: (gruppen_name(g), str(g)))
-            if by != "year":
-                st.caption(t("click_opens"))
-            verweise.tabelle(pd.DataFrame([{"gruppe": gruppen_name(g), **{k: z[g][f]["gesamt"] for k, f in spalten.items()}}
-                                           for g in reihen]),
-                             {None: lambda i: ({"work": "band", "author": "autor"}.get(by), reihen[i])},
-                             key="wf_tab", column_config={"gruppe": GRUPPEN.get(by, t("year")), **spalten},
-                             hide_index=True, use_container_width=True)
-            with st.expander(t("every_hit")):
-                if treffer:
-                    th = pd.DataFrame(treffer)
-                    st.caption(f"{len(th)} {t('hits')} \\ {t('click_opens')}")
-                    verweise.tabelle(th.drop(columns=["id", "wid"]),
-                                     {"work": lambda i: ("band", th.iloc[i]["wid"]), None: lambda i: ("gedicht", th.iloc[i]["id"])},
-                                     key="wf_treffer", hide_index=True, use_container_width=True,
-                                     column_config={"title": t("poem"), "work": t("work"), "nr": t("nr"),
-                                                    "feld": t("field"), "vers": t("line"), "formen": t("forms_found")})
-        with st.expander(t("edit_field")):
-            alt = st.selectbox(t("fields"), [""] + namen, format_func=lambda x: x or t("new_field"), key="wf_alt")
-            name = st.text_input(t("name"), alt, key="wf_name")
-            woerter = st.text_area(t("words"), "\n".join(felder.get(alt, [])), key="wf_woerter")
-            if st.button(t("save")) and name.strip():
-                neu = dict(felder)
-                if alt and alt != name:
-                    neu.pop(alt, None)
-                neu[name.strip()] = [w for w in woerter.replace(",", "\n").splitlines() if w.strip()]
-                wf.speichern(neu)
-                st.rerun()

@@ -11,7 +11,7 @@ Wortfeld-Zahlen aus „Stille Stürme“ (T: садо 32, Klang und Stille 41, �
 nur die Treffer — welches Wort, in welchem Vers, wie oft.
 
 Die mitgelieferten Beispielfelder stehen in data/wortfelder.json; eigene Felder legt man
-dort oder in der App an. Eine freie Wortsuche ist ein Wortfeld mit einem Wort.
+in der App an (sie liegen in tajik_corpus/eigene/wortfelder.json). Eine freie Wortsuche ist ein Wortfeld mit einem Wort.
 """
 import json
 import re
@@ -20,6 +20,8 @@ from pathlib import Path
 from wazan import WURZEL
 
 DATEI = WURZEL / "data" / "wortfelder.json"
+# eigene Felder dieses Rechners, außerhalb der Dateien des Repositorys
+EIGENE = WURZEL / "tajik_corpus" / "eigene" / "wortfelder.json"
 
 # Einzelendungen; Ketten wie -ҳо-и-ам werden durch wiederholtes Abtrennen erkannt.
 ENDUNGEN = sorted({
@@ -33,19 +35,34 @@ ENDUNGEN = sorted({
 }, key=len, reverse=True)
 
 
-def laden(pfad: Path = DATEI) -> dict:
-    """Wortfelder als {Name: [Wörter]}."""
-    if not pfad.exists():
-        return {}
-    d = json.loads(pfad.read_text(encoding="utf-8"))
-    return {name: f["woerter"] for name, f in d.get("felder", {}).items()}
+def _lesen(pfad: Path) -> dict:
+    return json.loads(pfad.read_text(encoding="utf-8")) if pfad.exists() else {}
 
 
-def speichern(felder: dict, pfad: Path = DATEI) -> None:
-    d = json.loads(pfad.read_text(encoding="utf-8")) if pfad.exists() else {}
-    alt = d.get("felder", {})
-    d["felder"] = {n: {**alt.get(n, {}), "woerter": sorted(set(w.strip().lower() for w in ws if w.strip()))}
-                   for n, ws in felder.items()}
+def laden(pfad: Path = DATEI, eigene: Path = None) -> dict:
+    """Wortfelder als {Name: [Wörter]}: die mitgelieferten, darüber die eigenen dieses Rechners."""
+    eigene = EIGENE if eigene is None and pfad == DATEI else eigene
+    felder = {name: f["woerter"] for name, f in _lesen(pfad).get("felder", {}).items()}
+    if eigene:
+        e = _lesen(eigene)
+        felder = {n: w for n, w in felder.items() if n not in e.get("entfernt", [])}
+        felder.update({name: f["woerter"] for name, f in e.get("felder", {}).items()})
+    return felder
+
+
+def speichern(felder: dict, pfad: Path = None, mitgeliefert: Path = DATEI) -> None:
+    """Schreibt die eigenen Felder nach tajik_corpus/eigene/ und lässt data/wortfelder.json unberührt.
+
+    Die mitgelieferte Datei gehört zum Repository: eine Änderung an ihr hielte jede Aktualisierung der
+    App an. Gespeichert wird deshalb nur, was von ihr abweicht: neue und geänderte Felder und die Namen
+    der entfernten.
+    """
+    pfad = pfad or EIGENE
+    alt = {name: f["woerter"] for name, f in _lesen(mitgeliefert).get("felder", {}).items()}
+    neu = {n: sorted(set(w.strip().lower() for w in ws if w.strip())) for n, ws in felder.items()}
+    d = {"felder": {n: {"woerter": w} for n, w in neu.items() if alt.get(n) != w},
+         "entfernt": sorted(n for n in alt if n not in neu)}
+    pfad.parent.mkdir(parents=True, exist_ok=True)
     pfad.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
 
 

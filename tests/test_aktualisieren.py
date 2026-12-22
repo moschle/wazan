@@ -287,3 +287,44 @@ def test_daten_nicht_ueber_codepfade(repos):
     assert wazan_app.nur_daten("data/wortindex/gedichte.tsv") and wazan_app.nur_daten("docs/daten.json")
     assert not wazan_app.nur_daten("docs/index.html") and not wazan_app.nur_daten("src/wazan/app.py")
     assert not wazan_app.nur_daten("database/x") and not wazan_app.nur_daten("requirements.txt")
+
+
+def test_eigene_lesung_haelt_kein_release_auf(repos, monkeypatch):
+    """Eine Lesung von Hand ändert data/validierung/review.jsonl; das Release kommt trotzdem an."""
+    up, lokal = repos
+    (up / "data" / "validierung").mkdir(parents=True)
+    (up / "data" / "validierung" / "review.jsonl").write_text("a\n")
+    sh(up, "add", ".")
+    sh(up, "commit", "-qm", "lesungen")
+    sh(up, "tag", "v2")
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v2")
+    wazan_app.aktualisieren()
+    (lokal / "data" / "validierung" / "review.jsonl").write_text("a\neigene\n")
+    (up / "a.txt").write_text("3")
+    sh(up, "commit", "-qam", "3")
+    sh(up, "tag", "v3")
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v3")
+    assert wazan_app.aktualisieren() == "v3" and kopf(lokal) == kopf(up)
+    assert (lokal / "data" / "validierung" / "review.jsonl").read_text() == "a\neigene\n"
+
+
+def test_release_nie_ueber_eigene_lesung(repos, monkeypatch):
+    """Ändert das Release dieselbe Datei, bleibt alles stehen, und der Grund wird genannt."""
+    up, lokal = repos
+    (up / "data" / "validierung").mkdir(parents=True)
+    (up / "data" / "validierung" / "review.jsonl").write_text("a\n")
+    sh(up, "add", ".")
+    sh(up, "commit", "-qm", "lesungen")
+    sh(up, "tag", "v2")
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v2")
+    wazan_app.aktualisieren()
+    v2 = kopf(lokal)
+    (lokal / "data" / "validierung" / "review.jsonl").write_text("a\neigene\n")
+    (up / "data" / "validierung" / "review.jsonl").write_text("a\nfremde\n")
+    sh(up, "commit", "-qam", "3")
+    sh(up, "tag", "v3")
+    monkeypatch.setattr(wazan_app, "neuestes_release", lambda: "v3")
+    monkeypatch.setattr(wazan_app, "GESPERRT", [])
+    assert wazan_app.aktualisieren() == "" and kopf(lokal) == v2
+    assert (lokal / "data" / "validierung" / "review.jsonl").read_text() == "a\neigene\n"
+    assert any("review.jsonl" in g for g in wazan_app.GESPERRT)
