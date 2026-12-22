@@ -264,7 +264,6 @@ T = {
     'later_text': {'en': 'Later text', 'de': 'Späterer Text', 'tg': 'Матни баъдӣ'},
     'synopsis_note': {'en': 'Struck through: only in the earlier text; grey: only in the later one; dotted: probably a reading error of the text recognition. Texts are shown here only and never exported.', 'de': 'Durchgestrichen: nur im früheren Text; grau: nur im späteren; gepunktet: wohl ein Lesefehler der Texterkennung. Texte werden nur hier angezeigt und nie exportiert.', 'tg': 'Хатзада: танҳо дар матни пештара; хокистарӣ: танҳо дар матни баъдӣ; нуқтачин: эҳтимол хатои шинохти матн. Матнҳо танҳо дар ин ҷо нишон дода мешаванд ва содир намешаванд.'},
     'last_print': {'en': 'Last printing', 'de': 'Letzter Druck', 'tg': 'Нашри охирин'},
-    'against_kept': {'en': 'counted against the text the corpus keeps', 'de': 'gezählt gegenüber dem Text, den das Korpus führt', 'tg': 'нисбат ба матне, ки корпус нигоҳ медорад'},
     'view_changes': {'en': 'Changes', 'de': 'Änderungen', 'tg': 'Тағйирот'},
     'kind_change': {'en': 'Kind of change', 'de': 'Art der Änderung', 'tg': 'Навъи тағйир'},
     'earlier_volume': {'en': 'Earlier volume', 'de': 'Früherer Band', 'tg': 'Маҷмӯаи пештара'},
@@ -425,6 +424,9 @@ T = {
     'start_review': {'en': 'Read computed statuses and set them by hand, the least certain first.', 'de': 'Errechnete Einstufungen lesen und von Hand festlegen, die unsichersten zuerst.', 'tg': 'Ҳолатҳои ҳисобшударо хондан ва дастӣ муайян кардан, аз камэътимодтарин сар карда.'},
     'start_help': {'en': 'What each page does, and the rules of the computation.', 'de': 'Was jede Seite tut, und nach welchen Regeln gerechnet wird.', 'tg': 'Ҳар саҳифа чӣ мекунад ва ҳисоб аз рӯи кадом қоидаҳост.'},
     'start_own': {'en': 'Analyse and add your own texts', 'de': 'Eigene Texte analysieren und aufnehmen', 'tg': 'Таҳлил ва иловаи матнҳои худ'},
+    'only_versions': {'en': 'Only poems whose wording changes between printings', 'de': 'Nur Gedichte, deren Wortlaut sich zwischen Drucken ändert', 'tg': 'Танҳо шеърҳое, ки матнашон байни нашрҳо тағйир меёбад'},
+    'corpus_changed': {'en': 'Nothing saved: the corpus was changed meanwhile by an import or a recomputation, or is locked. Please reload the page and add the file again.', 'de': 'Nichts gespeichert: Das Korpus wurde inzwischen von einem Import oder einer Neuberechnung geändert oder ist gesperrt. Bitte die Seite neu laden und die Datei noch einmal aufnehmen.', 'tg': 'Чизе сабт нашуд: корпус дар ин миён бо воридот ё ҳисоби нав тағйир ёфт ё баста аст. Лутфан саҳифаро аз нав бор кунед ва файлро бори дигар илова кунед.'},
+    'against_kept': {'en': 'counted as in the tree: each printing against the earlier one it is closest to', 'de': 'gezählt wie im Baum: jeder Druck gegenüber dem früheren, dem er am nächsten steht', 'tg': 'чун дар дарахт ҳисоб шудааст: ҳар нашр нисбат ба нашри пештараи наздиктаринаш'},
 }
 
 

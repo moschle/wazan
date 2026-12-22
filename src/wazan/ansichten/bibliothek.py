@@ -192,6 +192,11 @@ def uebersicht():
                                    format_func=lambda s: t("status_" + s), placeholder=t("all"), key="k_st")
             such = c[3].text_input(t("search_title"), key="k_q")
             f = df
+            if st.checkbox(t("only_versions"), key="k_fass"):   # poems whose wording changed between printings
+                fam = fb.familien()
+                mit = {i for r in fb.uebersicht() if r["ueberarbeitung"] + r["starke_ueberarbeitung"] + r["neufassung"]
+                       for i in fam.get(r["id"], (r["id"],))}
+                f = f[f["id"].isin(mit)]
             if au:
                 f = f[f["author"].isin(au)]
             if wk:  # a volume shows every poem it prints, reprints included

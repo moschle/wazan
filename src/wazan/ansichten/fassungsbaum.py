@@ -12,13 +12,15 @@ revision. Where the corpus keeps the later printing as the poem's text, that tex
 printing, not the other way round.
 """
 import html
+import json
 
 import streamlit as st
 
 from wazan import synopse
 from wazan.abgleich import dichternamen, ohne_beitext, vergleiche
 from wazan.ansichten.daten import korpus, stand
-from wazan.corpus_core import GEAENDERT, text_hash
+from wazan import WURZEL
+from wazan.corpus_core import GEAENDERT, software_version, text_hash
 from wazan.i18n import prozent, t
 
 BREITE, HOEHE, SPALTE, ZEILE = 200, 50, 295, 74
@@ -277,7 +279,7 @@ def legende() -> str:
 
 def kennzahlen(familie) -> dict:
     """Counts of a family for the overview table."""
-    knoten, kanten = graph(familie, genau=False)
+    knoten, kanten = graph(familie)   # as the tree draws it, so that list and tree give the same counts
     rel = [k["beziehung"] for k in kanten]
     jahre = [k["jahr"] for k in knoten.values() if k["jahr"]]
     return {"drucke": len(knoten), "gedichte": len(familie),
@@ -290,8 +292,30 @@ def uebersicht() -> list:
     return _uebersicht(stand())
 
 
+ABLAGE = WURZEL / "tajik_corpus" / "eigene" / "fassungen_uebersicht.json"
+
+
 @st.cache_data(show_spinner=False, max_entries=1)
 def _uebersicht(zeitpunkt: float) -> list:
+    """Comparing every printing takes about 20 s for the full corpus, so the rows are kept beside the
+    corpus (not in the repository) for as long as corpus, readings and version stay the same."""
+    schluessel = [zeitpunkt, software_version()]
+    try:
+        ablage = json.loads(ABLAGE.read_text(encoding="utf-8"))
+        if ablage.get("stand") == schluessel:
+            return ablage["zeilen"]
+    except (OSError, ValueError):
+        pass
+    zeilen = _uebersicht_rechnen()
+    try:
+        ABLAGE.parent.mkdir(parents=True, exist_ok=True)
+        ABLAGE.write_text(json.dumps({"stand": schluessel, "zeilen": zeilen}, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass
+    return zeilen
+
+
+def _uebersicht_rechnen() -> list:
     d, P = _daten()
     W, A = d.get("works", {}), d.get("authors", {})
     zeilen = []

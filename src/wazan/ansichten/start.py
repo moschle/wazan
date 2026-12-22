@@ -81,6 +81,8 @@ with a_datei:
             st.warning(t("corpus_locked"))
         if st.button(t("analyse_save"), disabled=gesperrt or not (autor.strip() and werk.strip() and gedichte)):
             from wazan.corpus_core import Corpus, apply_reading_check
+            from wazan.ansichten.daten import KORPUS, korpus_unveraendert
+            gelesen = KORPUS.stat().st_mtime if KORPUS.exists() else 0.0
             c = Corpus(W / "tajik_corpus")
             fort = st.progress(0.0)
             ok, fehler = 0, []
@@ -98,15 +100,18 @@ with a_datei:
                 except Exception as e:  # one bad segment must not stop the batch
                     fehler.append(f"{g.title[:40]}: {e}")
                 fort.progress(i / len(gedichte))
-            apply_reading_check(c.data)
-            c.save()
-            st.cache_data.clear()
-            from wazan.ansichten.daten import neu_lesen
-            neu_lesen()
-            st.markdown(f"{ok} {t('poems')} {t('added')}.")
-            if fehler:
-                st.warning(f"{len(fehler)} {t('not_added')}")
-                st.write(fehler)
+            if not korpus_unveraendert(gelesen):   # an import or a recompute came in between
+                st.error(t("corpus_changed"))
+            else:
+                apply_reading_check(c.data)
+                c.save()
+                st.cache_data.clear()
+                from wazan.ansichten.daten import neu_lesen
+                neu_lesen()
+                st.markdown(f"{ok} {t('poems')} {t('added')}.")
+                if fehler:
+                    st.warning(f"{len(fehler)} {t('not_added')}")
+                    st.write(fehler)
 
 with a_text:
     text = st.text_area(t("poem_input"), height=260, label_visibility="collapsed", placeholder=t("poem_input"))

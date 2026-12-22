@@ -8,7 +8,6 @@ logging.disable(logging.WARNING)
 
 import streamlit as st
 
-from wazan import WURZEL as W
 from wazan.i18n import prozent, t, zahl
 
 ZEICHEN = {"—": "—", "∪": "∪", "×": "×", "?": "·"}
@@ -56,7 +55,7 @@ def sicherheit_text(s):
 
 def lesung_formular(p: dict, weiter=None):
     """Form to record a reading by hand for poem p; saves and recomputes the statuses."""
-    from wazan.corpus_core import Corpus, add_hand_reading, apply_reading_check
+    from wazan.corpus_core import add_hand_reading
     optionen = ["frei", "geb", *FAMILIEN, "?"]
     namen = {"frei": t("status_free_verse"), "geb": t("lab_bound"), "?": t("lab_unclear"), **FAMILIEN}
     with st.form(f"lesung_{p['id']}"):
@@ -71,10 +70,9 @@ def lesung_formular(p: dict, weiter=None):
                 st.warning(t("corpus_locked"))
                 return
             st.session_state["kuerzel"] = wer
+            # the reading is the line in review.jsonl; every load of the corpus lays the readings over
+            # the computed statuses, so corpus.json is not rewritten for it
             add_hand_reading(p["text_sha256"], lab, p["id"], wer.strip())
-            c = Corpus(W / "tajik_corpus")
-            apply_reading_check(c.data)
-            c.save()
             st.cache_data.clear()
             from wazan.ansichten.daten import neu_lesen
             neu_lesen()

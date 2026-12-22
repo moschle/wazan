@@ -100,7 +100,8 @@ st.title(t("versions_tab"))
 if not korpus().get("poems"):
     from wazan.ansichten.daten import keine_texte
     keine_texte()
-f = pd.DataFrame(fb.uebersicht())
+with st.spinner(t("versions_tab")):   # compared once per state of the corpus, then read from a file
+    f = pd.DataFrame(fb.uebersicht())
 if f.empty:
     st.info(t("no_versions"))
     st.stop()
