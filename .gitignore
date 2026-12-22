@@ -109,6 +109,12 @@ data/ocr_farzona/
 
 # Korpus-Sicherungen mit Volltexten
 tajik_corpus/corpus/*.json
+# Lesungen und Funde der lokalen KI (mit Verstext), Protokolle, Sperren
+tajik_corpus/corpus/*.jsonl
+tajik_corpus/corpus/*.log
+tajik_corpus/corpus/*.lock
+tajik_corpus/corpus/*.txt
+tajik_corpus/corpus/*.tsv
 _archiv_*/
 data/extern/
 

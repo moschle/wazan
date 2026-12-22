@@ -1,0 +1,66 @@
+"""Reading every page with the local model: findings, cut-off answers, pages that fail, resuming."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+W = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(W / "scripts" / "ki"), str(W / "scripts" / "import")]
+pytest.importorskip("PIL")
+import seiten_lesen as L  # noqa: E402
+
+VERSE = ["Баҳор омад ба боғу гул шукуфт имрӯз", "Насими субҳ бӯи ёр меорад ба мо",
+         "Дили ман аз ғами даврон раҳо гардад", "Ҳама олам пур аз нуру сафо бошад"]
+FREMD = "Шаби торик гузашту офтоб омад"
+
+
+@pytest.fixture
+def lauf(tmp_path, monkeypatch):
+    korpus = tmp_path / "corpus"
+    korpus.mkdir()
+    (korpus / "corpus.json").write_text(json.dumps({"poems": [
+        {"id": "P1", "title": "", "text": "\n".join(VERSE), "contributor": {"source_filename": "band", "page": 1}}]}),
+        encoding="utf-8")
+    monkeypatch.setattr(L.G, "KORPUS", korpus)
+    monkeypatch.setattr(L, "AUS", korpus / "bonsai_seiten.jsonl")
+    monkeypatch.setattr(L, "aufgaben", lambda: [(("band", s), {"P1"}) for s in (1, 2, 3, 4)])
+    monkeypatch.setattr(L.Z.Korpus, "kolumnentitel", lambda self, band: set())
+    monkeypatch.setattr(L.ki, "erreichbar", lambda url=None: "probe")
+
+    def bild(band, seite, ordner):
+        if seite == 3:
+            raise subprocess.CalledProcessError(1, "pdftoppm")
+        from PIL import Image
+        Image.new("L", (10, 10)).save(ordner + "/s.png")
+        return ordner + "/s.png"
+
+    monkeypatch.setattr(L, "seitenbild", bild)
+    gefragt = []
+
+    def lesen(bild, url=None, kante=1400, laenge=1800):
+        gefragt.append(laenge)
+        n = sum(1 for x in gefragt if x == 1800)
+        zeilen = {1: VERSE, 2: [*VERSE, FREMD], 3: VERSE}.get(n, VERSE[:2])
+        return {"zeilen": zeilen, "pruefart": "probe", "tokens": 1, "abgeschnitten": n == 3}
+
+    monkeypatch.setattr(L.ki, "seite_lesen", lesen)
+    return korpus, gefragt
+
+
+def test_funde_abbruch_und_fortsetzen(lauf):
+    korpus, gefragt = lauf
+    L.lauf()
+    E = L.fertig()
+    assert sorted(E) == [("band", 1), ("band", 2), ("band", 4)]          # page 3 has no image and stays open
+    assert E["band", 1]["funde"] == [] and E["band", 2]["funde"] == [FREMD]
+    assert E["band", 4]["abgeschnitten"] and gefragt == [1800, 1800, 1800, 3600]
+    with open(korpus / "bonsai_seiten.jsonl", "a", encoding="utf-8") as f:
+        f.write('{"band": "band", "sei')                                   # a line cut off by closing the window
+    assert len(L.fertig()) == 3
+    L.lauf()
+    assert len(gefragt) == 4                                                 # nothing is read twice
+    L.AUS.write_text(L.AUS.read_text(encoding="utf-8").split("\n", 1)[1], encoding="utf-8")
+    L.lauf()                                                                 # page 1 is read again, on a line of its own
+    assert len(gefragt) == 5 and len(L.fertig()) == 3

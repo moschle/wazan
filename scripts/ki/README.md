@@ -157,8 +157,10 @@ python3 scripts/ki/seiten_lesen.py stand # eine Zeile: Seiten fertig, Tempo, vor
 python3 scripts/ki/seiten_lesen.py liste # Funde, lokal mit Text
 ```
 
-Der Lauf setzt nach jedem Abbruch fort und wartet, solange kein Server antwortet. Ergebnis nur lokal:
-`tajik_corpus/corpus/bonsai_seiten.jsonl`.
+Der Lauf setzt nach jedem Abbruch fort und wartet, solange kein Server antwortet. Es läuft immer nur einer. Bricht eine
+Antwort an der Längengrenze ab, wird die Seite einmal mit doppelter Länge gelesen; bricht auch das ab, zählt `stand`
+sie als „nicht zu Ende gelesen“ (ihre unteren Zeilen sind dann nicht geprüft). Ergebnis nur lokal und nie im
+Repository, weil die Funde Verstext enthalten: `tajik_corpus/corpus/bonsai_seiten.jsonl`.
 
 Gemessen mit Qwen3.5-9B in Bonsai (Apple M1 Pro) an Seiten, deren Vollständigkeit am Seitenbild geprüft war; ein Teil
 davon mit einer künstlich aus der Liste genommenen Zeile, dazu Seiten mit am 20.12. ergänzten Zeilen. Kleine Proben:
