@@ -144,6 +144,37 @@ Größere Zeilenbilder und Ausschnitte einzelner Wörter waren schlechter (8 und
 gegenüber 6). Der Aufruf bleibt in der Schnittstelle, wird aber für keine Entscheidung am Wortlaut benutzt;
 die Gegenkontrolle mit diesem Modell ist nicht gestartet. Qwen3-VL 4B wurde hierfür nicht gemessen.
 
+## Jede Seite einmal lesen (`seiten_lesen.py`, 20.12.2026)
+
+Bonsai schreibt jede Seite der gescannten Bände ab (`ki.seite_lesen`, Prompt `seite_lesen`); ein Skript sucht jede
+gelesene Zeile im Korpus. Was dort nicht steht, ist ein Fund: eine fehlende Verszeile, aber ebenso Überschrift,
+Widmung, Vorwort oder ein Lesefehler des Modells. Die Lesung dient nur diesem Vergleich und geht nie ins Korpus.
+Eingetragen wird nur, was am Seitenbild bestätigt ist.
+
+```bash
+scripts/ki/seiten_lesen.command          # Doppelklick im Finder: startet Bonsai bei Bedarf, hält den Mac wach
+python3 scripts/ki/seiten_lesen.py stand # eine Zeile: Seiten fertig, Tempo, voraussichtliches Ende, Funde
+python3 scripts/ki/seiten_lesen.py liste # Funde, lokal mit Text
+```
+
+Der Lauf setzt nach jedem Abbruch fort und wartet, solange kein Server antwortet. Ergebnis nur lokal:
+`tajik_corpus/corpus/bonsai_seiten.jsonl`.
+
+Gemessen mit Qwen3.5-9B in Bonsai (Apple M1 Pro) an Seiten, deren Vollständigkeit am Seitenbild geprüft war; ein Teil
+davon mit einer künstlich aus der Liste genommenen Zeile, dazu Seiten mit am 20.12. ergänzten Zeilen. Kleine Proben:
+
+| Frage an das Modell | fehlende Zeilen gefunden | vorhandene richtig erkannt | Einsatz |
+|---|---|---|---|
+| ganze Seite gegen nummerierte Liste, Zeilen in Druckfolge zuordnen (zwei Fassungen) | 1 von 14 an der richtigen Stelle | – | nein |
+| Seite mit Zeilennummern am Rand, je Zeile eine Listennummer | 2 von 22 | 176 von 442 | nein |
+| eine Druckzeile, welche Listenzeile? | 0 von 52 (wählt immer eine) | 140 von 154 | nein |
+| eine Druckzeile und eine Listenzeile: gleich oder verschieden? | 49 von 52 als verschieden | 45 von 50 als gleich | nein |
+| eine Druckzeile abschreiben, Skript vergleicht (Ähnlichkeit ≥ 0,75) | 50 von 50 | 46 von 50 | – |
+| ganze Seite abschreiben, Skript vergleicht | 3 von 3 | 311 von 314 | ja |
+
+Etwa 29 Sekunden je Seite, wenn der Rechner sonst wenig zu tun hat. Abgestimmt wurde auf einer Hälfte der Testseiten;
+die Messung der ganzen Seite auf der anderen Hälfte steht noch aus. Kein Mensch hat diese Messung gegengelesen.
+
 ## Grenzen
 
 - Das Modell kann nur Zeilen nennen, die die Texterkennung gefunden hat. Eine übersehene Titelzeile fehlt.
