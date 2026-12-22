@@ -213,20 +213,21 @@ def lesart_waehlen(bild, kandidaten, url=None):
     return {"wahl": wahl - 1 if ok else None, "pruefart": pruefart("lesart_waehlen", modell)}
 
 
-def seite_lesen(bild, url=None, kante=1400):
+def seite_lesen(bild, url=None, kante=1400, laenge=1800):
     """The rows of one page as the model reads them, top to bottom. For comparison with the corpus only: a script
     looks for rows without a counterpart there; the reading itself never enters the corpus (letters are not reliable,
-    see scripts/ki/README.md). Returns {"zeilen": [...], "pruefart", "tokens"}; zeilen None if no answer came back."""
+    see scripts/ki/README.md). Returns {"zeilen": [...], "pruefart", "tokens", "abgeschnitten"}; zeilen None if no answer
+    came back, abgeschnitten True if the answer ran into the limit of laenge tokens (the page is then not read to its end)."""
     system, _ = prompt("seite_lesen")
     a = _anfrage(adresse(url) + "/v1/chat/completions", {
         "messages": [{"role": "system", "content": system},
                      {"role": "user", "content": [{"type": "image_url", "image_url": {"url": _bild_url(bild, kante)}}]}],
-        "temperature": 0, "max_tokens": 1800, "chat_template_kwargs": {"enable_thinking": False}})
+        "temperature": 0, "max_tokens": laenge, "chat_template_kwargs": {"enable_thinking": False}})
     modell = Path(a.get("model") or "unbekannt").name
     try:
-        text = a["choices"][0]["message"]["content"]
-    except (KeyError, IndexError, TypeError):
-        text = None
+        text, ende = a["choices"][0]["message"]["content"], a["choices"][0].get("finish_reason")
+    except (KeyError, IndexError, TypeError, AttributeError):
+        text, ende = None, None
     zeilen = None if text is None else [z.strip() for z in text.split("\n") if z.strip() and z.strip() != "-"]
     return {"zeilen": zeilen, "pruefart": pruefart("seite_lesen", modell),
-            "tokens": (a.get("usage") or {}).get("completion_tokens")}
+            "tokens": (a.get("usage") or {}).get("completion_tokens"), "abgeschnitten": ende == "length"}
