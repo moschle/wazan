@@ -24,6 +24,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from pathlib import Path
@@ -76,9 +77,40 @@ RELEASES = "https://api.github.com/repos/moschle/wazan/releases/latest"
 MARKE = VENV / ".wazan-requirements"  # fingerprint of the last successful installation
 
 
-def git(*args, timeout: int = 10):
+def git(*args, timeout: int = 10, env=None):
     return subprocess.run([git_programm(), "-C", str(W), *args], capture_output=True, text=True,
-                          timeout=timeout, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"}, **STILL)
+                          timeout=timeout, env={**os.environ, "GIT_TERMINAL_PROMPT": "0", **(env or {})}, **STILL)
+
+
+def git_roh(*args, eingabe: bytes = None, timeout: int = 60, env=None):
+    """git with bytes in and out: file names are passed on as they are, whatever the console's encoding."""
+    return subprocess.run([git_programm(), "-C", str(W), *args], capture_output=True, input=eingabe,
+                          timeout=timeout, env={**os.environ, "GIT_TERMINAL_PROMPT": "0", **(env or {})}, **STILL)
+
+
+# the local commit that lays newer data from main on top of a release is known by its author and subject
+DATEN_VON = "wazan@localhost"
+DATEN_BETREFF = "wazan: data of main at "
+
+
+def grundlage():
+    """(HEAD, the commit of origin the checkout stands on). The two differ only while newer data from
+    main lie on top as a local commit (daten_nachziehen)."""
+    kopf = git("rev-parse", "HEAD").stdout.strip()
+    wer, _, betreff = git("log", "-1", "--format=%ae%n%s", "HEAD").stdout.strip().partition("\n")
+    if kopf and wer == DATEN_VON and betreff.startswith(DATEN_BETREFF):
+        return kopf, git("rev-parse", "HEAD^").stdout.strip()
+    return kopf, kopf
+
+
+def umstellen(kopf: str, ziel: str, timeout: int = 120):
+    """Move main and the working tree from kopf to ziel as a checkout would: never over a local change
+    or a local file."""
+    git("update-index", "-q", "--refresh")
+    ergebnis = git("read-tree", "-m", "-u", kopf, ziel, timeout=timeout)
+    if ergebnis.returncode:
+        return ergebnis
+    return git("update-ref", "-m", "wazan: update", "refs/heads/main", ziel, kopf)
 
 
 def neuestes_release() -> str:
@@ -130,9 +162,10 @@ def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "", nur_commit: str 
             return ""  # the tag was moved after the offer
         if not auf_main:
             return ""  # the release is not on main of origin
-        if git("rev-parse", "HEAD").stdout == git("rev-parse", ziel).stdout:
+        kopf, grund = grundlage()
+        if not grund or grund == ziel:
             return ""  # up to date
-        if git("merge-base", "--is-ancestor", "HEAD", ziel).returncode:
+        if git("merge-base", "--is-ancestor", grund, ziel).returncode:
             return ""  # local commits beyond the release: leave the checkout alone
         if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
             print(f"wazan {tag} is available; not updated because tracked files were changed here.")
@@ -142,7 +175,12 @@ def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "", nur_commit: str 
             return tag
         if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
             return ""  # branch switched meanwhile
-        ergebnis = git("merge", "--ff-only", "--no-overwrite-ignore", "--quiet", ziel, timeout=60)
+        if (kopf, grund) != grundlage():
+            return ""  # the checkout moved meanwhile
+        if kopf != grund:  # newer data lie on top: the release replaces them (they are laid on again afterwards)
+            ergebnis = umstellen(kopf, ziel)
+        else:
+            ergebnis = git("merge", "--ff-only", "--no-overwrite-ignore", "--quiet", ziel, timeout=60)
         if ergebnis.returncode:
             print(f"wazan {tag} is available but was not applied: {ergebnis.stderr.strip()}")
             return ""
@@ -155,21 +193,29 @@ def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "", nur_commit: str 
 # what a data update may touch: computed public data and the texts about them, no code
 DATENPFADE = ("data/", "docs/daten.json", "tajik_corpus/exports/", "README.md", "paper.md",
               "CITATION.cff", ".zenodo.json")
+# data the analysis itself reads (corpus_core.REGEL_DATEN): they belong to the rules and come with a release
+REGELDATEN = ("data/vokallaengen.json", "data/tajik_lexicon.json", "data/abgleich_gewichte.json",
+              "data/abgleich_prior_vers.json")
+# layout of the data this app can read; data/datenformat on main names the layout of the data there
+DATENFORMAT = 1
 
 
 def nur_daten(datei: str) -> bool:
-    return any(datei.startswith(pfad) if pfad.endswith("/") else datei == pfad for pfad in DATENPFADE)
+    return datei not in REGELDATEN and any(
+        datei.startswith(pfad) if pfad.endswith("/") else datei == pfad for pfad in DATENPFADE)
 
 
 def daten_nachziehen() -> int:
-    """Fast-forward along main of origin as far as the commits change nothing but data.
+    """Bring the public data to the state of main of origin, without a release and without a question.
 
-    Releases carry changes to the app; the public data (numbers, word index, public-domain texts)
-    are corrected in between and reach every installation this way, without a release and without
-    a question. Only commits that touch DATENPFADE alone are applied, in their order on main; the
-    first commit that changes anything else ends it (that one waits for its release). Same
-    conditions as the release update: branch main, no local change to tracked files, never over a
-    local file. Returns the number of commits applied."""
+    Releases carry changes to the app and to the rules; the public data (numbers, word index,
+    public-domain texts) are corrected in between. Commits that touch DATENPFADE alone are applied by
+    fast-forward, in their order on main. Once a commit on main changes anything else, the app stays
+    on its commit and only the files under DATENPFADE are taken from the tip of main, as one local
+    commit on top; the next release replaces it. The rule data (REGELDATEN) and everything
+    outside DATENPFADE stay as released, and data in a layout this app does not know (data/datenformat
+    above DATENFORMAT) are not taken. Same conditions as the release update: branch main, no local
+    change to tracked files, never over a local file. Returns the number of steps applied."""
     if os.environ.get("WAZAN_KEIN_UPDATE") or not (W / ".git").exists():
         return 0
     eigen = f"refs/wazan/{os.getpid()}/daten"
@@ -178,32 +224,81 @@ def daten_nachziehen() -> int:
             return 0
         if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
             return 0
+        kopf, grund = grundlage()
+        if not grund:
+            return 0
         try:
             if git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--refmap=", "origin",
                    f"+main:{eigen}", timeout=120).returncode:
                 return 0
-            if git("merge-base", "--is-ancestor", "HEAD", eigen).returncode:
+            spitze = git("rev-parse", "--verify", f"{eigen}^{{commit}}").stdout.strip()
+            if not spitze or git("merge-base", "--is-ancestor", grund, spitze).returncode:
                 return 0  # local commits, or a checkout that is not on main of origin
-            folge = git("rev-list", "--first-parent", "--reverse", f"HEAD..{eigen}").stdout.split()
-            ziel, zahl = "", 0
-            for commit in folge:
-                geaendert = git("diff", "--name-only", "-z", "--no-renames", f"{commit}^", commit)
-                dateien = [d for d in geaendert.stdout.split("\0") if d]
-                if geaendert.returncode or not dateien or not all(nur_daten(d) for d in dateien):
-                    break
-                ziel, zahl = commit, zahl + 1
+            zahl = 0
+            if kopf == grund:
+                folge = git("rev-list", "--first-parent", "--reverse", f"{grund}..{spitze}").stdout.split()
+                ziel = ""
+                for commit in folge:
+                    geaendert = git("diff", "--name-only", "-z", "--no-renames", f"{commit}^", commit)
+                    dateien = [d for d in geaendert.stdout.split("\0") if d]
+                    if geaendert.returncode or not dateien or not all(nur_daten(d) for d in dateien):
+                        break
+                    ziel, zahl = commit, zahl + 1
+                if ziel:
+                    ergebnis = git("merge", "--ff-only", "--no-overwrite-ignore", "--quiet", ziel, timeout=120)
+                    if ergebnis.returncode:
+                        print(f"wazan: newer data were not applied: {ergebnis.stderr.strip()}")
+                        return 0
+                    kopf = grund = ziel
+            if spitze != grund and daten_auflegen(kopf, grund, spitze):
+                zahl += 1
         finally:
             git("update-ref", "-d", eigen)
-        if not ziel:
-            return 0
-        ergebnis = git("merge", "--ff-only", "--no-overwrite-ignore", "--quiet", ziel, timeout=120)
-        if ergebnis.returncode:
-            print(f"wazan: newer data were not applied: {ergebnis.stderr.strip()}")
-            return 0
-        print(f"wazan: data updated ({zahl} commit{'s' if zahl != 1 else ''} from main).")
+        if zahl:
+            print("wazan: data updated from main.")
         return zahl
     except (OSError, subprocess.SubprocessError):
         return 0
+
+
+def daten_auflegen(kopf: str, grund: str, spitze: str) -> bool:
+    """Lay the files under DATENPFADE as they are at spitze on top of grund, as one local commit, and
+    move the checkout from kopf to it. True if the checkout changed."""
+    fmt = git("show", f"{spitze}:data/datenformat")
+    stand = fmt.stdout.strip() if not fmt.returncode else "1"
+    if not stand.isdigit() or int(stand) > DATENFORMAT:
+        print("wazan: newer data on main need a newer version of the app; they come with the next release.")
+        return False
+    with tempfile.TemporaryDirectory() as ordner:
+        index = {"GIT_INDEX_FILE": os.path.join(ordner, "index")}
+        if git("read-tree", grund, env=index).returncode:
+            return False
+        regeln = {r.encode() for r in REGELDATEN}
+        alt = git_roh("ls-files", "-z", "--", *DATENPFADE, env=index)
+        neu = git_roh("ls-tree", "-r", "-z", spitze, "--", *DATENPFADE)
+        if alt.returncode or neu.returncode:
+            return False
+        null = b"0" * len(spitze)
+        zeilen = [b"0 " + null + b"\t" + d for d in alt.stdout.split(b"\0") if d and d not in regeln]
+        zeilen += [z for z in neu.stdout.split(b"\0") if z and z.split(b"\t", 1)[1] not in regeln]
+        if git_roh("update-index", "-z", "--index-info", eingabe=b"\0".join(zeilen) + b"\0", env=index).returncode:
+            return False
+        baum = git("write-tree", env=index).stdout.strip()
+    if not baum or baum == git("rev-parse", f"{kopf}^{{tree}}").stdout.strip():
+        return False  # the data here are those of main already
+    if baum == git("rev-parse", f"{grund}^{{tree}}").stdout.strip():
+        neu_kopf = grund
+    else:
+        wer = {"GIT_AUTHOR_NAME": "wazan", "GIT_AUTHOR_EMAIL": DATEN_VON,
+               "GIT_COMMITTER_NAME": "wazan", "GIT_COMMITTER_EMAIL": DATEN_VON}
+        neu_kopf = git("commit-tree", baum, "-p", grund, "-m", DATEN_BETREFF + spitze[:12], env=wer).stdout.strip()
+        if not neu_kopf:
+            return False
+    ergebnis = umstellen(kopf, neu_kopf)
+    if ergebnis.returncode:
+        print(f"wazan: newer data were not applied: {ergebnis.stderr.strip()}")
+        return False
+    return True
 
 
 def einrichten(nur_beigaben: bool = False):

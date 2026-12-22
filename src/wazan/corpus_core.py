@@ -66,11 +66,23 @@ def software_commit() -> str:
 def _git_commit() -> str:
     import subprocess
     try:
-        r = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "--short", "HEAD"],
-                           capture_output=True, text=True, timeout=5)
-        return r.stdout.strip() if r.returncode == 0 else ""
+        def git(*args):
+            r = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), *args],
+                               capture_output=True, text=True, timeout=5)
+            return r.stdout.strip() if r.returncode == 0 else ""
+        # newer data from main lie on top of the release as a local commit (wazan_app.daten_nachziehen):
+        # the software is the commit below it
+        wer, _, betreff = git("log", "-1", "--format=%ae%n%s", "HEAD").partition("\n")
+        daten = wer == "wazan@localhost" and betreff.startswith("wazan: data of main at ")
+        return git("rev-parse", "--short", "HEAD^" if daten else "HEAD")
     except (OSError, subprocess.SubprocessError):
         return ""
+
+
+def incipit(text: str, max_len: int = 60) -> str:
+    """First line of the poem, truncated. The text of a poem holds its verses only; the title stands in its
+    own field (and is the first verse itself where a poem has none)."""
+    return next((l.strip()[:max_len] for l in (text or "").split("\n") if l.strip()), "")
 
 
 def regelschalter() -> Dict[str, str]:
@@ -484,10 +496,7 @@ class Corpus:
 
     @staticmethod
     def _incipit(text: str, max_len: int = 60) -> str:
-        lines = [l.strip() for l in (text or "").split("\n") if l.strip()]
-        if not lines:
-            return ""
-        return (lines[1] if len(lines) > 1 else lines[0])[:max_len]
+        return incipit(text, max_len)
 
     def _update_vocabulary(self, text: str) -> None:
         vocab = self.data.setdefault("vocabulary", {})
