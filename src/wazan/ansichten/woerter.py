@@ -104,6 +104,16 @@ def zaehlung(gedichte: pd.Series, einheit: str) -> pd.DataFrame:
                                  erstes=("jahr", "min"), letztes=("jahr", "max")).reset_index()
 
 
+@st.cache_data(show_spinner=False, max_entries=4)
+def zeitvergleich(ga: tuple, na: int, gb: tuple, nb: int, einheit: str) -> pd.DataFrame:
+    """Two sets of poems against each other, word by word; half a minute for the whole index, so kept."""
+    ca = zaehlung(pd.Series(ga), einheit).set_index("wort")
+    cb = zaehlung(pd.Series(gb), einheit).set_index("wort")
+    return pd.DataFrame(wi.vergleich(ca["n"].to_dict(), na, cb["n"].to_dict(), nb,
+                                     ca["gedichte"].to_dict(), cb["gedichte"].to_dict(),
+                                     ca["dichter"].to_dict(), cb["dichter"].to_dict()))
+
+
 # ---------------------------------------------------------------- filters, shared by all tabs
 
 with st.expander(t("wi_filter"), expanded=False):
@@ -489,11 +499,7 @@ with a_wandel:
         if not na or not nb:
             st.info(t("wi_empty_window"))
         else:
-            ca = zaehlung(ga["gedicht"], einheit).set_index("wort")
-            cb = zaehlung(gb["gedicht"], einheit).set_index("wort")
-            v = pd.DataFrame(wi.vergleich(ca["n"].to_dict(), na, cb["n"].to_dict(), nb,
-                                          ca["gedichte"].to_dict(), cb["gedichte"].to_dict(),
-                                          ca["dichter"].to_dict(), cb["dichter"].to_dict()))
+            v = zeitvergleich(tuple(ga["gedicht"]), na, tuple(gb["gedicht"]), nb, einheit)
             v = v[(v["a"] + v["b"] >= min_n) & (np.maximum(v["dichter_a"], v["dichter_b"]) >= min_d)]
             if zeige == "neu":
                 v = v[v["a"] == 0]

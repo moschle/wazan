@@ -22,9 +22,15 @@ from wazan.i18n import fehlt, prozent, sprache, t, zahl
 
 df = tabelle()
 if df.empty:
-    st.title(t("nav_library"))
-    st.info(t("empty"))
-    st.stop()
+    from wazan.ansichten.daten import keine_texte
+    if st.query_params.get("gedicht"):   # a hit from the word index, whose poem is not on this computer
+        st.title(t("nav_library"))
+        st.info(t("poem_not_here").format(pid=st.query_params["gedicht"]))
+        if st.button(t("to_access")):
+            st.switch_page("src/wazan/ansichten/forschungszugang.py", query_params={"gedicht": st.query_params["gedicht"]})
+        st.markdown(v.seite("woerter", t("no_texts_words")), unsafe_allow_html=True)
+        st.stop()
+    keine_texte(t("nav_library"))
 d = korpus()
 WK, AU = d.get("works", {}), d.get("authors", {})
 B = baende()
@@ -118,7 +124,7 @@ def band_liste(b, key, mit_autor=True):
     zeige_b = b[spalten].assign(year=jahreszahl(b["year"]), frei=b["frei"].map(anteil), frei_ohne=b["frei_ohne"].map(anteil),
                                 metrisch=b["metrisch"].map(anteil), hand=b["hand"].map(anteil))
     v.tabelle(zeige_b, {"author": lambda i: ("autor", b.iloc[i]["aid"]), None: lambda i: ("band", b.iloc[i]["wid"])},
-              key=key, hide_index=True, use_container_width=True,
+              key=key, hide_index=True, width="stretch",
               height=min(38 + 35 * len(zeige_b), 600),
               column_config={"author": t("author"), "work": t("work"), "year": JAHR_SPALTE,
                              "publisher": t("publisher"), "city": t("city"), "n": t("poems_cap"),
@@ -135,7 +141,7 @@ def gedicht_liste(f, key, spalten, umbenennen):
     v.tabelle(zeige_f, {"author": lambda i: ("autor", f.iloc[i]["aid"]),
                         "work": lambda i: ("band", f.iloc[i]["wid"]),
                         None: lambda i: ("gedicht", f.iloc[i]["id"])},
-              key=key, hide_index=True, use_container_width=True,
+              key=key, hide_index=True, width="stretch",
               height=min(38 + 35 * len(zeige_f), 600), column_config={**umbenennen, **({"year": JAHR_SPALTE} if "year" in spalten else {})})
 
 
@@ -242,8 +248,20 @@ def baum(pid):
     reihen = synopse.gegenueberstellen(texte[a], texte[b], namen=dichternamen(d, fb.gedicht(pid)))
     st.caption((fb.verse_text(synopse.zaehlen(reihen)) or t("rel_wiederabdruck"))
                + f" \\ SHA-256 {knoten[a]['hash'][:12]} → {knoten[b]['hash'][:12]}")
-    st.markdown(synopse_html(reihen), unsafe_allow_html=True)
+    st.markdown(leiste_html(reihen) + synopse_html(reihen), unsafe_allow_html=True)
     st.caption(t("synopsis_note"))
+
+
+def leiste_html(reihen) -> str:
+    """The whole comparison at a glance: one field per row, in reading order, dark where the wording
+    differs. A field leads to its row."""
+    if len(reihen) < 12 or not any(r["art"] != "gleich" for r in reihen):
+        return ""
+    felder = "".join(f"<a href='#vers-{i}' class='{r['art']}' title='{html.escape(t('art_' + r['art']))}'></a>"
+                     if r["art"] != "gleich" else "<span></span>" for i, r in enumerate(reihen))
+    arten = [k for k in ("geaendert", "umgestellt", "entfallen", "neu") if any(r["art"] == k for r in reihen)]
+    legende = "".join(f"<span class='eintrag'><span class='feld {k}'></span>{html.escape(t('art_' + k))}</span>" for k in arten)
+    return f"<div class='leiste'>{felder}</div><div class='leiste-legende'>{legende}</div>"
 
 
 def synopse_html(reihen) -> str:
@@ -253,11 +271,11 @@ def synopse_html(reihen) -> str:
             html.escape(x) if art == "gleich" else f"<span class='{'lesung' if art == 'lesung' else klasse}'>{html.escape(x)}</span>"
             for x, art in teile) for nr, teile in verse)
     zeilen = []
-    for r in reihen:
+    for i, r in enumerate(reihen):
         was = "" if r["art"] == "gleich" else t("art_" + r["art"])
         if r["ziel"]:
             was = f"{was} ({'→' if r['a'] else '←'} {r['ziel']})"
-        zeilen.append(f"<tr class='{r['art']}'><td>{seite(r['a'], 'weg')}</td><td class='was'>{html.escape(was)}</td>"
+        zeilen.append(f"<tr class='{r['art']}' id='vers-{i}'><td>{seite(r['a'], 'weg')}</td><td class='was'>{html.escape(was)}</td>"
                       f"<td>{seite(r['b'], 'dazu')}</td></tr>")
     return "<table class='synopse'>" + "".join(zeilen) + "</table>"
 
@@ -369,7 +387,7 @@ def autor_seite(aid):
             y=alt.Y("pct:Q", title=t("share_free_pct"), scale=alt.Scale(domain=[0, 100])),
             tooltip=[alt.Tooltip("work:N", title=t("work")), alt.Tooltip("jahr:Q", title=t("year"), format="d"),
                      alt.Tooltip("n:Q", title=t("poems_cap")), alt.Tooltip("anteil_t:N", title=t("free_share"))])
-            .properties(height=260)), use_container_width=True)
+            .properties(height=260)), width="stretch")
 
     st.markdown(f"### {t('volumes')}")
     st.caption(t("click_opens"))
@@ -389,7 +407,9 @@ def gedicht_seite(pid):
     p = next((x for x in d.get("poems", []) if x["id"] == pid), None)
     if not p or not (df["id"] == pid).any():
         st.title(t("nav_library"))
-        st.info(t("not_found"))
+        st.info(t("poem_not_here").format(pid=pid))
+        if st.button(t("to_access")):
+            st.switch_page("src/wazan/ansichten/forschungszugang.py", query_params={"gedicht": pid})
         return
     r = df[df["id"] == pid].iloc[0]
     pfad(v.link(r["author"], "autor", r["aid"]), v.link(r["work"], "band", r["wid"]))

@@ -58,7 +58,7 @@ def gedichte(f):
     zeige = f.rename(columns={"wieder": "wiederabdruck"})[["title", "author", "drucke", *RELATIONEN, "von", "bis"]]
     zeige = zeige.astype({"von": "Int64", "bis": "Int64"})
     v.tabelle(zeige, {"author": lambda i: ("autor", f.iloc[i]["aid"]), None: lambda i: ("gedicht", f.iloc[i]["id"])},
-              key="f_familien", hide_index=True, use_container_width=True, height=min(38 + 35 * len(zeige), 700),
+              key="f_familien", hide_index=True, width="stretch", height=min(38 + 35 * len(zeige), 700),
               column_config={"title": st.column_config.TextColumn(t("poem"), width="large"), "author": t("author"),
                              "drucke": t("printings"), **{k: t("kurz_" + k) for k in RELATIONEN},
                              "von": st.column_config.NumberColumn(t("first_print"), format="%d"),
@@ -86,7 +86,7 @@ def einzeln(f):
     gedicht = lambda i: ("gedicht", f.iloc[i]["id"], {"von": f.iloc[i]["von"], "fassung": f.iloc[i]["fassung"]})  # noqa: E731
     v.tabelle(zeige, {"author": lambda i: ("autor", f.iloc[i]["aid"]), "band_a": lambda i: ("band", f.iloc[i]["von"]),
                       "band_b": lambda i: ("band", f.iloc[i]["fassung"]), None: gedicht},
-              key="f_einzeln", hide_index=True, use_container_width=True, height=min(38 + 35 * len(zeige), 700),
+              key="f_einzeln", hide_index=True, width="stretch", height=min(38 + 35 * len(zeige), 700),
               column_config={"title": t("poem"), "frueher": st.column_config.TextColumn(t("earlier_text"), width="large"),
                              "art": t("kind_change"), "spaeter": st.column_config.TextColumn(t("later_text"), width="large"),
                              "band_a": t("earlier_volume"), "jahr_a": st.column_config.NumberColumn(t("year"), format="%d"),
@@ -97,6 +97,9 @@ def einzeln(f):
 
 
 st.title(t("versions_tab"))
+if not korpus().get("poems"):
+    from wazan.ansichten.daten import keine_texte
+    keine_texte()
 f = pd.DataFrame(fb.uebersicht())
 if f.empty:
     st.info(t("no_versions"))

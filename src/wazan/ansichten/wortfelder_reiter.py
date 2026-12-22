@@ -85,14 +85,14 @@ def zeige(alle: bool):
                                        for g in reihen]),
                          {None: lambda i: ({"work": "band", "author": "autor"}.get(by), reihen[i])},
                          key="wf_tab", column_config={"gruppe": t(GRUPPEN.get(by, "year")), **spalten},
-                         hide_index=True, use_container_width=True)
+                         hide_index=True, width="stretch")
         with st.expander(t("every_hit")):
             if treffer:
                 th = pd.DataFrame(treffer)
                 st.caption(f"{len(th)} {t('hits')} \\ {t('click_opens')}")
                 verweise.tabelle(th.drop(columns=["id", "wid"]),
                                  {"work": lambda i: ("band", th.iloc[i]["wid"]), None: lambda i: ("gedicht", th.iloc[i]["id"])},
-                                 key="wf_treffer", hide_index=True, use_container_width=True,
+                                 key="wf_treffer", hide_index=True, width="stretch",
                                  column_config={"title": t("poem"), "work": t("work"), "nr": t("nr"),
                                                 "feld": t("field"), "vers": t("line"), "formen": t("forms_found")})
     with st.expander(t("edit_field")):

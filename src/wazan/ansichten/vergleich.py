@@ -31,8 +31,8 @@ ZEIT = stand()
 st.title(t("nav_compare"))
 corpus = korpus_objekt()
 if not corpus.data["poems"]:
-    st.info(t("empty"))
-    st.stop()
+    from wazan.ansichten.daten import keine_texte
+    keine_texte()
 
 GRUPPEN = {"work": t("work"), "author": t("author"), "decade": t("year")}
 zaehlung = st.radio(t("counting"), ["first", "all"], format_func=lambda k: t("count_" + k),
@@ -115,7 +115,7 @@ with a_ueb:
             hohl = basis.mark_point(size=45, fill="white", strokeWidth=1.5).encode(
                 tooltip=tipp).transform_filter("datum.kurz")
             st.space("small")
-            st.altair_chart(diagramm((linie + voll + hohl).properties(height=400 + 22 * -(-len(set(z["author"])) // 4))), use_container_width=True)
+            st.altair_chart(diagramm((linie + voll + hohl).properties(height=400 + 22 * -(-len(set(z["author"])) // 4))), width="stretch")
             st.caption(t("tl_linien_txt"))
         else:
             c1, c2 = st.columns(2)
@@ -167,13 +167,13 @@ with a_ueb:
                 st.markdown(f"**{dichter}**")
                 st.altair_chart(raster([feld(dichter, k, achse=False).properties(width=140, height=140,
                                                                                   title=WERTE[k][0])
-                                        for k in WERTE]), use_container_width=False)
+                                        for k in WERTE]), width="content")
             elif dichter:
                 st.altair_chart(diagramm(feld(dichter, wert).properties(height=380, title=dichter)),
-                                use_container_width=True)
+                                width="stretch")
             else:
                 st.altair_chart(raster([feld(n, wert).properties(width=140, height=140, title=n)
-                                        for n in namen_n.index]), use_container_width=False)
+                                        for n in namen_n.index]), width="content")
             st.caption(t("tl_baende_txt"))
 
         def balken(daten, spalte):
@@ -189,14 +189,14 @@ with a_ueb:
             st.markdown(f"### {t('metres')}")
             m = df[df["meter"] != ""]["meter"].str.split().str[:2].str.join(" ").value_counts().head(12).reset_index()
             m.columns = ["meter", "n"]
-            st.altair_chart(balken(m, "meter"), use_container_width=True)
+            st.altair_chart(balken(m, "meter"), width="stretch")
         with c2:
             st.markdown(f"### {t('forms')}")
             s = df["status"].value_counts().reset_index()
             s.columns = ["status", "n"]
             s["status"] = s["status"].map(lambda x: t("status_" + x) if x else "?")
             s = s.groupby("status", as_index=False)["n"].sum()
-            st.altair_chart(balken(s, "status"), use_container_width=True)
+            st.altair_chart(balken(s, "status"), width="stretch")
 
         st.markdown(f"### {t('volumes')}")
         st.caption(t("volumes_txt"))
@@ -219,7 +219,7 @@ with a_ueb:
                                     "n": t("poems_in_volume"), "erst": t("first_prints"), "fassung": t("changed_versions"),
                                     "wieder": t("reprints"), "frei_erst": t("free_first"),
                                     "frei_fassung": t("free_versions"), "frei_wieder": t("free_reprints")},
-                     hide_index=True, use_container_width=True)
+                     hide_index=True, width="stretch")
 
 
 with a_prof:
@@ -247,7 +247,7 @@ with a_prof:
                                                       t("free_share_lines"): lambda x: "" if x is None or pd.isna(x) else prozent(x),
                                                       "MTLD (Median)": lambda x: zahl(x, 1)}),
                          {None: lambda i: ({"work": "band", "author": "autor"}.get(by), ids.get(rows[i][GRUPPEN[by]]))},
-                         key="p_tab", hide_index=True, use_container_width=True)
+                         key="p_tab", hide_index=True, width="stretch")
 
 with a_vgl:
     if a_vgl.open:
@@ -273,5 +273,5 @@ with a_vgl:
                     werte = werte.drop(columns="d")
                 st.dataframe(werte.style.format(zahl, subset=list(werte.columns[1:])),
                              column_config={"groesse": t("feature"), "a": f"A \\ {a}", "b": f"B \\ {b}"},
-                             hide_index=True, use_container_width=True)
+                             hide_index=True, width="stretch")
                 st.caption(t("mean_values") + (" " + t("cohen") if mit_d else ""))

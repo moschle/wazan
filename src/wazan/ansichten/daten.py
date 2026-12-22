@@ -189,3 +189,16 @@ def korpus_gesperrt() -> bool:
     writes nothing, since both sides read the whole file, change it and write it back."""
     k = W / "tajik_corpus"
     return any((o / "IMPORT.lock").exists() for o in (k, k / "corpus"))
+
+
+def keine_texte(titel: str = "") -> None:
+    """A page that needs the poem texts, on a computer that has none: say so and name the two ways on.
+    Ends the page."""
+    from wazan.i18n import t
+    if titel:
+        st.title(titel)
+    st.info(t("no_texts_here"))
+    from wazan.ansichten.verweise import seite
+    st.markdown(seite("woerter", t("no_texts_words")) + "<br>" + seite("forschungszugang", t("no_texts_access")),
+                unsafe_allow_html=True)
+    st.stop()

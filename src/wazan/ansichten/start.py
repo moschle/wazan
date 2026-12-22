@@ -9,13 +9,39 @@ logging.disable(logging.WARNING)
 import streamlit as st
 
 from wazan import WURZEL as W
+from wazan.ansichten import verweise as v
 from wazan.ansichten.analyse import analysator, zeige
-from wazan.i18n import t
+from wazan.i18n import sprache, t
 from wazan.logo import als_daten_uri, rosette
 
 ARTEN = ["printed", "periodical", "samizdat", "manuscript", "online", "oral", "unknown"]
 
 st.markdown(f"<h1 class='wortmarke'><img src='{als_daten_uri(rosette())}' alt=''>wazan</h1>", unsafe_allow_html=True)
+
+
+def tausend(n: int) -> str:
+    return f"{n:,}" if sprache() == "en" else f"{n:,}".replace(",", ".")
+
+
+st.write(t("start_txt"))
+with st.form("start_suche", border=False):
+    c = st.columns([5, 1], vertical_alignment="bottom")
+    wort = c[0].text_input(t("wi_search"), key="start_wort", placeholder="озодӣ")
+    if c[1].form_submit_button(t("wi_tab_search")) and wort.strip():
+        st.switch_page("src/wazan/ansichten/woerter.py", query_params={"wort": wort.strip()})
+try:
+    umfang = json.loads((W / "data" / "wortindex" / "stand.json").read_text(encoding="utf-8"))
+    st.caption(t("start_index").format(gedichte=tausend(umfang["gedichte"]), woerter=tausend(umfang["woerter"]),
+                                       datum=umfang.get("erstellt", "")))
+except (OSError, ValueError, KeyError):
+    pass
+for seite, name, wozu in (("woerter", "nav_words", "start_words"), ("bibliothek", "nav_library", "start_library"),
+                          ("fassungen", "versions_tab", "start_versions"), ("vergleich", "nav_compare", "start_compare"),
+                          ("pruefen", "nav_review", "start_review"), ("erklaerung", "nav_help", "start_help")):
+    c = st.columns([1, 4])
+    c[0].markdown(v.seite(seite, t(name)), unsafe_allow_html=True)
+    c[1].caption(t(wozu))
+st.markdown(f"## {t('start_own')}")
 a_datei, a_text = st.tabs([t("tab_file"), t("tab_paste")])
 
 with a_datei:

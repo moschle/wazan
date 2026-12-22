@@ -36,6 +36,12 @@ def adresse_woerter(wort: str, modus: str = "") -> str:
     return "woerter?" + urlencode(q)
 
 
+def seite(pfad: str, text: str) -> str:
+    """An inline link (HTML) to another page of the app by its address ('woerter', 'forschungszugang')."""
+    q = urlencode({"lang": st.session_state.get("lang", "de")})
+    return f"<a href='{html.escape(pfad)}?{q}' target='_self'>{html.escape(str(text))}</a>"
+
+
 def tabelle(daten, ziele: dict, key: str, **kw):
     """st.dataframe whose cells lead into the library.
 

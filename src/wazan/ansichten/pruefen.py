@@ -10,14 +10,18 @@ st.title(t("nav_review"))
 st.caption(t("review_txt"))
 df = tabelle()
 if df.empty:
-    st.info(t("empty"))
-    st.stop()
+    from wazan.ansichten.daten import keine_texte
+    keine_texte()
 
-c = st.columns([2, 2, 2])
+c = st.columns([2, 2, 2, 2])
 au = c[0].multiselect(t("author"), sorted(df["author"].unique()), placeholder=t("all"), key="r_au")
 wk = c[1].multiselect(t("work"), sorted(df["work"].unique()), placeholder=t("all"), key="r_wk")
 mit_llm = c[2].checkbox(t("incl_llm"), value=True, key="r_llm")
+arten = c[3].multiselect(t("status"), sorted(x for x in df["status"].dropna().unique()), placeholder=t("all"),
+                         format_func=lambda s: t("status_" + s), key="r_st")
 q = df[df["source"] != "human"]
+if arten:
+    q = q[q["status"].isin(arten)]
 if not mit_llm:
     q = q[q["source"] == "automatic"]
 if au:
@@ -46,6 +50,9 @@ def weiter():
 
 
 p = next(x for x in korpus()["poems"] if x["id"] == st.session_state["r_id"])
+if len(ids) > 1 and st.button(t("skip")):
+    weiter()
+    st.rerun()
 st.divider()
 st.markdown(f"## {p.get('title', '')}")
 r = zeilen[p["id"]]

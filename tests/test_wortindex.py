@@ -138,3 +138,20 @@ def test_woerter_auf_i_und_eigene_woerter():
     gf = wi.Grundformen(lexikon=["озод", "озодӣ", "шаб", "шабон", "дон", "донӣ", "ҷавон", "ҷавонӣ"])
     assert gf("озодии") == "озодӣ" and gf("озоди") == "озод" and gf("шабонро") == "шабон"
     assert gf("шабҳо") == "шаб" and gf("ҷавонӣ") == "ҷавонӣ"
+
+
+def test_eigene_wortfelder_liegen_neben_dem_korpus(tmp_path):
+    """Ein eigenes oder geändertes Wortfeld steht in der lokalen Datei; die mitgelieferte bleibt, wie sie ist."""
+    import json
+
+    from wazan import wortfelder as wf
+    mit, eigen = tmp_path / "wortfelder.json", tmp_path / "eigene" / "wortfelder.json"
+    mit.write_text(json.dumps({"felder": {"Nacht": {"woerter": ["шаб"]}, "Tag": {"woerter": ["рӯз"]}}}, ensure_ascii=False), encoding="utf-8")
+    vorher = mit.read_text(encoding="utf-8")
+    felder = wf.laden(mit, eigen)
+    felder["Nacht"] = ["шаб", "шом"]
+    felder["Freiheit"] = ["озодӣ"]
+    del felder["Tag"]
+    wf.speichern(felder, eigen, mit)
+    assert mit.read_text(encoding="utf-8") == vorher
+    assert wf.laden(mit, eigen) == {"Nacht": ["шаб", "шом"], "Freiheit": ["озодӣ"]}
