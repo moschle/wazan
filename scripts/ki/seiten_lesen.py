@@ -43,7 +43,7 @@ STEMPEL = re.compile(r"(?i)мутолиаи бештар|сомонаи|https?:|
 FUSSNOTE_ZEICHEN = re.compile(r"^[¹²³⁴⁵⁶⁷⁸⁹*]")
 FUSSNOTE_NUMMER = re.compile(r"^\d{1,2}[.)]?\s+[^\s–—-][^–—-]{0,40}\s[–—-]\s")
 WORTERKLAERUNG = re.compile(r"^[^\s–—]+(?:\s[^\s–—]+){0,3}\s?[–—]\s")
-VERZEICHNIS = re.compile(r"(?:\.\s?){4,}|…{2,}|\.{3}\s*\d|\s\d{1,3}$")   # Punktleiste oder Seitenzahl am Ende
+VERZEICHNIS = re.compile(r"(?:(?:\.\s?){4,}|…{2,}|\.{3}\s*\d)|(?:\s\d{1,3}$)")   # Punktleiste oder Seitenzahl am Ende
 # Widmung: eine Zeile ganz in Klammern, ein Wort der Widmung, oder kurz „Ба/Барои“ mit einem Namen und ohne Satzzeichen
 # eines Verses am Ende. Ein Vers, der mit „Ба“ anfängt, bleibt ein Fund.
 WIDMUNG_KLAMMER = re.compile(r"^\(")                       # auch wenn die Klammer erst in der nächsten Zeile schließt
