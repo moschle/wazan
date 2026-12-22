@@ -65,6 +65,16 @@ table.synopse .nr { display: inline-block; min-width: 1.9rem; color: #666; font-
 table.synopse .weg { color: #666; text-decoration: line-through; }
 table.synopse .dazu { background: #e4e4e4; }
 table.synopse .lesung { text-decoration: underline dotted #888; text-underline-offset: .2em; }
+.leiste { display: flex; height: 1.1rem; border: 1px solid #000; margin: .5rem 0 .25rem; }
+.leiste > * { flex: 1 1 0; min-width: 0; }
+.leiste a.geaendert, .leiste-legende .geaendert { background: #999; }
+.leiste a.entfallen, .leiste-legende .entfallen { background: linear-gradient(#fff 50%, #000 50%); }
+.leiste a.neu, .leiste-legende .neu { background: linear-gradient(#000 50%, #fff 50%); }
+.leiste a.umgestellt, .leiste-legende .umgestellt { background: repeating-linear-gradient(135deg, #000 0 2px, #fff 2px 5px); }
+.leiste-legende { font-size: .8125rem; color: #666; margin-bottom: .5rem; }
+.leiste-legende .eintrag { margin-right: 1.25rem; white-space: nowrap; }
+.leiste-legende .feld { display: inline-block; width: .9rem; height: .7rem; border: 1px solid #000; margin-right: .35rem; vertical-align: -1px; }
+tr[id^='vers-'] { scroll-margin-top: 5rem; }
 table.werte { border-collapse: collapse; margin: .5rem 0 1.5rem; }
 table.werte th, table.werte td { border: 0 !important; background: none !important; text-align: left; white-space: nowrap; padding: 0 2.5rem .15rem 0 !important; }
 table.werte th { font-weight: 400 !important; font-size: .875rem !important; }
@@ -112,24 +122,31 @@ with st.sidebar:
                 os.environ["WAZAN_NEUSTART"] = neu
             else:
                 st.error(t("update_failed"))
+    if os.environ.get("WAZAN_GESPERRT"):
+        st.caption(t("update_blocked").format(dateien=os.environ["WAZAN_GESPERRT"]))
     st.caption(f"wazan {software_version()}")
 
 if os.environ.get("WAZAN_NEUSTART"):
     st.success(t("update_done").format(tag=os.environ["WAZAN_NEUSTART"]))
     st.stop()
 
-seiten = [
-    st.Page("src/wazan/ansichten/start.py", title=t("nav_start"), default=True),
-    st.Page("src/wazan/ansichten/bibliothek.py", title=t("nav_library"), url_path="bibliothek"),
-    st.Page("src/wazan/ansichten/fassungen.py", title=t("versions_tab"), url_path="fassungen"),
-    st.Page("src/wazan/ansichten/pruefen.py", title=t("nav_review"), url_path="pruefen"),
-    st.Page("src/wazan/ansichten/vergleich.py", title=t("nav_compare"), url_path="vergleich"),
-    st.Page("src/wazan/ansichten/woerter.py", title=t("nav_words"), url_path="woerter"),
-    st.Page("src/wazan/ansichten/erklaerung.py", title=t("nav_help"), url_path="erklaerung"),
-    st.Page("src/wazan/ansichten/daten_seite.py", title=t("nav_data"), url_path="daten"),
-    st.Page("src/wazan/ansichten/forschungszugang.py", title=t("nav_access"), url_path="forschungszugang"),
-]
+# read, then work, then the rest: the order of the menu is the order of the help page
+seiten = {
+    "": [st.Page("src/wazan/ansichten/start.py", title=t("nav_start"), default=True)],
+    t("grp_read"): [
+        st.Page("src/wazan/ansichten/woerter.py", title=t("nav_words"), url_path="woerter"),
+        st.Page("src/wazan/ansichten/bibliothek.py", title=t("nav_library"), url_path="bibliothek"),
+        st.Page("src/wazan/ansichten/fassungen.py", title=t("versions_tab"), url_path="fassungen"),
+        st.Page("src/wazan/ansichten/vergleich.py", title=t("nav_compare"), url_path="vergleich"),
+    ],
+    t("grp_work"): [
+        st.Page("src/wazan/ansichten/pruefen.py", title=t("nav_review"), url_path="pruefen"),
+        st.Page("src/wazan/ansichten/daten_seite.py", title=t("nav_data"), url_path="daten"),
+        st.Page("src/wazan/ansichten/forschungszugang.py", title=t("nav_access"), url_path="forschungszugang"),
+    ],
+    t("grp_about"): [st.Page("src/wazan/ansichten/erklaerung.py", title=t("nav_help"), url_path="erklaerung")],
+}
 from wazan import zugangsverwaltung  # noqa: E402
 if zugangsverwaltung.admin_vorhanden():  # only on the project lead's computer
-    seiten.append(st.Page("src/wazan/ansichten/verwaltung.py", title="Verwaltung", url_path="verwaltung"))
+    seiten[t("grp_work")].append(st.Page("src/wazan/ansichten/verwaltung.py", title="Verwaltung", url_path="verwaltung"))
 st.navigation(seiten).run()

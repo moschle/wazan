@@ -18,7 +18,11 @@ e = fz.einstellungen()
 if e.get("meldeadresse"):
     st.caption(t("fz_rechte").format(adresse=e["meldeadresse"]))
 
-reiter = st.tabs([t("fz_t_zugang"), t("fz_t_antrag"), t("fz_t_abruf"), t("fz_t_scans"), t("fz_t_meldungen")])
+gesucht = st.query_params.get("gedicht", "")
+if gesucht and st.session_state.get("fz_adresse") != gesucht:   # once per address, so that typing stays free
+    st.session_state["fz_adresse"] = st.session_state["fz_pid"] = gesucht
+reiter = st.tabs([t("fz_t_zugang"), t("fz_t_antrag"), t("fz_t_abruf"), t("fz_t_scans"), t("fz_t_meldungen")],
+                 default=t("fz_t_abruf") if gesucht else None)
 
 # ------------------------------------------------------------ access
 with reiter[0]:
@@ -116,7 +120,7 @@ with reiter[2]:
             if st.button(t("fz_seite").format(n=n), key=f"fz_s_{w}_{n}"):
                 bild = fz.seitenbild(w, n)
                 if bild:
-                    st.image(str(bild), use_container_width=True)
+                    st.image(str(bild), width="stretch")
                 else:
                     link = fz.scan_link(w, n)
                     st.markdown(f"[{t('fz_online_scan')}]({link})" if link else t("fz_keine_seite"))

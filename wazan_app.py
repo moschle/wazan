@@ -125,6 +125,24 @@ def neuestes_release() -> str:
 
 ZIEL = ""  # commit of the release found by the last call (offered to the user together with its tag)
 
+# Files the app itself writes into the checkout: a reading by hand, a scansion by hand, a rebuilt word
+# index. A change to them alone holds no update back; git itself never writes over a changed file, so
+# an update that touches one of them is refused as a whole and reported.
+EIGENE_DATEIEN = ("data/validierung/review.jsonl", "data/validierung/skansion.jsonl", "data/wortindex/")
+GESPERRT = []  # why an update was not applied on this start (shown in the app)
+
+
+def fremde_aenderungen() -> list:
+    """Tracked files changed here that the app does not write itself: they hold every update back."""
+    aus = git("status", "--porcelain", "--untracked-files=no", "-z").stdout
+    dateien = [z[3:] for z in aus.split("\0") if len(z) > 3]
+    return [d for d in dateien if not any(d.startswith(e) if e.endswith("/") else d == e for e in EIGENE_DATEIEN)]
+
+
+def gesperrt(grund: str) -> None:
+    if grund and grund not in GESPERRT:
+        GESPERRT.append(grund)
+
 
 def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "", nur_commit: str = "") -> str:
     """Fast-forward a clean checkout on main to the newest published release.
@@ -167,8 +185,10 @@ def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "", nur_commit: str 
             return ""  # up to date
         if git("merge-base", "--is-ancestor", grund, ziel).returncode:
             return ""  # local commits beyond the release: leave the checkout alone
-        if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
+        fremd = fremde_aenderungen()
+        if fremd:
             print(f"wazan {tag} is available; not updated because tracked files were changed here.")
+            gesperrt(", ".join(fremd[:5]))
             return ""
         ZIEL = ziel
         if nur_pruefen:
@@ -183,6 +203,7 @@ def aktualisieren(nur_pruefen: bool = False, nur_tag: str = "", nur_commit: str 
             ergebnis = git("merge", "--ff-only", "--no-overwrite-ignore", "--quiet", ziel, timeout=60)
         if ergebnis.returncode:
             print(f"wazan {tag} is available but was not applied: {ergebnis.stderr.strip()}")
+            gesperrt(", ".join(git("diff", "--name-only").stdout.split()[:5]))
             return ""
         print(f"wazan updated to {tag}.")
         return tag
@@ -222,7 +243,9 @@ def daten_nachziehen() -> int:
     try:
         if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
             return 0
-        if git("status", "--porcelain", "--untracked-files=no").stdout.strip():
+        fremd = fremde_aenderungen()
+        if fremd:
+            gesperrt(", ".join(fremd[:5]))
             return 0
         kopf, grund = grundlage()
         if not grund:
@@ -248,6 +271,7 @@ def daten_nachziehen() -> int:
                     ergebnis = git("merge", "--ff-only", "--no-overwrite-ignore", "--quiet", ziel, timeout=120)
                     if ergebnis.returncode:
                         print(f"wazan: newer data were not applied: {ergebnis.stderr.strip()}")
+                        gesperrt(", ".join(git("diff", "--name-only").stdout.split()[:5]))
                         return 0
                     kopf = grund = ziel
             if spitze != grund and daten_auflegen(kopf, grund, spitze):
@@ -297,6 +321,7 @@ def daten_auflegen(kopf: str, grund: str, spitze: str) -> bool:
     ergebnis = umstellen(kopf, neu_kopf)
     if ergebnis.returncode:
         print(f"wazan: newer data were not applied: {ergebnis.stderr.strip()}")
+        gesperrt(", ".join(git("diff", "--name-only").stdout.split()[:5]))
         return False
     return True
 
@@ -352,6 +377,8 @@ def main():
             os.environ["WAZAN_NEUES_RELEASE"] = aktualisieren(nur_pruefen=True)
             os.environ["WAZAN_NEUES_COMMIT"] = ZIEL
         daten_nachziehen()
+        if GESPERRT:  # the app says so in its sidebar: the console is seen by nobody
+            os.environ["WAZAN_GESPERRT"] = "; ".join(GESPERRT)
         einrichten()
         os.environ["WAZAN_BEREIT"] = "1"
         if WINDOWS:

@@ -9,7 +9,8 @@ from wazan import WURZEL as W
 from wazan.corpus_core import NICHT_GEZAEHLT, abdrucke, form_label
 
 
-_STAND = [float("-inf"), 0.0]  # when last looked, what was found
+_STAND = [float("-inf"), 0.0, 0.0]  # when last looked, what was found: corpus or readings, corpus alone
+KORPUS = W / "tajik_corpus" / "corpus" / "corpus.json"
 
 
 def neu_lesen():
@@ -25,8 +26,9 @@ def stand() -> float:
     jetzt = time.monotonic()
     if jetzt - _STAND[0] > 1:
         from wazan.corpus_core import VALIDIERUNG
-        pfade = [W / "tajik_corpus" / "corpus" / "corpus.json", *VALIDIERUNG.glob("*.json*")]
-        _STAND[:] = [jetzt, max((q.stat().st_mtime for q in pfade if q.exists()), default=0.0)]
+        pfade = [KORPUS, *VALIDIERUNG.glob("*.json*")]
+        _STAND[:] = [jetzt, max((q.stat().st_mtime for q in pfade if q.exists()), default=0.0),
+                     KORPUS.stat().st_mtime if KORPUS.exists() else 0.0]
     return _STAND[1]
 
 
@@ -43,12 +45,22 @@ def _korpus(zeitpunkt: float):
     finally:
         gc.freeze()
         gc.enable()
+    c.lesungen_stand = stand()
     return c
 
 
 def korpus_objekt():
-    """The corpus, read once per state and shared by all views: read it, never change it."""
-    return _korpus(stand())
+    """The corpus, read once per state of corpus.json and shared by all views: read it, never change it.
+
+    A new reading does not read the file again: the readings are laid over the statuses in memory, as
+    on every load. So a reading by hand costs one line in review.jsonl, not a rewrite of the corpus."""
+    jetzt = stand()
+    c = _korpus(_STAND[2])
+    if c.lesungen_stand != jetzt:
+        from wazan.corpus_core import apply_reading_check
+        apply_reading_check(c.data)
+        c.lesungen_stand = jetzt
+    return c
 
 
 def korpus() -> dict:
@@ -182,3 +194,28 @@ def diagramm(chart):
                             labelFlush=False)  # the end labels sit on their lines, not pushed inward
             .configure_legend(labelFont=SCHRIFT, titleFont=SCHRIFT, labelFontSize=13, titleFontSize=13,
                               titleFontWeight="normal", symbolStrokeWidth=2))
+
+
+def korpus_gesperrt() -> bool:
+    """True while an import or a recompute holds the corpus (tajik_corpus/corpus/IMPORT.lock): the app then
+    writes nothing, since both sides read the whole file, change it and write it back."""
+    return (KORPUS.parent / "IMPORT.lock").exists()
+
+
+def korpus_unveraendert(seit: float) -> bool:
+    """True if corpus.json is still the file read at seit (its mtime then) and nobody holds the lock:
+    asked directly before writing, so that an open app never writes an old state over a recompute."""
+    return not korpus_gesperrt() and (KORPUS.stat().st_mtime if KORPUS.exists() else 0.0) == seit
+
+
+def keine_texte(titel: str = "") -> None:
+    """A page that needs the poem texts, on a computer that has none: say so and name the two ways on.
+    Ends the page."""
+    from wazan.i18n import t
+    if titel:
+        st.title(titel)
+    st.info(t("no_texts_here"))
+    from wazan.ansichten.verweise import seite
+    st.markdown(seite("woerter", t("no_texts_words")) + "<br>" + seite("forschungszugang", t("no_texts_access")),
+                unsafe_allow_html=True)
+    st.stop()

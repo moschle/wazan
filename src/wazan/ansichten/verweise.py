@@ -30,6 +30,18 @@ def adresse(art: str = "", schluessel: str = "", **weitere) -> str:
     return "bibliothek?" + urlencode(q)
 
 
+def adresse_woerter(wort: str, modus: str = "") -> str:
+    """The address of the search for a word on the page "Wörter"."""
+    q = {"wort": wort, **({"modus": modus} if modus else {}), "lang": st.session_state.get("lang", "de")}
+    return "woerter?" + urlencode(q)
+
+
+def seite(pfad: str, text: str) -> str:
+    """An inline link (HTML) to another page of the app by its address ('woerter', 'forschungszugang')."""
+    q = urlencode({"lang": st.session_state.get("lang", "de")})
+    return f"<a href='{html.escape(pfad)}?{q}' target='_self'>{html.escape(str(text))}</a>"
+
+
 def tabelle(daten, ziele: dict, key: str, **kw):
     """st.dataframe whose cells lead into the library.
 

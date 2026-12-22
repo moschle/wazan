@@ -127,3 +127,29 @@ def test_index_zaehlt_wie_die_wortfelder(tmp_path):
     formen = w.groupby("wort")["n"].sum()
     for woerter, soll in [(("шаб",), 26), (("садо", "овоз", "сукут"), 41), (("касе",), 17)]:
         assert sum(n for f, n in formen.items() if any(wf.passt(f, x) for x in woerter)) == soll
+
+
+def test_woerter_auf_i_und_eigene_woerter():
+    """озодии gehört zu озодӣ, nicht zu озод; шабон (Hirte) ist kein Plural von шаб."""
+    assert wf.passt("озодии", "озодӣ") and wf.passt("зиндагиро", "зиндагӣ") and wf.passt("шодиҳо", "шодӣ")
+    assert not wf.passt("озоди", "озодӣ") and not wf.passt("дониш", "донӣ") and not wf.passt("навишт", "навӣ")
+    assert not wf.passt("шабон", "шаб") and not wf.passt("шабонро", "шаб") and wf.passt("шабонро", "шабон")
+    assert not wf.passt("борон", "бор") and not wf.passt("вагон", "ва") and wf.passt("шабҳо", "шаб")
+    gf = wi.Grundformen(lexikon=["озод", "озодӣ", "шаб", "шабон", "дон", "донӣ", "ҷавон", "ҷавонӣ"])
+    assert gf("озодии") == "озодӣ" and gf("озоди") == "озод" and gf("шабонро") == "шабон"
+    assert gf("шабҳо") == "шаб" and gf("ҷавонӣ") == "ҷавонӣ"
+
+
+def test_eigene_wortfelder_liegen_neben_dem_korpus(tmp_path):
+    """Ein eigenes oder geändertes Wortfeld steht in der lokalen Datei; die mitgelieferte bleibt, wie sie ist."""
+    from wazan import wortfelder as wf
+    mit, eigen = tmp_path / "wortfelder.json", tmp_path / "eigene" / "wortfelder.json"
+    mit.write_text(json.dumps({"felder": {"Nacht": {"woerter": ["шаб"]}, "Tag": {"woerter": ["рӯз"]}}}, ensure_ascii=False), encoding="utf-8")
+    vorher = mit.read_text(encoding="utf-8")
+    felder = wf.laden(mit, eigen)
+    felder["Nacht"] = ["шаб", "шом"]
+    felder["Freiheit"] = ["озодӣ"]
+    del felder["Tag"]
+    wf.speichern(felder, eigen, mit)
+    assert mit.read_text(encoding="utf-8") == vorher
+    assert wf.laden(mit, eigen) == {"Nacht": ["шаб", "шом"], "Freiheit": ["озодӣ"]}

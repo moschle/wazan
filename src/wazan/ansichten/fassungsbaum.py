@@ -6,17 +6,21 @@ Two kinds of links make up a family: the attestations of one poem record (reprin
 in full, verse by verse where their wording is at hand) and the `fassungen` between poem records (versions kept as
 poems of their own). Families are the connected parts of the `fassungen` links.
 
-A printing hangs from the poem's own text, or from an earlier printing if its wording is closer to
-that one: a reprint of a revised version is a reprint of the revision, not a second revision.
+A printing hangs from the earlier printing whose wording is closest to it, the poem's own text first
+where two are equally close: a reprint of a revised version is a reprint of the revision, not a second
+revision. Where the corpus keeps the later printing as the poem's text, that text hangs from the earlier
+printing, not the other way round.
 """
 import html
+import json
 
 import streamlit as st
 
 from wazan import synopse
 from wazan.abgleich import dichternamen, ohne_beitext, vergleiche
 from wazan.ansichten.daten import korpus, stand
-from wazan.corpus_core import GEAENDERT, text_hash
+from wazan import WURZEL
+from wazan.corpus_core import GEAENDERT, software_version, text_hash
 from wazan.i18n import prozent, t
 
 BREITE, HOEHE, SPALTE, ZEILE = 200, 50, 295, 74
@@ -128,22 +132,29 @@ def graph(familie, genau=True):
                          "band": w.get("title", wid), "jahr": _jahr(w), "entwurf": bool(w.get("is_draft")),
                          "basis": wid == p["work_id"], "seite": belege.get(wid, {}).get("page"),
                          "hash": text_hash(texte[n]) if n in texte else ""}
-            if n == basis:
+        hier = [n for n in knoten if n[0] == pid]
+        for n in hier:
+            # what could be its source: every earlier printing, and the poem's own text if of the same year
+            frueher = [m for m in hier if m != n and (jahr(m) < jahr(n) or (m == basis and jahr(m) == jahr(n)))]
+            if n != basis and n not in texte:
+                # nothing to compare: the stored relation to the poem's own text, the earlier of the two first
+                a = belege[n[1]]
+                von, nach = (basis, n) if basis in frueher else (n, basis)
+                kanten.append({"von": von, "nach": nach, "beziehung": a.get("beziehung"), "geaendert": a.get("geaendert"),
+                               "entschieden": bool(a.get("entschieden")), "verse": {}})
                 continue
-            a = belege[wid]
-            k = {"von": basis, "nach": n, "beziehung": a.get("beziehung"), "geaendert": a.get("geaendert"),
-                 "entschieden": bool(a.get("entschieden")), "verse": {}}
-            if n in texte:
-                r = vergleich(texte[basis], texte[n], namen)
-                k.update(geaendert=r["geaendert"], verse=r["verse"],
-                         beziehung=a["beziehung"] if k["entschieden"] else r["beziehung"])
-                wenigste = r["woerter_geaendert"]
-                for m in [m for m in knoten if m[0] == pid and m not in (basis, n) and m in texte and jahr(m) < jahr(n)]:
-                    r = vergleich(texte[m], texte[n], namen)
-                    if r["woerter_geaendert"] < wenigste:
-                        wenigste = r["woerter_geaendert"]
-                        k.update(von=m, beziehung=r["beziehung"], geaendert=r["geaendert"], verse=r["verse"], entschieden=False)
-            kanten.append(k)
+            beste = None
+            for m in sorted((m for m in frueher if m in texte), key=lambda m: (m != basis, -jahr(m), m)):
+                r = vergleich(texte[m], texte[n], namen)
+                if beste is None or r["woerter_geaendert"] < beste[1]["woerter_geaendert"]:
+                    beste = (m, r)
+            if beste is None:
+                continue  # the earliest printing whose wording is at hand: nothing to hang it from
+            m, r = beste
+            a = belege.get((m if n == basis else n)[1], {}) if basis in (m, n) else {}
+            entschieden = bool(a.get("entschieden"))
+            kanten.append({"von": m, "nach": n, "beziehung": a["beziehung"] if entschieden else r["beziehung"],
+                           "geaendert": r["geaendert"], "entschieden": entschieden, "verse": r["verse"]})
         for v in p.get("fassungen") or []:
             o = P.get(v.get("poem_id"))
             k = tuple(sorted((pid, v.get("poem_id"))))
@@ -268,7 +279,7 @@ def legende() -> str:
 
 def kennzahlen(familie) -> dict:
     """Counts of a family for the overview table."""
-    knoten, kanten = graph(familie, genau=False)
+    knoten, kanten = graph(familie)   # as the tree draws it, so that list and tree give the same counts
     rel = [k["beziehung"] for k in kanten]
     jahre = [k["jahr"] for k in knoten.values() if k["jahr"]]
     return {"drucke": len(knoten), "gedichte": len(familie),
@@ -281,8 +292,30 @@ def uebersicht() -> list:
     return _uebersicht(stand())
 
 
+ABLAGE = WURZEL / "tajik_corpus" / "eigene" / "fassungen_uebersicht.json"
+
+
 @st.cache_data(show_spinner=False, max_entries=1)
 def _uebersicht(zeitpunkt: float) -> list:
+    """Comparing every printing takes about 20 s for the full corpus, so the rows are kept beside the
+    corpus (not in the repository) for as long as corpus, readings and version stay the same."""
+    schluessel = [zeitpunkt, software_version()]
+    try:
+        ablage = json.loads(ABLAGE.read_text(encoding="utf-8"))
+        if ablage.get("stand") == schluessel:
+            return ablage["zeilen"]
+    except (OSError, ValueError):
+        pass  # nothing kept yet, or not readable: compute
+    zeilen = _uebersicht_rechnen()
+    try:
+        ABLAGE.parent.mkdir(parents=True, exist_ok=True)
+        ABLAGE.write_text(json.dumps({"stand": schluessel, "zeilen": zeilen}, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass  # cannot be kept here: computed again next time
+    return zeilen
+
+
+def _uebersicht_rechnen() -> list:
     d, P = _daten()
     W, A = d.get("works", {}), d.get("authors", {})
     zeilen = []

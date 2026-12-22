@@ -24,13 +24,20 @@ with c2:
         p = export_snapshot()
         st.download_button(t("download"), p.read_bytes(), file_name=p.name, mime="application/gzip")
     up = st.file_uploader(t("restore"), type=["gz"])
-    if up is not None and st.button(t("restore_now"), key="restore_btn"):
+    from wazan.ansichten.daten import korpus_gesperrt
+    if up is not None and korpus_gesperrt():
+        st.warning(t("corpus_locked"))
+    elif up is not None and st.checkbox(t("restore_sure"), key="restore_sure") and st.button(
+            t("restore_now"), key="restore_btn"):
         import os
+        import time
+        from wazan.ansichten.daten import W
+        ablage = W / "snapshots" / ("vor_wiederherstellung_" + time.strftime("%Y-%m-%d_%H%M%S"))
         fd, name = tempfile.mkstemp(suffix=".tar.gz")
         try:
             with os.fdopen(fd, "wb") as fh:
                 fh.write(up.getbuffer())
-            restore_snapshot(Path(name))
+            kopien = restore_snapshot(Path(name), sicherung=ablage)
         except Exception as e:
             st.error(str(e))
         else:
@@ -38,6 +45,8 @@ with c2:
             from wazan.ansichten.daten import neu_lesen
             neu_lesen()
             st.write(t("done"))
+            if kopien:
+                st.caption(t("restore_kept").format(n=kopien, ordner=ablage.relative_to(W)))
         finally:
             os.unlink(name)
 

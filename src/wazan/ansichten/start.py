@@ -9,13 +9,39 @@ logging.disable(logging.WARNING)
 import streamlit as st
 
 from wazan import WURZEL as W
+from wazan.ansichten import verweise as v
 from wazan.ansichten.analyse import analysator, zeige
-from wazan.i18n import t
+from wazan.i18n import sprache, t
 from wazan.logo import als_daten_uri, rosette
 
 ARTEN = ["printed", "periodical", "samizdat", "manuscript", "online", "oral", "unknown"]
 
 st.markdown(f"<h1 class='wortmarke'><img src='{als_daten_uri(rosette())}' alt=''>wazan</h1>", unsafe_allow_html=True)
+
+
+def tausend(n: int) -> str:
+    return f"{n:,}" if sprache() == "en" else f"{n:,}".replace(",", ".")
+
+
+st.write(t("start_txt"))
+with st.form("start_suche", border=False):
+    c = st.columns([5, 1], vertical_alignment="bottom")
+    wort = c[0].text_input(t("wi_search"), key="start_wort", placeholder="озодӣ")
+    if c[1].form_submit_button(t("wi_tab_search")) and wort.strip():
+        st.switch_page("src/wazan/ansichten/woerter.py", query_params={"wort": wort.strip()})
+try:
+    umfang = json.loads((W / "data" / "wortindex" / "stand.json").read_text(encoding="utf-8"))
+    st.caption(t("start_index").format(gedichte=tausend(umfang["gedichte"]), woerter=tausend(umfang["woerter"]),
+                                       datum=umfang.get("erstellt", "")))
+except (OSError, ValueError, KeyError):
+    pass  # no index on this computer: the line with its size is left out
+for seite, name, wozu in (("woerter", "nav_words", "start_words"), ("bibliothek", "nav_library", "start_library"),
+                          ("fassungen", "versions_tab", "start_versions"), ("vergleich", "nav_compare", "start_compare"),
+                          ("pruefen", "nav_review", "start_review"), ("erklaerung", "nav_help", "start_help")):
+    c = st.columns([1, 4])
+    c[0].markdown(v.seite(seite, t(name)), unsafe_allow_html=True)
+    c[1].caption(t(wozu))
+st.markdown(f"## {t('start_own')}")
 a_datei, a_text = st.tabs([t("tab_file"), t("tab_paste")])
 
 with a_datei:
@@ -49,8 +75,14 @@ with a_datei:
         art = c6.selectbox(t("source_type"), ARTEN, format_func=lambda a: t("st_" + a))
         entwurf = c7.checkbox(t("draft"))
 
-        if st.button(t("analyse_save"), disabled=not (autor.strip() and werk.strip() and gedichte)):
+        from wazan.ansichten.daten import korpus_gesperrt
+        gesperrt = korpus_gesperrt()
+        if gesperrt:
+            st.warning(t("corpus_locked"))
+        if st.button(t("analyse_save"), disabled=gesperrt or not (autor.strip() and werk.strip() and gedichte)):
             from wazan.corpus_core import Corpus, apply_reading_check
+            from wazan.ansichten.daten import KORPUS, korpus_unveraendert
+            gelesen = KORPUS.stat().st_mtime if KORPUS.exists() else 0.0
             c = Corpus(W / "tajik_corpus")
             fort = st.progress(0.0)
             ok, fehler = 0, []
@@ -68,15 +100,18 @@ with a_datei:
                 except Exception as e:  # one bad segment must not stop the batch
                     fehler.append(f"{g.title[:40]}: {e}")
                 fort.progress(i / len(gedichte))
-            apply_reading_check(c.data)
-            c.save()
-            st.cache_data.clear()
-            from wazan.ansichten.daten import neu_lesen
-            neu_lesen()
-            st.markdown(f"{ok} {t('poems')} {t('added')}.")
-            if fehler:
-                st.warning(f"{len(fehler)} {t('not_added')}")
-                st.write(fehler)
+            if not korpus_unveraendert(gelesen):   # an import or a recompute came in between
+                st.error(t("corpus_changed"))
+            else:
+                apply_reading_check(c.data)
+                c.save()
+                st.cache_data.clear()
+                from wazan.ansichten.daten import neu_lesen
+                neu_lesen()
+                st.markdown(f"{ok} {t('poems')} {t('added')}.")
+                if fehler:
+                    st.warning(f"{len(fehler)} {t('not_added')}")
+                    st.write(fehler)
 
 with a_text:
     text = st.text_area(t("poem_input"), height=260, label_visibility="collapsed", placeholder=t("poem_input"))

@@ -140,3 +140,4 @@ data/gemeinfrei_*/
 # Windows installer build (windows/bauen.ps1)
 windows/bau/
 windows/dist/
+tajik_corpus/eigene/
