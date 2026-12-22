@@ -42,7 +42,7 @@
    {
     "id": "P0194",
     "label": "ramal",
-    "sha256": "12a841fdd8ca6143902db181df0640725bd960f774c2f878d89dbe889f484805",
+    "sha256": "0b1512892e62d8e26f04b574256bc859af2645424bc9e3776c3276b9177b5a62",
     "sha_vorher": "a6a9c16951c290e5329dd3e56a53089e9ed466c2472844eb87eab31d1b20769c"
    },
    {
@@ -241,7 +241,7 @@
    {
     "id": "P0404",
     "label": "frei",
-    "sha256": "be82f41a5b40c395fc7bd6e46c250ce568b76cadd360d763ecc8381e5c1bacd5",
+    "sha256": "585daaf2000286cd8744eca388448f60ac65225a85e835a63c246bd504c2d446",
     "sha_vorher": "a652612caab2b5bd3f7d7d87a3570b673e69cc76640f31a8a34386aeeca2952e"
    },
    {
