@@ -116,7 +116,7 @@ def zeitvergleich(ga: tuple, na: int, gb: tuple, nb: int, einheit: str) -> pd.Da
 
 # ---------------------------------------------------------------- filters, shared by all tabs
 
-with st.expander(t("wi_filter"), expanded=False):
+with st.expander(t("wi_filter"), expanded=not _q.get("wort")):
     s1, s2 = st.columns(2)
     zaehl = s1.radio(t("counting"), ["first", "all"], format_func=lambda k: t("count_" + k), key="w_zaehlung")
     jahrart = s2.radio(t("wi_year_basis"), ["datiert", "druck"], format_func=lambda k: t("wi_year_" + k),
@@ -154,8 +154,8 @@ st.caption(t("wi_selection").format(g=f"{auswahl['gedicht'].nunique():,}".replac
 
 GRUPPEN = {"jahrzehnt": t("wi_decade"), "periode": t("wi_period"), "jahr": t("year")}
 # only the open tab runs: every tab counts over the whole index
-a_verlauf, a_ueber, a_wandel, a_liste, a_datei = st.tabs([
-    t("wi_tab_search"), t("wi_tab_overview"), t("wi_tab_change"), t("wi_tab_list"), t("wi_tab_file")],
+a_ueber, a_verlauf, a_wandel, a_liste, a_datei = st.tabs([
+    t("wi_tab_overview"), t("wi_tab_search"), t("wi_tab_change"), t("wi_tab_list"), t("wi_tab_file")],
     key="w_reiter", on_change="rerun")
 
 # ---------------------------------------------------------------- search: one word or a few, over time
