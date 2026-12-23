@@ -23,7 +23,7 @@ with a_met:
                              "volumes_txt", "parts_txt"]),
             ("versions_tab", ["tree_note", "synopsis_note"]),
             ("nav_words", [f"wi_mode_txt_{m}" for m in ("grundform", "lexikon", "genau", "anfang", "ende", "regex")]
-             + ["wi_ci_txt", "wi_ov_txt", "wi_ov_irregular_txt", "wi_change_txt", "wi_g2_txt", "wi_neighbours_txt",
+             + ["wi_ci_txt", "wi_ov_txt", "wi_ov_irregular_txt", "wi_change_txt", "wi_g2_txt", "wi_diversity_txt", "wi_neighbours_txt",
                 "wi_and_txt", "wi_not_txt", "wi_exact_only_txt", "wi_min_poets_txt", "wf_txt"])):
         st.markdown(f"## {t(kopf)}")
         namen = {f"wi_mode_txt_{m}": t(f"wi_mode_{m}") for m in ("grundform", "lexikon", "genau", "anfang", "ende", "regex")}

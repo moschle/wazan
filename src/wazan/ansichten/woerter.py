@@ -114,6 +114,24 @@ def zeitvergleich(ga: tuple, na: int, gb: tuple, nb: int, einheit: str) -> pd.Da
                                      ca["dichter"].to_dict(), cb["dichter"].to_dict()))
 
 
+@st.cache_data(show_spinner=False, max_entries=8)
+def diversitaet(gedichte: tuple, gruppen: tuple, einheit: str, n: int) -> pd.DataFrame:
+    """Per group of poems: poems, words, different words, the different words expected in n words drawn at
+    random (wi.erwartete_typen) and the share of words that occur once."""
+    zu = pd.DataFrame({"gedicht": gedichte, "gruppe": gruppen}).drop_duplicates()
+    w = WOE.merge(zu, on="gedicht")
+    if einheit == "grundform":
+        w["wort"] = w["wort"].map(GRUNDFORM)
+    je = w.groupby(["gruppe", "wort"], sort=False)["n"].sum().reset_index()
+    zeilen = []
+    for gruppe, teil in je.groupby("gruppe", sort=True):
+        f = teil["n"].to_numpy()
+        zeilen.append({"gruppe": gruppe, "woerter": int(f.sum()), "verschiedene": len(f),
+                       "erwartet": wi.erwartete_typen(f, n), "einmal": float((f == 1).sum() / len(f))})
+    d = pd.DataFrame(zeilen, columns=["gruppe", "woerter", "verschiedene", "erwartet", "einmal"])
+    return d.merge(zu.groupby("gruppe").size().rename("gedichte").reset_index(), on="gruppe")
+
+
 # ---------------------------------------------------------------- filters, shared by all tabs
 
 with st.expander(t("wi_filter"), expanded=not _q.get("wort")):
@@ -154,8 +172,9 @@ st.caption(t("wi_selection").format(g=f"{auswahl['gedicht'].nunique():,}".replac
 
 GRUPPEN = {"jahrzehnt": t("wi_decade"), "periode": t("wi_period"), "jahr": t("year")}
 # only the open tab runs: every tab counts over the whole index
-a_ueber, a_verlauf, a_wandel, a_liste, a_datei = st.tabs([
-    t("wi_tab_overview"), t("wi_tab_search"), t("wi_tab_change"), t("wi_tab_list"), t("wi_tab_file")],
+a_ueber, a_verlauf, a_wandel, a_vielfalt, a_liste, a_datei = st.tabs([
+    t("wi_tab_overview"), t("wi_tab_search"), t("wi_tab_change"), t("wi_tab_diversity"), t("wi_tab_list"),
+    t("wi_tab_file")],
     key="w_reiter", on_change="rerun")
 
 # ---------------------------------------------------------------- search: one word or a few, over time
@@ -509,6 +528,39 @@ with a_wandel:
                 "G²": st.column_config.NumberColumn(format="%.1f")})
             st.download_button(t("wi_download"), v.to_csv(index=False).encode("utf-8"), file_name="wandel.csv",
                                mime="text/csv", key="w_dl_wandel")
+
+# ---------------------------------------------------------------- lexical diversity
+
+with a_vielfalt:
+    if a_vielfalt.open:
+        o1, o2, o3 = st.columns(3)
+        nach = o1.selectbox(t("wi_group"), ["jahrzehnt", "dichter", "band"], key="w_v_nach",
+                            format_func={"jahrzehnt": t("wi_decade"), "dichter": t("author"), "band": t("work")}.get)
+        einheit_v = o2.radio(t("wi_unit"), ["wort", "grundform"], format_func=lambda k: t("wi_unit_" + k),
+                             key="w_v_einheit", horizontal=True)
+        umfang = o3.selectbox(t("wi_sample"), [1_000, 5_000, 10_000, 50_000], index=2, key="w_v_umfang",
+                              format_func=lambda k: f"{k:,}".replace(",", "."))
+        teil = auswahl.dropna(subset=[nach]).drop_duplicates(["gedicht", nach])
+        v = diversitaet(tuple(teil["gedicht"]), tuple(teil[nach]), einheit_v, umfang)
+        mass = t("wi_expected").format(n=f"{umfang:,}".replace(",", "."))
+        if nach == "jahrzehnt" and v["erwartet"].notna().sum() > 1:
+            st.altair_chart(diagramm(alt.Chart(v.dropna(subset=["erwartet"])).mark_line(color="#000", point=alt.OverlayMarkDef(color="#000", size=40)).encode(
+                x=alt.X("gruppe:O", title=t("wi_decade"), axis=alt.Axis(labelAngle=0)),
+                y=alt.Y("erwartet:Q", title=mass, scale=alt.Scale(zero=False)),
+                tooltip=[alt.Tooltip("gruppe:O", title=t("wi_decade")), alt.Tooltip("erwartet:Q", title=mass, format=".0f"),
+                         alt.Tooltip("woerter:Q", title=t("wi_tokens"))]).properties(height=300)), width="stretch")
+        else:
+            v = v.sort_values("erwartet", ascending=False, na_position="last")
+        spalten = {"gruppe": {"jahrzehnt": t("wi_decade"), "dichter": t("author"), "band": t("work")}[nach],
+                   "gedichte": t("poems"), "woerter": t("wi_tokens"), "verschiedene": t("wi_types"),
+                   "erwartet": mass, "einmal": t("wi_once")}
+        v = v.reset_index(drop=True)
+        st.dataframe(v[list(spalten)].rename(columns=spalten), hide_index=True,
+                     height=min(520, 38 + 35 * len(v)), column_config={
+            mass: st.column_config.NumberColumn(format="%.0f"),
+            t("wi_once"): st.column_config.NumberColumn(format="percent")})
+        st.download_button(t("wi_download"), v.to_csv(index=False).encode("utf-8"), file_name="diversitaet.csv",
+                           mime="text/csv", key="w_dl_vielfalt")
 
 # ---------------------------------------------------------------- the plain word list
 

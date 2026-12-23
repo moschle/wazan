@@ -8,7 +8,7 @@ sys.path.insert(0, str(W / "src"))
 from streamlit.testing.v1 import AppTest
 from wazan.i18n import t
 
-SEITEN = ["start", "bibliothek", "pruefen", "vergleich", "woerter", "erklaerung", "daten_seite",
+SEITEN = ["start", "bibliothek", "fassungen", "pruefen", "vergleich", "woerter", "erklaerung", "daten_seite",
           "forschungszugang"]
 
 
@@ -27,10 +27,9 @@ def test_seite(seite, lang):
     assert not at.exception
 
 
-def test_reiter_fassungen():
-    """The versions are a tab of the library; both of its views render."""
-    at = AppTest.from_file(str(W / "src" / "wazan" / "ansichten" / "bibliothek.py"), default_timeout=300)
-    at.session_state["b_reiter"] = t("versions_tab")
+def test_fassungen_beide_ansichten():
+    """Both views of the page of versions render."""
+    at = AppTest.from_file(str(W / "src" / "wazan" / "ansichten" / "fassungen.py"), default_timeout=300)
     at.run()
     assert not at.exception
     if any(r.key == "f_ansicht" for r in at.radio):

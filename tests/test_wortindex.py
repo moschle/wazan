@@ -153,3 +153,18 @@ def test_eigene_wortfelder_liegen_neben_dem_korpus(tmp_path):
     wf.speichern(felder, eigen, mit)
     assert mit.read_text(encoding="utf-8") == vorher
     assert wf.laden(mit, eigen) == {"Nacht": ["шаб", "шом"], "Freiheit": ["озодӣ"]}
+
+
+def test_erwartete_typen():
+    """Rarefaction: the whole set gives its types, one word gives one, a smaller set gives nan."""
+    import math
+
+    import numpy as np
+
+    from wazan.wortindex import erwartete_typen
+    f = np.array([5, 3, 1, 1])
+    assert erwartete_typen(f, 10) == pytest.approx(4)
+    assert erwartete_typen(f, 1) == pytest.approx(1)
+    assert math.isnan(erwartete_typen(f, 11))
+    # two words, drawn by hand: 1 - P(both the same) for [2, 2] and n = 2 is 1 + 2/3
+    assert erwartete_typen(np.array([2, 2]), 2) == pytest.approx(1 + 2 / 3)

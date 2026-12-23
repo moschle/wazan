@@ -153,8 +153,7 @@ GEDICHT_SPALTEN = {"id": t("nr"), "title": t("title"), "author": t("author"), "w
 def uebersicht():
     st.title(t("nav_library"))
     # only the open tab runs
-    a_b, a_a, a_g, a_f = st.tabs([t("volumes"), t("authors_cap"), t("poems_cap"), t("versions_tab")],
-                                 key="b_reiter", on_change="rerun")
+    a_b, a_a, a_g = st.tabs([t("volumes"), t("authors_cap"), t("poems_cap")], key="b_reiter", on_change="rerun")
 
     with a_b:
         if a_b.open:
@@ -212,22 +211,16 @@ def uebersicht():
             st.caption(f"{len(f)} {t('poems')}")
             gedicht_liste(f.reset_index(drop=True), "k_tab", list(GEDICHT_SPALTEN), GEDICHT_SPALTEN)
 
-    with a_f:
-        if a_f.open:
-            from wazan.ansichten import fassungen
-            fassungen.zeige()
-
 
 def baum(pid):
-    """The printings of a poem as a tree. Gives what the comparison verse by verse needs, or None if the
-    wording of fewer than two printings is at hand."""
+    """The versions and printings of a poem as a tree, and two of them verse by verse."""
     familie = fb.familien().get(pid, (pid,))
     knoten, kanten = fb.graph(familie)
     if len(knoten) < 2:
-        return None
+        return
     texte = fb.textzeugen(familie)
     folge = sorted(texte, key=lambda n: (knoten[n]["jahr"] or 9999, not knoten[n]["basis"], n))
-    zwei = basis = None
+    zwei = None
     if len(folge) > 1:
         # the printing the address names, else the first one of this poem whose wording changed
         gewaehlt = [(k["von"], k["nach"]) for k in kanten if k["von"] in texte and k["nach"] in texte
@@ -246,21 +239,21 @@ def baum(pid):
     ohne = len(knoten) - len(texte)
     if ohne:
         st.caption(t("text_missing").format(n=ohne))
-    return (knoten, texte, folge, zwei, basis) if zwei else None
+    if not zwei:
+        return
 
-
-def vers_fuer_vers(pid, knoten, texte, folge, zwei, basis):
-    """Two printings of a poem side by side, verse by verse."""
     def name(n):
         k = knoten[n]
         return " \\ ".join(str(x) for x in (k["jahr"], k["band"], f"{t('page')} {k['seite']}" if k["seite"] else "") if x)
+    st.markdown(f"### {t('line_by_line')}")
     c = st.columns(2)
     a = c[0].selectbox(t("earlier_text"), folge, index=folge.index(zwei[0]), format_func=name, key=f"k_frueher_{basis}")
     b = c[1].selectbox(t("later_text"), folge, index=folge.index(zwei[1]), format_func=name, key=f"k_spaeter_{basis}")
     if a == b:
         return
     reihen = synopse.gegenueberstellen(texte[a], texte[b], namen=dichternamen(d, fb.gedicht(pid)))
-    st.caption(fb.verse_text(synopse.zaehlen(reihen)) or t("rel_wiederabdruck"))
+    st.caption((fb.verse_text(synopse.zaehlen(reihen)) or t("rel_wiederabdruck"))
+               + f" \\ SHA-256 {knoten[a]['hash'][:12]} → {knoten[b]['hash'][:12]}")
     st.markdown(leiste_html(reihen) + synopse_html(reihen), unsafe_allow_html=True)
     st.caption(t("synopsis_note"))
 
@@ -437,19 +430,10 @@ def gedicht_seite(pid):
     r = df[df["id"] == pid].iloc[0]
     pfad(v.link(r["author"], "autor", r["aid"]), v.link(r["work"], "band", r["wid"]))
     st.title(p.get("title", "") or pid)
-    drucke = baum(pid)
-    if drucke:
-        # a click in the tree or in the list of changes names a printing: then the comparison is in front
-        a_gedicht, a_verse = st.tabs([t("poem"), t("line_by_line")],
-                                     default=t("line_by_line") if q.get("fassung") else None)
-        with a_verse:
-            vers_fuer_vers(pid, *drucke)
-    else:
-        a_gedicht = st.container()
-    with a_gedicht:
-        zeige(p["text"], p, formulare=False)
-        unsichere_stellen(p)
-        kinder_vermerk(teil_von(p))
+    baum(pid)
+    zeige(p["text"], p, formulare=False)
+    unsichere_stellen(p)
+    kinder_vermerk(teil_von(p))
 
 
 q = st.query_params

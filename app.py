@@ -133,6 +133,7 @@ if os.environ.get("WAZAN_NEUSTART"):
 seiten = [
     st.Page("src/wazan/ansichten/start.py", title=t("nav_start"), default=True),
     st.Page("src/wazan/ansichten/bibliothek.py", title=t("nav_library"), url_path="bibliothek"),
+    st.Page("src/wazan/ansichten/fassungen.py", title=t("versions_tab"), url_path="fassungen"),
     st.Page("src/wazan/ansichten/pruefen.py", title=t("nav_review"), url_path="pruefen"),
     st.Page("src/wazan/ansichten/vergleich.py", title=t("nav_compare"), url_path="vergleich"),
     st.Page("src/wazan/ansichten/woerter.py", title=t("nav_words"), url_path="woerter"),
