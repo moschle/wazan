@@ -106,8 +106,9 @@ def skansion_formular(p: dict, zeilen: list, errechnet: list):
                 st.write(f"{n} {t('lines_saved')}")
 
 
-def zeige(text: str, p: dict = None, weiter=None):
-    """Show the analysis of a text; with a corpus poem p also its stored status and the reading form."""
+def zeige(text: str, p: dict = None, weiter=None, formulare: bool = True):
+    """Show the analysis of a text; with a corpus poem p also its stored status and, with formulare, the forms
+    for a reading and a scansion by hand (page "Prüfen"); without them a link to that page."""
     from wazan.analyzer import PoemPreprocessor
     from wazan.corpus_core import certainty, extract_features
     try:
@@ -136,8 +137,12 @@ def zeige(text: str, p: dict = None, weiter=None):
     if f.get("radif_text"):
         st.caption(f"{t('radif')}: {f['radif_text']}")
 
-    if p:
+    if p and formulare:
         lesung_formular(p, weiter)
+    elif p:
+        from urllib.parse import urlencode
+        ziel = urlencode({"gedicht": p["id"], "lang": st.session_state.get("lang", "de")})
+        st.markdown(f"<a href='pruefen?{ziel}' target='_self'>{html.escape(t('hand_reading'))}</a>", unsafe_allow_html=True)
 
     st.markdown(f"### {t('scansion')}")
     legende = t("scansion_note")
@@ -159,7 +164,7 @@ def zeige(text: str, p: dict = None, weiter=None):
             f"<div class='mass'>{html.escape(rechts)}</div></div>",
             unsafe_allow_html=True)
 
-    if p and zeilen:
+    if p and zeilen and formulare:
         skansion_formular(p, zeilen, errechnet)
 
     if p and len(p.get("attestations") or []) > 1:

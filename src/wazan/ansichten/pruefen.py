@@ -29,10 +29,15 @@ if wk:
     q = q[q["work"].isin(wk)]
 q = q.sort_values("certainty", na_position="first", kind="stable")
 st.markdown(f"{len(q)} {t('open_poems')} \\ {(df['source'] == 'human').sum()} {t('with_hand')}")
+gewaehlt = st.query_params.get("gedicht")  # the poem page of the library leads here
+if gewaehlt and gewaehlt in set(df["id"]) and gewaehlt not in set(q["id"]):
+    q = pd.concat([df[df["id"] == gewaehlt], q])  # also when it has a reading by hand or the filters leave it out
 if q.empty:
     st.stop()
 
 ids = list(q["id"])
+if gewaehlt in ids and st.session_state.get("r_adresse") != gewaehlt:
+    st.session_state["r_adresse"] = st.session_state["r_id"] = gewaehlt
 if st.session_state.get("r_weiter") in ids:  # set by weiter() after a save, applied before the widget exists
     st.session_state["r_id"] = st.session_state.pop("r_weiter")
 if st.session_state.get("r_id") not in ids:

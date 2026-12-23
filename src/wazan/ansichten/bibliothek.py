@@ -447,7 +447,7 @@ def gedicht_seite(pid):
     else:
         a_gedicht = st.container()
     with a_gedicht:
-        zeige(p["text"], p)
+        zeige(p["text"], p, formulare=False)
         unsichere_stellen(p)
         kinder_vermerk(teil_von(p))
 
