@@ -131,11 +131,12 @@ def zeige(text: str, p: dict = None, weiter=None, formulare: bool = True):
     gelesen = (p or {}).get("features", {}).get("binding_read") if quelle == "human" else None
     mass = (f.get("meter") or "—").replace("unknown", "—")
     familie = (p or {}).get("features", {}).get("meter_family_read") if quelle != "automatic" else None
-    if familie and not mass.startswith(familie):  # the family read stands where no measure of it was computed
-        mass = FAMILIEN.get(familie, familie)
+    # what was read by hand and what was computed stand apart: the reading names a family, the measure,
+    # its share of verses and the scansion come from the rules
     werte = [(t("status"), t("status_" + f["meter_status"])), *([(t("binding"), t("bind_" + gelesen))] if gelesen else []),
              (t("source"), t("src_" + quelle)),
-             (t("metre"), mass),
+             *([(t("hand_reading"), FAMILIEN.get(familie, familie))] if familie else []),
+             (t("metre_computed") if quelle != "automatic" else t("metre"), mass),
              (t("lines_in_metre"), prozent(f.get('meter_share') or 0)),
              (t("certainty"), "—" if quelle == "human" else sicherheit_text(certainty(f)))]
     st.markdown("<table class='werte'><tr>" + "".join(f"<th>{html.escape(k)}</th>" for k, _ in werte) +

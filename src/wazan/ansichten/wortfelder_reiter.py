@@ -85,7 +85,8 @@ def zeige(alle: bool, nur=None):
     aktiv = {n: felder[n] for n in wahl}
     if suche.strip():
         aktiv[suche.strip()] = [w.strip() for w in suche.split(",") if w.strip()]
-    d = korpus()
+    with st.spinner(t("counting_fields")):
+        d = korpus()
     WK, AU = d["works"], d["authors"]
 
     def gruppen_name(g):
@@ -108,7 +109,7 @@ def zeige(alle: bool, nur=None):
                          {None: lambda i: ({"work": "band", "author": "autor"}.get(by), reihen[i])},
                          key="wf_tab", column_config={"gruppe": t(GRUPPEN.get(by, "year")),
                                         t("wi_tokens"): st.column_config.NumberColumn(format="localized"),
-                                        **{k: st.column_config.NumberColumn(f, format="localized" if not je else "%.1f")
+                                        **{k: st.column_config.NumberColumn(f, format="localized")
                                            for k, f in spalten.items()}},
                          hide_index=True, width="stretch")
         with st.expander(t("every_hit")):
