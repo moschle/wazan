@@ -198,9 +198,35 @@ def zaehlweise(key: str, ort=st, **kw) -> str:
                      format_func=lambda k: t("count_" + k), key=key, on_change=merken, **kw)
 
 
+def achse(werte, bis: float = None, linear: bool = False):
+    """The scale of a value axis and whether it is widened: where most values crowd in the lower third of
+    the axis, a root scale (exponent 0.6) spreads them a little; the ticks keep their true values. bis caps
+    the axis (100 for shares). Returns (alt.Scale, widened)."""
+    import altair as alt
+    w = pd.to_numeric(pd.Series(werte), errors="coerce").dropna()
+    if w.empty:
+        return alt.Scale(), False
+    oben = float(w.max()) * 1.08 or 1.0
+    if bis is not None:
+        oben = min(oben, bis)
+    dicht = not linear and len(w) >= 8 and w.min() >= 0 and float((w <= oben / 3).mean()) >= 0.6
+    if dicht:
+        return alt.Scale(type="pow", exponent=0.6, domain=[0, oben], nice=True), True
+    return alt.Scale(domain=[0, oben], nice=True), False
+
+
+def achsentitel(titel: str, geweitet: bool) -> str:
+    return f"{titel} \\ {t('axis_widened')}" if geweitet else titel
+
+
 def diagramm(chart):
-    """The typography of the app for an Altair chart: serif, black axes, no frame."""
-    return (chart.configure(font=SCHRIFT)
+    """The typography of the app for an Altair chart: serif, black axes, no frame; numbers as the language
+    of the interface writes them."""
+    import altair as alt
+    from wazan.i18n import sprache
+    zahlen = {} if sprache() == "en" else {"locale": alt.Locale(number=alt.NumberLocale(
+        decimal=",", thousands=".", grouping=[3], currency=["", "\u00a0€"]))}
+    return (chart.configure(font=SCHRIFT, **zahlen)
             .configure_view(stroke=None)
             .configure_axis(labelFont=SCHRIFT, titleFont=SCHRIFT, labelFontSize=13, titleFontSize=13,
                             titleFontWeight="normal", labelColor="#000", titleColor="#000",

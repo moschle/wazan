@@ -14,7 +14,7 @@ from wazan import WURZEL as W
 from wazan import wortfelder as wf
 from wazan import wortindex as wi
 from wazan.ansichten import verweise
-from wazan.ansichten.daten import diagramm, zaehlweise
+from wazan.ansichten.daten import achse, achsentitel, diagramm, zaehlweise
 from wazan.corpus_core import infer_period
 from wazan.i18n import t
 
@@ -411,10 +411,11 @@ with a_ueber:
         eindeutig = auswahl.drop_duplicates("gedicht").dropna(subset=["jahrzehnt"])
         je_jz = eindeutig.groupby("jahrzehnt")["woerter"].sum()
         gross = je_jz[je_jz >= MIN_JAHRZEHNT]
-        u1, u2, u3 = st.columns([1, 1, 2])
+        u1, u2, u3, u4 = st.columns([1, 1, 2, 1], vertical_alignment="bottom")
         einheit_u = u1.radio(t("wi_unit"), ["grundform", "wort"], format_func=lambda k: t("wi_unit_" + k), key="w_u_einheit")
         bild = u2.radio(t("wi_ov_view"), ["linien", "kreise"], format_func=lambda k: t("wi_ov_" + k), key="w_u_bild")
         anzahl = u3.slider(t("wi_ov_n"), 5, 25, 10, key="w_u_n")
+        linear_u = u4.checkbox(t("axis_linear"), key="w_u_linear", disabled=bild == "kreise")
         if len(gross) < 2:
             st.info(t("wi_ov_none").format(m=f"{MIN_JAHRZEHNT:,}".replace(",", ".")))
         else:
@@ -459,10 +460,11 @@ with a_ueber:
                     legende = alt.Legend(orient="bottom", columns=4, symbolLimit=0, labelLimit=260, columnPadding=24,
                                          symbolStrokeWidth=1.5, symbolType="stroke", title=None)
                     hervor = alt.selection_point(fields=["etikett"], bind="legend")
+                    skala, geweitet = achse(d["je"], linear=linear_u)
                     basis_l = alt.Chart(d).encode(
                         x=alt.X("zeit:Q", title=t("wi_decade"), axis=alt.Axis(format="d", labelAngle=0, values=zeiten),
                                 scale=alt.Scale(domain=[zeiten[0] - 3, zeiten[-1] + 3], nice=False)),
-                        y=alt.Y("je:Q", title=t("wi_per10k")),
+                        y=alt.Y("je:Q", title=achsentitel(t("wi_per10k"), geweitet), scale=skala),
                         color=alt.Color("etikett:N", sort=ordnung, scale=alt.Scale(range=["#000", "#888", "#bbb"]),
                                         legend=legende),
                         opacity=alt.condition(hervor, alt.value(1), alt.value(0.12)))
@@ -551,6 +553,16 @@ with a_vielfalt:
                          alt.Tooltip("woerter:Q", title=t("wi_tokens"))]).properties(height=300)), width="stretch")
         else:
             v = v.sort_values("erwartet", ascending=False, na_position="last")
+            p = v.dropna(subset=["erwartet"]).head(60)
+            if len(p) > 1:  # groups without an order: points on a common axis, the highest first
+                if v["erwartet"].notna().sum() > len(p):
+                    st.caption(t("shown_of").format(n=len(p), m=int(v["erwartet"].notna().sum())))
+                st.altair_chart(diagramm(alt.Chart(p).mark_point(color="#000", filled=True, size=50).encode(
+                    x=alt.X("erwartet:Q", title=mass, scale=alt.Scale(zero=False)),
+                    y=alt.Y("gruppe:N", sort=list(p["gruppe"]), title=None, axis=alt.Axis(labelLimit=320, grid=True)),
+                    tooltip=[alt.Tooltip("gruppe:N", title=" "), alt.Tooltip("erwartet:Q", title=mass, format=".0f"),
+                             alt.Tooltip("woerter:Q", title=t("wi_tokens")), alt.Tooltip("gedichte:Q", title=t("poems"))])
+                    .properties(height=alt.Step(20))), width="stretch")
         spalten = {"gruppe": {"jahrzehnt": t("wi_decade"), "dichter": t("author"), "band": t("work")}[nach],
                    "gedichte": t("poems"), "woerter": t("wi_tokens"), "verschiedene": t("wi_types"),
                    "erwartet": mass, "einmal": t("wi_once")}

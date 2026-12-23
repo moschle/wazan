@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from wazan.ansichten import verweise
-from wazan.ansichten.daten import SCHRIFT, abdruck_tabelle, diagramm, korpus, korpus_objekt, stand, zaehlweise
+from wazan.ansichten.daten import SCHRIFT, abdruck_tabelle, achse, achsentitel, diagramm, korpus, korpus_objekt, stand, zaehlweise
 from wazan.corpus_analysis import compare_groups, group_poems, profile_groups
 from wazan.i18n import prozent, t, zahl
 
@@ -51,6 +51,7 @@ with a_ueb:
     if a_ueb.open:
         abd = abdruck_tabelle()
         df = abd if alle else abd[abd["first"]]
+        st.caption(f"{zahl(len(df))} {t('poems')} \\ {df['wid'].nunique()} {t('volumes')} \\ {df['aid'].nunique()} {t('authors')}")
         st.markdown(f"### {t('timeline')}")
         c = st.columns(2)
         ansicht = c[0].radio(t("tl_view"), ["linien", "baende"], format_func=lambda k: t("tl_" + k),
@@ -94,12 +95,13 @@ with a_ueb:
         farbe = alt.Scale(range=["#000", "#888", "#bbb"])
 
         if ansicht == "linien":
-            c1, c2 = st.columns([3, 1], vertical_alignment="bottom")
+            c1, c2, c3 = st.columns([3, 1, 1], vertical_alignment="bottom")
             # with many poets the lines run together: choose who is shown, or click a name in the legend
             alle_namen = list(bd.groupby("author")["n"].sum().sort_values(ascending=False).index)
             gezeigt = c1.multiselect(t("authors_cap"), alle_namen, placeholder=t("tl_alle_dichter"),
                                      key="v_linien_wahl")
             massstab = c2.checkbox(t("tl_massstab"), key="v_massstab")
+            linear = c3.checkbox(t("axis_linear"), key="v_linear")
             # volumes of one author in one year are one point, weighed by their poems; a point is hollow
             # when only volumes of short forms (median at most 4 lines) stand behind it
             def jahr(g):
@@ -117,11 +119,12 @@ with a_ueb:
             legende = alt.Legend(orient="bottom", columns=4, symbolLimit=0, labelLimit=220, columnPadding=24,
                                  symbolStrokeWidth=1.5, symbolType="stroke", title=None)
             hervor = alt.selection_point(fields=["author"], bind="legend")
+            skala, geweitet = achse(z["pct"], bis=100, linear=linear)
             basis = alt.Chart(z).encode(
                 x=(alt.X("year:Q", title=t("year"), axis=alt.Axis(format="d", labelAngle=0),
                          scale=alt.Scale(domain=[int(z["year"].min()) - 1, int(z["year"].max()) + 1]))
                    if massstab else alt.X("year:O", title=t("year"), axis=alt.Axis(labelAngle=0))),
-                y=alt.Y("pct:Q", title=t("share_free_pct"), scale=alt.Scale(domain=[0, 100])),
+                y=alt.Y("pct:Q", title=achsentitel(t("share_free_pct"), geweitet), scale=skala),
                 color=alt.Color("author:N", title=t("author"), scale=farbe, legend=legende),
                 opacity=alt.condition(hervor, alt.value(1), alt.value(0.12)))
             linie = basis.mark_line(strokeWidth=1.5).encode(
@@ -149,14 +152,15 @@ with a_ueb:
             def mittel(g):
                 return pd.Series({"w": (g["w"] * g["n"]).sum() / g["n"].sum()})
 
-            def feld(eigen, wert, achse=True):
+            def feld(eigen, wert, mit_achse=True):
                 """The volumes of one author over the faint volumes of all others, with the line of the
                 yearly means weighed by poems."""
                 titel, prozentwert = WERTE[wert]
                 daten = bd[(bd["n"] >= 5) & bd[wert].notna()].copy()
                 daten["w"] = daten[wert].round(1)
-                y = alt.Y("w:Q", title=(titel + (" (%)" if prozentwert else "")) if achse else None,
-                          scale=alt.Scale(domain=[0, 100]) if prozentwert else alt.Scale(zero=False))
+                skala, geweitet = achse(daten["w"], bis=100) if prozentwert else (alt.Scale(zero=False), False)
+                y = alt.Y("w:Q", title=achsentitel(titel + (" (%)" if prozentwert else ""), geweitet) if mit_achse else None,
+                          scale=skala)
                 tipp = [alt.Tooltip("author:N", title=t("author")), alt.Tooltip("work:N", title=t("work")),
                         alt.Tooltip("year:Q", title=t("year"), format="d"), alt.Tooltip("n:Q", title=t("poems")),
                         alt.Tooltip("w:Q", title=titel)]
@@ -179,7 +183,7 @@ with a_ueb:
             if dichter and wert == "alle":
                 # an overview of one author: every value at once, each against all others
                 st.markdown(f"**{dichter}**")
-                st.altair_chart(raster([feld(dichter, k, achse=False).properties(width=140, height=140,
+                st.altair_chart(raster([feld(dichter, k, mit_achse=False).properties(width=140, height=140,
                                                                                   title=WERTE[k][0])
                                         for k in WERTE]), width="content")
             elif dichter:
@@ -248,19 +252,39 @@ with a_prof:
                          t("free_share_lines"): d["free_lines_share"],
                          t("verse_lines"): d["lines_total"], t("parts"): d["parts"],
                          t("radif"): d["radif_share"]})
-        dd = korpus()
-        # a name links only if it names one volume or author: the profile pools volumes of the same title
-        namen = ([(w.get("title"), k) for k, w in dd["works"].items()] if by == "work" else
-                 [(a.get("name"), k) for k, a in dd["authors"].items()] if by == "author" else [])
-        zahl_namen = Counter(n for n, _ in namen)
-        ids = {n: k for n, k in namen if zahl_namen[n] == 1}
-        verweise.tabelle(pd.DataFrame(rows).style.format({t("free_share"): prozent, t("status_detection_failed"): prozent, t("radif"): prozent,
-                                                      t("nimai_share"): prozent, t("free_narrow_share"): prozent, t("syllabic_share"): prozent,
-                                                      t("free_share_single"): lambda x: "" if x is None or pd.isna(x) else prozent(x),
-                                                      t("free_share_lines"): lambda x: "" if x is None or pd.isna(x) else prozent(x),
-                                                      }),
-                         {None: lambda i: ({"work": "band", "author": "autor"}.get(by), ids.get(rows[i][GRUPPEN[by]]))},
-                         key="p_tab", hide_index=True, width="stretch")
+        werte_p = [t(k) for k in ("free_share", "nimai_share", "free_narrow_share", "syllabic_share",
+                                  "status_detection_failed", "radif")]
+        p1, p2 = st.columns([1, 2], vertical_alignment="bottom")
+        bild_p = p1.radio(t("wi_ov_view"), ["tabelle", "balken"], format_func=lambda k: t("view_" + k), horizontal=True,
+                          key="p_bild")
+        if bild_p == "balken" and rows:
+            wert_p = p2.selectbox(t("tl_value"), werte_p, key="p_wert")
+            b = pd.DataFrame(rows)[[GRUPPEN[by], t("poems"), wert_p]].dropna()
+            b.columns = ["gruppe", "n", "w"]
+            b["gruppe"] = b["gruppe"].astype(str)
+            if by != "decade":  # groups without an order of their own: by value, the 60 highest
+                b = b.sort_values("w", ascending=False).head(60)
+            if len(rows) > len(b):
+                st.caption(t("shown_of").format(n=len(b), m=len(rows)))
+            st.altair_chart(diagramm(alt.Chart(b).mark_bar(color="#000", size=12).encode(
+                x=alt.X("w:Q", title=wert_p, axis=alt.Axis(format=".0%" if b["w"].max() >= 0.1 else ".1%", tickCount=5)),
+                y=alt.Y("gruppe:N", sort=list(b["gruppe"]), title=None, axis=alt.Axis(labelLimit=320)),
+                tooltip=[alt.Tooltip("gruppe:N", title=GRUPPEN[by]), alt.Tooltip("w:Q", title=wert_p, format=".1%"),
+                         alt.Tooltip("n:Q", title=t("poems"))]).properties(height=alt.Step(22))), width="stretch")
+        else:
+            dd = korpus()
+            # a name links only if it names one volume or author: the profile pools volumes of the same title
+            namen = ([(w.get("title"), k) for k, w in dd["works"].items()] if by == "work" else
+                     [(a.get("name"), k) for k, a in dd["authors"].items()] if by == "author" else [])
+            zahl_namen = Counter(n for n, _ in namen)
+            ids = {n: k for n, k in namen if zahl_namen[n] == 1}
+            verweise.tabelle(pd.DataFrame(rows).style.format({t("free_share"): prozent, t("status_detection_failed"): prozent, t("radif"): prozent,
+                                                          t("nimai_share"): prozent, t("free_narrow_share"): prozent, t("syllabic_share"): prozent,
+                                                          t("free_share_single"): lambda x: "" if x is None or pd.isna(x) else prozent(x),
+                                                          t("free_share_lines"): lambda x: "" if x is None or pd.isna(x) else prozent(x),
+                                                          }),
+                             {None: lambda i: ({"work": "band", "author": "autor"}.get(by), ids.get(rows[i][GRUPPEN[by]]))},
+                             key="p_tab", hide_index=True, width="stretch")
 
 with a_vgl:
     if a_vgl.open:

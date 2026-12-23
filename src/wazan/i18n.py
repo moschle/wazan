@@ -408,6 +408,12 @@ T = {
     'to_review': {'en': 'Correct under “Review”', 'de': 'Unter „Prüfen“ korrigieren', 'tg': 'Дар «Санҷиш» ислоҳ кардан'},
     'save_scansion': {'en': 'Save scansion', 'de': 'Skansion speichern', 'tg': 'Нигоҳ доштани тақтеъ'},
     'save_reading': {'en': 'Save reading', 'de': 'Lesung speichern', 'tg': 'Нигоҳ доштани хониш'},
+    'axis_txt': {'en': 'Axes: where most values of a line chart lie in the lower quarter of the axis, the axis is widened by a root scale (exponent 0.6) and says so in its title; distances between values are then not proportional. “Linear axis” switches this off.', 'de': 'Achsen: Liegen in einem Liniendiagramm die meisten Werte im unteren Viertel der Achse, wird sie mit einer Wurzelskala (Exponent 0,6) geweitet und nennt das in ihrem Titel; Abstände zwischen Werten sind dann nicht proportional. „Achse linear“ schaltet das ab.', 'tg': 'Меҳварҳо: агар дар диаграммаи хаттӣ аксари қиматҳо дар чоряки поёнии меҳвар бошанд, меҳвар бо миқёси решавӣ (дараҷаи 0,6) васеъ мешавад ва инро дар унвонаш мегӯяд; масофаи байни қиматҳо он гоҳ мутаносиб нест. «Меҳвари хаттӣ» инро хомӯш мекунад.'},
+    'shown_of': {'en': '{n} of {m}, the highest', 'de': '{n} von {m}, die höchsten', 'tg': '{n} аз {m}, баландтаринҳо'},
+    'view_balken': {'en': 'Bars', 'de': 'Balken', 'tg': 'Сутунҳо'},
+    'view_tabelle': {'en': 'Table', 'de': 'Tabelle', 'tg': 'Ҷадвал'},
+    'axis_linear': {'en': 'Linear axis', 'de': 'Achse linear', 'tg': 'Меҳвари хаттӣ'},
+    'axis_widened': {'en': 'axis widened (root scale)', 'de': 'Achse geweitet (Wurzelskala)', 'tg': 'меҳвар васеъ шудааст (миқёси решавӣ)'},
     'skip': {'en': 'Skip', 'de': 'Überspringen', 'tg': 'Гузаштан'},
     'corpus_changed': {'en': 'Nothing saved: the corpus was changed meanwhile by an import or a recomputation, or is locked. Please reload the page and add the file again.', 'de': 'Nichts gespeichert: Das Korpus wurde inzwischen von einem Import oder einer Neuberechnung geändert oder ist gesperrt. Bitte die Seite neu laden und die Datei noch einmal aufnehmen.', 'tg': 'Чизе сабт нашуд: корпус дар ин миён бо воридот ё ҳисоби нав тағйир ёфт ё баста аст. Лутфан саҳифаро аз нав бор кунед ва файлро бори дигар илова кунед.'},
 }
