@@ -43,7 +43,7 @@ if st.session_state.get("r_weiter") in ids:  # set by weiter() after a save, app
 if st.session_state.get("r_id") not in ids:
     st.session_state["r_id"] = ids[0]
 zeilen = {r.id: r for r in q.itertuples()}
-c = st.columns([5, 1], vertical_alignment="bottom")
+c = st.columns([4, 1], vertical_alignment="bottom")
 c[0].selectbox(t("poem"), ids, key="r_id",
                format_func=lambda i: f"{zahl(zeilen[i].certainty) if pd.notna(zeilen[i].certainty) else '—'} \\ "
                                      f"{zeilen[i].title[:50]} \\ {zeilen[i].work}")

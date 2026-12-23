@@ -14,7 +14,7 @@ from wazan import WURZEL as W
 from wazan import wortfelder as wf
 from wazan import wortindex as wi
 from wazan.ansichten import verweise
-from wazan.ansichten.daten import diagramm
+from wazan.ansichten.daten import diagramm, zaehlweise
 from wazan.corpus_core import infer_period
 from wazan.i18n import t
 
@@ -134,9 +134,9 @@ def diversitaet(gedichte: tuple, gruppen: tuple, einheit: str, n: int) -> pd.Dat
 
 # ---------------------------------------------------------------- filters, shared by all tabs
 
-with st.expander(t("wi_filter"), expanded=not _q.get("wort")):
+with st.expander(t("wi_filter")):
     s1, s2 = st.columns(2)
-    zaehl = s1.radio(t("counting"), ["first", "all"], format_func=lambda k: t("count_" + k), key="w_zaehlung")
+    zaehl = zaehlweise("w_zaehlung", s1)
     jahrart = s2.radio(t("wi_year_basis"), ["datiert", "druck"], format_func=lambda k: t("wi_year_" + k),
                        key="w_jahrart", disabled=zaehl == "all")
     basis = einheiten(marke, zaehl == "all", jahrart == "druck")
@@ -172,9 +172,9 @@ st.caption(t("wi_selection").format(g=f"{auswahl['gedicht'].nunique():,}".replac
 
 GRUPPEN = {"jahrzehnt": t("wi_decade"), "periode": t("wi_period"), "jahr": t("year")}
 # only the open tab runs: every tab counts over the whole index
-a_ueber, a_verlauf, a_wandel, a_vielfalt, a_liste, a_datei = st.tabs([
-    t("wi_tab_overview"), t("wi_tab_search"), t("wi_tab_change"), t("wi_tab_diversity"), t("wi_tab_list"),
-    t("wi_tab_file")],
+a_ueber, a_verlauf, a_wandel, a_vielfalt, a_felder, a_liste = st.tabs([
+    t("wi_tab_overview"), t("wi_tab_search"), t("wi_tab_change"), t("wi_tab_diversity"), t("word_fields"),
+    t("wi_tab_list")],
     key="w_reiter", on_change="rerun")
 
 # ---------------------------------------------------------------- search: one word or a few, over time
@@ -591,32 +591,12 @@ with a_liste:
         st.download_button(t("wi_download"), li.to_csv(index=False).encode("utf-8"), file_name="wortliste.csv",
                            mime="text/csv", key="w_dl_liste")
 
-# ---------------------------------------------------------------- the index as files
+# ---------------------------------------------------------------- word fields
 
-with a_datei:
-    if a_datei.open:
-        st.markdown(t("wi_file_txt").format(g=f"{STAND.get('gedichte', 0):,}".replace(",", "."),
-                                            f=f"{STAND.get('wortformen', 0):,}".replace(",", "."),
-                                            d=STAND.get("erstellt", "?")))
-        st.code(wi.__doc__.split("\n\n")[2].strip(), language=None)
-        st.code("import pandas as pd\n"
-                "w = pd.read_csv('data/wortindex/woerter.tsv.gz', sep='\\t')\n"
-                "g = pd.read_csv('data/wortindex/gedichte.tsv', sep='\\t')\n"
-                "shab = w[w.wort == 'шаб'].merge(g, on='gedicht')\n"
-                "shab.groupby(shab.jahr // 10 * 10).n.sum()", language=None)
-        st.download_button(t("wi_download_zip"), wi.als_zip(), file_name="wazan_wortindex.zip",
-                           mime="application/zip", key="w_dl_zip")
-        # the index is a file of the repository: who keeps the full corpus rebuilds it here after a change
-        if KORPUS.exists() and KORPUS.stat().st_mtime > stand_datei():
-            st.markdown(f"### {t('wi_rebuild')}")
-            st.caption(t("wi_stale"))
-            from wazan.ansichten.daten import tabelle
-            lokal = len(tabelle())
-            sicher = st.checkbox(t("wi_rebuild_sure").format(alt=zahl_t(int(STAND.get("gedichte", 0))), neu=zahl_t(lokal)),
-                                 key="w_neu_sicher")
-            if st.button(t("wi_rebuild"), disabled=not sicher):
-                from wazan.corpus_core import Corpus
-                with st.spinner(t("wi_building")):
-                    wi.schreiben(Corpus(W / "tajik_corpus").data)
-                st.cache_data.clear()
-                st.rerun()
+with a_felder:
+    if a_felder.open:
+        if KORPUS.exists():
+            from wazan.ansichten import wortfelder_reiter
+            wortfelder_reiter.zeige(zaehl == "all")
+        else:  # word fields are counted in the texts, which the index does not hold
+            st.write(t("no_texts_here"))

@@ -7,6 +7,7 @@ import streamlit as st
 
 from wazan import WURZEL as W
 from wazan.corpus_core import NICHT_GEZAEHLT, abdrucke, form_label
+from wazan.i18n import t
 from wazan.kindergedichte import DATEI as KINDER, ist_kindergedicht
 
 
@@ -184,6 +185,17 @@ def _baende(zeitpunkt: float) -> pd.DataFrame:
 
 
 SCHRIFT = "PT Serif, Noto Serif, Georgia, serif"
+
+
+def zaehlweise(key: str, ort=st, **kw) -> str:
+    """The choice how poems are counted ('first': each poem once at its first printing, 'all': every
+    printing), one for all pages: a page left drops the state of its widgets, so the choice is kept apart."""
+    wahl = ["first", "all"]
+
+    def merken():
+        st.session_state["zaehlweise"] = st.session_state[key]
+    return ort.radio(t("counting"), wahl, index=wahl.index(st.session_state.get("zaehlweise", "first")),
+                     format_func=lambda k: t("count_" + k), key=key, on_change=merken, **kw)
 
 
 def diagramm(chart):

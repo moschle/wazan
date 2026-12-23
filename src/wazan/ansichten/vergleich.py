@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from wazan.ansichten import verweise
-from wazan.ansichten.daten import SCHRIFT, abdruck_tabelle, diagramm, korpus, korpus_objekt, stand
+from wazan.ansichten.daten import SCHRIFT, abdruck_tabelle, diagramm, korpus, korpus_objekt, stand, zaehlweise
 from wazan.corpus_analysis import compare_groups, group_poems, profile_groups
 from wazan.i18n import prozent, t, zahl
 
@@ -42,12 +42,10 @@ def gruppe(by, name):
     return t("group_" + name) if by == "children" else name
 
 
-zaehlung = st.radio(t("counting"), ["first", "all"], format_func=lambda k: t("count_" + k),
-                    horizontal=True, key="v_zaehlung")
+zaehlung = zaehlweise("v_zaehlung", horizontal=True)
 alle = zaehlung == "all"
 # only the open tab runs: on a corpus of thousands of poems every tab costs seconds
-a_ueb, a_prof, a_vgl, a_wf = st.tabs([t("overview"), t("profiles"), t("two_groups"), t("word_fields")],
-                                     key="v_reiter", on_change="rerun")
+a_ueb, a_prof, a_vgl = st.tabs([t("overview"), t("profiles"), t("two_groups")], key="v_reiter", on_change="rerun")
 
 with a_ueb:
     if a_ueb.open:
@@ -290,8 +288,3 @@ with a_vgl:
                              column_config={"groesse": t("feature"), "a": f"A \\ {gruppe(by, a)}", "b": f"B \\ {gruppe(by, b)}"},
                              hide_index=True, width="stretch")
                 st.caption(t("mean_values") + (" " + t("cohen") if mit_d else ""))
-
-with a_wf:
-    if a_wf.open:
-        from wazan.ansichten import wortfelder_reiter
-        wortfelder_reiter.zeige(alle)

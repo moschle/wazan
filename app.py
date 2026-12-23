@@ -44,10 +44,11 @@ a { color: inherit !important; text-decoration: underline; text-decoration-thick
 .skansion, .zeichen { font-family: Menlo, 'DejaVu Sans Mono', 'Cascadia Mono', Consolas, monospace; }
 .skansion { font-size: .85rem; letter-spacing: .15em; }
 .zeichen { font-size: .85em; }
-.vers { display: grid; grid-template-columns: 2.25rem minmax(0, 34rem) minmax(0, 1fr); column-gap: .5rem;
+.vers { display: grid; grid-template-columns: 2.25rem minmax(0, 3fr) minmax(9rem, 2fr); column-gap: .5rem;
   align-items: baseline; margin: 0 0 .9rem 0; }
 .vers .nr { font-size: .875rem; color: #666; font-variant-numeric: tabular-nums; }
-.vers .mass { font-size: .9375rem; padding-left: 2rem; }
+.mass { font-size: .9375rem; }
+.vers .mass { padding-left: 2rem; }
 @media (max-width: 60rem) {
   .vers { grid-template-columns: 2.25rem minmax(0, 1fr); }
   .vers .mass { grid-column: 2; padding-left: 0; }
@@ -76,7 +77,8 @@ table.synopse .lesung { text-decoration: underline dotted #888; text-underline-o
 .leiste-legende .feld { display: inline-block; width: .9rem; height: .7rem; border: 1px solid #000; margin-right: .35rem; vertical-align: -1px; }
 tr[id^='vers-'] { scroll-margin-top: 5rem; }
 table.werte { border-collapse: collapse; margin: .5rem 0 1.5rem; }
-table.werte th, table.werte td { border: 0 !important; background: none !important; text-align: left; white-space: nowrap; padding: 0 2.5rem .15rem 0 !important; }
+table.werte th, table.werte td { border: 0 !important; background: none !important; text-align: left; vertical-align: top; padding: 0 2rem .15rem 0 !important; }
+table.werte th { white-space: nowrap; }
 table.werte th { font-weight: 400 !important; font-size: .875rem !important; }
 table.werte td { font-size: 1.125rem !important; }
 .stButton button p, .stDownloadButton button p, .stFormSubmitButton button p { color: #fff !important; }
