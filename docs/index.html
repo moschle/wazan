@@ -56,8 +56,9 @@ c_s:{de:"einstufung",en:"status",tg:"ҳолат"},c_m:{de:"versmaß",en:"metre",
 identified:{de:"metrisch",en:"metrical",tg:"вазндор"},free_verse:{de:"freier vers",en:"free verse",tg:"шеъри озод"},
 detection_failed:{de:"gebunden, maß nicht gefunden",en:"bound, metre not found",tg:"мавзун, вазн ёфт нашуд"},
 human:{de:"von Hand gezählt",en:"counted by hand",tg:"дастӣ шумурда"},llm:{de:"maschinell gelesen",en:"machine reading",tg:"хониши мошинӣ"},automatic:{de:"errechnet",en:"computed",tg:"ҳисобшуда"},
+aphorismus:{de:"aphorismus",en:"aphorism",tg:"афоризм"},seite:{de:"s.",en:"p.",tg:"с."},
 autor:{de:"autor",en:"author",tg:"муаллиф"},alle:{de:"alle",en:"all",tg:"ҳама"},suche:{de:"suche",en:"search",tg:"ҷустуҷӯ"},mehr:{de:"weitere",en:"more",tg:"боз"}};
-let L=(navigator.language||"de").slice(0,2);if(!T.sub[L])L="de";let D=[];
+let L=(navigator.language||"de").slice(0,2);if(!T.sub[L])L="de";let D=[],X=[];
 const t=k=>(T[k]||{})[L]||k;
 function zeichne(){
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
@@ -72,19 +73,19 @@ function zeichne(){
  mass.innerHTML=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k,v])=>`<span>${k}</span><i style="width:${100*v/mx}%"></i><span>${v}</span>`).join("");
  const au=[...new Set(D.map(g=>g.a))];
  f_a.innerHTML=`<option value="">${t("alle")}</option>`+au.map(a=>`<option${f_a.value==a?" selected":""}>${a}</option>`).join("");
- const sv=f_s.value;f_s.innerHTML=`<option value="">${t("alle")}</option>`+["identified","free_verse","detection_failed"].map(s=>`<option value="${s}"${sv==s?" selected":""}>${t(s)}</option>`).join("");
+ const sv=f_s.value;f_s.innerHTML=`<option value="">${t("alle")}</option>`+["identified","free_verse","detection_failed"].concat(X.length?["aphorismus"]:[]).map(s=>`<option value="${s}"${sv==s?" selected":""}>${t(s)}</option>`).join("");
  f_q.placeholder=t("suche");f_q.setAttribute("aria-label",t("suche"));f_a.setAttribute("aria-label",t("autor"));f_s.setAttribute("aria-label",t("c_s"));liste_();
 }
 function liste_(){
  const q=f_q.value.toLowerCase();
- const r=D.filter(g=>(!f_a.value||g.a==f_a.value)&&(!f_s.value||g.s==f_s.value)&&(!q||(g.i+" "+g.w+" "+g.m).toLowerCase().includes(q)));
- liste.innerHTML=r.slice(0,300).map(g=>`<tr><td>${g.i}</td><td>${g.w}</td><td>${g.j||""}</td><td>${t(g.s)}</td><td>${g.m}</td><td>${t(g.q)}</td></tr>`).join("");
+ const r=D.concat(X).filter(g=>(!f_a.value||g.a==f_a.value)&&(!f_s.value||g.s==f_s.value)&&(!q||(g.i+" "+g.w+" "+g.m).toLowerCase().includes(q)));
+ liste.innerHTML=r.slice(0,300).map(g=>`<tr><td>${g.i||(g.p?t("seite")+" "+g.p:"")}</td><td>${g.w}</td><td>${g.j||""}</td><td>${t(g.s)}</td><td>${g.m}</td><td>${g.q?t(g.q):""}</td></tr>`).join("");
  mehr.textContent=r.length>300?`${r.length-300} ${t("mehr")}`:"";
 }
 document.querySelectorAll(".sprachen button").forEach(b=>b.onclick=()=>{L=b.dataset.l;zeichne()});
 [f_a,f_s].forEach(e=>e.onchange=liste_);f_q.oninput=liste_;
 const esc=v=>typeof v=="string"?v.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]):v;
-fetch("daten.json").then(r=>r.json()).then(j=>{D=j.gedichte.map(g=>Object.fromEntries(Object.entries(g).map(([k,v])=>[k,esc(v)])));stand.textContent=j.stand;zeichne()});
+fetch("daten.json").then(r=>r.json()).then(j=>{const rein=l=>(l||[]).map(g=>Object.fromEntries(Object.entries(g).map(([k,v])=>[k,esc(v)])));D=rein(j.gedichte);X=rein(j.nicht_gezaehlt);stand.textContent=j.stand;zeichne()});
 </script>
 </body>
 </html>

@@ -251,7 +251,8 @@ def _gedicht_daten(p: Dict, korpus: Dict) -> Dict:
     """What a member gets for one poem: text, place in the volumes, uncertainties; no analysis (the app computes it)."""
     w = korpus["works"].get(p["work_id"], {})
     a = korpus["authors"].get(p.get("author_id"), {})
-    return {"id": p["id"], "title": p.get("title"), "text": p.get("text"), "author": a.get("name"),
+    return {"id": p["id"], "title": p.get("title"), "form": p.get("form"), "text": p.get("text"),
+            "author": a.get("name"),
             "work_id": p["work_id"], "work": w.get("title"), "year": w.get("publication_year"),
             "seiten": [list(s) for s in seiten_von(p)], "unsicherheiten": p.get("unsicherheiten", []),
             "attestations": [{"work_id": x["work_id"], "seiten": x.get("seiten")} for x in p.get("attestations", [])]}

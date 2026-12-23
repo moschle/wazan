@@ -36,7 +36,7 @@ import tarfile
 import unicodedata
 from datetime import datetime, date
 from pathlib import Path
-from typing import Optional
+from typing import Dict, Optional
 
 from wazan import WURZEL
 
@@ -216,6 +216,17 @@ def _strip_private(obj):
     return obj
 
 
+def _not_counted_entry(poem: Dict) -> Dict:
+    """Public entry of a piece that counts nowhere (corpus_core.NICHT_GEZAEHLT): where it stands and what it
+    is, never its wording. Named fields only: title, incipit and title_as_given of a one-line piece are its text."""
+    text = poem.get("text", "")
+    return {"id": poem["id"], "form": poem["form"], "author_id": poem.get("author_id"), "work_id": poem.get("work_id"),
+            "attestations": [{k: a[k] for k in ("work_id", "page") if a.get(k) is not None}
+                             for a in poem.get("attestations") or []],
+            "lines": (poem.get("features") or {}).get("lines"),
+            "text_sha256": poem.get("text_sha256") or (text_hash(text) if text else None)}
+
+
 def export_public_features(master_path: Path = MASTER,
                            out_path: Optional[Path] = None) -> Path:
     """Create the copyright-safe public feature export from master.json."""
@@ -224,10 +235,11 @@ def export_public_features(master_path: Path = MASTER,
 
     master = json.loads(master_path.read_text(encoding="utf-8"))
     from wazan.corpus_core import NICHT_GEZAEHLT
-    poems_out = []
+    poems_out, nicht_gezaehlt = [], []
     for poem in master.get("poems", []):
-        # aphorisms are no poems, and the incipit of a one-line piece would publish its whole text
+        # aphorisms are no poems: a list of their own, so that nobody counts them as poems by mistake
         if poem.get("form") in NICHT_GEZAEHLT:
+            nicht_gezaehlt.append(_not_counted_entry(poem))
             continue
         full_text = poem.get("text", "")
         clean = _strip_private(poem)
@@ -275,6 +287,7 @@ def export_public_features(master_path: Path = MASTER,
                        if c >= VOCAB_MIN_COUNT},
         "vocabulary_by_work": _vocabulary_by_work(master.get("poems", [])),
         "not_in_lexicon_by_work": _not_in_lexicon_by_work(master.get("poems", [])),
+        "not_counted": nicht_gezaehlt,
         "poems": poems_out,
     }
     # the classifications were computed when the poems were analysed, not now: keep what the corpus
