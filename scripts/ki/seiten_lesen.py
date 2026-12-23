@@ -4,7 +4,8 @@
 Aufruf: seiten_lesen.py lauf     alle Seiten, setzt nach Abbruch fort; wartet, solange Bonsai nicht antwortet
         seiten_lesen.py stand    eine Zeile: Seiten fertig, Tempo, voraussichtliches Ende, Funde
         seiten_lesen.py liste    Verszeilen ohne Gegenstück im Korpus (lokal, mit Text); mit --alle auch Beitext und
-                                 Wiederholungen, jede Zeile mit ihrer Art
+                                 Wiederholungen, jede Zeile mit ihrer Art; mit --persisch die Seiten in persischer Schrift
+        seiten_lesen.py schrift  Schrift der Seiten mit Funden bestimmen, die noch keine haben (Tesseract, lokal)
 
 Das Modell schreibt jede Seite ab (wazan.ki.seite_lesen). Jede gelesene Zeile wird im Korpus gesucht: in den Gedichten
 der Seite (auch Titel, Widmung, Motto) und, für Nachdrucke, im ganzen Korpus. Was nirgends steht, ist ein Fund: eine
@@ -49,6 +50,13 @@ VERZEICHNIS = re.compile(r"(?:(?:\.\s?){4,}|…{2,}|\.{3}\s*\d)|(?:\s\d{1,3}$)")
 WIDMUNG_KLAMMER = re.compile(r"^\(")                       # auch wenn die Klammer erst in der nächsten Zeile schließt
 WIDMUNG_WORT = re.compile(r"(?i)^(?:бахшида|тақдим|эҳдо|(?:ба|барои)\s(?:ёди|хотири|муносибати))\b")
 WIDMUNG_BA = re.compile(r"(?i)^(?:ба|барои)\s")
+# Ort und Jahr unter einem Gedicht: „Чолпон-Ота. 1993“, „Душанбе. Москва.“, „Сиэтл. (Амрико)“, „Охири тобистони соли 1997.“
+# Ein einzelnes großgeschriebenes Wort mit Punkt („Люксембург.“, aber auch der Vers „Саросема.“) bleibt ein Fund.
+ORT = r"[А-ЯЁҲҚҒӮҶӢ][^\W\d_]+"
+ORTSZEILE = re.compile(rf"^{ORT}(?:\s?[-–]\s?[^\W\d_]+)*\.?(?:\s{ORT}(?:\s?[-–]\s?[^\W\d_]+)*\.?)*"
+                       rf"(?:\s?\([^)]*\))?\.?(?:\s?(?:19|20)\d\d\.?)?\*?$")
+JAHR = re.compile(r"\b(?:19|20)\d\d\b")
+SCHRIFT = G.KORPUS / "bonsai_schrift.json"     # Schrift je Seite (Tesseract), für Seiten, die vor dem 23.12. gelesen sind
 
 
 def fertig():
@@ -82,12 +90,26 @@ def seitenbild(band, seite, ordner):
     return ordner + "/s.png"
 
 
+def schrift_bestimmen(bild):
+    """Schrift einer Seite nach Tesseract (Erkennung der Ausrichtung und Schrift), etwa „Cyrillic“ oder „Arabic“;
+    None ohne Tesseract oder ohne Urteil. Gulnoz' „Парвози дунё“ druckt jedes Gedicht auch in persischer Schrift; das
+    Modell schreibt solche Seiten in eine erfundene kyrillische Umschrift um, deren Zeilen nirgends im Korpus stehen."""
+    try:
+        r = subprocess.run(["tesseract", bild, "-", "--psm", "0"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    m = re.search(r"Script: (\w+)\s+Script confidence: ([\d.]+)", r.stdout + r.stderr)
+    return m.group(1) if m and float(m.group(2)) >= 2 else None       # 0,00: durchscheinende Rückseite (Deḥotī S. 224)
+
+
 def lesen(band, seite):
     """Antwort des Modells für eine Seite; wartet, wenn der Server zwischendurch wegbleibt."""
     from PIL import Image
     with tempfile.TemporaryDirectory() as d:
-        bild = Image.open(seitenbild(band, seite, d))
+        pfad = seitenbild(band, seite, d)
+        bild = Image.open(pfad)
         bild.load()
+        schrift = schrift_bestimmen(pfad)
     laenge, fehlversuche, strafe = LAENGE, 0, False
     while True:
         try:
@@ -107,6 +129,7 @@ def lesen(band, seite):
             continue
         if strafe:
             r["wiederholung"] = True
+        r["schrift"] = schrift
         return r
 
 
@@ -231,6 +254,8 @@ def lauf():
                  "pruefart": r["pruefart"], "sekunden": round(time.time() - t, 1), "zeit": int(time.time())}
             if r.get("abgeschnitten"):
                 x["abgeschnitten"] = True
+            if r.get("schrift"):
+                x["schrift"] = r["schrift"]
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
             f.flush()
     print(time.strftime("%H:%M"), "fertig" if not ungelesen else
@@ -239,7 +264,9 @@ def lauf():
 
 
 def stand():
-    E = sorted(fertig().values(), key=lambda x: x["zeit"])
+    F = fertig()
+    kopf, nach = kopfzeilen(F), schriften()
+    E = sorted(F.values(), key=lambda x: x["zeit"])
     alle = zahl_aufgaben()
     n = len(E)
     je_std = sum(x["zeit"] > time.time() - 3600 for x in E)
@@ -248,9 +275,10 @@ def stand():
     rest = (alle - n) * sek / 3600 if sek and E[-1]["zeit"] > time.time() - 600 else None
     print(f"{time.strftime('%H:%M')} Uhr: Bonsai {n} von {alle} Seiten, letzte Stunde {je_std} Seiten"
           + (f", {sek} Sekunden je Seite, fertig in etwa {rest:.0f} Stunden" if rest else ", seit zehn Minuten keine Seite")
-          + f", Seiten mit Funden {sum(bool(funde(x)) for x in E)}"
+          + f", Seiten mit Funden {sum(bool(funde(x, kopf.get(x['band'], ()), nach)) for x in E)}"
           + f", nicht zu Ende gelesen {sum(bool(x.get('abgeschnitten')) for x in E)}"
-          + f", Seiten als Prosa eingestuft {sum(prosaseite(x) for x in E)} (Liste: liste --prosa)")
+          + f", Seiten als Prosa eingestuft {sum(prosaseite(x) for x in E)} (Liste: liste --prosa)"
+          + f", Seiten in persischer Schrift {sum(persisch(x, nach) for x in E)} (Liste: liste --persisch)")
 
 
 def zahl_aufgaben():
@@ -263,6 +291,19 @@ def zahl_aufgaben():
 def widmung_ba(z):
     w = z.split()
     return bool(WIDMUNG_BA.match(z)) and len(w) <= 5 and z[-1:] not in ",.!?;:…" and any(x[:1].isupper() for x in w[1:])
+
+
+def ortszeile(z):
+    """Ort oder Jahr unter einem Gedicht: höchstens sechs Wörter ohne Komma, mit Jahreszahl, oder Ortsnamen mit
+    Bindestrich, Klammer oder zu zweit mit Punkt dazwischen („Душанбе. Москва.“; „Модари Ансор.“ bleibt Vers). Gemessen an der Nacht 22./23.12.2026."""
+    w = z.split()
+    if len(w) > 6 or "," in z or "!" in z or "?" in z:
+        return False
+    if JAHR.search(z) and z.rstrip("*").rstrip(".")[-4:].isdigit():
+        return True
+    if not ORTSZEILE.match(z):
+        return False
+    return bool(re.search(r"[-–(]", z)) or bool(re.search(rf"{ORT}\.\s+{ORT}", z)) or bool(JAHR.search(z))
 
 
 def art(z, schon=0, glossen=0):
@@ -285,6 +326,8 @@ def art(z, schon=0, glossen=0):
         return "Überschrift"
     if WIDMUNG_KLAMMER.match(roh) or WIDMUNG_WORT.match(roh) or widmung_ba(roh):
         return "Widmung"
+    if ortszeile(roh):
+        return "Ort und Jahr"
     if len(roh.split()) > 12 or roh.endswith("-"):
         return "Prosa"
     return "Vers"
@@ -326,14 +369,52 @@ def prosaseite(x):
     return w[len(w) // 2] >= 8 and reimanteil(f) < .4 and streuung > .2
 
 
-def arten(x):
-    """[(Fund, Art)] einer Seite. Eine klein beginnende Zeile nach einer Fußnote setzt die Fußnote fort."""
+def kopfnorm(z):
+    return " ".join(re.sub(r"[^\w\s]", " ", z.lower()).split())
+
+
+def kopfzeilen(E):
+    """Je Band die Funde, die auf mindestens drei Seiten stehen: Kolumnentitel (Buchtitel, Name des Dichters), die
+    korpus.kolumnentitel nicht kennt, weil die zweite Texterkennung sie anders gelesen hat (Gulnoz, „Аз нигоҳ то шеър“:
+    31 Seiten). Eine fehlende Verszeile steht nicht auf drei Seiten."""
+    from collections import Counter, defaultdict
+    c = defaultdict(Counter)
+    for x in E.values():
+        c[x["band"]].update({kopfnorm(z) for z in x["funde"] if 0 < len(z.split()) <= 6})
+    return {b: {z for z, n in k.items() if n >= 3 and z} for b, k in c.items()}
+
+
+def schriften():
+    """Nachgetragene Schrift je Seite (seiten_lesen.py schrift): {(band, seite): Schrift}."""
+    if not SCHRIFT.exists():
+        return {}
+    return {(b, int(s)): v for b, je in json.loads(SCHRIFT.read_text(encoding="utf-8")).items() for s, v in je.items()}
+
+
+def persisch(x, nachtrag=None):
+    """Steht die Seite in persischer Schrift? Nur bei mindestens fünf gelesenen Zeilen: Auf fast leeren Seiten (ein
+    Abschnittstitel, Deḥotī S. 166 und 306) rät Tesseract die Schrift."""
+    if x.get("gelesen", 0) < 5:
+        return False
+    if x.get("schrift") or not nachtrag:
+        return x.get("schrift") == "Arabic"
+    return nachtrag.get((x.get("band"), x.get("seite"))) == "Arabic"
+
+
+def arten(x, kopf=frozenset(), nachtrag=None):
+    """[(Fund, Art)] einer Seite. Eine klein beginnende Zeile nach einer Fußnote setzt die Fußnote fort. kopf: die
+    Kolumnentitel des Bandes (kopfzeilen); nachtrag: Schrift der Seiten (schriften). Auf einer Seite in persischer
+    Schrift ist jeder Fund „Persische Schrift“: gezählt und gelistet, nie stillschweigend verworfen."""
+    if persisch(x, nachtrag):
+        return [(z, "Persische Schrift") for z in x["funde"]]
     gesehen, aus = {}, []
     glossen = sum(bool(WORTERKLAERUNG.match(z.strip())) for z in x["funde"])
     trug = trugbild(x["funde"])
     prosa, fussnote = prosaseite(x), False
     for z in x["funde"]:
         a = art(z, gesehen.get(z, 0), glossen)
+        if a == "Vers" and kopfnorm(z) in kopf:
+            a = "Kopfzeile"
         if a == "Fußnote":
             fussnote = True
         elif a == "Vers" and fussnote and z.strip()[:1].islower():
@@ -345,9 +426,9 @@ def arten(x):
     return aus
 
 
-def funde(x):
+def funde(x, kopf=frozenset(), nachtrag=None):
     """Funde, die eine fehlende Verszeile sein können: ohne Stempel, Beitext und Wiederholungen des Modells."""
-    return [z for z, a in arten(x) if a == "Vers"]
+    return [z for z, a in arten(x, kopf, nachtrag) if a == "Vers"]
 
 
 def liste():
@@ -357,13 +438,37 @@ def liste():
             if prosaseite(x):
                 print(x["band"], x["seite"], "Seite als Prosa eingestuft", len(x["funde"]), sep="\t")
         return
-    for x in fertig().values():
-        for z, a in arten(x):
+    F = fertig()
+    kopf, nach = kopfzeilen(F), schriften()
+    if "--persisch" in sys.argv:                    # Seiten in persischer Schrift: gelistet, nie stillschweigend
+        for x in F.values():
+            if persisch(x, nach):
+                print(x["band"], x["seite"], "Seite in persischer Schrift", len(x["funde"]), sep="\t")
+        return
+    for x in F.values():
+        for z, a in arten(x, kopf.get(x["band"], ()), nach):
             if alle or a == "Vers":
                 print(x["band"], x["seite"], a, z, sep="\t")
         if x.get("abgeschnitten"):
             print(x["band"], x["seite"], "(nicht zu Ende gelesen)", sep="\t")
 
 
+def schrift():
+    """Trägt die Schrift der schon gelesenen Seiten mit Funden nach (bonsai_schrift.json), eine Seite nach der anderen."""
+    nach = json.loads(SCHRIFT.read_text(encoding="utf-8")) if SCHRIFT.exists() else {}
+    offen = [x for x in fertig().values() if x["funde"] and not x.get("schrift")
+             and str(x["seite"]) not in nach.get(x["band"], {})]
+    for x in offen:
+        with tempfile.TemporaryDirectory() as d:
+            try:
+                v = schrift_bestimmen(seitenbild(x["band"], x["seite"], d))
+            except (OSError, subprocess.SubprocessError, StopIteration, TypeError):
+                v = None
+        nach.setdefault(x["band"], {})[str(x["seite"])] = v
+        SCHRIFT.write_text(json.dumps(nach, ensure_ascii=False, indent=0), encoding="utf-8")
+    print(len(offen), "Seiten bestimmt,", sum(v == "Arabic" for je in nach.values() for v in je.values()),
+          "in persischer Schrift")
+
+
 if __name__ == "__main__":
-    {"lauf": lauf, "stand": stand, "liste": liste}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()
+    {"lauf": lauf, "stand": stand, "liste": liste, "schrift": schrift}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: sys.exit(__doc__))()
