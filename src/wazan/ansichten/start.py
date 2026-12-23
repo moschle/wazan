@@ -6,14 +6,17 @@ from pathlib import Path
 
 logging.disable(logging.WARNING)
 
+import altair as alt
+import pandas as pd
 import streamlit as st
 
 from wazan import WURZEL as W
-from wazan.ansichten import verweise as v
 from wazan.ansichten.analyse import analysator, zeige
-from wazan.i18n import sprache, t
+from wazan.ansichten.daten import diagramm
+from wazan.i18n import prozent, sprache, t
 from wazan.logo import als_daten_uri, rosette
 
+DATEN = W / "docs" / "daten.json"
 ARTEN = ["printed", "periodical", "samizdat", "manuscript", "online", "oral", "unknown"]
 
 st.markdown(f"<h1 class='wortmarke'><img src='{als_daten_uri(rosette())}' alt=''>wazan</h1>", unsafe_allow_html=True)
@@ -23,32 +26,45 @@ def tausend(n: int) -> str:
     return f"{n:,}" if sprache() == "en" else f"{n:,}".replace(",", ".")
 
 
-st.write(t("start_txt"))
+@st.cache_data(show_spinner=False, max_entries=1)
+def zahlen(zeitpunkt: float) -> dict:
+    """The figures of the published data (docs/daten.json): they need no poem texts and no corpus."""
+    g = pd.DataFrame(json.loads(DATEN.read_text(encoding="utf-8"))["gedichte"])
+    g["frei"] = g["s"] == "free_verse"
+    g["jahrzehnt"] = g["j"] // 10 * 10
+    je = g.dropna(subset=["jahrzehnt"]).groupby("jahrzehnt")["frei"].agg(["mean", "size"]).reset_index()
+    je["jahrzehnt"] = je["jahrzehnt"].astype(int).astype(str)
+    return {"gedichte": len(g), "baende": len(g[["w", "j"]].drop_duplicates()), "dichter": g["a"].nunique(),
+            "frei": g["frei"].mean(), "je": je}
+
+
+try:
+    z = zahlen(DATEN.stat().st_mtime)
+except (OSError, ValueError, KeyError):
+    z = None  # no published data on this computer: the page starts with the search
+if z:
+    for spalte, name, wert in zip(st.columns(4), ("poems", "volumes", "authors", "free_share"),
+                                  (tausend(z["gedichte"]), tausend(z["baende"]), tausend(z["dichter"]),
+                                   prozent(z["frei"]))):
+        spalte.metric(t(name), wert)
+    st.markdown(f"### {t('timeline')}")
+    st.altair_chart(diagramm(alt.Chart(z["je"]).mark_bar(color="#000", size=28).encode(
+        x=alt.X("jahrzehnt:O", title=None, axis=alt.Axis(labelAngle=0, ticks=False)),
+        y=alt.Y("mean:Q", title=None, axis=alt.Axis(labelExpr="format(datum.value * 100, 'd') + '\u00a0%'", tickCount=4, domain=False, ticks=False)),
+        tooltip=[alt.Tooltip("jahrzehnt:O", title=t("year")), alt.Tooltip("mean:Q", title=t("free_share"), format=".0%"),
+                 alt.Tooltip("size:Q", title=t("poems"))]).properties(height=200)), width="stretch")
+
 with st.form("start_suche", border=False):
     c = st.columns([5, 1], vertical_alignment="bottom")
     wort = c[0].text_input(t("wi_search"), key="start_wort", placeholder="озодӣ")
     if c[1].form_submit_button(t("wi_tab_search")) and wort.strip():
         st.switch_page("src/wazan/ansichten/woerter.py", query_params={"wort": wort.strip()})
-try:
-    umfang = json.loads((W / "data" / "wortindex" / "stand.json").read_text(encoding="utf-8"))
-    st.caption(t("start_index").format(gedichte=tausend(umfang["gedichte"]), woerter=tausend(umfang["woerter"]),
-                                       datum=umfang.get("erstellt", "")))
-except (OSError, ValueError, KeyError):
-    pass  # no index on this computer: the line with its size is left out
-for seite, name, wozu in (("woerter", "nav_words", "start_words"), ("bibliothek", "nav_library", "start_library"),
-                          ("fassungen", "versions_tab", "start_versions"), ("vergleich", "nav_compare", "start_compare"),
-                          ("pruefen", "nav_review", "start_review"), ("erklaerung", "nav_help", "start_help")):
-    c = st.columns([1, 4])
-    c[0].markdown(v.seite(seite, t(name)), unsafe_allow_html=True)
-    c[1].caption(t(wozu))
-st.markdown(f"## {t('start_own')}")
+
 a_datei, a_text = st.tabs([t("tab_file"), t("tab_paste")])
 
 with a_datei:
-    datei = st.file_uploader(t("file"), type=["txt", "pdf"], help=t("imp_txt"), label_visibility="collapsed")
-    if datei is None:
-        st.caption(t("imp_txt"))
-    else:
+    datei = st.file_uploader(t("file"), type=["txt", "pdf"], label_visibility="collapsed")
+    if datei is not None:
         from wazan.poem_splitter import EnhancedPoemSplitter
         if datei.name.lower().endswith(".pdf"):
             from wazan.pdf_handler import read_file_with_pdf_support

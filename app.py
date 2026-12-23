@@ -114,7 +114,6 @@ with st.sidebar:
              index=list(SPRACHEN).index(gewaehlt) if gewaehlt in SPRACHEN else 1, label_visibility="collapsed")
     neu = os.environ.get("WAZAN_NEUES_RELEASE", "") if os.environ.get("WAZAN_NEUES_COMMIT") else ""
     if neu and not os.environ.get("WAZAN_NEUSTART"):
-        st.info(t("update_available").format(tag=neu))
         if st.button(t("update_now").format(tag=neu)):
             import wazan_app
             if wazan_app.aktualisieren(nur_tag=neu, nur_commit=os.environ.get("WAZAN_NEUES_COMMIT", "")) == neu:
@@ -130,9 +129,12 @@ if os.environ.get("WAZAN_NEUSTART"):
     st.success(t("update_done").format(tag=os.environ["WAZAN_NEUSTART"]))
     st.stop()
 
-# read, then work, then the rest: the order of the menu is the order of the help page
+# read, then work: the order of the menu is the order of the help page; no group for a single page
 seiten = {
-    "": [st.Page("src/wazan/ansichten/start.py", title=t("nav_start"), default=True)],
+    "": [
+        st.Page("src/wazan/ansichten/start.py", title=t("nav_start"), default=True),
+        st.Page("src/wazan/ansichten/erklaerung.py", title=t("nav_help"), url_path="erklaerung"),
+    ],
     t("grp_read"): [
         st.Page("src/wazan/ansichten/woerter.py", title=t("nav_words"), url_path="woerter"),
         st.Page("src/wazan/ansichten/bibliothek.py", title=t("nav_library"), url_path="bibliothek"),
@@ -144,7 +146,6 @@ seiten = {
         st.Page("src/wazan/ansichten/daten_seite.py", title=t("nav_data"), url_path="daten"),
         st.Page("src/wazan/ansichten/forschungszugang.py", title=t("nav_access"), url_path="forschungszugang"),
     ],
-    t("grp_about"): [st.Page("src/wazan/ansichten/erklaerung.py", title=t("nav_help"), url_path="erklaerung")],
 }
 from wazan import zugangsverwaltung  # noqa: E402
 if zugangsverwaltung.admin_vorhanden():  # only on the project lead's computer

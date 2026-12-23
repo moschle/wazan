@@ -52,7 +52,8 @@ def test_update_wird_angeboten_nicht_ausgefuehrt(monkeypatch):
     at = AppTest.from_file(str(W / "app.py"), default_timeout=120)
     at.run()
     assert not at.exception
-    assert any("v9.9.9" in i.value for i in at.sidebar.info)
+    assert any("v9.9.9" in b.label for b in at.sidebar.button)
+    assert not at.sidebar.info  # the button says it all
     assert any(c.value.startswith("wazan ") for c in at.sidebar.caption)
 
 
@@ -72,7 +73,7 @@ def test_kein_angebot_ohne_commit(monkeypatch):
     at = AppTest.from_file(str(W / "app.py"), default_timeout=120)
     at.run()
     assert not at.exception
-    assert not any("v9.9.9" in i.value for i in at.sidebar.info)
+    assert not any("v9.9.9" in b.label for b in at.sidebar.button)
 
 
 @pytest.mark.parametrize("lang,dezimal,anteil", [("de", "0,67", "83 %"), ("en", "0.67", "83 %"),
