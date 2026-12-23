@@ -67,9 +67,9 @@ with a_ueb:
         WERTE = {
             "frei": (t("free_share"), True), "frei_ohne": (t("free_share_single"), True), "frei_zeilen": (t("free_share_lines"), True),
             "nimai": (t("nimai_share"), True), "frei_eng": (t("free_narrow_share"), True),
-            "reim": (t("rhyme_cont_share"), True),
+            "silben": (t("syllabic_share"), True), "reim": (t("rhyme_cont_share"), True),
             "frei_ohne_reim": (t("free_no_rhyme_share"), True),
-            "zeilen": (t("lines_mean"), False), "mtld": ("MTLD (Median)", False)}
+            "zeilen": (t("lines_mean"), False)}
 
         def band_werte(g):
             frei = g["status"] == "free_verse"
@@ -80,10 +80,11 @@ with a_ueb:
                 "n": len(g), "kurz": bool(g["lines"].median() <= 4) if g["lines"].notna().any() else False,
                 "frei": 100 * frei.mean(),
                 "frei_ohne": 100 * frei[~g["single"].astype(bool)].mean() if not g["single"].all() else None, "frei_zeilen": 100 * z[frei].sum() / z.sum() if z.sum() else None,
-                "nimai": 100 * nimai.mean(), "frei_eng": 100 * (frei & ~nimai & (g["binding"] != "silben")).mean(),
+                "nimai": 100 * nimai.mean(), "frei_eng": 100 * (frei & ~nimai).mean(),
+                "silben": 100 * g["binding"].eq("silben").mean(),
                 "reim": 100 * (g["end_rhyme"] == "continuous").mean(),
                 "frei_ohne_reim": 100 * (frei & (g["end_rhyme"] != "continuous")).mean(),
-                "zeilen": g["lines"].mean(), "mtld": g["mtld"].median()})
+                "zeilen": g["lines"].mean()})
         @st.cache_data(show_spinner=False, max_entries=6)
         def baende(zeitpunkt, alle_abdrucke, kinder):  # kinder: part of the key, abd is already filtered
             quelle = abd if alle_abdrucke else abd[abd["first"]]
@@ -242,12 +243,13 @@ with a_prof:
             n = d["n_poems"]
             rows.append({GRUPPEN[by]: gruppe(by, str(name)), t("poems"): n,
                          t("free_share"): d["meter_status"].get("free_verse", 0) / n if n else None,
+                         t("nimai_share"): d["nimai_share"], t("free_narrow_share"): d["free_narrow_share"],
+                         t("syllabic_share"): d["syllabic_share"],
                          t("status_detection_failed"): d["meter_status"].get("detection_failed", 0) / n if n else None,
                          t("free_share_single"): d["free_share_without_single"],
                          t("free_share_lines"): d["free_lines_share"],
                          t("verse_lines"): d["lines_total"], t("parts"): d["parts"],
-                         t("radif"): d["radif_share"],
-                         "MTLD (Median)": d["numeric"]["mtld"]["median"]})
+                         t("radif"): d["radif_share"]})
         dd = korpus()
         # a name links only if it names one volume or author: the profile pools volumes of the same title
         namen = ([(w.get("title"), k) for k, w in dd["works"].items()] if by == "work" else
@@ -255,9 +257,10 @@ with a_prof:
         zahl_namen = Counter(n for n, _ in namen)
         ids = {n: k for n, k in namen if zahl_namen[n] == 1}
         verweise.tabelle(pd.DataFrame(rows).style.format({t("free_share"): prozent, t("status_detection_failed"): prozent, t("radif"): prozent,
+                                                      t("nimai_share"): prozent, t("free_narrow_share"): prozent, t("syllabic_share"): prozent,
                                                       t("free_share_single"): lambda x: "" if x is None or pd.isna(x) else prozent(x),
                                                       t("free_share_lines"): lambda x: "" if x is None or pd.isna(x) else prozent(x),
-                                                      "MTLD (Median)": lambda x: zahl(x, 1)}),
+                                                      }),
                          {None: lambda i: ({"work": "band", "author": "autor"}.get(by), ids.get(rows[i][GRUPPEN[by]]))},
                          key="p_tab", hide_index=True, width="stretch")
 

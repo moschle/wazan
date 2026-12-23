@@ -732,8 +732,21 @@ def reading_bindings(ordner: Path = VALIDIERUNG) -> Dict[str, Tuple[str, Optiona
 
 def label_of_binding(bindung: str, familie: Optional[str] = None) -> str:
     """The label of review.jsonl that a binding stands for: classical verse is bound (its family, or 'geb'),
-    everything else counts as free verse in the wide sense."""
-    return (familie or "geb") if bindung == "klassisch" else "frei"
+    syllable-counting verse is bound without an ʿarūż metre ('geb'), Nimāʾī verse and verse without a
+    metre are free verse."""
+    if bindung == "klassisch":
+        return familie or "geb"
+    return "geb" if bindung == "silben" else "frei"
+
+
+def is_nimai(f: Dict) -> bool:
+    """Free verse on a repeated foot: by the reading where one names the binding, otherwise free verse in
+    which at least 70 % of the lines repeat one foot."""
+    if f.get("meter_status") != "free_verse":
+        return False
+    if f.get("binding_read"):
+        return f["binding_read"] == "nimai"
+    return (f.get("foot_share") or 0) >= 0.7
 
 
 def certainty(f: Dict) -> Optional[float]:

@@ -137,7 +137,8 @@ def test_bindung_von_hand(tmp_path):
     """A binding read by hand: Nimāʾī counts as free verse and keeps its family; classical verse is bound."""
     from wazan.corpus_core import add_hand_reading, label_of_binding, reading_bindings, reading_records
     assert label_of_binding("klassisch", "ramal") == "ramal" and label_of_binding("klassisch") == "geb"
-    assert label_of_binding("nimai", "ramal") == label_of_binding("silben") == label_of_binding("ohne") == "frei"
+    assert label_of_binding("nimai", "ramal") == label_of_binding("ohne") == "frei"
+    assert label_of_binding("silben") == "geb"
     add_hand_reading("n", label_of_binding("nimai", "ramal"), "P1", "ms", ordner=tmp_path, bindung="nimai", familie="ramal")
     add_hand_reading("o", "frei", "P2", "ms", ordner=tmp_path, bindung="ohne", familie="ramal")
     add_hand_reading("a", "frei", "P3", "ms", ordner=tmp_path)

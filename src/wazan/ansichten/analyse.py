@@ -64,7 +64,8 @@ def lesung_formular(p: dict, weiter=None):
         familie = c1.radio(t("family"), list(FAMILIEN), format_func=FAMILIEN.get, horizontal=True, index=None,
                            key=f"familie_{p['id']}")
         wer = c2.text_input(t("initials"), key=f"kuerzel_{p['id']}", value=st.session_state.get("kuerzel", ""))
-        if st.form_submit_button(t("save")) and bindung:
+        if st.form_submit_button(t("save")) and (bindung or familie):
+            bindung = bindung or "klassisch"  # a family alone names classical verse
             lab = "?" if bindung == "?" else label_of_binding(bindung, familie)
             from wazan.ansichten.daten import korpus_gesperrt
             if korpus_gesperrt():
@@ -127,9 +128,13 @@ def zeige(text: str, p: dict = None, weiter=None, formulare: bool = True):
             f["meter_status"], quelle = g["meter_status"], g["meter_status_source"]
 
     gelesen = (p or {}).get("features", {}).get("binding_read") if quelle == "human" else None
+    mass = (f.get("meter") or "—").replace("unknown", "—")
+    familie = (p or {}).get("features", {}).get("meter_family_read") if quelle != "automatic" else None
+    if familie and not mass.startswith(familie):  # the family read stands where no measure of it was computed
+        mass = FAMILIEN.get(familie, familie)
     werte = [(t("status"), t("status_" + f["meter_status"])), *([(t("binding"), t("bind_" + gelesen))] if gelesen else []),
              (t("source"), t("src_" + quelle)),
-             (t("metre"), (f.get("meter") or "—").replace("unknown", "—")),
+             (t("metre"), mass),
              (t("lines_in_metre"), prozent(f.get('meter_share') or 0)),
              (t("certainty"), "—" if quelle == "human" else sicherheit_text(certainty(f)))]
     st.markdown("<table class='werte'><tr>" + "".join(f"<th>{html.escape(k)}</th>" for k, _ in werte) +
