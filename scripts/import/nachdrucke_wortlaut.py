@@ -13,6 +13,7 @@ less than half of the verses are found again.
 
 Aufruf: python3 nachdrucke_wortlaut.py                nur zählen, je Band
         python3 nachdrucke_wortlaut.py --ausfuehren   eintragen
+        ... --neu-vergleichen                         auch Verglichenes, wenn sich die Regeln geändert haben
 Vorher das Korpus sichern und die Sperre IMPORT.lock nehmen."""
 import csv
 import json
@@ -137,8 +138,8 @@ def anders_geschnitten(poem: dict, text: str, seite, stuecke_im_band: list, vers
     return False
 
 
-def nachtragen(data: dict, baende: Baende) -> Counter:
-    """Fill the attestations of data; returns counts per (volume, result)."""
+def nachtragen(data: dict, baende: Baende, neu: bool = False) -> Counter:
+    """Fill the attestations of data; returns counts per (volume, result). neu: compare again what is compared."""
     zahl = Counter()
     wo = defaultdict(lambda: defaultdict(set))
     for p in data["poems"]:
@@ -151,7 +152,7 @@ def nachtragen(data: dict, baende: Baende) -> Counter:
                 continue
             band = data["works"].get(a["work_id"], {}).get("title", a["work_id"])
             if a.get("text"):
-                if beleg_veraltet(p, a):
+                if neu or beleg_veraltet(p, a):
                     beleg_vergleichen(p, a, a["text"], namen)
                     zahl[band, "neu verglichen: " + a["beziehung"]] += 1
                 else:
@@ -171,7 +172,7 @@ def nachtragen(data: dict, baende: Baende) -> Counter:
 
 def main():
     c = Corpus(W / "tajik_corpus")
-    zahl = nachtragen(c.data, Baende(W / "data", bandtitel(W / "data")))
+    zahl = nachtragen(c.data, Baende(W / "data", bandtitel(W / "data")), "--neu-vergleichen" in sys.argv)
     je_band = defaultdict(dict)
     for (band, was), n in zahl.items():
         je_band[band][was] = n

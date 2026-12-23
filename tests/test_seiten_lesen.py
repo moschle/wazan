@@ -168,3 +168,42 @@ def test_prosaseite_und_fortgesetzte_fussnote():
     assert L.funde({"funde": beyt, "gelesen": 8, "im_korpus": 0}) == beyt
     x = {"funde": ["* Обе, ки бо он дегу косаро мешӯянд,", "дар деҳот истифода мешуд.", "Пас биомад хунчакон бар пойи ӯ,"]}
     assert [a for _, a in L.arten(x)] == ["Fußnote", "Fußnote", "Vers"]
+
+
+def test_ort_und_jahr_unter_dem_gedicht():
+    """Nacht 22./23.12.2026: Orts- und Datumszeilen unter Safievas Gedichten waren falsche Funde; einzelne Wörter mit
+    Punkt bleiben Vers, denn so endet auch ein Vers („Саросема.“), und ein Name mit Punkt ebenso („Модари Ансор.“)."""
+    ort = ["Чолпон-Ота. 1993", "Чолпон- Ота.", "Чолпон – Ота", "Душанбе. Москва.", "Сиэтл. (Амрико)",
+           "Бразавил. (Конго)", "Люксембург. 1995", "Охири тобистони соли 1997.", "Москва. Пуштаҳои Крилатск.*"]
+    assert {a for _, a in L.arten({"funde": ort})} == {"Ort und Jahr"}
+    vers = ["Люксембург.", "Саросема.", "Якбора", "Содиқона!", "Модари Ансор.", "Чак-чак чакад об", "Сазои ман,",
+            "Тирамоҳи соли 1990 яздони меҳрбон оқибат"]
+    assert L.funde({"funde": vers}) == vers
+
+
+def test_kolumnentitel_auf_drei_seiten():
+    """Ein Fund, der auf mindestens drei Seiten eines Bandes steht, ist ein Kolumnentitel (Gulnoz, „Аз нигоҳ то шеър“)."""
+    E = {("b", s): {"band": "b", "seite": s, "funde": ["'Аз нигоҳ то шеър'" if s % 2 else "Аз нигоҳ то шеър"]
+                    + (["Дар сари турбати Ҳофиз чу дилам дил мезад,"] if s == 1 else [])} for s in (1, 2, 3)}
+    kopf = L.kopfzeilen(E)
+    assert L.funde(E["b", 1], kopf["b"]) == ["Дар сари турбати Ҳофиз чу дилам дил мезад,"]
+    assert L.funde(E["b", 2]) == ["Аз нигоҳ то шеър"]                              # ohne Kenntnis des Bandes: Vers
+
+
+def test_seite_in_persischer_schrift_wird_gezaehlt_nicht_verworfen(monkeypatch, tmp_path):
+    """Gulnoz, „Парвози дунё“: das Modell schreibt persische Seiten in erfundene Umschrift um. Jeder Fund einer solchen
+    Seite bekommt die Art „Persische Schrift“; die Schrift steht beim Lesen in der Seite oder kommt nachgetragen."""
+    x = {"band": "b", "seite": 5, "gelesen": 20, "funde": ["ҳнз мшмшм ан ра,", "бе еққ сраб афтиад."]}
+    assert L.funde(x) == x["funde"]
+    assert {a for _, a in L.arten(x | {"schrift": "Arabic"})} == {"Persische Schrift"}
+    assert L.funde(x, nachtrag={("b", 5): "Arabic"}) == []
+    assert L.funde(x | {"schrift": "Cyrillic"}, nachtrag={("b", 5): "Arabic"}) == x["funde"]     # beim Lesen bestimmt
+    assert L.funde(x | {"schrift": "Arabic", "gelesen": 2}) == x["funde"]          # fast leere Seite: Schrift geraten
+    monkeypatch.setattr(L.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(
+        a, 0, "Script: Arabic\nScript confidence: 6.67\n", ""))
+    assert L.schrift_bestimmen("s.png") == "Arabic"
+    monkeypatch.setattr(L.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(
+        a, 0, "Script: Arabic\nScript confidence: 0.00\n", ""))
+    assert L.schrift_bestimmen("s.png") is None                                        # ohne Zuversicht kein Urteil
+    monkeypatch.setattr(L.subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(FileNotFoundError()))
+    assert L.schrift_bestimmen("s.png") is None                                        # ohne Tesseract: keine Wirkung
