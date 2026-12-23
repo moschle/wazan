@@ -1,6 +1,6 @@
 """Word fields: lists of words of one's own, counted in the texts on this computer, every hit with its verse.
 
-Shown as a tab of the page "Wörter". The word index knows every word but no verse; the word fields read
+Shown as a tab of the page "Wörter", for the poems of its selection. The word index knows every word but no verse; the word fields read
 the texts and so need the local corpus.
 """
 import pandas as pd
@@ -33,41 +33,60 @@ def drucke(zeitpunkt, alle):
     return gedichte
 
 
-@st.cache_data(show_spinner=False, max_entries=20)
-def wortfeld_zaehlung(zeitpunkt, aktiv, by, alle):
+@st.cache_resource(show_spinner=False, max_entries=4)
+def feld_treffer(zeitpunkt, aktiv, alle):
+    """Every printing that counts with its hits for the chosen fields and its number of words (read only).
+    Read once for the whole corpus; a selection then only filters."""
+    from wazan.wortindex import woerter
     aktiv = {n: list(w) for n, w in aktiv}
-    """Hits per group and the list of every hit, for the chosen fields."""
+    return [(p, wf.treffer(p["text"], aktiv), len(woerter("\n".join(wf.gedichtkoerper(p["text"])))))
+            for p in drucke(zeitpunkt, alle)]
+
+
+def wortfeld_zaehlung(zeitpunkt, aktiv, by, alle, nur=None):
+    """Hits per group, the list of every hit and the words per group, for the chosen fields; nur: ids of
+    the poems that count (the selection of the page), None for all. Words are those of the body of the
+    poem, where the hits are counted too."""
     WK = korpus()["works"]
-    gedichte = drucke(zeitpunkt, alle)
 
     def gruppe(p):
         """Volumes and authors by their id, so that two volumes of the same title stay apart."""
         w = WK.get(p["work_id"], {})
         return {"work": p["work_id"], "author": p["author_id"],
                 "year": w.get("composition_year") or w.get("publication_year") or "?"}[by]
-    z = wf.korpus_zaehlung(gedichte, aktiv, gruppe)
-    treffer = [{"id": p["id"], "wid": p["work_id"], "title": p["title"],
-                "work": WK.get(p["work_id"], {}).get("title", ""), "nr": nr, "feld": f, "vers": vers,
-                "formen": ", ".join(formen)}
-               for p in gedichte for f, r in wf.treffer(p["text"], aktiv).items()
-               for nr, vers, formen in r["verse"]]
-    return z, treffer
+    z, umfang, treffer = {}, {}, []
+    for p, erg, n in feld_treffer(zeitpunkt, aktiv, alle):
+        if nur is not None and p["id"] not in nur:
+            continue
+        k = gruppe(p)
+        umfang[k] = umfang.get(k, 0) + n
+        for f, r in erg.items():
+            s = z.setdefault(k, {}).setdefault(f, {"gesamt": 0, "gedichte": 0})
+            s["gesamt"] += r["gesamt"]
+            s["gedichte"] += 1 if r["gesamt"] else 0
+            treffer += [{"id": p["id"], "wid": p["work_id"], "title": p["title"],
+                         "work": WK.get(p["work_id"], {}).get("title", ""), "nr": nr, "feld": f, "vers": vers,
+                         "formen": ", ".join(formen)} for nr, vers, formen in r["verse"]]
+    return z, treffer, umfang
 
 
-def zeige(alle: bool):
-    """The tab: alle counts every printing, else each poem once at its first printing."""
-    st.write(t("wf_txt"))
+def zeige(alle: bool, nur=None):
+    """The tab: alle counts every printing, else each poem once at its first printing; nur: ids of the
+    poems of the selection."""
     felder = wf.laden()
     namen = list(felder)
-    c1, c2 = st.columns([2, 1])
+    c1, c2, c3 = st.columns([3, 1, 2], vertical_alignment="bottom")
     wahl = c1.multiselect(t("fields"), namen, default=namen[-4:], key="wf_wahl")
     by = c2.selectbox(t("group_by"), ["work", "author", "year"],
                       format_func=lambda k: {"work": t("work"), "author": t("author"), "year": t("year")}[k], key="wf_by")
+    je = c3.radio(t("tl_value"), [True, False], format_func=lambda k: t("wi_per10k") if k else t("wi_hits"), horizontal=True,
+                  key="wf_je")
     suche = st.text_input(t("search"), key="wf_suche")
     aktiv = {n: felder[n] for n in wahl}
     if suche.strip():
         aktiv[suche.strip()] = [w.strip() for w in suche.split(",") if w.strip()]
-    d = korpus()
+    with st.spinner(t("counting_fields")):
+        d = korpus()
     WK, AU = d["works"], d["authors"]
 
     def gruppen_name(g):
@@ -76,20 +95,27 @@ def zeige(alle: bool):
     if aktiv:
         # counted by printing, a poem counts once in every work that carries it
         # (a version kept as an attestation with its own wording); else each poem once, at its first printing
-        z, treffer = wortfeld_zaehlung(stand(), tuple((n, tuple(w)) for n, w in aktiv.items()), by, alle)
+        with st.spinner(t("counting_fields")):   # reads every text once, then kept; a selection only filters
+            z, treffer, umfang = wortfeld_zaehlung(stand(), tuple((n, tuple(w)) for n, w in aktiv.items()), by, alle, nur)
+
+        def wert(g, f):
+            """Hits, or hits per 10,000 words of the group: volumes differ much in size."""
+            n = z[g][f]["gesamt"]
+            return round(10_000 * n / umfang[g], 1) if je and umfang.get(g) else n
         spalten = {f"f{i}": f for i, f in enumerate(aktiv)}  # internal keys: a search may be called like a header
         reihen = sorted(z, key=lambda g: (gruppen_name(g), str(g)))
-        if by != "year":
-            st.caption(t("click_opens"))
-        verweise.tabelle(pd.DataFrame([{"gruppe": gruppen_name(g), **{k: z[g][f]["gesamt"] for k, f in spalten.items()}}
+        verweise.tabelle(pd.DataFrame([{"gruppe": gruppen_name(g), t("wi_tokens"): umfang.get(g, 0), **{k: wert(g, f) for k, f in spalten.items()}}
                                        for g in reihen]),
                          {None: lambda i: ({"work": "band", "author": "autor"}.get(by), reihen[i])},
-                         key="wf_tab", column_config={"gruppe": t(GRUPPEN.get(by, "year")), **spalten},
+                         key="wf_tab", column_config={"gruppe": t(GRUPPEN.get(by, "year")),
+                                        t("wi_tokens"): st.column_config.NumberColumn(format="localized"),
+                                        **{k: st.column_config.NumberColumn(f, format="localized")
+                                           for k, f in spalten.items()}},
                          hide_index=True, width="stretch")
         with st.expander(t("every_hit")):
             if treffer:
                 th = pd.DataFrame(treffer)
-                st.caption(f"{len(th)} {t('hits')} \\ {t('click_opens')}")
+                st.caption(f"{len(th)} {t('hits')}")
                 verweise.tabelle(th.drop(columns=["id", "wid"]),
                                  {"work": lambda i: ("band", th.iloc[i]["wid"]), None: lambda i: ("gedicht", th.iloc[i]["id"])},
                                  key="wf_treffer", hide_index=True, width="stretch",

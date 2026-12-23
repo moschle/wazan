@@ -27,6 +27,39 @@ def test_seite(seite, lang):
     assert not at.exception
 
 
+def test_fassungen_beide_ansichten():
+    """Both views of the page of versions render."""
+    at = AppTest.from_file(str(W / "src" / "wazan" / "ansichten" / "fassungen.py"), default_timeout=300)
+    at.run()
+    assert not at.exception
+    if any(r.key == "f_ansicht" for r in at.radio):
+        at.radio(key="f_ansicht").set_value("aenderungen").run()
+        assert not at.exception
+
+
+def test_wort_aus_der_adresse():
+    """A word named in the address is searched at once."""
+    at = AppTest.from_file(str(W / "src" / "wazan" / "ansichten" / "woerter.py"), default_timeout=120)
+    at.query_params["wort"] = "озодӣ"
+    at.run()
+    assert not at.exception
+    assert at.text_input(key="w_eingabe").value == "озодӣ"
+    assert any(t("wi_hits") in m.value for m in at.markdown)
+
+
+def test_startseite_wechselt_das_mass():
+    """The chart keeps its metre while the page is used and shows another one at the next visit."""
+    at = AppTest.from_file(str(W / "src" / "wazan" / "ansichten" / "start.py"), default_timeout=120)
+    at.run()
+    erst = at.session_state["start_mass"]
+    at.run()
+    assert at.session_state["start_mass"] == erst
+    neu = AppTest.from_file(str(W / "src" / "wazan" / "ansichten" / "start.py"), default_timeout=120)
+    neu.session_state["start_mass"] = erst
+    neu.run()
+    assert neu.session_state["start_mass"] != erst
+
+
 def test_pruefen_speichern(tmp_path, monkeypatch):
     """Saving a reading on the review page moves on to the next poem without an exception."""
     from wazan import corpus_core
@@ -38,7 +71,7 @@ def test_pruefen_speichern(tmp_path, monkeypatch):
     if at.exception or not at.selectbox:
         pytest.skip("empty corpus")
     erst = at.selectbox(key="r_id").value
-    at.radio[0].set_value("?")
+    next(r for r in at.radio if (r.key or "").startswith("bindung_")).set_value("?")
     next(b for b in at.button if b.label != t("skip")).click().run()
     assert not at.exception
     assert gespeichert
@@ -52,7 +85,8 @@ def test_update_wird_angeboten_nicht_ausgefuehrt(monkeypatch):
     at = AppTest.from_file(str(W / "app.py"), default_timeout=120)
     at.run()
     assert not at.exception
-    assert any("v9.9.9" in i.value for i in at.sidebar.info)
+    assert any("v9.9.9" in b.label for b in at.sidebar.button)
+    assert not at.sidebar.info  # the button says it all
     assert any(c.value.startswith("wazan ") for c in at.sidebar.caption)
 
 
@@ -72,7 +106,7 @@ def test_kein_angebot_ohne_commit(monkeypatch):
     at = AppTest.from_file(str(W / "app.py"), default_timeout=120)
     at.run()
     assert not at.exception
-    assert not any("v9.9.9" in i.value for i in at.sidebar.info)
+    assert not any("v9.9.9" in b.label for b in at.sidebar.button)
 
 
 @pytest.mark.parametrize("lang,dezimal,anteil", [("de", "0,67", "83 %"), ("en", "0.67", "83 %"),

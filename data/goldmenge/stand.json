@@ -1,11 +1,11 @@
 {
  "regeln": {
-  "version": "2.5.4",
-  "commit": "0090823",
+  "version": "2.5.5",
+  "commit": "224d957",
   "schalter": {},
   "code": {
    "analyzer.py": "40150b93b4eb",
-   "persian_meters.py": "6f443eca4ae9",
+   "persian_meters.py": "cae425fe4873",
    "lernabgleich.py": "33d22c0a0d04",
    "typografie.py": "d8a709a01ad7",
    "corpus_core.py": "f730705cc921",
@@ -17,7 +17,7 @@
    "abgleich_gewichte.json": "42afd2e0e884",
    "abgleich_prior_vers.json": "bb433679e1b6"
   },
-  "hash": "abe3cab503e8"
+  "hash": "90e49d965698"
  },
  "goldmenge": {
   "gedichte.tsv": "d595605216e7d6268da3e2bf523b6041bb9cd7e7aeef511b0d28250e07589fe0",
@@ -26,14 +26,14 @@
  },
  "halbverse": {
   "n": 1679,
-  "richtig": 0.9363,
-  "irgendein": 0.9803,
-  "skansion_passt": 0.9565,
+  "richtig": 0.9369,
+  "irgendein": 0.9809,
+  "skansion_passt": 0.9571,
   "im_verzeichnis": 0.9946
  },
  "silben": {
   "n": 14659,
-  "richtig": 0.9877,
+  "richtig": 0.9878,
   "fest": 14985,
   "ausgerichtet": 0.9794,
   "alle": 23646,
@@ -49,7 +49,7 @@
  },
  "prosa": {
   "n": 1000,
-  "zeilen_mit_mass": 0.648,
+  "zeilen_mit_mass": 0.658,
   "gedichte_gebunden": 0.304,
   "status": {
    "detection_failed": 83,
@@ -96,8 +96,8 @@
   },
   "فعلاتن فعلاتن فعلاتن فع": {
    "n": 18,
-   "richtig": 12,
-   "skansion_passt": 12,
+   "richtig": 13,
+   "skansion_passt": 13,
    "im_verzeichnis": true
   },
   "فعلاتن فعلاتن فعلاتن فعلاتن (رمل مثمن مخبون)": {
@@ -352,8 +352,8 @@
   },
   "naserkhosro": {
    "n": 164,
-   "richtig": 146,
-   "skansion_passt": 148
+   "richtig": 147,
+   "skansion_passt": 149
   },
   "nezami": {
    "n": 29,

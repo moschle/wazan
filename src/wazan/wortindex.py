@@ -275,6 +275,22 @@ def poisson_intervall(k: int, n: int, niveau: float = 0.95) -> Tuple[float, floa
     return JE * lo / n, JE * hi / n
 
 
+def erwartete_typen(haeufigkeiten: np.ndarray, n: int) -> float:
+    """Erwartete Zahl verschiedener Wörter in einer Zufallsstichprobe von n Wörtern ohne Zurücklegen
+    (Rarefaktion, Hurlbert 1971): der Wortschatz zweier verschieden großer Textmengen bei gleichem Umfang.
+    nan, wenn die Menge weniger als n Wörter hat."""
+    from scipy.special import gammaln
+    f = np.asarray(haeufigkeiten, dtype=float)
+    gesamt = f.sum()
+    if n <= 0 or gesamt < n:
+        return float("nan")
+    rest = gesamt - f
+    moeglich = rest >= n  # sonst kommt das Wort in jeder Stichprobe vor
+    log_fehlt = (gammaln(rest[moeglich] + 1) - gammaln(rest[moeglich] - n + 1)
+                 - gammaln(gesamt + 1) + gammaln(gesamt - n + 1))
+    return float(len(f) - np.exp(log_fehlt).sum())
+
+
 def log_likelihood(a: int, na: int, b: int, nb: int) -> float:
     """Dunnings G² für ein Wort mit a Treffern in na Wörtern gegen b Treffer in nb Wörtern."""
     e1 = na * (a + b) / (na + nb)

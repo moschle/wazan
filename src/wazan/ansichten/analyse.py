@@ -53,34 +53,6 @@ def sicherheit_text(s):
     return f"{zahl(s)} (" + (t("cert_low") if s < 0.3 else t("cert_mid") if s < 0.7 else t("cert_high")) + ")"
 
 
-def lesung_formular(p: dict, weiter=None):
-    """Form to record a reading by hand for poem p; saves and recomputes the statuses."""
-    from wazan.corpus_core import add_hand_reading
-    optionen = ["frei", "geb", *FAMILIEN, "?"]
-    namen = {"frei": t("status_free_verse"), "geb": t("lab_bound"), "?": t("lab_unclear"), **FAMILIEN}
-    with st.form(f"lesung_{p['id']}"):
-        st.markdown(f"**{t('hand_reading')}**")
-        c1, c2 = st.columns([3, 1])
-        lab = c1.radio(t("status"), optionen, format_func=namen.get, horizontal=True, index=None,
-                       label_visibility="collapsed")
-        wer = c2.text_input(t("initials"), key=f"kuerzel_{p['id']}", value=st.session_state.get("kuerzel", ""))
-        if st.form_submit_button(t("save")) and lab:
-            from wazan.ansichten.daten import korpus_gesperrt
-            if korpus_gesperrt():
-                st.warning(t("corpus_locked"))
-                return
-            st.session_state["kuerzel"] = wer
-            # the reading is the line in review.jsonl; every load of the corpus lays the readings over
-            # the computed statuses, so corpus.json is not rewritten for it
-            add_hand_reading(p["text_sha256"], lab, p["id"], wer.strip())
-            st.cache_data.clear()
-            from wazan.ansichten.daten import neu_lesen
-            neu_lesen()
-            if weiter:
-                weiter()
-            st.rerun()
-
-
 ZU_LS = {"⏓": "?", "(": "", ")": "", "—": "L", "-": "L", "l": "L", "L": "L", "∪": "S", "u": "S", "U": "S", "s": "S", "S": "S", "˘": "S",
          "v": "S", "×": "X", "x": "X", "X": "X", "·": "?"}
 
@@ -90,24 +62,56 @@ def als_ls(muster: str) -> str:
     return "".join(ZU_LS.get(z, "?") for z in muster if not z.isspace())
 
 
-def skansion_formular(p: dict, zeilen: list, errechnet: list):
-    """For experts: confirm or correct the scansion of every line; saved as reference lines
-    (data/validierung/skansion.jsonl) against which scripts/pruefung/skansion_pruefen.py measures the method."""
-    from wazan.corpus_core import add_scansion_reading
-    with st.expander(t("scan_expert")):
-        st.caption(t("scan_expert_txt"))
-        with st.form(f"skansion_{p['id']}"):
-            eingaben = [st.text_input(z, value=e, key=f"sk_{p['id']}_{i}") for i, (z, e) in enumerate(zip(zeilen, errechnet))]
-            wer = st.text_input(t("initials"), value=st.session_state.get("kuerzel", ""), key=f"sk_wer_{p['id']}")
-            if st.form_submit_button(t("save")):
-                st.session_state["kuerzel"] = wer
-                n = add_scansion_reading(p["text_sha256"], [(z, als_ls(e), als_ls(s)) for z, e, s in
-                                                             zip(zeilen, errechnet, eingaben)], p["id"], wer.strip())
-                st.write(f"{n} {t('lines_saved')}")
+def korrektur_formular(p: dict, reihen: list, weiter=None):
+    """The correction by hand of poem p, in one form: the scansion of every verse, to be confirmed or
+    corrected in place, and below it the reading (binding and family). reihen = [(verse, computed pattern,
+    measure, agreement)]. The scansion is saved as reference lines (data/validierung/skansion.jsonl), against
+    which scripts/pruefung/skansion_pruefen.py measures the method; the reading as a line of review.jsonl,
+    which every load of the corpus lays over the computed statuses."""
+    from wazan.ansichten.daten import korpus_gesperrt, neu_lesen
+    from wazan.corpus_core import BINDUNGEN, add_hand_reading, add_scansion_reading, label_of_binding
+    with st.form(f"korrektur_{p['id']}", border=False):
+        eingaben = []
+        for i, (zeile, muster, metrum, genau) in enumerate(reihen):
+            c = st.columns([5, 3], vertical_alignment="center")
+            c[0].markdown(f"<div class='vers' style='grid-template-columns: 2.25rem 1fr; margin: 0'><span class='nr'>{i + 1}</span>"
+                          f"<div class='tg'>{html.escape(zeile)}</div></div>", unsafe_allow_html=True)
+            eingaben.append(c[0].text_input(zeile, value=muster, key=f"sk_{p['id']}_{i}", label_visibility="collapsed"))
+            if metrum:
+                c[1].markdown(f"<div class='mass'>{html.escape(metrum)} \\ {prozent(genau)}</div>", unsafe_allow_html=True)
+        st.markdown(f"**{t('hand_reading')}**")
+        c1, c2 = st.columns([3, 1])
+        bindung = c1.radio(t("binding"), [*BINDUNGEN, "?"], horizontal=True, index=None, key=f"bindung_{p['id']}",
+                           format_func=lambda k: t("lab_unclear") if k == "?" else t("bind_" + k))
+        familie = c1.radio(t("family"), list(FAMILIEN), format_func=FAMILIEN.get, horizontal=True, index=None,
+                           key=f"familie_{p['id']}")
+        wer = c2.text_input(t("initials"), key=f"kuerzel_{p['id']}", value=st.session_state.get("kuerzel", ""))
+        k = st.columns([2, 2, 3])
+        lesung = k[0].form_submit_button(t("save_reading"))
+        skansion = k[1].form_submit_button(t("save_scansion"))
+        if (lesung or skansion) and korpus_gesperrt():
+            st.warning(t("corpus_locked"))
+            return
+        if skansion:
+            st.session_state["kuerzel"] = wer
+            n = add_scansion_reading(p["text_sha256"], [(z, als_ls(e), als_ls(s)) for (z, e, _, _), s in zip(reihen, eingaben)],
+                                     p["id"], wer.strip())
+            st.write(f"{n} {t('lines_saved')}")
+        if lesung and (bindung or familie):
+            bindung = bindung or "klassisch"  # a family alone names classical verse
+            lab = "?" if bindung == "?" else label_of_binding(bindung, familie)
+            st.session_state["kuerzel"] = wer
+            add_hand_reading(p["text_sha256"], lab, p["id"], wer.strip(), bindung=bindung, familie=familie)
+            st.cache_data.clear()
+            neu_lesen()
+            if weiter:
+                weiter()
+            st.rerun()
 
 
-def zeige(text: str, p: dict = None, weiter=None):
-    """Show the analysis of a text; with a corpus poem p also its stored status and the reading form."""
+def zeige(text: str, p: dict = None, weiter=None, formulare: bool = True):
+    """Show the analysis of a text; with a corpus poem p also its stored status and, with formulare, the forms
+    for a reading and a scansion by hand (page "Prüfen"); without them a link to that page."""
     from wazan.analyzer import PoemPreprocessor
     from wazan.corpus_core import certainty, extract_features
     try:
@@ -124,8 +128,15 @@ def zeige(text: str, p: dict = None, weiter=None):
         if g.get("meter_status_source") in ("human", "llm"):
             f["meter_status"], quelle = g["meter_status"], g["meter_status_source"]
 
-    werte = [(t("status"), t("status_" + f["meter_status"])), (t("source"), t("src_" + quelle)),
-             (t("metre"), (f.get("meter") or "—").replace("unknown", "—")),
+    gelesen = (p or {}).get("features", {}).get("binding_read") if quelle == "human" else None
+    mass = (f.get("meter") or "—").replace("unknown", "—")
+    familie = (p or {}).get("features", {}).get("meter_family_read") if quelle != "automatic" else None
+    # what was read by hand and what was computed stand apart: the reading names a family, the measure,
+    # its share of verses and the scansion come from the rules
+    werte = [(t("status"), t("status_" + f["meter_status"])), *([(t("binding"), t("bind_" + gelesen))] if gelesen else []),
+             (t("source"), t("src_" + quelle)),
+             *([(t("hand_reading"), FAMILIEN.get(familie, familie))] if familie else []),
+             (t("metre_computed") if quelle != "automatic" else t("metre"), mass),
              (t("lines_in_metre"), prozent(f.get('meter_share') or 0)),
              (t("certainty"), "—" if quelle == "human" else sicherheit_text(certainty(f)))]
     st.markdown("<table class='werte'><tr>" + "".join(f"<th>{html.escape(k)}</th>" for k, _ in werte) +
@@ -136,8 +147,10 @@ def zeige(text: str, p: dict = None, weiter=None):
     if f.get("radif_text"):
         st.caption(f"{t('radif')}: {f['radif_text']}")
 
-    if p:
-        lesung_formular(p, weiter)
+    if p and not formulare:
+        from urllib.parse import urlencode
+        ziel = urlencode({"gedicht": p["id"], "lang": st.session_state.get("lang", "de")})
+        st.markdown(f"<a href='pruefen?{ziel}' target='_self'>{html.escape(t('to_review'))}</a>", unsafe_allow_html=True)
 
     st.markdown(f"### {t('scansion')}")
     legende = t("scansion_note")
@@ -145,22 +158,20 @@ def zeige(text: str, p: dict = None, weiter=None):
         legende = legende.replace(z + " ", f"<span class='zeichen'>{z}</span> ", 1)
     st.caption(legende, unsafe_allow_html=True)
     koerper = PoemPreprocessor().extract_poem_body(text).get("body_lines")
-    zeilen, errechnet = [], []
+    reihen = []
     for zeile in koerper or [z for z in text.splitlines() if z.strip()]:
-        if not zeile.strip():
-            continue
-        muster, metrum, genau = skansion(zeile)
-        zeilen.append(zeile.strip())
-        errechnet.append(muster)
-        rechts = f"{metrum} \\ {prozent(genau)}" if metrum else ""
-        st.markdown(
-            f"<div class='vers'><span class='nr'>{len(zeilen)}</span>"
-            f"<div><div class='tg'>{html.escape(zeile.strip())}</div><div class='skansion'>{muster}</div></div>"
-            f"<div class='mass'>{html.escape(rechts)}</div></div>",
-            unsafe_allow_html=True)
-
-    if p and zeilen:
-        skansion_formular(p, zeilen, errechnet)
+        if zeile.strip():
+            reihen.append((zeile.strip(), *skansion(zeile)))
+    if p and formulare and reihen:
+        korrektur_formular(p, reihen, weiter)
+    else:
+        for i, (zeile, muster, metrum, genau) in enumerate(reihen):
+            rechts = f"{metrum} \\ {prozent(genau)}" if metrum else ""
+            st.markdown(
+                f"<div class='vers'><span class='nr'>{i + 1}</span>"
+                f"<div><div class='tg'>{html.escape(zeile)}</div><div class='skansion'>{muster}</div></div>"
+                f"<div class='mass'>{html.escape(rechts)}</div></div>",
+                unsafe_allow_html=True)
 
     if p and len(p.get("attestations") or []) > 1:
         from wazan.ansichten.daten import korpus

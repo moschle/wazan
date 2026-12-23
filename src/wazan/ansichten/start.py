@@ -1,19 +1,24 @@
 import json
 import logging
+import random
 import tempfile
 from dataclasses import asdict
 from pathlib import Path
 
 logging.disable(logging.WARNING)
 
+import altair as alt
+import pandas as pd
 import streamlit as st
 
 from wazan import WURZEL as W
-from wazan.ansichten import verweise as v
 from wazan.ansichten.analyse import analysator, zeige
-from wazan.i18n import sprache, t
+from wazan.ansichten.daten import diagramm
+from wazan.i18n import prozent, sprache, t
 from wazan.logo import als_daten_uri, rosette
 
+DATEN = W / "docs" / "daten.json"
+MIN_GEDICHTE = 100  # a metre with fewer poems gives no course over the decades
 ARTEN = ["printed", "periodical", "samizdat", "manuscript", "online", "oral", "unknown"]
 
 st.markdown(f"<h1 class='wortmarke'><img src='{als_daten_uri(rosette())}' alt=''>wazan</h1>", unsafe_allow_html=True)
@@ -23,32 +28,50 @@ def tausend(n: int) -> str:
     return f"{n:,}" if sprache() == "en" else f"{n:,}".replace(",", ".")
 
 
-st.write(t("start_txt"))
-with st.form("start_suche", border=False):
-    c = st.columns([5, 1], vertical_alignment="bottom")
-    wort = c[0].text_input(t("wi_search"), key="start_wort", placeholder="озодӣ")
-    if c[1].form_submit_button(t("wi_tab_search")) and wort.strip():
-        st.switch_page("src/wazan/ansichten/woerter.py", query_params={"wort": wort.strip()})
+@st.cache_data(show_spinner=False, max_entries=1)
+def zahlen(zeitpunkt: float) -> dict:
+    """The figures of the published data (docs/daten.json): they need no poem texts and no corpus."""
+    g = pd.DataFrame(json.loads(DATEN.read_text(encoding="utf-8"))["gedichte"])
+    g["frei"] = g["s"] == "free_verse"
+    g["jahrzehnt"] = g["j"] // 10 * 10
+    # the measure by its first word (hazaj, ramal …); free verse is one of the curves, whatever metre it carries
+    g["mass"] = g["m"].fillna("").str.split().str[0].where(g["s"] == "identified")
+    g.loc[g["frei"], "mass"] = "free_verse"
+    haeufig = [m for m, n in g["mass"].value_counts().items() if n >= MIN_GEDICHTE]
+    mit_jahr = g.dropna(subset=["jahrzehnt"])
+    je = {m: (mit_jahr["mass"] == m).groupby(mit_jahr["jahrzehnt"].astype(int).astype(str)).agg(["mean", "size"])
+          .reset_index() for m in haeufig}
+    return {"gedichte": len(g), "baende": len(g[["w", "j"]].drop_duplicates()), "dichter": g["a"].nunique(),
+            "frei": g["frei"].mean(), "je": je}
+
+
 try:
-    umfang = json.loads((W / "data" / "wortindex" / "stand.json").read_text(encoding="utf-8"))
-    st.caption(t("start_index").format(gedichte=tausend(umfang["gedichte"]), woerter=tausend(umfang["woerter"]),
-                                       datum=umfang.get("erstellt", "")))
+    z = zahlen(DATEN.stat().st_mtime)
 except (OSError, ValueError, KeyError):
-    pass  # no index on this computer: the line with its size is left out
-for seite, name, wozu in (("woerter", "nav_words", "start_words"), ("bibliothek", "nav_library", "start_library"),
-                          ("fassungen", "versions_tab", "start_versions"), ("vergleich", "nav_compare", "start_compare"),
-                          ("pruefen", "nav_review", "start_review"), ("erklaerung", "nav_help", "start_help")):
-    c = st.columns([1, 4])
-    c[0].markdown(v.seite(seite, t(name)), unsafe_allow_html=True)
-    c[1].caption(t(wozu))
-st.markdown(f"## {t('start_own')}")
+    z = None  # no published data on this computer: the page starts with the search
+if z:
+    for spalte, name, wert in zip(st.columns(4), ("poems", "volumes", "authors", "free_share"),
+                                  (tausend(z["gedichte"]), tausend(z["baende"]), tausend(z["dichter"]),
+                                   prozent(z["frei"]))):
+        spalte.metric(t(name), wert)
+    # another metre at every visit: the value of a widget of this page is gone once the page was left
+    if "start_text" not in st.session_state or st.session_state.get("start_mass") not in z["je"]:
+        andere = [m for m in z["je"] if m != st.session_state.get("start_mass")]
+        st.session_state["start_mass"] = random.choice(andere)
+    mass = st.session_state["start_mass"]
+    name = t("status_free_verse") if mass == "free_verse" else mass
+    st.markdown(f"### {t('by_decade').format(was=name)}")
+    st.altair_chart(diagramm(alt.Chart(z["je"][mass]).mark_bar(color="#000", size=28).encode(
+        x=alt.X("jahrzehnt:O", title=None, axis=alt.Axis(labelAngle=0, ticks=False)),
+        y=alt.Y("mean:Q", title=None, axis=alt.Axis(labelExpr="format(datum.value * 100, 'd') + '\u00a0%'", tickCount=4, domain=False, ticks=False)),
+        tooltip=[alt.Tooltip("jahrzehnt:O", title=t("year")), alt.Tooltip("mean:Q", title=name, format=".0%"),
+                 alt.Tooltip("size:Q", title=t("poems"))]).properties(height=200)), width="stretch")
+
 a_datei, a_text = st.tabs([t("tab_file"), t("tab_paste")])
 
 with a_datei:
-    datei = st.file_uploader(t("file"), type=["txt", "pdf"], help=t("imp_txt"), label_visibility="collapsed")
-    if datei is None:
-        st.caption(t("imp_txt"))
-    else:
+    datei = st.file_uploader(t("file"), type=["txt", "pdf"], label_visibility="collapsed")
+    if datei is not None:
         from wazan.poem_splitter import EnhancedPoemSplitter
         if datei.name.lower().endswith(".pdf"):
             from wazan.pdf_handler import read_file_with_pdf_support
@@ -114,7 +137,7 @@ with a_datei:
                     st.write(fehler)
 
 with a_text:
-    text = st.text_area(t("poem_input"), height=260, label_visibility="collapsed", placeholder=t("poem_input"))
+    text = st.text_area(t("poem_input"), height=260, label_visibility="collapsed", placeholder=t("poem_input"), key="start_text")
     if text.strip():
         try:
             zeige(text)

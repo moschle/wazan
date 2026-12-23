@@ -13,6 +13,7 @@ nur die Treffer — welches Wort, in welchem Vers, wie oft.
 Die mitgelieferten Beispielfelder stehen in data/wortfelder.json; eigene Felder legt man
 in der App an (sie liegen in tajik_corpus/eigene/wortfelder.json). Eine freie Wortsuche ist ein Wortfeld mit einem Wort.
 """
+from functools import lru_cache
 import json
 import re
 from pathlib import Path
@@ -90,6 +91,7 @@ def _eigenes_wort(token: str, wort: str) -> bool:
                and _rest_ist_endung(token[len(e):]) for e in EIGENE_WOERTER)
 
 
+@lru_cache(maxsize=200_000)
 def passt(token: str, wort: str) -> bool:
     """Ist token die Grundform `wort` oder eine flektierte Form davon?
 

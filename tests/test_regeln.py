@@ -133,6 +133,24 @@ def test_sicherheit_und_lesung(tmp_path):
     assert reading_records(tmp_path)["abc"] == ("frei", "human")
 
 
+def test_bindung_von_hand(tmp_path):
+    """A binding read by hand: Nimāʾī counts as free verse and keeps its family; classical verse is bound."""
+    from wazan.corpus_core import add_hand_reading, label_of_binding, reading_bindings, reading_records
+    assert label_of_binding("klassisch", "ramal") == "ramal" and label_of_binding("klassisch") == "geb"
+    assert label_of_binding("nimai", "ramal") == label_of_binding("ohne") == "frei"
+    assert label_of_binding("silben") == "geb"
+    add_hand_reading("n", label_of_binding("nimai", "ramal"), "P1", "ms", ordner=tmp_path, bindung="nimai", familie="ramal")
+    add_hand_reading("o", "frei", "P2", "ms", ordner=tmp_path, bindung="ohne", familie="ramal")
+    add_hand_reading("a", "frei", "P3", "ms", ordner=tmp_path)
+    assert reading_bindings(tmp_path) == {"n": ("nimai", "ramal"), "o": ("ohne", None)}
+    d = {"poems": [{"text_sha256": k, "features": {"meter_status": "identified", "meter": "ramal"}} for k in "noa"]}
+    apply_reading_check(d, reading_records(tmp_path), reading_bindings(tmp_path))
+    n, o, a = (p["features"] for p in d["poems"])
+    assert n["meter_status"] == "free_verse" and n["binding_read"] == "nimai" and n["meter_family_read"] == "ramal"
+    assert o["binding_read"] == "ohne" and o["meter_family_read"] is None
+    assert "binding_read" not in a
+
+
 def test_lesung_unter_metrum():
     from wazan.persian_meters import aufloesen
     # open i/u (u) takes the value of the metre; an optional short (o) can drop out; last = free

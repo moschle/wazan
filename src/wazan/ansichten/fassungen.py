@@ -54,7 +54,7 @@ def gedichte(f):
     if nur:
         f = f[f["ueberarbeitung"] + f["starke_ueberarbeitung"] + f["neufassung"] > 0]
     f = f.reset_index(drop=True)
-    st.caption(f"{len(f)} {t('families')} \\ {t('against_kept')} \\ {t('click_tree')}")
+    st.caption(f"{len(f)} {t('families')}")
     zeige = f.rename(columns={"wieder": "wiederabdruck"})[["title", "author", "drucke", *RELATIONEN, "von", "bis"]]
     zeige = zeige.astype({"von": "Int64", "bis": "Int64"})
     v.tabelle(zeige, {"author": lambda i: ("autor", f.iloc[i]["aid"]), None: lambda i: ("gedicht", f.iloc[i]["id"])},
@@ -80,7 +80,7 @@ def einzeln(f):
             return all(any(x.startswith(s) for x in w) for s in such)
         f = f[[trifft(z) for z in f.to_dict("records")]]
     f = f.reset_index(drop=True)
-    st.caption(f"{len(f)} {t('changes_n')} \\ {f['fassung'].nunique() if len(f) else 0} {t('volumes')} \\ {t('click_tree')}")
+    st.caption(f"{len(f)} {t('changes_n')} \\ {f['fassung'].nunique() if len(f) else 0} {t('volumes')}")
     zeige = f[["title", "frueher", "art", "spaeter", "band_a", "jahr_a", "band_b", "jahr_b", "author"]].assign(
         art=f["art"].map(lambda k: t("art_" + k))).astype({"jahr_a": "Int64", "jahr_b": "Int64"})
     gedicht = lambda i: ("gedicht", f.iloc[i]["id"], {"von": f.iloc[i]["von"], "fassung": f.iloc[i]["fassung"]})  # noqa: E731
@@ -103,9 +103,8 @@ if not korpus().get("poems"):
 with st.spinner(t("versions_tab")):   # compared once per state of the corpus, then read from a file
     f = pd.DataFrame(fb.uebersicht())
 if f.empty:
-    st.info(t("no_versions"))
+    st.write(t("no_versions"))
     st.stop()
-st.write(t("tree_txt"))
 c = st.columns([2, 3])
 ansicht = c[0].radio(t("tl_view"), ["gedichte", "aenderungen"], horizontal=True, key="f_ansicht",
                      format_func=lambda k: t("poems_cap") if k == "gedichte" else t("view_changes"))
@@ -114,7 +113,7 @@ if ansicht == "aenderungen":
     with st.spinner(t("view_changes")):   # about 20 s for the full corpus, once per state of it
         f = aenderungen(stand())
 if f.empty:
-    st.info(t("no_versions"))
+    st.write(t("no_versions"))
     st.stop()
 if wer:
     f = f[f["author"].isin(wer)]
