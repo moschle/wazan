@@ -26,6 +26,18 @@ def zwei_gruppen(zeitpunkt, by, a, b, alle):
     return compare_groups(korpus_objekt(), by, a, b, alle)
 
 
+def kinder_anteile(df):
+    """The shares of the three statuses with, without and only among the children's poems."""
+    zeilen = []
+    for k, g in (("mit", df), ("ohne", df[~df["children"]]), ("nur", df[df["children"]])):
+        zeilen.append(f"<tr><td>{t('children_' + k)}</td><td>{len(g)}</td>" + "".join(
+            f"<td>{prozent((g['status'] == s).mean(), 1) if len(g) else ''}</td>"
+            for s in ("identified", "free_verse", "detection_failed")) + "</tr>")
+    kopf = "".join(f"<th>{x}</th>" for x in (t("children"), t("poems"), t("status_identified"), t("status_free_verse"),
+                                            t("status_detection_failed")))
+    return f"<table class='werte'><tr>{kopf}</tr>{''.join(zeilen)}</table>"
+
+
 ZEIT = stand()
 
 st.title(t("nav_compare"))
@@ -34,7 +46,14 @@ if not corpus.data["poems"]:
     from wazan.ansichten.daten import keine_texte
     keine_texte()
 
-GRUPPEN = {"work": t("work"), "author": t("author"), "decade": t("year")}
+GRUPPEN = {"work": t("work"), "author": t("author"), "decade": t("year"), "children": t("children")}
+
+
+def gruppe(by, name):
+    """The name of a group as shown: the two groups of the children's poems have names of their own."""
+    return t("group_" + name) if by == "children" else name
+
+
 zaehlung = st.radio(t("counting"), ["first", "all"], format_func=lambda k: t("count_" + k),
                     horizontal=True, key="v_zaehlung")
 alle = zaehlung == "all"
@@ -47,6 +66,13 @@ with a_ueb:
     if a_ueb.open:
         abd = abdruck_tabelle()
         df = abd if alle else abd[abd["first"]]
+        kinder = "mit"
+        if df["children"].any():
+            kinder = st.radio(t("children"), ["mit", "ohne", "nur"], format_func=lambda k: t("children_" + k),
+                              horizontal=True, key="v_kinder")
+            st.markdown(kinder_anteile(df), unsafe_allow_html=True)
+            if kinder != "mit":
+                abd, df = (x[x["children"] == (kinder == "nur")] for x in (abd, df))
         st.markdown(f"### {t('timeline')}")
         ansicht = st.radio(t("tl_view"), ["linien", "baende"], format_func=lambda k: t("tl_" + k),
                            horizontal=True, key="v_ansicht")
@@ -68,12 +94,12 @@ with a_ueb:
                 "reim": 100 * (g["end_rhyme"] == "continuous").mean(),
                 "frei_ohne_reim": 100 * (frei & (g["end_rhyme"] != "continuous")).mean(),
                 "zeilen": g["lines"].mean(), "mtld": g["mtld"].median()})
-        @st.cache_data(show_spinner=False, max_entries=2)
-        def baende(zeitpunkt, alle_abdrucke):
+        @st.cache_data(show_spinner=False, max_entries=6)
+        def baende(zeitpunkt, alle_abdrucke, kinder):  # kinder: part of the key, abd is already filtered
             quelle = abd if alle_abdrucke else abd[abd["first"]]
             return (quelle.dropna(subset=["year"]).groupby(["author", "wid", "work", "year"])
                     .apply(band_werte, include_groups=False).reset_index())
-        bd = baende(ZEIT, alle).copy()
+        bd = baende(ZEIT, alle, kinder).copy()
         bd["year"] = bd["year"].astype(int)
         bd["n"] = bd["n"].astype(int)
         farbe = alt.Scale(range=["#000", "#888", "#bbb"])
@@ -228,21 +254,22 @@ with a_prof:
         rows = []
         for name, d in profile(ZEIT, by, alle).items():
             n = d["n_poems"]
-            rows.append({GRUPPEN[by]: str(name), t("poems"): n,
+            rows.append({GRUPPEN[by]: gruppe(by, str(name)), t("poems"): n,
                          t("free_share"): d["meter_status"].get("free_verse", 0) / n if n else None,
+                         t("status_detection_failed"): d["meter_status"].get("detection_failed", 0) / n if n else None,
                          t("free_share_single"): d["free_share_without_single"],
                          t("free_share_lines"): d["free_lines_share"],
                          t("verse_lines"): d["lines_total"], t("parts"): d["parts"],
                          t("radif"): d["radif_share"],
                          "MTLD (Median)": d["numeric"]["mtld"]["median"]})
-        st.caption(t("parts_txt") + (" " + t("click_opens") if by != "decade" else ""))
+        st.caption(t("parts_txt") + (" " + t("click_opens") if by in ("work", "author") else ""))
         dd = korpus()
         # a name links only if it names one volume or author: the profile pools volumes of the same title
         namen = ([(w.get("title"), k) for k, w in dd["works"].items()] if by == "work" else
                  [(a.get("name"), k) for k, a in dd["authors"].items()] if by == "author" else [])
         zahl_namen = Counter(n for n, _ in namen)
         ids = {n: k for n, k in namen if zahl_namen[n] == 1}
-        verweise.tabelle(pd.DataFrame(rows).style.format({t("free_share"): prozent, t("radif"): prozent,
+        verweise.tabelle(pd.DataFrame(rows).style.format({t("free_share"): prozent, t("status_detection_failed"): prozent, t("radif"): prozent,
                                                       t("free_share_single"): lambda x: "" if x is None or pd.isna(x) else prozent(x),
                                                       t("free_share_lines"): lambda x: "" if x is None or pd.isna(x) else prozent(x),
                                                       "MTLD (Median)": lambda x: zahl(x, 1)}),
@@ -255,8 +282,8 @@ with a_vgl:
         gr = gruppen(ZEIT, by, alle)
         if len(gr) >= 2:
             c1, c2 = st.columns(2)
-            a = c1.selectbox(t("group_a"), gr, index=0, key="v_a")
-            b = c2.selectbox(t("group_b"), gr, index=1, key="v_b")
+            a = c1.selectbox(t("group_a"), gr, index=0, key="v_a", format_func=lambda x: gruppe(by, x))
+            b = c2.selectbox(t("group_b"), gr, index=1, key="v_b", format_func=lambda x: gruppe(by, x))
             if a != b:
                 res = zwei_gruppen(ZEIT, by, a, b, alle)
                 if alle:
@@ -272,6 +299,6 @@ with a_vgl:
                 if not mit_d:
                     werte = werte.drop(columns="d")
                 st.dataframe(werte.style.format(zahl, subset=list(werte.columns[1:])),
-                             column_config={"groesse": t("feature"), "a": f"A \\ {a}", "b": f"B \\ {b}"},
+                             column_config={"groesse": t("feature"), "a": f"A \\ {gruppe(by, a)}", "b": f"B \\ {gruppe(by, b)}"},
                              hide_index=True, width="stretch")
                 st.caption(t("mean_values") + (" " + t("cohen") if mit_d else ""))
