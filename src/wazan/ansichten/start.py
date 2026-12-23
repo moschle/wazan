@@ -55,7 +55,7 @@ if z:
                                    prozent(z["frei"]))):
         spalte.metric(t(name), wert)
     # another metre at every visit: the value of a widget of this page is gone once the page was left
-    if "start_wort" not in st.session_state or st.session_state.get("start_mass") not in z["je"]:
+    if "start_text" not in st.session_state or st.session_state.get("start_mass") not in z["je"]:
         andere = [m for m in z["je"] if m != st.session_state.get("start_mass")]
         st.session_state["start_mass"] = random.choice(andere)
     mass = st.session_state["start_mass"]
@@ -66,12 +66,6 @@ if z:
         y=alt.Y("mean:Q", title=None, axis=alt.Axis(labelExpr="format(datum.value * 100, 'd') + '\u00a0%'", tickCount=4, domain=False, ticks=False)),
         tooltip=[alt.Tooltip("jahrzehnt:O", title=t("year")), alt.Tooltip("mean:Q", title=name, format=".0%"),
                  alt.Tooltip("size:Q", title=t("poems"))]).properties(height=200)), width="stretch")
-
-with st.form("start_suche", border=False):
-    c = st.columns([5, 1], vertical_alignment="bottom")
-    wort = c[0].text_input(t("wi_search"), key="start_wort", placeholder="озодӣ")
-    if c[1].form_submit_button(t("wi_tab_search")) and wort.strip():
-        st.switch_page("src/wazan/ansichten/woerter.py", query_params={"wort": wort.strip()})
 
 a_datei, a_text = st.tabs([t("tab_file"), t("tab_paste")])
 
@@ -143,7 +137,7 @@ with a_datei:
                     st.write(fehler)
 
 with a_text:
-    text = st.text_area(t("poem_input"), height=260, label_visibility="collapsed", placeholder=t("poem_input"))
+    text = st.text_area(t("poem_input"), height=260, label_visibility="collapsed", placeholder=t("poem_input"), key="start_text")
     if text.strip():
         try:
             zeige(text)
