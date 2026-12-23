@@ -415,6 +415,7 @@ T = {
     'axis_linear': {'en': 'Linear axis', 'de': 'Achse linear', 'tg': 'Меҳвари хаттӣ'},
     'axis_widened': {'en': 'root scale', 'de': 'Wurzelskala', 'tg': 'миқёси решавӣ'},
     'with_value_of': {'en': '{n} of {m} groups, those with at least {k} words, the highest first', 'de': '{n} von {m} Gruppen, die mit mindestens {k} Wörtern, die höchsten zuerst', 'tg': '{n} аз {m} гурӯҳ, онҳое ки ақаллан {k} калима доранд, аввал баландтаринҳо'},
+    'counting_fields': {'en': 'Counting the word fields in the texts …', 'de': 'Wortfelder werden in den Texten gezählt …', 'tg': 'Майдонҳои вожагон дар матнҳо шумурда мешаванд …'},
     'skip': {'en': 'Skip', 'de': 'Überspringen', 'tg': 'Гузаштан'},
     'corpus_changed': {'en': 'Nothing saved: the corpus was changed meanwhile by an import or a recomputation, or is locked. Please reload the page and add the file again.', 'de': 'Nichts gespeichert: Das Korpus wurde inzwischen von einem Import oder einer Neuberechnung geändert oder ist gesperrt. Bitte die Seite neu laden und die Datei noch einmal aufnehmen.', 'tg': 'Чизе сабт нашуд: корпус дар ин миён бо воридот ё ҳисоби нав тағйир ёфт ё баста аст. Лутфан саҳифаро аз нав бор кунед ва файлро бори дигар илова кунед.'},
 }
