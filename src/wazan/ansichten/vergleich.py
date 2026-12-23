@@ -26,18 +26,6 @@ def zwei_gruppen(zeitpunkt, by, a, b, alle):
     return compare_groups(korpus_objekt(), by, a, b, alle)
 
 
-def kinder_anteile(df):
-    """The shares of the three statuses with, without and only among the children's poems."""
-    zeilen = []
-    for k, g in (("mit", df), ("ohne", df[~df["children"]]), ("nur", df[df["children"]])):
-        zeilen.append(f"<tr><td>{t('children_' + k)}</td><td>{len(g)}</td>" + "".join(
-            f"<td>{prozent((g['status'] == s).mean(), 1) if len(g) else ''}</td>"
-            for s in ("identified", "free_verse", "detection_failed")) + "</tr>")
-    kopf = "".join(f"<th>{x}</th>" for x in (t("children"), t("poems"), t("status_identified"), t("status_free_verse"),
-                                            t("status_detection_failed")))
-    return f"<table class='werte'><tr>{kopf}</tr>{''.join(zeilen)}</table>"
-
-
 ZEIT = stand()
 
 st.title(t("nav_compare"))
@@ -59,23 +47,23 @@ zaehlung = st.radio(t("counting"), ["first", "all"], format_func=lambda k: t("co
 alle = zaehlung == "all"
 st.caption(t("count_txt_" + zaehlung))
 # only the open tab runs: on a corpus of thousands of poems every tab costs seconds
-a_ueb, a_prof, a_vgl = st.tabs([t("overview"), t("profiles"), t("two_groups")],
+a_ueb, a_prof, a_vgl, a_wf = st.tabs([t("overview"), t("profiles"), t("two_groups"), t("word_fields")],
                                      key="v_reiter", on_change="rerun")
 
 with a_ueb:
     if a_ueb.open:
         abd = abdruck_tabelle()
         df = abd if alle else abd[abd["first"]]
+        st.markdown(f"### {t('timeline')}")
+        c = st.columns(2)
+        ansicht = c[0].radio(t("tl_view"), ["linien", "baende"], format_func=lambda k: t("tl_" + k),
+                             horizontal=True, key="v_ansicht")
         kinder = "mit"
         if df["children"].any():
-            kinder = st.radio(t("children"), ["mit", "ohne", "nur"], format_func=lambda k: t("children_" + k),
-                              horizontal=True, key="v_kinder")
-            st.markdown(kinder_anteile(df), unsafe_allow_html=True)
+            kinder = c[1].radio(t("children"), ["mit", "ohne", "nur"], format_func=lambda k: t("children_" + k),
+                                horizontal=True, key="v_kinder")
             if kinder != "mit":
                 abd, df = (x[x["children"] == (kinder == "nur")] for x in (abd, df))
-        st.markdown(f"### {t('timeline')}")
-        ansicht = st.radio(t("tl_view"), ["linien", "baende"], format_func=lambda k: t("tl_" + k),
-                           horizontal=True, key="v_ansicht")
         # one row per volume: counts and the values that can be compared
         WERTE = {
             "frei": (t("free_share"), True), "frei_ohne": (t("free_share_single"), True), "frei_zeilen": (t("free_share_lines"), True),
@@ -302,3 +290,8 @@ with a_vgl:
                              column_config={"groesse": t("feature"), "a": f"A \\ {gruppe(by, a)}", "b": f"B \\ {gruppe(by, b)}"},
                              hide_index=True, width="stretch")
                 st.caption(t("mean_values") + (" " + t("cohen") if mit_d else ""))
+
+with a_wf:
+    if a_wf.open:
+        from wazan.ansichten import wortfelder_reiter
+        wortfelder_reiter.zeige(alle)

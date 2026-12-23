@@ -8,7 +8,7 @@ sys.path.insert(0, str(W / "src"))
 from streamlit.testing.v1 import AppTest
 from wazan.i18n import t
 
-SEITEN = ["start", "bibliothek", "fassungen", "pruefen", "vergleich", "woerter", "erklaerung", "daten_seite",
+SEITEN = ["start", "bibliothek", "pruefen", "vergleich", "woerter", "erklaerung", "daten_seite",
           "forschungszugang"]
 
 
@@ -25,6 +25,40 @@ def test_seite(seite, lang):
     at.session_state["lang"] = lang
     at.run()
     assert not at.exception
+
+
+def test_reiter_fassungen():
+    """The versions are a tab of the library; both of its views render."""
+    at = AppTest.from_file(str(W / "src" / "wazan" / "ansichten" / "bibliothek.py"), default_timeout=300)
+    at.session_state["b_reiter"] = t("versions_tab")
+    at.run()
+    assert not at.exception
+    if any(r.key == "f_ansicht" for r in at.radio):
+        at.radio(key="f_ansicht").set_value("aenderungen").run()
+        assert not at.exception
+
+
+def test_wort_aus_der_adresse():
+    """A word named in the address is searched at once."""
+    at = AppTest.from_file(str(W / "src" / "wazan" / "ansichten" / "woerter.py"), default_timeout=120)
+    at.query_params["wort"] = "озодӣ"
+    at.run()
+    assert not at.exception
+    assert at.text_input(key="w_eingabe").value == "озодӣ"
+    assert any(t("wi_hits") in m.value for m in at.markdown)
+
+
+def test_startseite_wechselt_das_mass():
+    """The chart keeps its metre while the page is used and shows another one at the next visit."""
+    at = AppTest.from_file(str(W / "src" / "wazan" / "ansichten" / "start.py"), default_timeout=120)
+    at.run()
+    erst = at.session_state["start_mass"]
+    at.run()
+    assert at.session_state["start_mass"] == erst
+    neu = AppTest.from_file(str(W / "src" / "wazan" / "ansichten" / "start.py"), default_timeout=120)
+    neu.session_state["start_mass"] = erst
+    neu.run()
+    assert neu.session_state["start_mass"] != erst
 
 
 def test_pruefen_speichern(tmp_path, monkeypatch):

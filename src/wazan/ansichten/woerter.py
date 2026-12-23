@@ -154,9 +154,9 @@ st.caption(t("wi_selection").format(g=f"{auswahl['gedicht'].nunique():,}".replac
 
 GRUPPEN = {"jahrzehnt": t("wi_decade"), "periode": t("wi_period"), "jahr": t("year")}
 # only the open tab runs: every tab counts over the whole index
-a_verlauf, a_ueber, a_wandel, a_liste, a_felder, a_datei = st.tabs([
-    t("wi_tab_search"), t("wi_tab_overview"), t("wi_tab_change"), t("wi_tab_list"), t("word_fields"),
-    t("wi_tab_file")], key="w_reiter", on_change="rerun")
+a_verlauf, a_ueber, a_wandel, a_liste, a_datei = st.tabs([
+    t("wi_tab_search"), t("wi_tab_overview"), t("wi_tab_change"), t("wi_tab_list"), t("wi_tab_file")],
+    key="w_reiter", on_change="rerun")
 
 # ---------------------------------------------------------------- search: one word or a few, over time
 
@@ -240,18 +240,10 @@ with a_verlauf:
         modus = c2.selectbox(t("wi_mode"), MODI, format_func=lambda k: t("wi_mode_" + k), key="w_modus")
         gruppe = c3.selectbox(t("wi_group"), list(GRUPPEN), format_func=GRUPPEN.get, key="w_gruppe")
         st.caption(t("wi_mode_txt_" + modus))
-        felder = wf.laden()
-        with st.expander(t("wi_combine"), expanded=bool(st.session_state.get("w_mit") or st.session_state.get("w_ohne"))):
-            k1, k2, k3 = st.columns([2, 2, 2])
-            mit = k1.text_input(t("wi_and"), key="w_mit", help=t("wi_and_txt"))
-            ohne = k2.text_input(t("wi_not"), key="w_ohne", help=t("wi_not_txt"))
-            feld = k3.selectbox(t("wi_from_field"), [""] + list(felder), format_func=lambda x: x or "—", key="w_feld",
-                                help=t("wi_from_field_txt"))
-            if feld and k3.button(t("wi_use_field")):
-                st.session_state.pop("w_feld", None)
-                st.switch_page(SEITE, query_params={"wort": ", ".join(felder[feld]), "modus": "grundform",
-                                                    "lang": st.session_state.get("lang", "de")})
-        getrennt = st.checkbox(t("wi_split_poets"), key="w_getrennt")
+        k1, k2, k3 = st.columns([2, 2, 2], vertical_alignment="bottom")
+        mit = k1.text_input(t("wi_and"), key="w_mit", help=t("wi_and_txt"))
+        ohne = k2.text_input(t("wi_not"), key="w_ohne", help=t("wi_not_txt"))
+        getrennt = k3.checkbox(t("wi_split_poets"), key="w_getrennt")
         gefunden = finden(eingabe, modus) if eingabe.strip() else None
         if gefunden is None:
             st.caption(t("wi_course_txt"))
@@ -323,58 +315,58 @@ with a_verlauf:
             linie = alt.Chart(z).mark_line(point=True, strokeWidth=1.5).encode(
                 x=x, y=alt.Y("je:Q", title=t("wi_per10k")), color=farbe, tooltip=tipp, detail="stueck:N")
             st.altair_chart(diagramm((band + linie).properties(height=340)), width="stretch")
-            st.caption(t("wi_ci_txt"))
-            with st.expander(t("wi_numbers")):
+
+            formen_je = (treffer.assign(f=[f"{w} ×{n}" if n > 1 else w for w, n in zip(treffer["wort"], treffer["n"])])
+                         .groupby("gedicht")["f"].agg(", ".join).rename("formen").reset_index())
+            bel = (e[e["k"] > 0][["gedicht", "id", "titel", "dichter", "jahr", "ort", "band", "k"]]
+                   .merge(formen_je, on="gedicht").sort_values(["jahr", "dichter", "id"]).reset_index(drop=True))
+            bel = bel[["gedicht", "formen", "k", "titel", "dichter", "jahr", "ort", "band", "id"]]
+            zurueck = {"wort": eingabe, "modus": modus}  # the poem page offers the way back to this search
+            JAHR = {t("year"): st.column_config.NumberColumn(format="%d")}
+            # one table at a time, and only the one shown is computed
+            TEILE = {"gedichte": t("wi_attestations"), "verse": t("wi_verses"), "formen": t("wi_forms_short"),
+                     "zahlen": t("wi_numbers"), "nachbarn": t("wi_neighbours")}
+            if not KORPUS.exists():   # the index holds no verse; they come from the texts on this computer
+                del TEILE["verse"]
+            teil = st.radio(t("wi_show"), list(TEILE), format_func=TEILE.get, horizontal=True, key="w_teil",
+                            label_visibility="collapsed")
+            if teil == "gedichte":
+                zeigen = bel.head(2000).rename(columns={
+                    "gedicht": t("wi_key"), "formen": t("wi_forms_short"), "k": t("wi_hits"), "titel": t("title"),
+                    "dichter": t("author"), "jahr": t("year"), "ort": t("city"), "band": t("work"), "id": "ID"})
+                verweise.tabelle(zeigen, {None: lambda i: ("gedicht", bel.at[i, "id"], zurueck)}, key="w_belege",
+                                 hide_index=True, column_config=JAHR)
+                st.download_button(t("wi_download"), bel.to_csv(index=False).encode("utf-8"),
+                                   file_name="gedichte_mit_wort.csv", mime="text/csv")
+            elif teil == "verse":
+                ve = verse_lokal(bel, set(treffer["wort"]))
+                if ve.empty:
+                    st.caption(t("wi_verses_none"))
+                else:
+                    verweise.tabelle(ve.drop(columns=["id"]).rename(columns={
+                        "vers": t("wi_verse"), "nr": t("nr"), "titel": t("title"), "dichter": t("author"),
+                        "jahr": t("year")}), {None: lambda i: ("gedicht", ve.at[i, "id"], zurueck)}, key="w_verse_tab",
+                        hide_index=True, column_config={**JAHR, t("wi_verse"): st.column_config.TextColumn(width="large")})
+            elif teil == "formen":
+                hier = treffer.groupby("wort")["n"].sum().rename("hier").reset_index()
+                fo = gefunden[["wort", "grundform"]].merge(hier, on="wort").sort_values("hier", ascending=False)
+                wort_tabelle(fo.rename(columns={"wort": t("wi_form"), "grundform": t("wi_lemma"), "hier": t("wi_hits")}),
+                             list(fo["wort"]), "genau", key="w_formen", hide_index=True)
+            elif teil == "zahlen":
                 tab = z.drop(columns=["x", "stueck"], errors="ignore").rename(columns={
                     "jahrzehnt": t("wi_decade"), "periode": t("wi_period"), "jahr": t("year"), "dichter": t("author"),
                     "je": t("wi_per10k"), "lo": "95 % ↓", "hi": "95 % ↑", "treffer": t("wi_hits"),
                     "woerter": t("wi_words_total"), "gedichte": t("wi_poems_with"), "alle": t("poems")})
                 st.dataframe(tab, hide_index=True, column_config={
                     c: st.column_config.NumberColumn(format="%.2f") for c in (t("wi_per10k"), "95 % ↓", "95 % ↑")})
-            with st.expander(t("wi_forms").format(n=treffer["wort"].nunique())):
-                hier = treffer.groupby("wort")["n"].sum().rename("hier").reset_index()
-                fo = gefunden[["wort", "grundform"]].merge(hier, on="wort").sort_values("hier", ascending=False)
-                st.caption(t("wi_click_word"))
-                wort_tabelle(fo.rename(columns={"wort": t("wi_form"), "grundform": t("wi_lemma"), "hier": t("wi_hits")}),
-                             list(fo["wort"]), "genau", key="w_formen", hide_index=True)
-
-            st.markdown(f"### {t('wi_attestations')}")
-            formen_je = (treffer.assign(f=[f"{w} ×{n}" if n > 1 else w for w, n in zip(treffer["wort"], treffer["n"])])
-                         .groupby("gedicht")["f"].agg(", ".join).rename("formen").reset_index())
-            bel = (e[e["k"] > 0][["gedicht", "id", "titel", "dichter", "jahr", "ort", "band", "k"]]
-                   .merge(formen_je, on="gedicht").sort_values(["jahr", "dichter", "id"]).reset_index(drop=True))
-            bel = bel[["gedicht", "formen", "k", "titel", "dichter", "jahr", "ort", "band", "id"]]
-            st.caption(t("wi_attest_txt").format(n=len(bel), k=int(bel["k"].sum())))
-            zeigen = bel.head(2000).rename(columns={
-                "gedicht": t("wi_key"), "formen": t("wi_forms_short"), "k": t("wi_hits"), "titel": t("title"),
-                "dichter": t("author"), "jahr": t("year"), "ort": t("city"), "band": t("work"), "id": "ID"})
-            zurueck = {"wort": eingabe, "modus": modus}  # the poem page offers the way back to this search
-            verweise.tabelle(zeigen, {None: lambda i: ("gedicht", bel.at[i, "id"], zurueck)}, key="w_belege",
-                             hide_index=True, column_config={t("year"): st.column_config.NumberColumn(format="%d")})
-            st.download_button(t("wi_download"), bel.to_csv(index=False).encode("utf-8"),
-                               file_name="gedichte_mit_wort.csv", mime="text/csv")
-
-            if KORPUS.exists() and st.checkbox(t("wi_verses"), key="w_verse", help=t("wi_verses_txt")):
-                ve = verse_lokal(bel, set(treffer["wort"]))
-                if ve.empty:
-                    st.caption(t("wi_verses_none"))
-                else:
-                    st.caption(t("wi_verses_n").format(n=len(ve), g=ve["id"].nunique()))
-                    verweise.tabelle(ve.drop(columns=["id"]).rename(columns={
-                        "vers": t("wi_verse"), "nr": t("nr"), "titel": t("title"), "dichter": t("author"),
-                        "jahr": t("year")}), {None: lambda i: ("gedicht", ve.at[i, "id"], zurueck)}, key="w_verse_tab",
-                        hide_index=True, column_config={t("year"): st.column_config.NumberColumn(format="%d"),
-                                                        t("wi_verse"): st.column_config.TextColumn(width="large")})
-
-            st.markdown(f"### {t('wi_neighbours')}")
-            if st.checkbox(t("wi_neighbours_show"), key="w_nachbarn"):
+                st.caption(t("wi_ci_txt"))
+            else:
                 einheit_n = st.radio(t("wi_unit"), ["grundform", "wort"], format_func=lambda k: t("wi_unit_" + k),
                                      key="w_n_einheit", horizontal=True)
                 alle_g = tuple(auswahl["gedicht"].unique())
                 nb = nachbarn(marke, tuple(bel["gedicht"]), alle_g, einheit_n)
                 eigene = set(treffer["wort"]) | set(gefunden["grundform"])
                 nb = nb[~nb["wort"].isin(eigene)].reset_index(drop=True)
-                st.caption(t("wi_neighbours_txt").format(n=len(bel), m=len(alle_g) - len(bel)))
                 spalten = {"wort": t("wi_unit_" + einheit_n), "a": t("wi_nb_a"), "anteil_a": t("wi_nb_share_a"),
                            "anteil_b": t("wi_nb_share_b"), "g2": "G²"}
                 zeig_n = nb.assign(anteil_a=nb["anteil_a"] * 100, anteil_b=nb["anteil_b"] * 100)[list(spalten)]
@@ -383,6 +375,7 @@ with a_verlauf:
                              column_config={t("wi_nb_share_a"): st.column_config.NumberColumn(format="%.1f %%"),
                                             t("wi_nb_share_b"): st.column_config.NumberColumn(format="%.1f %%"),
                                             "G²": st.column_config.NumberColumn(format="%.1f")})
+                st.caption(t("wi_neighbours_txt").format(n=len(bel), m=len(alle_g) - len(bel)))
 
 # ---------------------------------------------------------------- overview: words across the decades
 
@@ -516,7 +509,7 @@ with a_wandel:
                        "gedichte_a": f"A {t('poems')}", "gedichte_b": f"B {t('poems')}",
                        "dichter_a": f"A {t('authors')}", "dichter_b": f"B {t('authors')}"}
             v = v.reset_index(drop=True)
-            st.caption(t("wi_rows").format(n=len(v)) + " " + t("wi_click_word"))
+            st.caption(t("wi_rows").format(n=len(v)))
             wort_tabelle(v[list(spalten)].rename(columns=spalten), list(v["wort"]),
                          "lexikon" if einheit == "grundform" else "genau", key="w_wandel_tab",
                          hide_index=True, height=520, column_config={
@@ -544,7 +537,7 @@ with a_liste:
                 w.endswith(x[1:]) if x.startswith("-") else w.startswith(x[:-1]) if x.endswith("-") else x in w
                 for x in teile))]
         li = li.sort_values("n", ascending=False).reset_index(drop=True)
-        st.caption(t("wi_rows").format(n=len(li)) + " " + t("wi_click_word"))
+        st.caption(t("wi_rows").format(n=len(li)))
         spalten = {"wort": t("wi_unit_" + einheit_l), "n": t("wi_hits"), "je": t("wi_per10k"), "gedichte": t("poems"),
                    "dichter": t("authors"), "erstes": t("wi_first"), "letztes": t("wi_last")}
         wort_tabelle(li[list(spalten)].rename(columns=spalten), list(li["wort"]),
@@ -555,17 +548,6 @@ with a_liste:
             t("wi_last"): st.column_config.NumberColumn(format="%d")})
         st.download_button(t("wi_download"), li.to_csv(index=False).encode("utf-8"), file_name="wortliste.csv",
                            mime="text/csv", key="w_dl_liste")
-
-# ---------------------------------------------------------------- word fields (need the texts)
-
-with a_felder:
-    if a_felder.open:
-        if not KORPUS.exists():
-            st.write(t("wf_txt"))
-            st.info(t("wf_needs_texts"))
-        else:
-            from wazan.ansichten import wortfelder_reiter
-            wortfelder_reiter.zeige(zaehl == "all")
 
 # ---------------------------------------------------------------- the index as files
 

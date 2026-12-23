@@ -1,5 +1,6 @@
 import json
 import logging
+import random
 import tempfile
 from dataclasses import asdict
 from pathlib import Path
@@ -17,6 +18,7 @@ from wazan.i18n import prozent, sprache, t
 from wazan.logo import als_daten_uri, rosette
 
 DATEN = W / "docs" / "daten.json"
+MIN_GEDICHTE = 100  # a metre with fewer poems gives no course over the decades
 ARTEN = ["printed", "periodical", "samizdat", "manuscript", "online", "oral", "unknown"]
 
 st.markdown(f"<h1 class='wortmarke'><img src='{als_daten_uri(rosette())}' alt=''>wazan</h1>", unsafe_allow_html=True)
@@ -32,8 +34,13 @@ def zahlen(zeitpunkt: float) -> dict:
     g = pd.DataFrame(json.loads(DATEN.read_text(encoding="utf-8"))["gedichte"])
     g["frei"] = g["s"] == "free_verse"
     g["jahrzehnt"] = g["j"] // 10 * 10
-    je = g.dropna(subset=["jahrzehnt"]).groupby("jahrzehnt")["frei"].agg(["mean", "size"]).reset_index()
-    je["jahrzehnt"] = je["jahrzehnt"].astype(int).astype(str)
+    # the measure by its first word (hazaj, ramal …); free verse is one of the curves, whatever metre it carries
+    g["mass"] = g["m"].fillna("").str.split().str[0].where(g["s"] == "identified")
+    g.loc[g["frei"], "mass"] = "free_verse"
+    haeufig = [m for m, n in g["mass"].value_counts().items() if n >= MIN_GEDICHTE]
+    mit_jahr = g.dropna(subset=["jahrzehnt"])
+    je = {m: (mit_jahr["mass"] == m).groupby(mit_jahr["jahrzehnt"].astype(int).astype(str)).agg(["mean", "size"])
+          .reset_index() for m in haeufig}
     return {"gedichte": len(g), "baende": len(g[["w", "j"]].drop_duplicates()), "dichter": g["a"].nunique(),
             "frei": g["frei"].mean(), "je": je}
 
@@ -47,11 +54,17 @@ if z:
                                   (tausend(z["gedichte"]), tausend(z["baende"]), tausend(z["dichter"]),
                                    prozent(z["frei"]))):
         spalte.metric(t(name), wert)
-    st.markdown(f"### {t('timeline')}")
-    st.altair_chart(diagramm(alt.Chart(z["je"]).mark_bar(color="#000", size=28).encode(
+    # another metre at every visit: the value of a widget of this page is gone once the page was left
+    if "start_wort" not in st.session_state or st.session_state.get("start_mass") not in z["je"]:
+        andere = [m for m in z["je"] if m != st.session_state.get("start_mass")]
+        st.session_state["start_mass"] = random.choice(andere)
+    mass = st.session_state["start_mass"]
+    name = t("status_free_verse") if mass == "free_verse" else mass
+    st.markdown(f"### {t('by_decade').format(was=name)}")
+    st.altair_chart(diagramm(alt.Chart(z["je"][mass]).mark_bar(color="#000", size=28).encode(
         x=alt.X("jahrzehnt:O", title=None, axis=alt.Axis(labelAngle=0, ticks=False)),
         y=alt.Y("mean:Q", title=None, axis=alt.Axis(labelExpr="format(datum.value * 100, 'd') + '\u00a0%'", tickCount=4, domain=False, ticks=False)),
-        tooltip=[alt.Tooltip("jahrzehnt:O", title=t("year")), alt.Tooltip("mean:Q", title=t("free_share"), format=".0%"),
+        tooltip=[alt.Tooltip("jahrzehnt:O", title=t("year")), alt.Tooltip("mean:Q", title=name, format=".0%"),
                  alt.Tooltip("size:Q", title=t("poems"))]).properties(height=200)), width="stretch")
 
 with st.form("start_suche", border=False):

@@ -13,12 +13,12 @@ if df.empty:
     from wazan.ansichten.daten import keine_texte
     keine_texte()
 
-c = st.columns([2, 2, 2, 2])
+c = st.columns([2, 2, 2, 2], vertical_alignment="bottom")
 au = c[0].multiselect(t("author"), sorted(df["author"].unique()), placeholder=t("all"), key="r_au")
 wk = c[1].multiselect(t("work"), sorted(df["work"].unique()), placeholder=t("all"), key="r_wk")
-mit_llm = c[2].checkbox(t("incl_llm"), value=True, key="r_llm")
-arten = c[3].multiselect(t("status"), sorted(x for x in df["status"].dropna().unique()), placeholder=t("all"),
+arten = c[2].multiselect(t("status"), sorted(x for x in df["status"].dropna().unique()), placeholder=t("all"),
                          format_func=lambda s: t("status_" + s), key="r_st")
+mit_llm = c[3].checkbox(t("incl_llm"), value=True, key="r_llm")
 q = df[df["source"] != "human"]
 if arten:
     q = q[q["status"].isin(arten)]
@@ -39,9 +39,10 @@ if st.session_state.get("r_weiter") in ids:  # set by weiter() after a save, app
 if st.session_state.get("r_id") not in ids:
     st.session_state["r_id"] = ids[0]
 zeilen = {r.id: r for r in q.itertuples()}
-st.selectbox(t("poem"), ids, key="r_id",
-             format_func=lambda i: f"{zahl(zeilen[i].certainty) if pd.notna(zeilen[i].certainty) else '—'} \\ "
-                                   f"{zeilen[i].title[:50]} \\ {zeilen[i].work}")
+c = st.columns([5, 1], vertical_alignment="bottom")
+c[0].selectbox(t("poem"), ids, key="r_id",
+               format_func=lambda i: f"{zahl(zeilen[i].certainty) if pd.notna(zeilen[i].certainty) else '—'} \\ "
+                                     f"{zeilen[i].title[:50]} \\ {zeilen[i].work}")
 
 
 def weiter():
@@ -50,7 +51,7 @@ def weiter():
 
 
 p = next(x for x in korpus()["poems"] if x["id"] == st.session_state["r_id"])
-if len(ids) > 1 and st.button(t("skip")):
+if len(ids) > 1 and c[1].button(t("skip")):
     weiter()
     st.rerun()
 st.divider()

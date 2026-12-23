@@ -1,4 +1,4 @@
-"""The versions as data: the poems with several printings, or every single change of wording.
+"""The tab "Fassungen" of the library: the poems with several printings, or every single change of wording.
 
 Both tables can be filtered; a click leads to the poem with its tree and the two texts side by side.
 """
@@ -49,38 +49,37 @@ def aenderungen(zeitpunkt: float) -> pd.DataFrame:
     return pd.DataFrame(zeilen)
 
 
-def gedichte(f):
-    nur = st.checkbox(t("only_changed"), value=True, key="f_nur")
+def gedichte(f, nur):
     if nur:
         f = f[f["ueberarbeitung"] + f["starke_ueberarbeitung"] + f["neufassung"] > 0]
     f = f.reset_index(drop=True)
-    st.caption(f"{len(f)} {t('families')} \\ {t('against_kept')} \\ {t('click_tree')}")
-    zeige = f.rename(columns={"wieder": "wiederabdruck"})[["title", "author", "drucke", *RELATIONEN, "von", "bis"]]
-    zeige = zeige.astype({"von": "Int64", "bis": "Int64"})
-    v.tabelle(zeige, {"author": lambda i: ("autor", f.iloc[i]["aid"]), None: lambda i: ("gedicht", f.iloc[i]["id"])},
-              key="f_familien", hide_index=True, width="stretch", height=min(38 + 35 * len(zeige), 700),
-              column_config={"title": st.column_config.TextColumn(t("poem"), width="large"), "author": t("author"),
+    st.caption(f"{len(f)} {t('families')} \\ {t('click_tree')}")
+    zeige_f = f.rename(columns={"wieder": "wiederabdruck"})[["title", "author", "drucke", *RELATIONEN, "von", "bis"]]
+    zeige_f = zeige_f.astype({"von": "Int64", "bis": "Int64"})
+    v.tabelle(zeige_f, {"author": lambda i: ("autor", f.iloc[i]["aid"]), None: lambda i: ("gedicht", f.iloc[i]["id"])},
+              key="f_familien", hide_index=True, width="stretch", height=min(38 + 35 * len(zeige_f), 600),
+              column_config={"title": st.column_config.TextColumn(t("poem"), width="medium"), "author": t("author"),
                              "drucke": t("printings"), **{k: t("kurz_" + k) for k in RELATIONEN},
                              "von": st.column_config.NumberColumn(t("first_print"), format="%d"),
                              "bis": st.column_config.NumberColumn(t("last_print"), format="%d")})
 
 
 def einzeln(f):
-    c = st.columns([2, 2, 2, 3])
-    fr = c[0].multiselect(t("earlier_volume"), sorted(f["band_a"].unique()), placeholder=t("all"), key="f_a")
-    sp = c[1].multiselect(t("later_volume"), sorted(f["band_b"].unique()), placeholder=t("all"), key="f_b")
-    ar = c[2].multiselect(t("kind_change"), ARTEN, format_func=lambda k: t("art_" + k), placeholder=t("all"), key="f_art")
-    such = woerter(c[3].text_input(t("search_wording"), key="f_such"))
-    for spalte, wahl in (("band_a", fr), ("band_b", sp), ("art", ar)):
-        if wahl:
-            f = f[f[spalte].isin(wahl)]
+    c = st.columns([2, 2, 3])
+    bd = c[0].multiselect(t("work"), sorted({*f["band_a"], *f["band_b"]}), placeholder=t("all"), key="f_band")
+    ar = c[1].multiselect(t("kind_change"), ARTEN, format_func=lambda k: t("art_" + k), placeholder=t("all"), key="f_art")
+    such = woerter(c[2].text_input(t("search_wording"), key="f_such"))
+    if bd:
+        f = f[f["band_a"].isin(bd) | f["band_b"].isin(bd)]
+    if ar:
+        f = f[f["art"].isin(ar)]
     if such:  # spelling variants levelled as in the comparison; the beginning of a word is enough
         def trifft(zeile):
             w = woerter(zeile["frueher"] + " " + zeile["spaeter"])
             return all(any(x.startswith(s) for x in w) for s in such)
         f = f[[trifft(z) for z in f.to_dict("records")]]
     f = f.reset_index(drop=True)
-    st.caption(f"{len(f)} {t('changes_n')} \\ {f['fassung'].nunique() if len(f) else 0} {t('volumes')} \\ {t('click_tree')}")
+    st.caption(f"{len(f)} {t('changes_n')} \\ {t('click_tree')}")
     zeige = f[["title", "frueher", "art", "spaeter", "band_a", "jahr_a", "band_b", "jahr_b", "author"]].assign(
         art=f["art"].map(lambda k: t("art_" + k))).astype({"jahr_a": "Int64", "jahr_b": "Int64"})
     gedicht = lambda i: ("gedicht", f.iloc[i]["id"], {"von": f.iloc[i]["von"], "fassung": f.iloc[i]["fassung"]})  # noqa: E731
@@ -96,26 +95,24 @@ def einzeln(f):
     st.download_button(t("as_csv"), ohne_text.to_csv(index=False).encode("utf-8"), file_name="wazan_fassungen.csv", mime="text/csv")
 
 
-st.title(t("versions_tab"))
-if not korpus().get("poems"):
-    from wazan.ansichten.daten import keine_texte
-    keine_texte()
-with st.spinner(t("versions_tab")):   # compared once per state of the corpus, then read from a file
-    f = pd.DataFrame(fb.uebersicht())
-if f.empty:
-    st.info(t("no_versions"))
-    st.stop()
-st.write(t("tree_txt"))
-c = st.columns([2, 3])
-ansicht = c[0].radio(t("tl_view"), ["gedichte", "aenderungen"], horizontal=True, key="f_ansicht",
-                     format_func=lambda k: t("poems_cap") if k == "gedichte" else t("view_changes"))
-wer = c[1].multiselect(t("author"), sorted(f["author"].unique()), placeholder=t("all"), key="f_au")
-if ansicht == "aenderungen":
+def zeige():
+    """The tab: the poems with several printings, or every single change of wording."""
+    with st.spinner(t("versions_tab")):   # compared once per state of the corpus, then read from a file
+        f = pd.DataFrame(fb.uebersicht())
+    if f.empty:
+        st.caption(t("no_versions"))
+        return
+    c = st.columns([2, 2, 2], vertical_alignment="bottom")
+    wer = c[0].multiselect(t("author"), sorted(f["author"].unique()), placeholder=t("all"), key="f_au")
+    ansicht = c[1].radio(t("tl_view"), ["gedichte", "aenderungen"], horizontal=True, key="f_ansicht",
+                         format_func=lambda k: t("poems_cap") if k == "gedichte" else t("view_changes"))
+    if ansicht == "gedichte":
+        nur = c[2].checkbox(t("only_changed"), value=True, key="f_nur")
+        gedichte(f[f["author"].isin(wer)] if wer else f, nur)
+        return
     with st.spinner(t("view_changes")):   # about 20 s for the full corpus, once per state of it
         f = aenderungen(stand())
-if f.empty:
-    st.info(t("no_versions"))
-    st.stop()
-if wer:
-    f = f[f["author"].isin(wer)]
-(gedichte if ansicht == "gedichte" else einzeln)(f)
+    if f.empty:
+        st.caption(t("no_versions"))
+        return
+    einzeln(f[f["author"].isin(wer)] if wer else f)

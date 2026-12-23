@@ -211,13 +211,11 @@ def korpus_unveraendert(seit: float) -> bool:
 
 
 def keine_texte(titel: str = "") -> None:
-    """A page that needs the poem texts, on a computer that has none: say so and name the two ways on.
+    """A page that needs the poem texts, on a computer that has none: say so and name the way to them.
     Ends the page."""
+    from wazan.ansichten.verweise import seite
     from wazan.i18n import t
     if titel:
         st.title(titel)
-    st.info(t("no_texts_here"))
-    from wazan.ansichten.verweise import seite
-    st.markdown(seite("woerter", t("no_texts_words")) + "<br>" + seite("forschungszugang", t("no_texts_access")),
-                unsafe_allow_html=True)
+    st.markdown(f"{t('no_texts_here')} {seite('forschungszugang', t('nav_access'))}", unsafe_allow_html=True)
     st.stop()

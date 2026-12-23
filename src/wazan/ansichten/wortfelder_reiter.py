@@ -1,6 +1,6 @@
 """Word fields: lists of words of one's own, counted in the texts on this computer, every hit with its verse.
 
-Shown as a tab of the page "Wörter". The word index knows every word but no verse; the word fields read
+Shown as a tab of the page "Vergleich". The word index knows every word but no verse; the word fields read
 the texts and so need the local corpus.
 """
 import pandas as pd
@@ -35,8 +35,8 @@ def drucke(zeitpunkt, alle):
 
 @st.cache_data(show_spinner=False, max_entries=20)
 def wortfeld_zaehlung(zeitpunkt, aktiv, by, alle):
-    aktiv = {n: list(w) for n, w in aktiv}
     """Hits per group and the list of every hit, for the chosen fields."""
+    aktiv = {n: list(w) for n, w in aktiv}
     WK = korpus()["works"]
     gedichte = drucke(zeitpunkt, alle)
 

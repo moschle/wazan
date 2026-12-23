@@ -81,6 +81,7 @@ table.werte th { font-weight: 400 !important; font-size: .875rem !important; }
 table.werte td { font-size: 1.125rem !important; }
 .stButton button p, .stDownloadButton button p, .stFormSubmitButton button p { color: #fff !important; }
 hr { border-color: #000; }
+[data-testid="stAlertContainer"] { background: #fff !important; border: 1px solid #000; border-radius: 0; color: #000 !important; }
 :root { --wazan-datei: 'WAZAN_DATEI'; }
 [data-testid^="stStatusWidgetRunning"], [data-testid="stStatusWidgetNewYearsIcon"] {
   width: 2.75rem !important; height: 2.75rem !important; background: url("WAZAN_ARBEIT") center / contain no-repeat !important;
@@ -129,25 +130,17 @@ if os.environ.get("WAZAN_NEUSTART"):
     st.success(t("update_done").format(tag=os.environ["WAZAN_NEUSTART"]))
     st.stop()
 
-# read, then work: the order of the menu is the order of the help page; no group for a single page
-seiten = {
-    "": [
-        st.Page("src/wazan/ansichten/start.py", title=t("nav_start"), default=True),
-        st.Page("src/wazan/ansichten/erklaerung.py", title=t("nav_help"), url_path="erklaerung"),
-    ],
-    t("grp_read"): [
-        st.Page("src/wazan/ansichten/woerter.py", title=t("nav_words"), url_path="woerter"),
-        st.Page("src/wazan/ansichten/bibliothek.py", title=t("nav_library"), url_path="bibliothek"),
-        st.Page("src/wazan/ansichten/fassungen.py", title=t("versions_tab"), url_path="fassungen"),
-        st.Page("src/wazan/ansichten/vergleich.py", title=t("nav_compare"), url_path="vergleich"),
-    ],
-    t("grp_work"): [
-        st.Page("src/wazan/ansichten/pruefen.py", title=t("nav_review"), url_path="pruefen"),
-        st.Page("src/wazan/ansichten/daten_seite.py", title=t("nav_data"), url_path="daten"),
-        st.Page("src/wazan/ansichten/forschungszugang.py", title=t("nav_access"), url_path="forschungszugang"),
-    ],
-}
+seiten = [
+    st.Page("src/wazan/ansichten/start.py", title=t("nav_start"), default=True),
+    st.Page("src/wazan/ansichten/bibliothek.py", title=t("nav_library"), url_path="bibliothek"),
+    st.Page("src/wazan/ansichten/pruefen.py", title=t("nav_review"), url_path="pruefen"),
+    st.Page("src/wazan/ansichten/vergleich.py", title=t("nav_compare"), url_path="vergleich"),
+    st.Page("src/wazan/ansichten/woerter.py", title=t("nav_words"), url_path="woerter"),
+    st.Page("src/wazan/ansichten/erklaerung.py", title=t("nav_help"), url_path="erklaerung"),
+    st.Page("src/wazan/ansichten/daten_seite.py", title=t("nav_data"), url_path="daten"),
+    st.Page("src/wazan/ansichten/forschungszugang.py", title=t("nav_access"), url_path="forschungszugang"),
+]
 from wazan import zugangsverwaltung  # noqa: E402
 if zugangsverwaltung.admin_vorhanden():  # only on the project lead's computer
-    seiten[t("grp_work")].append(st.Page("src/wazan/ansichten/verwaltung.py", title="Verwaltung", url_path="verwaltung"))
+    seiten.append(st.Page("src/wazan/ansichten/verwaltung.py", title="Verwaltung", url_path="verwaltung"))
 st.navigation(seiten).run()
