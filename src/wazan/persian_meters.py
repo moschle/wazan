@@ -111,6 +111,16 @@ if __import__("os").environ.get("TPA_MASSE_KLASSIK") != "0":
     ]
 
 
+# fāʿilātun ×3 faʿ (jaḥf: der letzte Fuß behält nur eine Länge). In der klassischen Dichtung sehr selten
+# (sicher eine Qitʿa von Sūzanī Samarqandī; die Musammaṭ Manūčihrīs, die Ganjoor so führt, steht im
+# makhbūn), bei den tadschikischen Dichter:innen des 20./21. Jahrhunderts ein übliches Ghaselmaß
+# (Surush »Як саҳар хандиданатро дӯст медорам«, Farzona, Gulnazar Keldi, Gulruxsor). Name nach Thackston
+# (»ramal … majḥūf« für den Schluss faʿ). Korpus 23.12.2026: 61 Gedichte neu gebunden, 3 davon falsch.
+# Preis: 1 % mehr Prosastücke mit einem Zufallsmaß. TPA_MAJHUF=0 schaltet das Muster ab.
+if __import__("os").environ.get("TPA_MAJHUF") != "0":
+    METREN += [("ramal musamman majḥūf (fāʿilātun ×3 faʿ)", "LSLL LSLL LSLL L")]
+
+
 def _rubai():
     """Die 24 Rubai-Varianten als Schema: LL SS LL SS LL SS L; jedes SS darf zu L werden,
     das mittlere LSS (mafaʿilu) darf als SLS (mafaʿilun) stehen."""

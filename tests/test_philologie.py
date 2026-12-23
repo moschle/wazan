@@ -284,6 +284,28 @@ def test_athlam_ist_eigenes_grundmass():
     assert grundmass(r.identified_meter) == "mutaqārib musamman athlam"
 
 
+@pytest.mark.parametrize("zeile", [
+    "Як саҳар хандиданатро дӯст медорам,",  # Surush
+    "Ишқро бедор кун. Ман дӯст медорам!",  # Gulnazar Keldi
+    "Дӯст медорам хамӯшии шабонгаҳро",  # Farzona
+])
+def test_ramal_majhuf(zeile):
+    """fāʿilātun ×3 faʿ: the full foot three times and one long syllable."""
+    from wazan.persian_meters import grundmass
+    r = AruzMeterAnalyzer().analyze_meter(zeile)
+    assert r.identified_meter == "ramal musamman majḥūf (fāʿilātun ×3 faʿ)"
+    assert grundmass(r.identified_meter) == "ramal musamman"
+
+
+@pytest.mark.parametrize("zeile, mass", [
+    ("Омад баҳори хуррам бо рангу бӯйи тиб", "muḍāriʿ musamman akhrab"),
+    ("Бишнав аз най чун ҳикоят мекунад", "ramal musaddas"),
+])
+def test_ramal_majhuf_nimmt_anderen_nichts(zeile, mass):
+    from wazan.persian_meters import grundmass
+    assert grundmass(AruzMeterAnalyzer().analyze_meter(zeile).identified_meter) == mass
+
+
 def test_lexikon_ordnet_nur(monkeypatch):
     """Default: the vowel-length lexicon only orders the candidates of the reading without it; the set of
     accepted metres and the symbols stay the same (TPA_LEXIKON=0: no lexicon at all)."""
