@@ -155,7 +155,20 @@ Eingetragen wird nur, was am Seitenbild bestätigt ist.
 scripts/ki/seiten_lesen.command          # Doppelklick im Finder: startet Bonsai bei Bedarf, hält den Mac wach
 python3 scripts/ki/seiten_lesen.py stand # eine Zeile: Seiten fertig, Tempo, voraussichtliches Ende, Funde
 python3 scripts/ki/seiten_lesen.py liste # Funde, lokal mit Text
+python3 scripts/ki/seiten_lesen.py schrift # Schrift der früher gelesenen Seiten mit Funden nachtragen (Tesseract)
 ```
+
+Seit dem 23.12.2026 trennt die Liste drei weitere Arten vom Vers: **Kopfzeile** (ein Fund, der auf mindestens drei
+Seiten des Bandes steht, etwa Buchtitel oder Name des Dichters über jeder Seite), **Ort und Jahr** (unter einem
+Gedicht: „Чолпон-Ота. 1993“, „Душанбе. Москва.“; ein einzelnes Wort mit Punkt bleibt Vers) und **Persische Schrift**
+(Tesseract erkennt die Schrift der Seite; zweischriftige Bände wie Gulnoz, „Парвози дунё“, drucken jedes Gedicht auch
+persisch, und das Modell macht daraus eine erfundene kyrillische Umschrift). Persische Seiten werden gezählt (`stand`)
+und gelistet (`liste --persisch`), nicht verworfen. Gemessen an der Nacht 22./23.12. (913 Seiten): von 347 Vers-Funden
+bleiben 184; umgestuft 114 persische Schrift (12 Seiten), 33 Kopfzeilen, 16 Ort und Jahr. Die 49 Kopf- und Ortszeilen
+sind einzeln, die 12 persischen Seiten am Seitenbild durchgesehen; keine Zeile war eine fehlende Verszeile. Tesseract
+urteilt nur mit Zuversicht ab 2 und auf Seiten mit mindestens fünf gelesenen Zeilen: eine kyrillische Seite mit
+durchscheinender Rückseite (Deḥotī, „Куллиёт“ 1, S. 224) hielt es sonst für persisch. Die eine echte Lücke der Nacht (Gulnazar Keldi, „Дар
+чодари сафеди маҳтобӣ“ 2, S. 285) bleibt Fund.
 
 Der Lauf setzt nach jedem Abbruch fort und wartet, solange kein Server antwortet. Es läuft immer nur einer. Bricht eine
 Antwort an der Längengrenze ab, wird die Seite einmal mit doppelter Länge gelesen; bricht auch das ab, zählt `stand`
