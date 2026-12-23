@@ -136,7 +136,7 @@ with st.expander(t("wi_filter"), expanded=not _q.get("wort")):
         st.stop()
     lo, hi = int(jahre.min()), int(jahre.max())
     von, bis = st.slider(t("year"), lo, hi, (lo, hi), key="w_jahre") if lo < hi else (lo, hi)
-    ohne_spanne = st.checkbox(t("wi_exact_only"), key="w_genau", help=t("wi_exact_only_txt"))
+    ohne_spanne = st.checkbox(t("wi_exact_only"), key="w_genau")
 
 auswahl = basis[basis["jahr"].between(von, bis)]
 if dichter:
@@ -239,17 +239,14 @@ with a_verlauf:
         eingabe = c1.text_input(t("wi_search"), key="w_eingabe", placeholder="шаб, андар, озодӣ")
         modus = c2.selectbox(t("wi_mode"), MODI, format_func=lambda k: t("wi_mode_" + k), key="w_modus")
         gruppe = c3.selectbox(t("wi_group"), list(GRUPPEN), format_func=GRUPPEN.get, key="w_gruppe")
-        st.caption(t("wi_mode_txt_" + modus))
         k1, k2, k3 = st.columns([2, 2, 2], vertical_alignment="bottom")
-        mit = k1.text_input(t("wi_and"), key="w_mit", help=t("wi_and_txt"))
-        ohne = k2.text_input(t("wi_not"), key="w_ohne", help=t("wi_not_txt"))
+        mit = k1.text_input(t("wi_and"), key="w_mit")
+        ohne = k2.text_input(t("wi_not"), key="w_ohne")
         getrennt = k3.checkbox(t("wi_split_poets"), key="w_getrennt")
         gefunden = finden(eingabe, modus) if eingabe.strip() else None
-        if gefunden is None:
-            st.caption(t("wi_course_txt"))
-        elif gefunden.empty:
+        if gefunden is not None and gefunden.empty:
             st.info(t("wi_none"))
-        else:
+        elif gefunden is not None:
             treffer = WOE[WOE["wort"].isin(set(gefunden["wort"]))]
             # and / not: by poem. A poem that lacks the second word, or holds the excluded one, counts no hit
             if mit.strip():
@@ -359,7 +356,6 @@ with a_verlauf:
                     "woerter": t("wi_words_total"), "gedichte": t("wi_poems_with"), "alle": t("poems")})
                 st.dataframe(tab, hide_index=True, column_config={
                     c: st.column_config.NumberColumn(format="%.2f") for c in (t("wi_per10k"), "95 % ↓", "95 % ↑")})
-                st.caption(t("wi_ci_txt"))
             else:
                 einheit_n = st.radio(t("wi_unit"), ["grundform", "wort"], format_func=lambda k: t("wi_unit_" + k),
                                      key="w_n_einheit", horizontal=True)
@@ -375,7 +371,6 @@ with a_verlauf:
                              column_config={t("wi_nb_share_a"): st.column_config.NumberColumn(format="%.1f %%"),
                                             t("wi_nb_share_b"): st.column_config.NumberColumn(format="%.1f %%"),
                                             "G²": st.column_config.NumberColumn(format="%.1f")})
-                st.caption(t("wi_neighbours_txt").format(n=len(bel), m=len(alle_g) - len(bel)))
 
 # ---------------------------------------------------------------- overview: words across the decades
 
@@ -407,8 +402,6 @@ with a_ueber:
             sel = eindeutig[eindeutig["jahrzehnt"].isin(gross.index)]
             z = ueberblick(marke, tuple(sel["gedicht"]), tuple(sel["jahrzehnt"].astype(int)), einheit_u)
             vl = wi.verlaeufe(z, gross)
-            st.caption(t("wi_ov_txt").format(j=", ".join(f"{int(j)}er" for j in gross.index),
-                                             m=f"{MIN_JAHRZEHNT:,}".replace(",", ".")))
             durch = vl[vl["art"] == "durchgehend"]
             unregel = vl[vl["art"].isin(["aufgetaucht", "verschwunden", "luecke"])].nlargest(anzahl, "staerke")
             ART = {"aufgetaucht": t("wi_art_auf"), "verschwunden": t("wi_art_weg"), "luecke": t("wi_art_luecke")}
@@ -459,7 +452,6 @@ with a_ueber:
                     punkte = basis_l.mark_point(size=40, filled=True).encode(tooltip=tipp)
                     st.altair_chart(diagramm((linie + punkte).properties(height=340 + 22 * -(-len(ordnung) // 4))),
                                     width="stretch")
-            st.caption(t("wi_ov_irregular_txt"))
 
 # ---------------------------------------------------------------- what comes, what goes
 
@@ -472,7 +464,6 @@ def zeitraum_feld(spalte, titel, vorgabe, key):
 
 with a_wandel:
     if a_wandel.open:
-        st.caption(t("wi_change_txt"))
         mitte = (lo + hi) // 2
         k1, k2 = st.columns(2)
         za = zeitraum_feld(k1, "A", (lo, min(mitte, hi)), "w_za")
@@ -482,7 +473,7 @@ with a_wandel:
         zeige = o2.selectbox(t("wi_show"), ["alle", "neu", "weg", "mehr", "weniger"],
                              format_func=lambda k: t("wi_show_" + k), key="w_zeige")
         min_n = o3.number_input(t("wi_min_hits"), 1, 1000, 5, key="w_min_n")
-        min_d = o4.number_input(t("wi_min_poets"), 1, 50, 2, key="w_min_d", help=t("wi_min_poets_txt"))
+        min_d = o4.number_input(t("wi_min_poets"), 1, 50, 2, key="w_min_d")
         # a poem reprinted within one window counts once there
         ga = auswahl[auswahl["jahr"].between(*za)].drop_duplicates("gedicht")
         gb = auswahl[auswahl["jahr"].between(*zb)].drop_duplicates("gedicht")
@@ -518,7 +509,6 @@ with a_wandel:
                 "G²": st.column_config.NumberColumn(format="%.1f")})
             st.download_button(t("wi_download"), v.to_csv(index=False).encode("utf-8"), file_name="wandel.csv",
                                mime="text/csv", key="w_dl_wandel")
-            st.caption(t("wi_g2_txt"))
 
 # ---------------------------------------------------------------- the plain word list
 

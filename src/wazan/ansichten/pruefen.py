@@ -7,7 +7,6 @@ from wazan.ansichten.verweise import link
 from wazan.i18n import t, zahl
 
 st.title(t("nav_review"))
-st.caption(t("review_txt"))
 df = tabelle()
 if df.empty:
     from wazan.ansichten.daten import keine_texte

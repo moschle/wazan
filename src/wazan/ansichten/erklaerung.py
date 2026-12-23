@@ -17,6 +17,21 @@ with a_hin:
         st.markdown(absatz)
 with a_met:
     st.markdown(METHODE.get(sprache(), METHODE["en"]))
+    # how the charts and tables count: said once here, not beside every chart
+    for kopf, zeilen in (
+            ("nav_compare", ["count_txt_first", "count_txt_all", "tl_linien_txt", "tl_baende_txt", "tl_massstab_txt",
+                             "volumes_txt", "parts_txt"]),
+            ("versions_tab", ["tree_note", "synopsis_note"]),
+            ("nav_words", [f"wi_mode_txt_{m}" for m in ("grundform", "lexikon", "genau", "anfang", "ende", "regex")]
+             + ["wi_ci_txt", "wi_ov_txt", "wi_ov_irregular_txt", "wi_change_txt", "wi_g2_txt", "wi_neighbours_txt",
+                "wi_and_txt", "wi_not_txt", "wi_exact_only_txt", "wi_min_poets_txt", "wf_txt"])):
+        st.markdown(f"## {t(kopf)}")
+        namen = {f"wi_mode_txt_{m}": t(f"wi_mode_{m}") for m in ("grundform", "lexikon", "genau", "anfang", "ende", "regex")}
+        namen.update({"wi_and_txt": t("wi_and"), "wi_not_txt": t("wi_not"), "wi_exact_only_txt": t("wi_exact_only"),
+                      "wi_min_poets_txt": t("wi_min_poets"), "tl_massstab_txt": t("tl_massstab"),
+                      "count_txt_first": t("count_first"), "count_txt_all": t("count_all")})
+        st.markdown("\n".join("- " + (f"{namen[k]}: " if k in namen else "")
+                              + t(k).replace("{j}", "…").replace("{m}", "m").replace("{n}", "n") for k in zeilen))
     st.markdown(f"## {t('metres')}")
     st.caption("Elwell-Sutton 1976 \\ Thiesen 1982")
 

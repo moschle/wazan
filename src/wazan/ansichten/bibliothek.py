@@ -152,7 +152,6 @@ GEDICHT_SPALTEN = {"id": t("nr"), "title": t("title"), "author": t("author"), "w
 
 def uebersicht():
     st.title(t("nav_library"))
-    st.markdown(f"{len(AU)} {t('authors')} \\ {len(WK)} {t('volumes')} \\ {len(df)} {t('poems')}")
     # only the open tab runs
     a_b, a_a, a_g, a_f = st.tabs([t("volumes"), t("authors_cap"), t("poems_cap"), t("versions_tab")],
                                  key="b_reiter", on_change="rerun")
@@ -168,7 +167,6 @@ def uebersicht():
                 b = b[b["work"].str.contains(such.strip(), case=False, regex=False)]
             if kinder and c[2].checkbox(t("children_volumes"), key="k_b_kinder"):
                 b = b[b["kinder"] > 0]
-            st.caption(f"{len(b)} {t('volumes')} \\ {t('click_opens')}")
             band_liste(b.reset_index(drop=True), "k_baende")
 
     with a_a:  # each author introduced in a few lines, the name leads to the page
@@ -211,7 +209,7 @@ def uebersicht():
             if such.strip():
                 f = f[f["title"].str.contains(such.strip(), case=False, regex=False)
                       | f["incipit"].str.contains(such.strip(), case=False, regex=False)]
-            st.caption(f"{len(f)} {t('poems')} \\ {t('click_poem')}")
+            st.caption(f"{len(f)} {t('poems')}")
             gedicht_liste(f.reset_index(drop=True), "k_tab", list(GEDICHT_SPALTEN), GEDICHT_SPALTEN)
 
     with a_f:
@@ -245,7 +243,6 @@ def baum(pid):
     aktuell = zwei or [n for n in knoten if n[0] == pid]
     st.markdown("<div class='baum-rahmen'>" + fb.svg(familie, aktuell=aktuell, adresse=v.adresse) + "</div>" + fb.legende(),
                 unsafe_allow_html=True)
-    st.caption(t("tree_note"))
     ohne = len(knoten) - len(texte)
     if ohne:
         st.caption(t("text_missing").format(n=ohne))
@@ -356,7 +353,6 @@ def band_seite(wid):
         st.markdown(" \\ ".join(f"{html.escape(k)} {n}" for k, n in m.head(8).items()))
 
     st.markdown(f"### {t('in_volume')}")
-    st.caption(t("click_poem"))
     g = hier.merge(df[["id", "incipit", "certainty"]], on="id", how="left").assign(
         kind=hier["kind"].map(lambda k: t("kind_" + k)))
     gedicht_liste(g.assign(year=None), f"k_band_{wid}", ["id", "title", "incipit", "kind", "status", "meter", "source"],
@@ -418,7 +414,6 @@ def autor_seite(aid):
             .properties(height=260)), width="stretch")
 
     st.markdown(f"### {t('volumes')}")
-    st.caption(t("click_opens"))
     band_liste(b, f"k_autor_{aid}", mit_autor=False)
 
 
@@ -455,7 +450,6 @@ def gedicht_seite(pid):
         zeige(p["text"], p)
         unsichere_stellen(p)
         kinder_vermerk(teil_von(p))
-        st.caption(t("local_note"))
 
 
 q = st.query_params

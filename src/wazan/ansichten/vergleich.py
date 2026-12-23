@@ -45,7 +45,6 @@ def gruppe(by, name):
 zaehlung = st.radio(t("counting"), ["first", "all"], format_func=lambda k: t("count_" + k),
                     horizontal=True, key="v_zaehlung")
 alle = zaehlung == "all"
-st.caption(t("count_txt_" + zaehlung))
 # only the open tab runs: on a corpus of thousands of poems every tab costs seconds
 a_ueb, a_prof, a_vgl, a_wf = st.tabs([t("overview"), t("profiles"), t("two_groups"), t("word_fields")],
                                      key="v_reiter", on_change="rerun")
@@ -98,7 +97,7 @@ with a_ueb:
             alle_namen = list(bd.groupby("author")["n"].sum().sort_values(ascending=False).index)
             gezeigt = c1.multiselect(t("authors_cap"), alle_namen, placeholder=t("tl_alle_dichter"),
                                      key="v_linien_wahl")
-            massstab = c2.checkbox(t("tl_massstab"), key="v_massstab", help=t("tl_massstab_txt"))
+            massstab = c2.checkbox(t("tl_massstab"), key="v_massstab")
             # volumes of one author in one year are one point, weighed by their poems; a point is hollow
             # when only volumes of short forms (median at most 4 lines) stand behind it
             def jahr(g):
@@ -130,7 +129,6 @@ with a_ueb:
                 tooltip=tipp).transform_filter("datum.kurz")
             st.space("small")
             st.altair_chart(diagramm((linie + voll + hohl).properties(height=400 + 22 * -(-len(set(z["author"])) // 4))), width="stretch")
-            st.caption(t("tl_linien_txt"))
         else:
             c1, c2 = st.columns(2)
             # one author against all others is the purpose of this view; the small multiples are the option
@@ -188,7 +186,6 @@ with a_ueb:
             else:
                 st.altair_chart(raster([feld(n, wert).properties(width=140, height=140, title=n)
                                         for n in namen_n.index]), width="content")
-            st.caption(t("tl_baende_txt"))
 
         def balken(daten, spalte):
             """Horizontal bars of counts, one row per value, whole numbers on the axis."""
@@ -213,7 +210,6 @@ with a_ueb:
             st.altair_chart(balken(s, "status"), width="stretch")
 
         st.markdown(f"### {t('volumes')}")
-        st.caption(t("volumes_txt"))
 
         def frei(x):
             return (x == "free_verse").mean() if len(x) else None
@@ -225,7 +221,6 @@ with a_ueb:
                            **{"frei_" + k: frei(v["status"]) for k, v in teil.items()}})
         baende = pd.DataFrame(baende).sort_values(["author", "year", "work"], kind="stable").reset_index(drop=True)
         anteil = {"frei_" + k: (lambda x: "" if pd.isna(x) else prozent(x)) for k in ("erst", "fassung", "wieder")}
-        st.caption(t("click_opens"))
         verweise.tabelle(baende.drop(columns=["wid", "aid"]).style.format(
                              {**anteil, "year": lambda x: "" if pd.isna(x) else str(int(x))}),
                          {"author": lambda i: ("autor", baende.iloc[i]["aid"]), None: lambda i: ("band", baende.iloc[i]["wid"])},
@@ -250,7 +245,6 @@ with a_prof:
                          t("verse_lines"): d["lines_total"], t("parts"): d["parts"],
                          t("radif"): d["radif_share"],
                          "MTLD (Median)": d["numeric"]["mtld"]["median"]})
-        st.caption(t("parts_txt") + (" " + t("click_opens") if by in ("work", "author") else ""))
         dd = korpus()
         # a name links only if it names one volume or author: the profile pools volumes of the same title
         namen = ([(w.get("title"), k) for k, w in dd["works"].items()] if by == "work" else

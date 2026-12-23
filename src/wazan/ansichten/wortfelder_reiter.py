@@ -56,7 +56,6 @@ def wortfeld_zaehlung(zeitpunkt, aktiv, by, alle):
 
 def zeige(alle: bool):
     """The tab: alle counts every printing, else each poem once at its first printing."""
-    st.write(t("wf_txt"))
     felder = wf.laden()
     namen = list(felder)
     c1, c2 = st.columns([2, 1])
@@ -79,8 +78,6 @@ def zeige(alle: bool):
         z, treffer = wortfeld_zaehlung(stand(), tuple((n, tuple(w)) for n, w in aktiv.items()), by, alle)
         spalten = {f"f{i}": f for i, f in enumerate(aktiv)}  # internal keys: a search may be called like a header
         reihen = sorted(z, key=lambda g: (gruppen_name(g), str(g)))
-        if by != "year":
-            st.caption(t("click_opens"))
         verweise.tabelle(pd.DataFrame([{"gruppe": gruppen_name(g), **{k: z[g][f]["gesamt"] for k, f in spalten.items()}}
                                        for g in reihen]),
                          {None: lambda i: ({"work": "band", "author": "autor"}.get(by), reihen[i])},
@@ -89,7 +86,7 @@ def zeige(alle: bool):
         with st.expander(t("every_hit")):
             if treffer:
                 th = pd.DataFrame(treffer)
-                st.caption(f"{len(th)} {t('hits')} \\ {t('click_opens')}")
+                st.caption(f"{len(th)} {t('hits')}")
                 verweise.tabelle(th.drop(columns=["id", "wid"]),
                                  {"work": lambda i: ("band", th.iloc[i]["wid"]), None: lambda i: ("gedicht", th.iloc[i]["id"])},
                                  key="wf_treffer", hide_index=True, width="stretch",

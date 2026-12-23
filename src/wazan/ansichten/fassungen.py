@@ -53,7 +53,7 @@ def gedichte(f, nur):
     if nur:
         f = f[f["ueberarbeitung"] + f["starke_ueberarbeitung"] + f["neufassung"] > 0]
     f = f.reset_index(drop=True)
-    st.caption(f"{len(f)} {t('families')} \\ {t('click_tree')}")
+    st.caption(f"{len(f)} {t('families')}")
     zeige_f = f.rename(columns={"wieder": "wiederabdruck"})[["title", "author", "drucke", *RELATIONEN, "von", "bis"]]
     zeige_f = zeige_f.astype({"von": "Int64", "bis": "Int64"})
     v.tabelle(zeige_f, {"author": lambda i: ("autor", f.iloc[i]["aid"]), None: lambda i: ("gedicht", f.iloc[i]["id"])},
@@ -79,7 +79,7 @@ def einzeln(f):
             return all(any(x.startswith(s) for x in w) for s in such)
         f = f[[trifft(z) for z in f.to_dict("records")]]
     f = f.reset_index(drop=True)
-    st.caption(f"{len(f)} {t('changes_n')} \\ {t('click_tree')}")
+    st.caption(f"{len(f)} {t('changes_n')}")
     zeige = f[["title", "frueher", "art", "spaeter", "band_a", "jahr_a", "band_b", "jahr_b", "author"]].assign(
         art=f["art"].map(lambda k: t("art_" + k))).astype({"jahr_a": "Int64", "jahr_b": "Int64"})
     gedicht = lambda i: ("gedicht", f.iloc[i]["id"], {"von": f.iloc[i]["von"], "fassung": f.iloc[i]["fassung"]})  # noqa: E731
