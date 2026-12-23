@@ -12,6 +12,7 @@ both sides and is stored as provisional.
 """
 from __future__ import annotations
 
+import csv
 import difflib
 import json
 import re
@@ -20,6 +21,7 @@ from typing import Callable, Dict, Iterable, List, Optional
 
 from wazan import WURZEL
 from wazan.corpus_core import text_hash
+from wazan.wortfelder import ENDUNGEN
 
 _GLEICH = str.maketrans("ҷҳӯӣғқёў", "чхуигкеу")
 OCR_AEHNLICH = 0.7      # letters agreeing in a differing stretch: still the same words, misread
@@ -43,6 +45,41 @@ def lexikon() -> frozenset:
     return frozenset(w for e in json.loads(pfad.read_text(encoding="utf-8")) for w in woerter(e))
 
 
+HAEUFIG = 10            # occurrences in the corpus from which on a word outside the lexicon is taken for a word
+
+
+@lru_cache(maxsize=1)
+def _haeufige() -> frozenset:
+    """Words (three letters or more) the corpus holds often, from the word index shipped with the app."""
+    pfad = WURZEL / "data" / "wortindex" / "formen.tsv"
+    zahl: Dict[str, int] = {}
+    if pfad.exists():
+        with open(pfad, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f, delimiter="\t"):
+                w = r["wort"].translate(_GLEICH)
+                zahl[w] = zahl.get(w, 0) + int(r["n"])
+    return frozenset(w for w, n in zahl.items() if n >= HAEUFIG and len(w) > 2)
+
+
+@lru_cache(maxsize=1)
+def _endungen() -> frozenset:
+    return frozenset(e.translate(_GLEICH) for e in ENDUNGEN)
+
+
+def _ist_endung(rest: str, tiefe: int = 0) -> bool:
+    return not rest or (tiefe < 4 and any(rest.startswith(e) and _ist_endung(rest[len(e):], tiefe + 1)
+                                          for e in _endungen()))
+
+
+@lru_cache(maxsize=200_000)
+def ist_wort(w: str) -> bool:
+    """Whether w (levelled) is a word and not debris of the text recognition: it stands in the lexicon, is an
+    inflected form of a word that does (хатоям, ҳаштуми), or is frequent in the corpus."""
+    lex = lexikon()
+    return (not lex or w in lex or w in _haeufige()
+            or any(w[:i] in lex and _ist_endung(w[i:]) for i in range(len(w) - 1, 2, -1)))
+
+
 def _ein_buchstabe(x: str, y: str) -> bool:
     return len(x) == len(y) and sum(a != b for a, b in zip(x, y)) == 1
 
@@ -63,8 +100,7 @@ def _ausrichten(wa: List[str], wb: List[str], bekannt: Optional[Callable[[str], 
     text recognition, 'anders' a change of wording.
     """
     if bekannt is None:
-        lex = lexikon()
-        bekannt = (lambda w: w in lex) if lex else (lambda w: True)
+        bekannt = ist_wort
 
     def lesung(op, i1, i2, j1, j2):
         x, y = "".join(wa[i1:i2]), "".join(wb[j1:j2])

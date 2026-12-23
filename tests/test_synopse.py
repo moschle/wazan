@@ -194,3 +194,12 @@ def test_baum_haengt_den_korpustext_an_den_frueheren_druck(tmp_path, monkeypatch
     assert k["von"] == (p["id"], frueh) and k["nach"] == (p["id"], eigen)
     assert k["verse"] == {"geaendert": 0, "umgestellt": 0, "entfallen": 1, "neu": 1}
     assert not any(k["nach"] == (p["id"], frueh) for k in kanten)
+
+
+def test_gebeugte_woerter_sind_kein_lesefehler():
+    """A change of wording with inflected words is a change, not debris; garbled letters stay debris."""
+    from wazan.abgleich import ist_wort, vergleiche
+    assert all(map(ist_wort, ("хатоям", "хаштуми", "гунохам"))) and not ist_wort("фщкъ")
+    a = "ман аз айбу гуноҳам шарм дорам дар ин дунё"
+    assert vergleiche(a, a.replace("айбу гуноҳам", "ҷурму хатоям"))["beziehung"] == "ueberarbeitung"
+    assert vergleiche(a, a.replace("айбу гуноҳам", "фщкъ жъэр"))["beziehung"] == "wiederabdruck"
