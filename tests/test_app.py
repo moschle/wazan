@@ -6,6 +6,7 @@ import pytest
 W = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(W / "src"))
 from streamlit.testing.v1 import AppTest
+from wazan.i18n import t
 
 SEITEN = ["start", "bibliothek", "fassungen", "pruefen", "vergleich", "woerter", "erklaerung", "daten_seite",
           "forschungszugang"]
@@ -38,7 +39,7 @@ def test_pruefen_speichern(tmp_path, monkeypatch):
         pytest.skip("empty corpus")
     erst = at.selectbox(key="r_id").value
     at.radio[0].set_value("?")
-    at.button[0].click().run()
+    next(b for b in at.button if b.label != t("skip")).click().run()
     assert not at.exception
     assert gespeichert
     assert at.selectbox(key="r_id").value != erst
