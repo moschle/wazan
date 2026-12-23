@@ -55,16 +55,17 @@ def sicherheit_text(s):
 
 def lesung_formular(p: dict, weiter=None):
     """Form to record a reading by hand for poem p; saves and recomputes the statuses."""
-    from wazan.corpus_core import add_hand_reading
-    optionen = ["frei", "geb", *FAMILIEN, "?"]
-    namen = {"frei": t("status_free_verse"), "geb": t("lab_bound"), "?": t("lab_unclear"), **FAMILIEN}
+    from wazan.corpus_core import BINDUNGEN, add_hand_reading, label_of_binding
     with st.form(f"lesung_{p['id']}"):
         st.markdown(f"**{t('hand_reading')}**")
         c1, c2 = st.columns([3, 1])
-        lab = c1.radio(t("status"), optionen, format_func=namen.get, horizontal=True, index=None,
-                       label_visibility="collapsed")
+        bindung = c1.radio(t("binding"), [*BINDUNGEN, "?"], horizontal=True, index=None, key=f"bindung_{p['id']}",
+                           format_func=lambda k: t("lab_unclear") if k == "?" else t("bind_" + k))
+        familie = c1.radio(t("family"), list(FAMILIEN), format_func=FAMILIEN.get, horizontal=True, index=None,
+                           key=f"familie_{p['id']}")
         wer = c2.text_input(t("initials"), key=f"kuerzel_{p['id']}", value=st.session_state.get("kuerzel", ""))
-        if st.form_submit_button(t("save")) and lab:
+        if st.form_submit_button(t("save")) and bindung:
+            lab = "?" if bindung == "?" else label_of_binding(bindung, familie)
             from wazan.ansichten.daten import korpus_gesperrt
             if korpus_gesperrt():
                 st.warning(t("corpus_locked"))
@@ -72,7 +73,7 @@ def lesung_formular(p: dict, weiter=None):
             st.session_state["kuerzel"] = wer
             # the reading is the line in review.jsonl; every load of the corpus lays the readings over
             # the computed statuses, so corpus.json is not rewritten for it
-            add_hand_reading(p["text_sha256"], lab, p["id"], wer.strip())
+            add_hand_reading(p["text_sha256"], lab, p["id"], wer.strip(), bindung=bindung, familie=familie)
             st.cache_data.clear()
             from wazan.ansichten.daten import neu_lesen
             neu_lesen()
@@ -125,7 +126,9 @@ def zeige(text: str, p: dict = None, weiter=None, formulare: bool = True):
         if g.get("meter_status_source") in ("human", "llm"):
             f["meter_status"], quelle = g["meter_status"], g["meter_status_source"]
 
-    werte = [(t("status"), t("status_" + f["meter_status"])), (t("source"), t("src_" + quelle)),
+    gelesen = (p or {}).get("features", {}).get("binding_read") if quelle == "human" else None
+    werte = [(t("status"), t("status_" + f["meter_status"])), *([(t("binding"), t("bind_" + gelesen))] if gelesen else []),
+             (t("source"), t("src_" + quelle)),
              (t("metre"), (f.get("meter") or "—").replace("unknown", "—")),
              (t("lines_in_metre"), prozent(f.get('meter_share') or 0)),
              (t("certainty"), "—" if quelle == "human" else sicherheit_text(certainty(f)))]

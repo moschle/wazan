@@ -22,6 +22,7 @@ with a_met:
             ("nav_compare", ["count_txt_first", "count_txt_all", "tl_linien_txt", "tl_baende_txt", "tl_massstab_txt",
                              "volumes_txt", "parts_txt"]),
             ("versions_tab", ["tree_note", "synopsis_note"]),
+            ("nav_review", ["binding_txt"]),
             ("nav_words", [f"wi_mode_txt_{m}" for m in ("grundform", "lexikon", "genau", "anfang", "ende", "regex")]
              + ["wi_ci_txt", "wi_ov_txt", "wi_ov_irregular_txt", "wi_change_txt", "wi_g2_txt", "wi_diversity_txt", "wi_neighbours_txt",
                 "wi_and_txt", "wi_not_txt", "wi_exact_only_txt", "wi_min_poets_txt", "wf_txt"])):

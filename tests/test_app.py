@@ -71,7 +71,7 @@ def test_pruefen_speichern(tmp_path, monkeypatch):
     if at.exception or not at.selectbox:
         pytest.skip("empty corpus")
     erst = at.selectbox(key="r_id").value
-    at.radio[0].set_value("?")
+    next(r for r in at.radio if (r.key or "").startswith("bindung_")).set_value("?")
     next(b for b in at.button if b.label != t("skip")).click().run()
     assert not at.exception
     assert gespeichert

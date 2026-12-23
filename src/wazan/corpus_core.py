@@ -710,6 +710,32 @@ def reading_records(ordner: Path = VALIDIERUNG) -> Dict[str, Tuple[str, str]]:
     return out
 
 
+BINDUNGEN = ("klassisch", "nimai", "silben", "ohne")
+
+
+def reading_bindings(ordner: Path = VALIDIERUNG) -> Dict[str, Tuple[str, Optional[str]]]:
+    """Metrical binding read by hand, keyed by text hash: (binding, metre family or None).
+
+    binding: 'klassisch' (ʿarūż, lines of one measure), 'nimai' (one foot, free number of feet),
+    'silben' (syllable-counting, no ʿarūż metre) or 'ohne' (no metre). Only rows of review.jsonl
+    checked by a person that name a binding; the later row wins."""
+    out: Dict[str, Tuple[str, Optional[str]]] = {}
+    r = ordner / "review.jsonl"
+    if r.exists():
+        for zeile in r.read_text(encoding="utf-8").splitlines():
+            if zeile.strip():
+                d = json.loads(zeile)
+                if d.get("geprueft_von_mensch") and d.get("bindung") in BINDUNGEN:
+                    out[d["sha256"]] = (d["bindung"], d.get("familie") or None)
+    return out
+
+
+def label_of_binding(bindung: str, familie: Optional[str] = None) -> str:
+    """The label of review.jsonl that a binding stands for: classical verse is bound (its family, or 'geb'),
+    everything else counts as free verse in the wide sense."""
+    return (familie or "geb") if bindung == "klassisch" else "frei"
+
+
 def certainty(f: Dict) -> Optional[float]:
     """Certainty of the computed status: distance of the deciding quantities to the nearest
     threshold of the free-verse rules, in steps of 0.1 (= 10 percentage points), capped at 1.
@@ -730,12 +756,18 @@ def certainty(f: Dict) -> Optional[float]:
 
 
 def add_hand_reading(sha: str, label: str, poem_id: str = "", reviewer: str = "",
-                     ordner: Path = VALIDIERUNG) -> None:
-    """Append a reading by hand (label 'frei', 'geb', a metre family or '?') to review.jsonl."""
+                     ordner: Path = VALIDIERUNG, bindung: Optional[str] = None,
+                     familie: Optional[str] = None) -> None:
+    """Append a reading by hand (label 'frei', 'geb', a metre family or '?') to review.jsonl; with a
+    binding (BINDUNGEN) also that and, for classical and Nimāʾī verse, the family read."""
     from datetime import date
     zeile = {"id": poem_id, "label": label, "runde": "hand", "reviewer": reviewer or "hand",
              "geprueft_von_mensch": True, "datum": date.today().isoformat(), "sha256": sha,
              "wazan_version": software_version()}
+    if bindung in BINDUNGEN:
+        zeile["bindung"] = bindung
+        if familie and bindung in ("klassisch", "nimai"):
+            zeile["familie"] = familie
     with open(ordner / "review.jsonl", "a", encoding="utf-8") as fh:
         fh.write(json.dumps(zeile, ensure_ascii=False) + "\n")
 
@@ -759,7 +791,8 @@ def add_scansion_reading(sha: str, zeilen, poem_id: str = "", reviewer: str = ""
 
 
 
-def apply_reading_check(data: Dict, records: Optional[Dict[str, Tuple[str, str]]] = None) -> int:
+def apply_reading_check(data: Dict, records: Optional[Dict[str, Tuple[str, str]]] = None,
+                        bindungen: Optional[Dict[str, Tuple[str, Optional[str]]]] = None) -> int:
     """A reading outranks the computation.
 
     features.meter_status_auto keeps the analyzer's result; features.meter_status is the
@@ -767,6 +800,8 @@ def apply_reading_check(data: Dict, records: Optional[Dict[str, Tuple[str, str]]
     ('?', 'ocr') leave the computed result in place. 'geb' (bound, family not read) gives
     'identified' if the analyzer found a metre, else 'detection_failed' -- never free verse.
     Returns the number of poems decided by a reading."""
+    if bindungen is None:
+        bindungen = reading_bindings() if records is None else {}
     records = reading_records() if records is None else records
     n = 0
     for p in data.get("poems", []):
@@ -783,10 +818,19 @@ def apply_reading_check(data: Dict, records: Optional[Dict[str, Tuple[str, str]]
                 f["meter_status"] = "identified"
             f["meter_family_read"] = None if lab in ("frei", "geb") else lab
             f["meter_status_source"] = quelle
+            # the binding read by hand belongs to a reading by hand of the same text
+            bindung, familie = bindungen.get(p.get("text_sha256"), (None, None)) if quelle == "human" else (None, None)
+            if bindung and label_of_binding(bindung, familie) == lab:
+                f["binding_read"] = bindung
+                if bindung == "nimai":
+                    f["meter_family_read"] = familie
+            else:
+                f.pop("binding_read", None)
             n += 1
         else:
             f["meter_status"] = auto
             f.pop("meter_family_read", None)
+            f.pop("binding_read", None)
             f["meter_status_source"] = "automatic"
     return n
 

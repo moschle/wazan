@@ -99,7 +99,7 @@ def _tabelle(zeitpunkt: float) -> pd.DataFrame:
             "single": p.get("form") == "einzelvers", "children": ist_kindergedicht(p),
             "meter_share": f.get("meter_share"), "radif": f.get("radif_text") or "",
             "mtld": f.get("mtld"),
-            "foot_share": f.get("foot_share"), "end_rhyme": f.get("end_rhyme"),
+            "foot_share": f.get("foot_share"), "end_rhyme": f.get("end_rhyme"), "binding": f.get("binding_read"),
             "certainty": None if f.get("meter_status_source", "automatic") == "human" else _sicherheit(f),
             "works": [W_.get(x, {}).get("title", "?") for x in alle],
             "printings": len(alle),
@@ -135,7 +135,7 @@ def _abdruck_tabelle(zeitpunkt: float) -> pd.DataFrame:
                          "author": b["author"], "work": w.get("title", "?"),
                          "year": w.get("composition_year") or w.get("publication_year"),
                          "draft": bool(w.get("is_draft")), "status": b["status"], "meter": b["meter"], "source": b["source"],
-                         "lines": b["lines"], "mtld": b["mtld"], "foot_share": b["foot_share"],
+                         "lines": b["lines"], "mtld": b["mtld"], "foot_share": b["foot_share"], "binding": b["binding"],
                          "end_rhyme": b["end_rhyme"], "single": b["single"], "children": b["children"],
                          "kind": art, "first": i == 0 and art != "wieder"})
     return pd.DataFrame(rows)

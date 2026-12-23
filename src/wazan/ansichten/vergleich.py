@@ -66,18 +66,21 @@ with a_ueb:
         # one row per volume: counts and the values that can be compared
         WERTE = {
             "frei": (t("free_share"), True), "frei_ohne": (t("free_share_single"), True), "frei_zeilen": (t("free_share_lines"), True),
-            "nimai": (t("nimai_share"), True), "reim": (t("rhyme_cont_share"), True),
+            "nimai": (t("nimai_share"), True), "frei_eng": (t("free_narrow_share"), True),
+            "reim": (t("rhyme_cont_share"), True),
             "frei_ohne_reim": (t("free_no_rhyme_share"), True),
             "zeilen": (t("lines_mean"), False), "mtld": ("MTLD (Median)", False)}
 
         def band_werte(g):
             frei = g["status"] == "free_verse"
             z = g["lines"].fillna(0)
+            # Nimāʾī: read by hand where a reading names the binding, else by the repeated foot
+            nimai = frei & g["binding"].eq("nimai").where(g["binding"].notna(), g["foot_share"].fillna(0) >= 0.7)
             return pd.Series({
                 "n": len(g), "kurz": bool(g["lines"].median() <= 4) if g["lines"].notna().any() else False,
                 "frei": 100 * frei.mean(),
                 "frei_ohne": 100 * frei[~g["single"].astype(bool)].mean() if not g["single"].all() else None, "frei_zeilen": 100 * z[frei].sum() / z.sum() if z.sum() else None,
-                "nimai": 100 * (frei & (g["foot_share"].fillna(0) >= 0.7)).mean(),
+                "nimai": 100 * nimai.mean(), "frei_eng": 100 * (frei & ~nimai & (g["binding"] != "silben")).mean(),
                 "reim": 100 * (g["end_rhyme"] == "continuous").mean(),
                 "frei_ohne_reim": 100 * (frei & (g["end_rhyme"] != "continuous")).mean(),
                 "zeilen": g["lines"].mean(), "mtld": g["mtld"].median()})
