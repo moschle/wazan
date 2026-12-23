@@ -129,7 +129,7 @@ d13cbf231f8908fc	P0127	ҲАМ ХУФТА, ҲАМ ХУРӮШОН	A_farzona	Farzon
 1337314c21c6090b	P0128	ТАНҲО	A_farzona	Farzona	W_farzona_ояти-ишқ_1994	Ояти ишқ	1994			1994	erstdruck	Душанбе	identified	erst	104
 2a3aab6efe554e3f	P0129	АНГУШТАРИН	A_farzona	Farzona	W_farzona_ояти-ишқ_1994	Ояти ишқ	1994			1994	erstdruck	Душанбе	free_verse	erst	189
 61d7d30cae34a749	P0130	ДИГАР БА ҶУЗ ТУ ҲАМА ФАНД АСТ	A_farzona	Farzona	W_farzona_ояти-ишқ_1994	Ояти ишқ	1994			1994	erstdruck	Душанбе	free_verse	erst	120
-ff368132c6de0ecb	P0131	СУРАИ ҲАЁТ	A_farzona	Farzona	W_farzona_ояти-ишқ_1994	Ояти ишқ	1994			1994	erstdruck	Душанбе	detection_failed	erst	191
+ff368132c6de0ecb	P0131	СУРАИ ҲАЁТ	A_farzona	Farzona	W_farzona_ояти-ишқ_1994	Ояти ишқ	1994			1994	erstdruck	Душанбе	identified	erst	191
 64b7ae3485d5ecd8	P0132	ХУДРО БАРАМ ТО БЕКАРОН	A_farzona	Farzona	W_farzona_ояти-ишқ_1994	Ояти ишқ	1994			1994	erstdruck	Душанбе	identified	erst	119
 81ba9438ebd71748	P0133	АШҚҲОИ ВОСИЛ	A_farzona	Farzona	W_farzona_ояти-ишқ_1994	Ояти ишқ	1994			1994	erstdruck	Душанбе	identified	erst	193
 d0295d0b0c02ed7f	P0134	ИБРАТОМӮЗ	A_farzona	Farzona	W_farzona_ояти-ишқ_1994	Ояти ишқ	1994			1994	erstdruck	Душанбе	free_verse	erst	95
@@ -1758,7 +1758,7 @@ b7f4035f02d72472	P1788	Духтаре фандхӯрда	A_farzona	Farzona	W_far
 30b4b83c2b1ace6d	P1789	Дар рӯ ба рӯи рӯзи нав	A_farzona	Farzona	W_farzona_қатрае-аз-мулиен-ҷ-1_2003	Қатрае аз Мӯлиён. Ҷ. 1	2003	1989	1989	1989	datiert	Хуҷанд	identified	erst	131
 9b87165ec39e29de	P1790	Сарви Кишмар	A_farzona	Farzona	W_farzona_қатрае-аз-мулиен-ҷ-1_2003	Қатрае аз Мӯлиён. Ҷ. 1	2003	1989	1989	1989	datiert	Хуҷанд	identified	erst	499
 bf8d60e25eb3a92f	P1791	Дили шаҳр	A_farzona	Farzona	W_farzona_қатрае-аз-мулиен-ҷ-1_2003	Қатрае аз Мӯлиён. Ҷ. 1	2003	1989	1989	1989	datiert	Хуҷанд	identified	erst	94
-48b50c3cc6560b4c	P1792	Фирор	A_farzona	Farzona	W_farzona_қатрае-аз-мулиен-ҷ-1_2003	Қатрае аз Мӯлиён. Ҷ. 1	2003	1989	1989	1989	datiert	Хуҷанд	detection_failed	erst	94
+48b50c3cc6560b4c	P1792	Фирор	A_farzona	Farzona	W_farzona_қатрае-аз-мулиен-ҷ-1_2003	Қатрае аз Мӯлиён. Ҷ. 1	2003	1989	1989	1989	datiert	Хуҷанд	identified	erst	94
 72305b26b584da83	P1793	Илтиҷо	A_farzona	Farzona	W_farzona_қатрае-аз-мулиен-ҷ-1_2003	Қатрае аз Мӯлиён. Ҷ. 1	2003	1989	1989	1989	datiert	Хуҷанд	identified	erst	107
 f6eaf23769d09408	P1794	Тори ёли аспи хуршед	A_farzona	Farzona	W_farzona_қатрае-аз-мулиен-ҷ-1_2003	Қатрае аз Мӯлиён. Ҷ. 1	2003	1989	1989	1989	datiert	Хуҷанд	identified	erst	118
 bd3f2c870bdb3ac4	P1795	Панде барои худ	A_farzona	Farzona	W_farzona_қатрае-аз-мулиен-ҷ-1_2003	Қатрае аз Мӯлиён. Ҷ. 1	2003	1989	1989	1989	datiert	Хуҷанд	identified	erst	137
@@ -2744,8 +2744,8 @@ e395d84dd92bb473	P2816	СУОЛЕ БА ОФТОБ	A_gulnoz	Gulnoz	W_gulnoz_па�
 b7745ee4e3df1dc5	P2817	ГУЛИ ТИРАМОҲ	A_gulnoz	Gulnoz	W_gulnoz_парвози-дуне_2008	Парвози дунё	2008			2008	erstdruck	Хуҷанд	identified	erst	74
 dc96a4b8353e8781	P2818	ЁДИ НИСО	A_gulnoz	Gulnoz	W_gulnoz_парвози-дуне_2008	Парвози дунё	2008			2008	erstdruck	Хуҷанд	identified	erst	93
 54a2029b5285cf17	P2819	ШАБЕ	A_gulnoz	Gulnoz	W_gulnoz_парвози-дуне_2008	Парвози дунё	2008			2008	erstdruck	Хуҷанд	identified	erst	110
-191f6b72aab916af	P2820	БА СЎИ ХУД	A_gulnoz	Gulnoz	W_gulnoz_парвози-дуне_2008	Парвози дунё	2008			2008	erstdruck	Хуҷанд	detection_failed	erst	116
-7f9efb7870e6dd72	P2821	НАКҲАТИ ЕАМ	A_gulnoz	Gulnoz	W_gulnoz_парвози-дуне_2008	Парвози дунё	2008			2008	erstdruck	Хуҷанд	detection_failed	erst	96
+191f6b72aab916af	P2820	БА СЎИ ХУД	A_gulnoz	Gulnoz	W_gulnoz_парвози-дуне_2008	Парвози дунё	2008			2008	erstdruck	Хуҷанд	identified	erst	116
+7f9efb7870e6dd72	P2821	НАКҲАТИ ЕАМ	A_gulnoz	Gulnoz	W_gulnoz_парвози-дуне_2008	Парвози дунё	2008			2008	erstdruck	Хуҷанд	identified	erst	96
 dcf295f8aaddad13	P2822	ГУЛИ ХУЛОСА	A_gulnoz	Gulnoz	W_gulnoz_парвози-дуне_2008	Парвози дунё	2008			2008	erstdruck	Хуҷанд	identified	erst	79
 32ca226c6b782369	P2823	ХОНАЕ АЗ ҚАТРАҲОИ БАҲР	A_gulnoz	Gulnoz	W_gulnoz_парвози-дуне_2008	Парвози дунё	2008			2008	erstdruck	Хуҷанд	free_verse	erst	107
 5b3269af465e4f4c	P2824	ФИРЕБЕ ДАР ФИРЕБ	A_gulnoz	Gulnoz	W_gulnoz_парвози-дуне_2008	Парвози дунё	2008			2008	erstdruck	Хуҷанд	free_verse	erst	25
@@ -4221,7 +4221,7 @@ c1d2996e5351c05e	P4331	Майдони шаҳидон	A_bozor-sobir	Bozor Sobir	W
 0eb25bd355397e6c	P4336	Кӯлоби як баёзи пур аз сӯраи намоз (Ба гиромидошти хотираи Ҷиёнхон Ризо)	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_симхор_1999	Симхор	1999	1992	1992	1992	datiert	Москва	free_verse	erst	262
 cf6b3cd80e528bab	P4337	Дар ҷилди сурх	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_симхор_1999	Симхор	1999			1999	erstdruck	Москва	free_verse	erst	118
 388777b858383364	P4338	Як нафар ман мондаам	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_симхор_1999	Симхор	1999	1993	1993	1993	datiert	Москва	identified	erst	145
-5a6fa255e9474a9b	P4339	Ҳамватанҳоям ватанро бурдаанд...	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_симхор_1999	Симхор	1999	1994	1994	1994	datiert	Москва	detection_failed	erst	167
+5a6fa255e9474a9b	P4339	Ҳамватанҳоям ватанро бурдаанд...	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_симхор_1999	Симхор	1999	1994	1994	1994	datiert	Москва	free_verse	erst	167
 44cb2eb6362a3c47	P4340	Мебора борон эй худо, мебора борон (Ба равиши таронаи маҳаллӣ)	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_симхор_1999	Симхор	1999	1994	1994	1994	datiert	Москва	identified	erst	81
 4f001e2f39918f06	P4341	Чашмҳои дурбинҳо кӯр бод	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_симхор_1999	Симхор	1999	1994	1994	1994	datiert	Москва	identified	erst	291
 bacb4abfaf757ece	P4342	Ҷунбиши гаҳвораи сабзаш-ҷунбиши набзаш	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_симхор_1999	Симхор	1999	1995	1995	1995	datiert	Москва	detection_failed	erst	282
@@ -4516,7 +4516,7 @@ af71efc962313de3	P4646	Ҳамхуни лолаҳо	A_bozor-sobir	Bozor Sobir	W_b
 6262c1241fe0a621	P4652	Дар зери шаршара	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_шохи-қалам-ахтарони-адаб-47_2020	Шохи қалам (Ахтарони адаб 47)	2020			2020	erstdruck	Душанбе	identified	erst	111
 2248cf3cce941a06	P4653	Аз мӯйи то зонӯи ту як мӯ набахшам бар касе	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_шохи-қалам-ахтарони-адаб-47_2020	Шохи қалам (Ахтарони адаб 47)	2020			2020	erstdruck	Душанбе	identified	erst	148
 a9bbc8ed2d89e945	P4654	Дилхунук	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_шохи-қалам-ахтарони-адаб-47_2020	Шохи қалам (Ахтарони адаб 47)	2020			2020	erstdruck	Душанбе	identified	erst	152
-b9307592d41964a6	P4655	Сафедор	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_шохи-қалам-ахтарони-адаб-47_2020	Шохи қалам (Ахтарони адаб 47)	2020			2020	erstdruck	Душанбе	free_verse	erst	116
+b9307592d41964a6	P4655	Сафедор	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_шохи-қалам-ахтарони-адаб-47_2020	Шохи қалам (Ахтарони адаб 47)	2020			2020	erstdruck	Душанбе	identified	erst	116
 42b2be67c51f8215	P4658	Аз дарахти соя афтодам	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_шохи-қалам-ахтарони-адаб-47_2020	Шохи қалам (Ахтарони адаб 47)	2020			2020	erstdruck	Душанбе	free_verse	erst	205
 d6e734f517b65d60	P4660	Хотира	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_шохи-қалам-ахтарони-адаб-47_2020	Шохи қалам (Ахтарони адаб 47)	2020			2020	erstdruck	Душанбе	identified	erst	75
 1b0083b2242506f4	P4661	Биншин ба рӯи чашми ман	A_bozor-sobir	Bozor Sobir	W_bozor-sobir_шохи-қалам-ахтарони-адаб-47_2020	Шохи қалам (Ахтарони адаб 47)	2020			2020	erstdruck	Душанбе	identified	erst	101
@@ -4678,7 +4678,7 @@ cd0166794f8c3dcd	P4883	Дар паноҳи сояҳои худ	A_gulruxsor-safie
 23f1daf68b53fba7	P4884	Озори шӯҳрат	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1992	1992	1992	datiert	Душанбе	identified	erst	63
 bb998bd02bcbaa2d	P4885	Шаҳпарак	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1992	1992	1992	datiert	Душанбе	identified	erst	50
 f831b32946568c94	P4886	Марги ғурур	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1992	1992	1992	datiert	Душанбе	identified	erst	120
-ceb137f3e48edfa6	P4887	Пайкари танҳоӣ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1992	1992	1992	datiert	Душанбе	detection_failed	erst	57
+ceb137f3e48edfa6	P4887	Пайкари танҳоӣ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1992	1992	1992	datiert	Душанбе	identified	erst	57
 f5b373cc679b0d67	P4888	Лолаи рухсори модар	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1992	1992	1992	datiert	Душанбе	free_verse	erst	74
 80527c6e9df17eed	P4889	Растаи молҳои арзон	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1992	1992	1992	datiert	Душанбе	free_verse	erst	77
 d1caa52b9bb85b0b	P4890	Паёми қосид	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1992	1992	1992	datiert	Душанбе	identified	erst	85
@@ -4734,7 +4734,7 @@ ccf3e3bb0557759d	P4940	Пайкари сангин	A_gulruxsor-safieva	Gulruxsor
 b60d6cd607a9b75c	P4941	Бӯҳтон	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1988	1988	1988	datiert	Душанбе	identified	erst	63
 75b53586db117e20	P4942	Харидор	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1988	1988	1988	datiert	Душанбе	free_verse	erst	57
 14806fa80b822918	P4943	Ашки «Ҷӯйи Мӯлиён»	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1988	1988	1988	datiert	Душанбе	identified	erst	74
-ff40508936661926	P4944	Ниёиш	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1987	1987	1987	datiert	Душанбе	detection_failed	erst	69
+ff40508936661926	P4944	Ниёиш	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1987	1987	1987	datiert	Душанбе	identified	erst	69
 6da7997e58e4b37f	P4945	Эъҷози ҳунар	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1987	1987	1987	datiert	Душанбе	free_verse	erst	132
 e08f9fa2c8866a94	P4946	Фиғони хазонрез	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1987	1987	1987	datiert	Душанбе	identified	erst	88
 59ae47652106764b	P4947	Худшинос	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_девон-девони-ишқу-ашку-ханда_2004	Девон (Девони Ишқу Ашку Ханда)	2004	1987	1987	1987	datiert	Душанбе	identified	erst	99
@@ -5313,7 +5313,7 @@ fd715ab37dce449a	P5528	Вақте чу соя рахт ба девор мека�
 9ca2b01f309061d9	P5529	Хезам чу насим аз худу даргоҳи Ту оям	A_gulnoz	Gulnoz	W_gulnoz_коинот_2022	Коинот	2022			2022	erstdruck	Хуҷанд	identified	erst	109
 087fa5bb74c8840a	P5530	Тамоми шабравон имшаб расиданд	A_gulnoz	Gulnoz	W_gulnoz_коинот_2022	Коинот	2022			2022	erstdruck	Хуҷанд	identified	erst	88
 135faa0c124a7b52	P5531	Париданӣ будам, аммо ба хотирам ту расидӣ	A_gulnoz	Gulnoz	W_gulnoz_коинот_2022	Коинот	2022			2022	erstdruck	Хуҷанд	identified	erst	111
-00f97fe808e79186	P5532	Ин чӣ обе ҳаст? Ман дар хоб менӯшам	A_gulnoz	Gulnoz	W_gulnoz_коинот_2022	Коинот	2022			2022	erstdruck	Хуҷанд	detection_failed	erst	76
+00f97fe808e79186	P5532	Ин чӣ обе ҳаст? Ман дар хоб менӯшам	A_gulnoz	Gulnoz	W_gulnoz_коинот_2022	Коинот	2022			2022	erstdruck	Хуҷанд	identified	erst	76
 87d206c7c9126f0e	P5533	Чароғи Марям	A_gulnoz	Gulnoz	W_gulnoz_коинот_2022	Коинот	2022			2022	erstdruck	Хуҷанд	identified	erst	68
 45377113dc4f0572	P5534	Худо ҳамеша ҳавои туро ба сар гирад	A_gulnoz	Gulnoz	W_gulnoz_коинот_2022	Коинот	2022			2022	erstdruck	Хуҷанд	identified	erst	132
 e0fe67ed630ff07a	P5535	Хоби хуши туву саҳари дури дури ман	A_gulnoz	Gulnoz	W_gulnoz_коинот_2022	Коинот	2022			2022	erstdruck	Хуҷанд	identified	erst	96
@@ -5367,7 +5367,7 @@ aa1b5c47fb1724c7	P5583	Дареғи рамзи шигарф	A_surush	Surush	W_su
 30cfc88a8239669c	P5586	Дар сӯги қиблагоҳ	A_surush	Surush	W_surush_симоби-маҳбус_1998	Симоби маҳбус	1998			1998	erstdruck	Хуҷанд	free_verse	erst	187
 e4426d4d56ccc17d	P5587	Исёни ихлос	A_surush	Surush	W_surush_симоби-маҳбус_1998	Симоби маҳбус	1998			1998	erstdruck	Хуҷанд	free_verse	erst	118
 0b3f6ea6e2024702	P5588	Сураи ниёз	A_surush	Surush	W_surush_симоби-маҳбус_1998	Симоби маҳбус	1998			1998	erstdruck	Хуҷанд	identified	erst	118
-1c544adbe56c63af	P5589	Симоби маҳбус	A_surush	Surush	W_surush_симоби-маҳбус_1998	Симоби маҳбус	1998			1998	erstdruck	Хуҷанд	detection_failed	erst	76
+1c544adbe56c63af	P5589	Симоби маҳбус	A_surush	Surush	W_surush_симоби-маҳбус_1998	Симоби маҳбус	1998			1998	erstdruck	Хуҷанд	identified	erst	76
 2334796f5c5634dc	P5590	Тифлаки бегунаҳи маърифати инсон	A_surush	Surush	W_surush_симоби-маҳбус_1998	Симоби маҳбус	1998			1998	erstdruck	Хуҷанд	free_verse	erst	136
 6cb4eb45c43f3957	P5591	Ояти огоҳӣ	A_surush	Surush	W_surush_симоби-маҳбус_1998	Симоби маҳбус	1998			1998	erstdruck	Хуҷанд	free_verse	erst	311
 f9d114eeac0057e2	P5592	Чакомаи навозиш	A_surush	Surush	W_surush_симоби-маҳбус_1998	Симоби маҳбус	1998			1998	erstdruck	Хуҷанд	free_verse	erst	173
@@ -5673,12 +5673,12 @@ f519c17d9cf0982c	P5908	Гулмоҳии хиёл	A_surush	Surush	W_surush_фар
 7fb2414e6471a8b5	P5910	Шукуфаи нур	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	identified	erst	99
 1365c9bc223062fb	P5911	Тамсили шаб	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	identified	erst	74
 99f7ae6fc448fc3e	P5912	Занҷири вақт	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	free_verse	erst	116
-b9e0c5a229c80a6b	P5913	Савдои умр	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	detection_failed	erst	81
+b9e0c5a229c80a6b	P5913	Савдои умр	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	identified	erst	81
 ace8193085148939	P5914	Пойиз	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	free_verse	erst	255
 664b3d95921e1467	P5915	Замони сабзи гузашта	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	free_verse	erst	86
 7f99a4e9e4c339f8	P5916	Оҳ аз турктози фасли хазон	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	identified	erst	101
 6cb4c7039e592820	P5917	Таҷовузи баҳман	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	identified	erst	160
-2b5936b777e6bf34	P5918	Танҳоӣ	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	detection_failed	erst	119
+2b5936b777e6bf34	P5918	Танҳоӣ	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	identified	erst	119
 215ab7c545e9e879	P5919	Фариштаи нур (Ба Фарзона)	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	identified	erst	138
 f0883d8f5da52de2	P5920	Шигифти нуҳ	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	free_verse	erst	60
 3503ef3daaaa5a0b	P5921	Қиссаи Юсуфи Сонӣ	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	free_verse	erst	250
@@ -5687,7 +5687,7 @@ e7c68982ba821fd9	P5923	Орзуи сабз	A_surush	Surush	W_surush_фареди
 0dd8e384e656e748	P5924	Ҳуллаи шоирона	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	identified	erst	130
 67a6272676564519	P5925	Офтоби хуби ман	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	identified	erst	86
 b0aebf25f47e7f8f	P5926	Як дил сафои ишқ	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	identified	erst	121
-65ecf4bef34cc9eb	P5927	Як умр афсӯс	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	detection_failed	erst	247
+65ecf4bef34cc9eb	P5927	Як умр афсӯс	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	identified	erst	247
 a1847520c79b111a	P5928	Ёдгорӣ	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	free_verse	erst	54
 5897c2169e79d1b7	P5929	Гули маснуъ	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	free_verse	erst	170
 ed8e58dd4d9a78e9	P5930	Мотами мӯр	A_surush	Surush	W_surush_фареди-силсилаи-хомуши_1997	Фарёди силсилаи хомӯшӣ	1997			1997	erstdruck	Хуҷанд	free_verse	erst	154
@@ -5945,7 +5945,7 @@ a0ff1e7defbe722f	P6182	Бозгашти Лайлӣ, аз дирӯз ба имр�
 8dfc421287b60095	P6183	Бозгашти ишк, табрик!	A_surush	Surush	W_surush_фареди-едҳо_2018	Фарёди ёдҳо	2018			2018	erstdruck	Хуҷанд	free_verse	erst	270
 7469f672a64619e6	P6184	Таронаи такрор	A_surush	Surush	W_surush_фареди-едҳо_2018	Фарёди ёдҳо	2018			2018	erstdruck	Хуҷанд	identified	erst	121
 1ec13f4e56b990be	P6185	Ба ишқ монанд	A_surush	Surush	W_surush_фареди-едҳо_2018	Фарёди ёдҳо	2018			2018	erstdruck	Хуҷанд	identified	erst	110
-13854498538bc9f5	P6186	Дӯстат медорам	A_surush	Surush	W_surush_фареди-едҳо_2018	Фарёди ёдҳо	2018			2018	erstdruck	Хуҷанд	detection_failed	erst	83
+13854498538bc9f5	P6186	Дӯстат медорам	A_surush	Surush	W_surush_фареди-едҳо_2018	Фарёди ёдҳо	2018			2018	erstdruck	Хуҷанд	identified	erst	83
 28ae3dad3d00803d	P6187	Нафас мекашам туро	A_surush	Surush	W_surush_фареди-едҳо_2018	Фарёди ёдҳо	2018			2018	erstdruck	Хуҷанд	free_verse	erst	63
 0484428e33f3aefe	P6188	Ҳамонӣ, ки ман дӯст дорам	A_surush	Surush	W_surush_фареди-едҳо_2018	Фарёди ёдҳо	2018			2018	erstdruck	Хуҷанд	identified	erst	118
 7290d9d3a44c620d	P6189	Ҳамеша дӯстам дор!	A_surush	Surush	W_surush_фареди-едҳо_2018	Фарёди ёдҳо	2018			2018	erstdruck	Хуҷанд	free_verse	erst	126
@@ -6050,7 +6050,7 @@ e4849fd510ef8811	P6293	Фардо дер хоҳад шуд	A_surush	Surush	W_sur
 069d2df6ac71db8a	P6294	Парии ман, ба сахои ту чашми бад нарасад!	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	identified	erst	150
 6a8fe167a453453c	P6295	Монанди ман танҳо	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	free_verse	erst	252
 76d04667ec1d3c33	P6296	Меойӣ, эй Ширини ман, э вой... меойӣ,	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	detection_failed	erst	105
-02625b82f2dd17d4	P6297	Ман туро имрӯзу фардо дӯст медорам,	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	detection_failed	erst	91
+02625b82f2dd17d4	P6297	Ман туро имрӯзу фардо дӯст медорам,	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	identified	erst	91
 c8868b37804628ac	P6298	Эй лайлитар аз Лайлӣ!	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	detection_failed	erst	158
 058349018024c602	P6299	Парандаи васли муҳоҷир	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	free_verse	erst	225
 49b67d69aa9b003d	P6300	Ҳарчанд ҷонам бе ту осоиш намеёбад,	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	identified	erst	96
@@ -6130,7 +6130,7 @@ cc474a938580502a	P6373	Буду набудат - Ишқ, эй Ширини ма�
 caf5b001d91170e3	P6374	Бе рӯи ту чашми сари ман рӯз надорад,	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	identified	erst	79
 58050dc637b241e5	P6375	Оғози ҳар роҳе ҷудоист	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	free_verse	erst	171
 7f132a432e23f31b	P6376	Касе ба мисли ту шеъри маро намехонад,	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	identified	erst	84
-58a0db58693df7ad	P6377	Соате, ки умр мепаймояд, эй Ширин!	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	detection_failed	erst	94
+58a0db58693df7ad	P6377	Соате, ки умр мепаймояд, эй Ширин!	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	identified	erst	94
 c71f4dde8a9e411d	P6378	Дар ин дунёи ғамгинон	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	free_verse	erst	210
 1ef9e33570391a38	P6379	Бе ту нафас кашиданам, заҳр нафас кашидан аст,	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	identified	erst	102
 b20fa9c883fffb14	P6380	Худоят офаридаст аз барои Ишқ, эй Ширин!	A_surush	Surush	W_surush_ишқ-аз-суи-худост_2019	Ишқ аз сӯи Худост	2019			2019	erstdruck	Хуҷанд	identified	erst	107
@@ -6182,7 +6182,7 @@ eec10856ae8ce5cb	P6439	Ғазале дар вазни оҳи сард	A_surush	S
 7379b3d547947b2d	P6442	Аҷаб баҳор расид имсол	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	detection_failed	erst	121
 08627a062989bb62	P6443	Дунёи ғамгинҳо ва маҳзунҳо	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	identified	erst	163
 9bc8367d1d6d1545	P6444	Дилгирам аз хомӯшӣ	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	identified	erst	87
-d1c7ed4d948a1110	P6445	Ғазали мудерн	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	detection_failed	erst	172
+d1c7ed4d948a1110	P6445	Ғазали мудерн	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	identified	erst	172
 3583638d63565fbd	P6446	Ба ҳоли худам ханда мекунам	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	identified	erst	80
 9a53583f14cc3fd2	P6447	Дунё таваллудгоҳи андӯҳ аст	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	detection_failed	erst	150
 759e2a8fe3aa9a73	P6448	Дар Душанбе боз борон аст	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	detection_failed	erst	130
@@ -6280,7 +6280,7 @@ ab9a64b924acd6af	P6544	Ба ду чашми роҳпоям ту ҳамеша к�
 2dd054e3785459fd	P6545	Ман фаротар аз Фазову Вақт...	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	identified	erst	128
 9c66b593a0341c26	P6546	Ҳамрешаву ҳамдину ойинам туӣ, Ширин!	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	detection_failed	erst	86
 ebc13ef7989e1006	P6547	Вақте ба ту ошиқ шудам, ман Ишқро дидам,	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	detection_failed	erst	113
-e66b6fb7ce6450ab	P6548	Бе ту... тобистон зимистон аст, Ширинҷон!	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	detection_failed	erst	94
+e66b6fb7ce6450ab	P6548	Бе ту... тобистон зимистон аст, Ширинҷон!	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	identified	erst	94
 ae5453501fd253d5	P6549	Ҳамеша бо ту нишинам, хаёли раҳ накунам,	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	identified	erst	93
 e4e07474e79bd8b2	P6550	Нози дилчаспи дилатро дили ман бардорад,	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	identified	erst	114
 aaadeb8c1fffca91	P6551	Умри гузарон, ки моҷаро карду гузашт,	A_surush	Surush	W_surush_шеъри-ман-ширин_2021	Шеъри ман – ширин	2021			2021	erstdruck	Душанбе	identified	erst	78
@@ -6335,7 +6335,7 @@ e708f9998c7828ea	P6599	Қонуни офариниш	A_surush	Surush	W_surush_ҷ
 24ebf39ed3d15740	P6600	Фасли мӯсафед	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	free_verse	erst	80
 7a2516c824f3e9cf	P6601	Дилгаронӣ	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	free_verse	erst	105
 b0658d88d757c003	P6602	Боғи дурдаст	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	free_verse	erst	136
-da42807067c83cbe	P6603	Зиндагӣ	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	free_verse	erst	133
+da42807067c83cbe	P6603	Зиндагӣ	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	133
 bd73909604a9fa3e	P6604	Баргҳо ва маргҳо	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	detection_failed	erst	101
 79d87773bc67e4d3	P6605	Ирфони хуни сабз	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	free_verse	erst	126
 2f00fdbafc69c4e7	P6606	Асл зебо, субҳ ширин аст	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	free_verse	erst	240
@@ -6421,7 +6421,7 @@ f24e6d39ff5ef016	P6685	Харитаи абр	A_surush	Surush	W_surush_ҷазир
 f7815890e8f0d7d1	P6686	Ниёиш	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	88
 4d38f506a9f13657	P6687	Раҳмати ғайб	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	139
 ab50712b37e71a8d	P6688	Эй ягонаи анбӯҳи зиндагӣ!	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	78
-f3287766e90ab9e2	P6689	Сафсата	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	detection_failed	erst	71
+f3287766e90ab9e2	P6689	Сафсата	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	71
 a194e9aab7dc9007	P6690	Номаи нур	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	158
 1200399cbc889635	P6691	Борон	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	115
 4fef63a40882467f	P6692	Баҳори ишқ	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	112
@@ -6572,7 +6572,7 @@ fc7b3ef5282a17c0	P6837	Поёни сафар пайдо шуд, чун нола�
 f4d45019f762db19	P6839	Манам, ки дар нигаҳи оҳуи рамида рамидам,	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	131
 e50626d3a2926f6e	P6840	Эй муғаннӣ, маро навозиш кун	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	295
 0077314ea11d7178	P6841	Расид мужда, ки олам чунин нахоҳад монд,	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	81
-b839d2dd84113f1f	P6842	Қиблагоҳамро қазо дар хок пинҳон шуд,	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	detection_failed	erst	127
+b839d2dd84113f1f	P6842	Қиблагоҳамро қазо дар хок пинҳон шуд,	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	127
 e1ea239ae4bc9ed7	P6843	Моҳи навзоди маро абри аҷал пинҳон шуд,	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	101
 8b1b259ef390c481	P6844	Хазон андӯҳи беранги гули худрӯи наврӯзист,	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	104
 2c8e5e30cae099fb	P6845	Эҳдо ба шоир ва инсони нағз Абдулфаттоҳ Кулолӣ	A_surush	Surush	W_surush_ҷазираи-танҳои_2009	Ҷазираи танҳоӣ	2009			2009	erstdruck	Душанбе	identified	erst	119
@@ -6732,7 +6732,7 @@ fdb4762b4d087cfa	P6995	Мӯсича ошиқ шуд...	A_surush	Surush	W_surush_
 7f34376723a47072	P7001	Изтироби хомӯшӣ - инқилоби фарёдам,	A_surush	Surush	W_surush_корвон-раҳ-марғзор-оҳу_2020	Корвон... Раҳ... Марғзор... Оҳу...	2020			2020	erstdruck	Хуҷанд	identified	erst	90
 6753bc8e823349f3	P7002	Бо ҳазор ифтихор меойӣ,	A_surush	Surush	W_surush_корвон-раҳ-марғзор-оҳу_2020	Корвон... Раҳ... Марғзор... Оҳу...	2020			2020	erstdruck	Хуҷанд	identified	erst	56
 94c9018fe1e9bb8c	P7003	Худоро бандаям, аммо сари озод ҳам дорам,	A_surush	Surush	W_surush_корвон-раҳ-марғзор-оҳу_2020	Корвон... Раҳ... Марғзор... Оҳу...	2020			2020	erstdruck	Хуҷанд	identified	erst	96
-80239ff45bcaa283	P7004	Зери лабхандат ғубори оҳ пинҳон аст,	A_surush	Surush	W_surush_корвон-раҳ-марғзор-оҳу_2020	Корвон... Раҳ... Марғзор... Оҳу...	2020			2020	erstdruck	Хуҷанд	detection_failed	erst	108
+80239ff45bcaa283	P7004	Зери лабхандат ғубори оҳ пинҳон аст,	A_surush	Surush	W_surush_корвон-раҳ-марғзор-оҳу_2020	Корвон... Раҳ... Марғзор... Оҳу...	2020			2020	erstdruck	Хуҷанд	identified	erst	108
 68b678f69be59ce0	P7005	Баҳор хирмани гулро дар ин гузаргаҳи бод	A_surush	Surush	W_surush_корвон-раҳ-марғзор-оҳу_2020	Корвон... Раҳ... Марғзор... Оҳу...	2020			2020	erstdruck	Хуҷанд	identified	erst	97
 5fc5730cccf40a48	P7006	Набошӣ марди майдон, ҷилва дар майдон хатарнок аст	A_surush	Surush	W_surush_корвон-раҳ-марғзор-оҳу_2020	Корвон... Раҳ... Марғзор... Оҳу...	2020			2020	erstdruck	Хуҷанд	identified	erst	92
 ba495c4d17f5adb5	P7007	Фалак ба ҷониби ман нест, нағз медонам,	A_surush	Surush	W_surush_корвон-раҳ-марғзор-оҳу_2020	Корвон... Раҳ... Марғзор... Оҳу...	2020			2020	erstdruck	Хуҷанд	identified	erst	75
@@ -7264,7 +7264,7 @@ e6a64b38b281b679	P7539	Ту маро ёд макун,	A_gulnazar-keldi	Gulnazar 
 bdac0761f19037f5	P7544	Чашми худро ту ба чашмам дӯз,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	220
 e4fd886e4ae0f08c	P7545	Аз зимистон ҳазаре ҳаст маро,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	125
 64c80827cf3a3dbf	P7546	«Сабр кун!»-гуфтаму субҳам нашунид,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	68
-31907116816a564e	P7547	Дӯстон рафтанду рафтан боз дар пеш аст,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	detection_failed	erst	66
+31907116816a564e	P7547	Дӯстон рафтанду рафтан боз дар пеш аст,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	66
 20e67d531123bffb	P7548	Ранги ғусса зарди зард аст -	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	58
 badcab5c0045e501	P7549	То ба кай бо хазон қарор кунам?	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	106
 5d3110342838b658	P7550	Аҷоиб пурсафо борон!	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	90
@@ -7277,7 +7277,7 @@ ecee6bdbd37d2bdc	P7556	Эй Зарафшон,	A_gulnazar-keldi	Gulnazar Keldi	W_
 8ed4cdf60bee16b2	P7557	Зимистон омаду пазмони барф омад,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	150
 50422f44047e374f	P7559	Ман аз дасти баҳорон гираму сӯи чаман орам,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	109
 2984d33878593b4a	P7560	ҲИҶРОНӢ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	21
-ff58e803c5ddff3e	P7561	Ду ҳазору ҳафт борат мекунам таҳсин,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	detection_failed	erst	145
+ff58e803c5ddff3e	P7561	Ду ҳазору ҳафт борат мекунам таҳсин,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	145
 fd5c85a31da5ef83	P7562	Паҳлуи танҳоии ту мениҳам танҳоии худро...	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	116
 b7201beee06adaac	P7563	ЯК ЛАҲЗА	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	102
 e9f343ff26aa28fe	P7564	Садқаи мӯйи сафедат, эй зимистон!	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	78
@@ -7310,7 +7310,7 @@ dced242903018bc0	P7590	Эй ту дирӯзи беҳ аз фардои ман,	A
 ce87b2c8a65d4396	P7591	Гуфтамат, нашнуфтиву нашнуфта беҳтар,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	78
 97cf6551325e1c5c	P7592	ФАРҲАНГИ ОЛӢ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	96
 c4274f3f416af141	P7593	САФЕД КИ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	109
-17a53676d405bfa2	P7594	МЕРОС	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	17
+17a53676d405bfa2	P7594	МЕРОС	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	17
 30f4a96a83784bc8	P7595	Кӯчаҳои хушбахт	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	55
 7b84b130c453204c	P7596	ҒУБОР	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	119
 170c34b9315e64b4	P7597	1. ЗИ СИНАИ АНЗОБ БИГЗАРЕМ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	118
@@ -7450,7 +7450,7 @@ bb08d397de676f16	P7730	Гар ҷавонӣ ноҷавонӣ карду афга�
 1effc4bc91eebf4a	P7732	ПАЙВАНДИ НАНГУ НОМУС	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	122
 978743ba3a18bf55	P7733	ОШИҚАМ МАН	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	80
 c5393c3ac20882cf	P7734	БИЁ, БИЁ...	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	62
-eebf4c274b57ce23	P7735	ХУДО ҲОФИЗ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	166
+eebf4c274b57ce23	P7735	ХУДО ҲОФИЗ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	166
 63eaddcac8c6fe49	P7736	ХАЗОН НАБИНӢ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	126
 9b8eae18c5aebfcf	P7737	НАВГУЛИ БОҒИ ВАФО	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	83
 95f91680c6fe218d	P7738	САРИ БОЛОИ МАН	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	74
@@ -7628,7 +7628,7 @@ f63a7e5c5625de10	P7908	БУЛБУЛИ ҶУМЪА	A_gulnazar-keldi	Gulnazar Keldi
 9bc62457ede0fcbb	P7910	ҒАЗАЛИ ДАРЁ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	400
 187f20422bedd0cb	P7911	РӮЗИ БОРОН	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	110
 34f78d58c777f5d9	P7912	БОД	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	140
-74cfff30b73b0c01	P7913	НАВРӮЗ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	79
+74cfff30b73b0c01	P7913	НАВРӮЗ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	79
 3725d403cdc3e136	P7914	ШАҲРИ БЕХУДОЁН	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	175
 4dba77180695d7b0	P7915	ҶОМАИ СУБҲ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	111
 ebdbcaff74e3ace8	P7916	ШЕЪР	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	139
@@ -7727,7 +7727,7 @@ a9b17c1d78362c72	P8006	Аз хушксори одамӣ одам намерас�
 439b9e032a6d6c92	P8013	Чу гумроҳе, ки аз баҳри намоиш,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	128
 8314a93a0c4a31b5	P8014	То муҳаббат чу зани Вахшзамин сарсон аст,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	133
 973aeb6333f6866e	P8015	Беватанҳо аз ватан бигрехтанд,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	56
-b655e6c345bdfbcc	P8016	Тоҷикистон бо кӣ ҳамсон аст?	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	detection_failed	erst	112
+b655e6c345bdfbcc	P8016	Тоҷикистон бо кӣ ҳамсон аст?	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	112
 74325ad98abc3ae5	P8017	Гуфта будам душманам нест,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	60
 e7e3efc5c2b6b2a7	P8018	Ояти рӯзу шабонам чашми ту,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	78
 9bd15743f1a179e0	P8019	Оғӯши саҳар дорӣ,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	identified	erst	91
@@ -8055,7 +8055,7 @@ e1af6bf8b42f7cda	P8342	То кай мезорӣ,	A_askar-hakim	Askar Hakim	W_ask
 7964becf474de437	P8344	Бе ту гаштаст маро дунё танг,	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	free_verse	erst	15
 f5fc08b884182c04	P8345	НА ДУРУДЕ, НА СУРУДЕ...	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	identified	erst	127
 30fbf8d2be409402	P8346	ХУН Ё НОХУН?!	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	identified	erst	40
-a0f30319ff45ebd5	P8347	МУБОДИЛА	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	free_verse	erst	23
+a0f30319ff45ebd5	P8347	МУБОДИЛА	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	identified	erst	23
 1c0d5fb388bf2b5d	P8348	ЧАШМИ БЕДОР	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	free_verse	erst	29
 4416be8e22dae2c8	P8349	ШОИРУ ШЕЪР ЧИСТ?	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	identified	erst	83
 fc2a9bef1b68304a	P8350	ТУЛӮЪИ ҒУРУБ	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	free_verse	erst	80
@@ -8082,7 +8082,7 @@ bd674ba845314d20	P8371	ЭЪТИРОЗИ ЗАНҶИР	A_askar-hakim	Askar Hakim	W
 f41a2cf3df2e9f3f	P8372	НАЙЗОРИИ МИЖГОН	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	detection_failed	erst	22
 0b6c81b5b43aca2d	P8373	ФИЛСОЗӢ	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	identified	erst	46
 9b906fe01467bcc5	P8374	САВДОИ БЕАРЗИШ	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	free_verse	erst	25
-dbef66cabeca68d8	P8375	ШАБҲОИ САФЕДИ ШОНАҲО	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	free_verse	erst	34
+dbef66cabeca68d8	P8375	ШАБҲОИ САФЕДИ ШОНАҲО	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	identified	erst	34
 56f6ed39bddcb861	P8376	ҶУДОӢ	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	free_verse	erst	20
 725c967b7111a904	P8377	ТИФЛОНИ ДАРЁ	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	identified	erst	32
 b3c8b7e94a12e636	P8378	ҚОЛАБНИШИНҲО	A_askar-hakim	Askar Hakim	W_askar-hakim_ба-саломи-шукуфаҳо-маҷмуаи-ашъор_2012	Ба саломи шукуфаҳо (маҷмӯаи ашъор)	2012			2012	erstdruck	Душанбе	identified	erst	19
@@ -8885,7 +8885,7 @@ a824c6028859b3f4	P9172	ХАЙРБОДИ БАҲОР	A_gulruxsor-safieva	Gulruxsor
 92ba12fb5431fb50	P9175	ШАҲРИ РУСТО	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	free_verse	erst	71
 bb032efa92e1cd78	P9176	ДУШАНБЕ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	identified	erst	79
 9dd79ce9ec2529bc	P9177	ПАРЧАМИ УЗР	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	identified	erst	36
-dc795219fb4d74f5	P9178	ЯК НАФАС	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	detection_failed	erst	103
+dc795219fb4d74f5	P9178	ЯК НАФАС	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	identified	erst	103
 096917fcd029fadb	P9179	ШӮЪЛА ДАР САНГ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	free_verse	erst	59
 c91dda6850d3a9a6	P9180	ФИРОҚ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	identified	erst	118
 10c34fa1bf2c2dd3	P9181	ЧАШМИ СЕВУМ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	free_verse	erst	267
@@ -9017,7 +9017,7 @@ ac553d92de2fdd8b	P9308	Эй шаби бераҳм.	A_gulnazar-keldi	Gulnazar Kel
 3c96b7ff6948aacb	P9309	Агар гӯши каре бар ҷо нест,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_оғуши-саршор-маҷмуаи-шеърҳо_2011	Оғӯши саршор (маҷмӯаи шеърҳо)	2011			2011	erstdruck	Душанбе	free_verse	erst	11
 9e67134cc48a5d37	P9312	Дару девори ин манзил найистон аст.	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_оғуши-саршор-маҷмуаи-шеърҳо_2011	Оғӯши саршор (маҷмӯаи шеърҳо)	2011			2011	erstdruck	Душанбе	free_verse	erst	166
 f50ab924f30e70d7	P9314	Либоси пораи ҳиҷрони ман дархурди дарбех нест	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_оғуши-саршор-маҷмуаи-шеърҳо_2011	Оғӯши саршор (маҷмӯаи шеърҳо)	2011			2011	erstdruck	Душанбе	identified	erst	158
-6a05ed68424b19e4	P9315	Матлаи бахт	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_оғуши-саршор-маҷмуаи-шеърҳо_2011	Оғӯши саршор (маҷмӯаи шеърҳо)	2011			2011	erstdruck	Душанбе	free_verse	erst	69
+6a05ed68424b19e4	P9315	Матлаи бахт	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_оғуши-саршор-маҷмуаи-шеърҳо_2011	Оғӯши саршор (маҷмӯаи шеърҳо)	2011			2011	erstdruck	Душанбе	identified	erst	69
 6d6bfcb62c5bf9cc	P9316	ЧАКОМАИ НАВРӮЗӢ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_оғуши-саршор-маҷмуаи-шеърҳо_2011	Оғӯши саршор (маҷмӯаи шеърҳо)	2011			2011	erstdruck	Душанбе	detection_failed	erst	259
 8a8aba61a4ec44d7	P9317	БО ТОҶИКИСТОН	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_оғуши-саршор-маҷмуаи-шеърҳо_2011	Оғӯши саршор (маҷмӯаи шеърҳо)	2011			2011	erstdruck	Душанбе	identified	erst	60
 d8ae6db8671989f3	P9318	БО ДИЛИ МАН НИШИН	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_оғуши-саршор-маҷмуаи-шеърҳо_2011	Оғӯши саршор (маҷмӯаи шеърҳо)	2011			2011	erstdruck	Душанбе	detection_failed	erst	87
@@ -9053,7 +9053,7 @@ e0fced58d63b7347	P9347	РАПО	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxso
 e86adc2a5005dcb5	P9348	САБКИ ЛАЙЛӢ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2011	2011	2011	datiert	Душанбе	free_verse	erst	51
 163d82a9f29afd12	P9349	ХАМӮШӢ ХАМӮШ АСТ…	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2011	2011	2011	datiert	Душанбе	free_verse	erst	141
 4bdb966ff06a781c	P9350	ТАРКИ ОДАТ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2012	2012	2012	datiert	Душанбе	free_verse	erst	127
-2eb9af9a4530972d	P9351	ВАЪДА	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2010	2010	2010	datiert	Душанбе	detection_failed	erst	84
+2eb9af9a4530972d	P9351	ВАЪДА	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2010	2010	2010	datiert	Душанбе	identified	erst	84
 8df1793a71f59d66	P9352	УЗРИ ГУНОҲ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2011	2011	2011	datiert	Душанбе	identified	erst	86
 9b2685c9ca93d16a	P9353	ҶИЛО	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2011	2011	2011	datiert	Душанбе	identified	erst	60
 846782f1e7498536	P9354	ДУРӮҒИ РОСТ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2012	2012	2012	datiert	Душанбе	free_verse	erst	62
@@ -9126,7 +9126,7 @@ c29bd3fbed0cb99a	P9420	ФАЛСАФАИ МАЪНӢ	A_gulruxsor-safieva	Gulruxsor
 96ee52654bc5a0b9	P9421	ЧАШМАИ ХУШКИДА	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2014	2014	2014	datiert	Душанбе	free_verse	erst	56
 cd1e67d37da4ad14	P9422	НИЁИШ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2012	2012	2012	datiert	Душанбе	free_verse	erst	127
 acecca87de860995	P9423	ИШҚ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2013	2013	2013	datiert	Душанбе	identified	erst	115
-aa9045c1a9752963	P9424	ХУДО ҲОФИЗ!	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2013	2013	2013	datiert	Душанбе	free_verse	erst	54
+aa9045c1a9752963	P9424	ХУДО ҲОФИЗ!	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2013	2013	2013	datiert	Душанбе	identified	erst	54
 2fa68c4ac30f6480	P9425	ПАЁМИ ИНТИЗОР	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2014	2014	2014	datiert	Душанбе	free_verse	erst	98
 f0172f62c6ed5991	P9426	ХУШКФОЛӢ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	54
 d86e58ad7fb05ba8	P9427	АРҒУШТИ ЯК ҶУФТИ ПАРАСТУ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2011	2011	2011	datiert	Душанбе	free_verse	erst	628
@@ -9204,7 +9204,7 @@ fc3d81e7d7a3361f	P9493	ДЕҲХУДО	A_gulruxsor-safieva	Gulruxsor Safieva	W_gu
 3869f2a49c880510	P9499	ШЕРЗАН	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2013	2013	2013	datiert	Душанбе	free_verse	erst	188
 eca49d612613dd76	P9500	ХАЙРБОНУ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014	2014	2014	2014	datiert	Душанбе	free_verse	erst	104
 4095e15d47282a4c	P9501	Як ҳанҷара дил (Қитъа): (қ итъа)	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	20
-94680962ef10f34f	P9502	Як ҳанҷара дил (Қитъа): Нуқта	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	detection_failed	erst	35
+94680962ef10f34f	P9502	Як ҳанҷара дил (Қитъа): Нуқта	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	35
 4c59aeeff3422095	P9503	Як ҳанҷара дил (Қитъа): Ҳавола	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	17
 f5111cefc1ef5934	P9504	Як ҳанҷара дил (Қитъа): Даъват	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	free_verse	erst	21
 26f071cfa6c35b8a	P9505	Як ҳанҷара дил (Қитъа): Жолаи офтоб	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	free_verse	erst	23
@@ -9291,7 +9291,7 @@ a112347447532747	P9586	Як ҳанҷара дил (Қитъа): Миранда	A
 a6b7b1e1421eb7aa	P9587	Як ҳанҷара дил (Қитъа): Ҳукм	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	16
 672d50f742459e0e	P9588	Як ҳанҷара дил (Қитъа): Амр	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	free_verse	erst	33
 9072a443ed68a80e	P9589	Як ҳанҷара дил (Қитъа): Захм	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	free_verse	erst	18
-b05cbf8f333913d1	P9590	Як ҳанҷара дил (Қитъа): Бо ҳавои зоғ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	free_verse	erst	22
+b05cbf8f333913d1	P9590	Як ҳанҷара дил (Қитъа): Бо ҳавои зоғ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	22
 6b13a9362c4792e1	P9591	Як ҳанҷара дил (Қитъа): Ғубор	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	16
 45a231dbd89239cc	P9592	Як ҳанҷара дил (Қитъа): Арӯси бева	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	21
 9657f7f8f0fd88f7	P9593	Як ҳанҷара дил (Қитъа): Таззод	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	14
@@ -9495,7 +9495,7 @@ ddc4bd47b3eaeb37	P9789	Байт: Зуҳур	A_gulruxsor-safieva	Gulruxsor Safiev
 72cfa753b253b82c	P9791	Байт: Ғамангез	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	14
 715135450ebc2dbb	P9792	Байт: Ногуфта	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	8
 ef8395d29da86762	P9793	Байт: Ҷон	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	14
-c3b7df7b1a6e961a	P9794	Байт: Маъдан	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	free_verse	erst	13
+c3b7df7b1a6e961a	P9794	Байт: Маъдан	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	13
 b83998a1021946d4	P9795	Байт: Ҳақдон	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	11
 e6bb511896568f02	P9796	Байт: Кӯдакӣ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	13
 752a1202c83956a7	P9797	Байт: Нукта	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_дигар-ишқ_2014	Дигар ишқ!	2014			2014	erstdruck	Душанбе	identified	erst	16
@@ -11875,7 +11875,7 @@ cd41c2bcd9024daf	P13390	Шеъри ту нони Самарқанд аст,	A_gu
 f532c0249c6b055c	P13393	Дарро бикушою фикри ҳамсоя макун,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	9
 d3ec616b0af30814	P13394	Пирии доси хамида	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	17
 c501d1ec90b502d6	P13395	Сари баландро хатар будасту ҳаст,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	10
-68a622d496142715	P13396	Метавон бурдан ҳасад з-иқболи парвона:	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	18
+68a622d496142715	P13396	Метавон бурдан ҳасад з-иқболи парвона:	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	18
 396dfd960e20487c	P13397	Таътил шуду муаллима н-омад дарс,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	11
 2d3cd0abf3d8e88a	P13398	Бузургиро ба иҷборӣ маяфкан	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	10
 c59282ebc92182d1	P13399	Эй волаи худнамоиву лофу ғурур,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	12
@@ -11884,7 +11884,7 @@ a40535362f6bbdb8	P13401	То ки ҳамеша бошад ширинтарини
 8af2a6276bff4c61	P13402	Ба дастат дилам соати утумот аст,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	14
 b157bdc3b82a5bc5	P13403	Ман ханда мехоҳам будан,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	18
 ed16d10f84ddd610	P13404	Дарахтон тирамаҳ аз лонаҳои мурғакон	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	10
-4c01ebe9cfc78763	P13405	Ин ҷаҳон бо кас намемонад, иноят кун,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	13
+4c01ebe9cfc78763	P13405	Ин ҷаҳон бо кас намемонад, иноят кун,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	13
 10746e7f919580bd	P13406	Гарчи ба сад ранг гирифтӣ ту нишон аз замон,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	17
 98f5d37639ad02fe	P13407	Дар тани деворҳо	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	10
 20c528b17c79ee00	P13408	Зарафшон бо лаби хушкида дар роҳи ғарибии	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	21
@@ -11995,7 +11995,7 @@ f2d885d9b53174d9	P13512	Туро дар мисраи худ мекунам пи�
 3a9d62d5d34fec2e	P13513	Ман туро аз «Дӯст дорам!»-ҳои мардум,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	17
 e9165e66a76099eb	P13514	Мекунад ёди ту бо нола дилам,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	12
 dfe6e249dabbf9af	P13515	Дарё наям, ки роҳи маро ту дигар кунӣ,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	15
-ecbb2f847cd42144	P13516	Он дареро, ки кушодиву бадар рафтӣ,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	13
+ecbb2f847cd42144	P13516	Он дареро, ки кушодиву бадар рафтӣ,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	13
 6aa008d3ceae0b5a	P13517	УСТОД АЙНӢ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	20
 a8c1297dab3e4f8e	P13518	Бигуфтӣ ёри худро: «Дар раҳи ишқ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	32
 9015ef55bcedaff0	P13519	Гуфтамат: «Як назар афкан	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	14
@@ -12066,7 +12066,7 @@ e8a894e4fb716f5a	P13583	Бекасу овораву сарсон	A_gulnazar-keld
 b475e9fcbb62bf6e	P13584	Дили ғамкуштаро дигар маҷӯед,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	19
 dd14f95945370145	P13585	То ту ҳастиву нафси ваҳшии ту,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	11
 16ffcae4048fc627	P13586	Беҳуда хурӯс мекунад навҳагарӣ,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	9
-720a515075ebaa5b	P13587	Хандаи бодомии чашми ту ширин буд,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	12
+720a515075ebaa5b	P13587	Хандаи бодомии чашми ту ширин буд,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	12
 94162eb1245c709e	P13588	Дар сари раҳ,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	20
 771e6661f0746db9	P13589	Дар ин диёр оҳ кашидан чӣ мушкил аст,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_туву-хубиву-раънои-гулчини-ашъор_2010	Туву хубиву раъноӣ (гулчини ашъор)	2010			2010	erstdruck	Душанбе	free_verse	erst	16
 0d072523044c7c54	P13590	Ба саҳро рав, ки ин саҳро ғанимат,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	22
@@ -12134,7 +12134,7 @@ de4055676a779bfa	P13651	Ин шоириву дафтари мо ҷумла ха�
 8b36952c47a01b6e	P13652	Гаҳи аз даҳр рафтан бӯса хоҳам,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	23
 4ee0dc68cca6aee2	P13653	Имсол баҳори ман фақат хор овард,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	12
 055051003b8529d2	P13654	Чаро марги маро дорӣ талаб ту аз Худои ман,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	17
-c370eed1e8f10ce2	P13655	Эй дили ман! Дар кушо, гар мӯниси моӣ:	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	14
+c370eed1e8f10ce2	P13655	Эй дили ман! Дар кушо, гар мӯниси моӣ:	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	14
 140e60ad13436918	P13656	Бурдам туро ман аз ёд,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	22
 e7e19f0985d80f73	P13657	Бинолам аз раҳи ин роҳпоӣ,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	20
 d7f16ee75c6a62e3	P13658	То лола наӣ, ба доғии хун нарасӣ,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	14
@@ -12314,7 +12314,7 @@ c5c65ead3be65bbb	P13848	САРДӢ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-ke
 1102006c0c550247	P13849	САНГ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	39
 27bf2ac7ec4342a3	P13850	ДАР ИН ҶО	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	50
 df6976848922ae8e	P13852	ШЕЪР	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	56
-23106c68308a97e8	P13853	РАЪЙ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	14
+23106c68308a97e8	P13853	РАЪЙ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	identified	erst	14
 73c77648536aecb0	P13854	ҶУДОӢ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	61
 374c669ea3f81a40	P13855	САЛОМИ БЕҶАВОБ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	detection_failed	erst	89
 345db5124b5d9a42	P13856	Дар Зафаробод дидам:	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-1_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 1	2015			2015	erstdruck	Душанбе	free_verse	erst	18
@@ -12380,7 +12380,7 @@ e67df99c37e5ef2b	P13932	Оҳ, ман обитарам, обитарам аз о�
 43c0686140ba9bf0	P13936	Маҳтоб равшан, Варзоб равшан,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	78
 442eae759c5ede9a	P13937	Биё, лабҳои хушкатро бибӯсам, эй Душанбе!	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	free_verse	erst	107
 070dd659fc053177	P13938	СОЛИ ОБИ ТОЗА	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	free_verse	erst	29
-d72603b00a3e0ff4	P13939	Хобҳоям рангаву бедориам беранг,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	detection_failed	erst	76
+d72603b00a3e0ff4	P13939	Хобҳоям рангаву бедориам беранг,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	76
 5c97e7c7d866f61b	P13940	Ҷоми саршорам агар, кори ту чӣ?	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	105
 27242c27b83ef9b0	P13941	Чашми обият диламро об кард,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	61
 c9072b7d284d28db	P13942	ПУРСИШ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	free_verse	erst	24
@@ -12389,7 +12389,7 @@ cb8d65d8c5b83456	P13944	ХОМӮШӢ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-
 cdf86002967e369c	P13945	«Ман»-е дорам, ки дар дунё нагунҷад,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	100
 1bb8f35a8823d871	P13946	Ту намебиниву аммо бо ту ҳастам рӯ ба рӯ,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	112
 82f3d0711f2ac918	P13947	ДАР СӮГИ ДӮСТ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	167
-e5c59cba6a16dc14	P13948	БО ХУД	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	detection_failed	erst	92
+e5c59cba6a16dc14	P13948	БО ХУД	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	92
 948e4814c4d96160	P13949	ШЕЪРЕ ОЗОД ДАР РӮЗИ ОЗОДӢ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	free_verse	erst	322
 01f29f7f6f583cea	P13950	Оҳ, ман урёнтарам, урёнтарам	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	free_verse	erst	162
 d2e064f5002876ad	P13951	Эй сояат гулобӣ чун сояи баҳорон,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	122
@@ -12493,7 +12493,7 @@ baf1c99967a2bd39	P14051	Эй ки аз пайраҳаи баччагиам ме�
 f2c96aaf30068285	P14052	Ин саҳар беди лаби ҷӯ шуд сафед,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	101
 0fc0930bad9f92e3	P14053	Дар вожаи пурфасонаи «зебоӣ»,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	148
 6952cc40723799fc	P14054	Зиндагӣ рафту бандагӣ боқист,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	76
-f2dadd9a182cd9ec	P14055	Ишқро бедор кун. Ман дӯст медорам!	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	detection_failed	erst	98
+f2dadd9a182cd9ec	P14055	Ишқро бедор кун. Ман дӯст медорам!	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	98
 1924b05aca920d4f	P14056	Ин чӣ боғ аст?	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	free_verse	erst	93
 d981102a0f0db7d4	P14057	Мисраи дард нхтиёрӣ нест,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	73
 5f20b3f8523f432e	P14058	Бе ҷавонӣ наметавонам ёфт	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	150
@@ -12634,7 +12634,7 @@ db5b68d1fac4fa5b	P14192	Дил ба дард омаду бад-ӯ гуфтам:	
 f9c39f91518e8016	P14197	«Худое, ки болову паст офарид,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	16
 a8acf8772a221e48	P14198	Ту ба номус гузарнома мадеҳ, ки биравад ҷои дигар,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	free_verse	erst	16
 8532cb2ddde643b7	P14199	Рӯҳи мардонаи мардони Ватанро накушед,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	free_verse	erst	15
-50c1a157e5f0bdcf	P14200	Субҳро бо наърае бедор бояд кард,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	free_verse	erst	12
+50c1a157e5f0bdcf	P14200	Субҳро бо наърае бедор бояд кард,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	12
 defa1f2ac97ba6d6	P14201	Шеъри равони дарё аз хора сактадор аст,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	14
 2099c1ae4366dca5	P14202	Кӯчаҳо бо кӯчаҳо дастобагардан масти хобанд,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	free_verse	erst	16
 769914ce081c316d	P14203	Нағмаи садранги мурғон атласи «Шому саҳар» мебофт,	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	free_verse	erst	15
@@ -12679,7 +12679,7 @@ f1586cd3054f6aaa	P14241	БАРОИ МАВҶУДА БОБОЕВАИ РАИС	A_gu
 328a2e9139c729c7	P14242	СУРУДИ БОЗГАШТ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	150
 0525b2ebd2bd29fe	P14243	МОҲИИ ТИЛЛО	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	118
 5d1e4b0caf614161	P14244	ЭЙ ШУМО!	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	120
-2c7c42e799e6b7f1	P14245	ЛОФ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	detection_failed	erst	118
+2c7c42e799e6b7f1	P14245	ЛОФ	A_gulnazar-keldi	Gulnazar Keldi	W_gulnazar-keldi_дар-чодари-сафеди-маҳтоби-гулчини-ашъор-ҷилди-2_2015	Дар чодари сафеди маҳтобӣ (гулчини ашъор). Ҷилди 2	2015			2015	erstdruck	Душанбе	identified	erst	118
 100b7fb6a0ea995e	P14251	ЭЪҶОЗИ ПАРВОЗ	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	free_verse	erst	140
 e3f483f868ed146f	P14252	ШОД БОЯД БУД	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	free_verse	erst	110
 99a395f7e880923e	P14253	ЭЙ ДӮСТ, ШОД БОШ…	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	free_verse	erst	39
@@ -12688,7 +12688,7 @@ e3f483f868ed146f	P14252	ШОД БОЯД БУД	A_askar-hakim	Askar Hakim	W_askar
 73f443b8dff5b7c6	P14256	БА ЯК ПАРАНДА	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	26
 75d8bcc3576a6355	P14257	СУУДИ МАСЕҲ	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	free_verse	erst	39
 0c4c5f9927b4b69d	P14258	БЕҲУДА	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	free_verse	erst	16
-8cc5bc4b1788ed6c	P14259	ШАБУ ФАРДО	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	free_verse	erst	22
+8cc5bc4b1788ed6c	P14259	ШАБУ ФАРДО	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	22
 aa94958767730255	P14260	ИШҚИ ОЗОДӢ	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	free_verse	erst	35
 bb3cd7f16b9ad842	P14261	«ХУШБАХТӢ»	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	23
 e6ef8c83a18df9d0	P14262	БАЙТИ ҶОВИДОН	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	21
@@ -12736,7 +12736,7 @@ a6d73bddd4a87abc	P14302	ШЕВАИ ҲАЙРАТ	A_askar-hakim	Askar Hakim	W_aska
 0221da7a687c43ef	P14304	ДАЪВАТИ ИШҚ	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	31
 83fbb13f2c8925a5	P14305	ДАР ҶОЙИ БАҲОР	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	19
 34995ede6e7ba9ad	P14306	ХАНДАИ ТУ	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	28
-120e38830d72d412	P14307	ДАРГУЗАШТИ РАВШАНГАР	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	free_verse	erst	21
+120e38830d72d412	P14307	ДАРГУЗАШТИ РАВШАНГАР	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	21
 dfaf0a23547dd983	P14308	КӮҲИ ДИЛҲО	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	free_verse	erst	43
 f1720cf50fa9a49a	P14309	ФОСИЛАИ ШАБУ РӮЗ	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	free_verse	erst	25
 5d461aa77b0e2692	P14310	Гул бе ту	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	free_verse	erst	19
@@ -13325,7 +13325,7 @@ aa7f11be0e41d5b9	P14899	Чаро ту беҳуда сӯзӣ ба шоми зул
 f7e834a1e06de51c	P14900	Чӣ метавон кунам, охир, агарки дӯст надорӣ,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	13
 9fc4de83881d5583	P14901	Эй булбулак, савте бихон,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	9
 9b1fb30da69aa46d	P14902	Агар дилро тавон кард обгина,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	11
-97c795120f8dd5d5	P14903	Ман ба шодиҳои танҳоям чунон шодам,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	free_verse	erst	12
+97c795120f8dd5d5	P14903	Ман ба шодиҳои танҳоям чунон шодам,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	12
 347443bde0d3e983	P14904	Дар гардани ту зулфи сиё меларзад,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	13
 bfeb9b1fc6069faa	P14905	Чу мо дарёфтем азби шунуфтанро,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	10
 d50288f3a4aec962	P14906	Фиреби хоби ғафлат хӯрданат чанд,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	12
@@ -13339,7 +13339,7 @@ e0bdb69c275d9f12	P14912	Замони мо замона не,	A_askar-hakim	Askar
 059c649073330b76	P14914	Дар дилат ҳаст агар ишқи камол,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	13
 43730c10f0cf0890	P14915	Мо, ки дарёро убур кардем,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	free_verse	erst	9
 2bc482af0c085d10	P14916	Ҷоме, ки зи лаб нӯшанд, саршори муҳаббатҳост,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	14
-a3580b0e877f1e7c	P14917	Ман агар дар зиндагӣ ҳар вақту ҳар ҷоям,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	free_verse	erst	13
+a3580b0e877f1e7c	P14917	Ман агар дар зиндагӣ ҳар вақту ҳар ҷоям,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	13
 92c8b765ad07679e	P14918	Зиндагонӣ мешавад ҳар рӯз қимат, чора чист,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	15
 33a925eed091c5cb	P14919	Ҳар қадар санг бар саг андозӣ,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	11
 4d414ddd7d334276	P14920	Умрпаймоӣ ту ҳамчун қуллапаймоӣ шумар,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-осор-ҷилди-2_2017	Маҷмӯаи осор (ҷилди 2)	2017			2017	erstdruck	Хуҷанд	identified	erst	13
@@ -14040,7 +14040,7 @@ e18b3fabbf0fac8f	P15712	Варо додам наҷот аз ташна мурд�
 baf9a68d50c01771	P15713	Хамӯшибозият чун ноз ширин,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-ашъор-чамани-ишқу-андеша-рубоиет-дубаитиҳо-баитҳо-ҷи_2021	Маҷмӯаи ашъор. Чамани ишқу андеша (рубоиёт, дубайтиҳо, байтҳо) (ҷилди 2)	2021			2021	erstdruck	Душанбе	identified	erst	9
 ffef6234c823366d	P15714	Фақат бо мўйи лаб даъвои мардӣ мекунӣ ту,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-ашъор-чамани-ишқу-андеша-рубоиет-дубаитиҳо-баитҳо-ҷи_2021	Маҷмӯаи ашъор. Чамани ишқу андеша (рубоиёт, дубайтиҳо, байтҳо) (ҷилди 2)	2021			2021	erstdruck	Душанбе	identified	erst	16
 68a3ac6f66d0a5c4	P15715	МАЛАК ва ФАЛАК	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-ашъор-чамани-ишқу-андеша-рубоиет-дубаитиҳо-баитҳо-ҷи_2021	Маҷмӯаи ашъор. Чамани ишқу андеша (рубоиёт, дубайтиҳо, байтҳо) (ҷилди 2)	2021			2021	erstdruck	Душанбе	identified	erst	15
-63a3321866ad0b7e	P15716	ҶАВОБИ АСКАР ҲАКИМ	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-ашъор-чамани-ишқу-андеша-рубоиет-дубаитиҳо-баитҳо-ҷи_2021	Маҷмӯаи ашъор. Чамани ишқу андеша (рубоиёт, дубайтиҳо, байтҳо) (ҷилди 2)	2021			2021	erstdruck	Душанбе	free_verse	erst	13
+63a3321866ad0b7e	P15716	ҶАВОБИ АСКАР ҲАКИМ	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-ашъор-чамани-ишқу-андеша-рубоиет-дубаитиҳо-баитҳо-ҷи_2021	Маҷмӯаи ашъор. Чамани ишқу андеша (рубоиёт, дубайтиҳо, байтҳо) (ҷилди 2)	2021			2021	erstdruck	Душанбе	identified	erst	13
 17b3a26d96011416	P15717	Қофия тангу ҷавобаш набувад,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-ашъор-чамани-ишқу-андеша-рубоиет-дубаитиҳо-баитҳо-ҷи_2021	Маҷмӯаи ашъор. Чамани ишқу андеша (рубоиёт, дубайтиҳо, байтҳо) (ҷилди 2)	2021			2021	erstdruck	Душанбе	identified	erst	9
 fc9989b9c4a7fa67	P15718	Аз бекулаҳӣ,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-ашъор-чамани-ишқу-андеша-рубоиет-дубаитиҳо-баитҳо-ҷи_2021	Маҷмӯаи ашъор. Чамани ишқу андеша (рубоиёт, дубайтиҳо, байтҳо) (ҷилди 2)	2021			2021	erstdruck	Душанбе	free_verse	erst	4
 62ee23db66763694	P15719	Чунон мезебадат ин расми бепарвои дилбозӣ,	A_askar-hakim	Askar Hakim	W_askar-hakim_маҷмуаи-ашъор-чамани-ишқу-андеша-рубоиет-дубаитиҳо-баитҳо-ҷи_2021	Маҷмӯаи ашъор. Чамани ишқу андеша (рубоиёт, дубайтиҳо, байтҳо) (ҷилди 2)	2021			2021	erstdruck	Душанбе	identified	erst	14
@@ -14176,7 +14176,7 @@ ee4b4e0b6c3af93e	P15881	ПИРИ ТАНҲО	A_qutbi-kirom	Qutbi Kirom	W_qutbi-ki
 241fe906d0b62c39	P15889	НАФАСИ ОШИҚӢ	A_qutbi-kirom	Qutbi Kirom	W_qutbi-kirom_ер-меояд-шеър-манзума-достон_2002	…Ёр меояд! Шеър манзума достон	2002			2002	erstdruck	Душанбе	identified	erst	369
 42645770b752d4d1	P15890	...Мову ту раҳҷӯю ҷаҳон роҳзан,	A_qutbi-kirom	Qutbi Kirom	W_qutbi-kirom_ер-меояд-шеър-манзума-достон_2002	…Ёр меояд! Шеър манзума достон	2002			2002	erstdruck	Душанбе	identified	erst	1562
 c82b3bbae744545c	P15896	Сўи дили пурҳавасу орзу,	A_qutbi-kirom	Qutbi Kirom	W_qutbi-kirom_ер-меояд-шеър-манзума-достон_2002	…Ёр меояд! Шеър манзума достон	2002			2002	erstdruck	Душанбе	identified	erst	25
-662be99954a8f7c3	P15897	ЭҲЁ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_шуъла-дар-санг_2011	Шӯъла дар санг	2011			2011	erstdruck	Душанбе	detection_failed	erst	126
+662be99954a8f7c3	P15897	ЭҲЁ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_шуъла-дар-санг_2011	Шӯъла дар санг	2011			2011	erstdruck	Душанбе	identified	erst	126
 10d614408cb1623b	P15898	САЛОМ!	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_шуъла-дар-санг_2011	Шӯъла дар санг	2011			2011	erstdruck	Душанбе	free_verse	erst	68
 2336cd896e39a9e9	P15899	БАРФ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_шуъла-дар-санг_2011	Шӯъла дар санг	2011			2011	erstdruck	Душанбе	identified	erst	59
 c9c329a261bd1e75	P15900	ГАНҶИ БОДОВАРД	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_шуъла-дар-санг_2011	Шӯъла дар санг	2011			2011	erstdruck	Душанбе	identified	erst	110
@@ -14272,7 +14272,7 @@ c266799f500cc6ab	P16021	ШЕЪРИ НИГОҲИ ШАМС	A_gulruxsor-safieva	Gul
 d0a20200ffe0846a	P16026	ЛОЛИ САДЗАБОН	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_шуъла-дар-санг_2011	Шӯъла дар санг	2011			2011	erstdruck	Душанбе	identified	erst	101
 90bb2c8489b83357	P16027	ҲАВАСИ НАФАС	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_шуъла-дар-санг_2011	Шӯъла дар санг	2011			2011	erstdruck	Душанбе	identified	erst	127
 da01ac9d5f5e4836	P16028	ПАЙКОРИ НИҚОР	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_шуъла-дар-санг_2011	Шӯъла дар санг	2011			2011	erstdruck	Душанбе	identified	erst	111
-4430f8e29c3f7ae4	P16029	ҚОСИДИ ЯЗДОН	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_шуъла-дар-санг_2011	Шӯъла дар санг	2011			2011	erstdruck	Душанбе	detection_failed	erst	79
+4430f8e29c3f7ae4	P16029	ҚОСИДИ ЯЗДОН	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_шуъла-дар-санг_2011	Шӯъла дар санг	2011			2011	erstdruck	Душанбе	identified	erst	79
 c6bf012cc758edf2	P16030	ТАРАБИ ТАРОНА	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_шуъла-дар-санг_2011	Шӯъла дар санг	2011			2011	erstdruck	Душанбе	identified	erst	97
 760c77274deed283	P16031	ХОБИ БЕДОРӢ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_шуъла-дар-санг_2011	Шӯъла дар санг	2011			2011	erstdruck	Душанбе	identified	erst	102
 57bfdcc248192a6e	P16032	ТАФСИРИ ЗУЛМАТ	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_шуъла-дар-санг_2011	Шӯъла дар санг	2011			2011	erstdruck	Душанбе	identified	erst	63
@@ -14448,7 +14448,7 @@ dd98d5d3ebb543ef	P16214	Агар бардамад офтоби маориф,	A_a
 8ce2c9d328701092	P16215	Сабақи Украина	A_abdullohi-rahnamo	Abdullohi Rahnamo	W_abdullohi-rahnamo_дуст-дор-зистан_2021	Дӯст дор зистан	2021			2021	erstdruck	Душанбе	identified	erst	157
 1a33373449dd806a	P16216	Кардон – марз, сарҳад (ба забони украинӣ)	A_abdullohi-rahnamo	Abdullohi Rahnamo	W_abdullohi-rahnamo_дуст-дор-зистан_2021	Дӯст дор зистан	2021			2021	erstdruck	Душанбе	identified	erst	90
 26d9d9438b43a809	P16217	Суруди «Достони истиқлол»	A_abdullohi-rahnamo	Abdullohi Rahnamo	W_abdullohi-rahnamo_дуст-дор-зистан_2021	Дӯст дор зистан	2021			2021	erstdruck	Душанбе	identified	erst	117
-ea4b2abef2332019	P16218	Суруди «Литсейи Раҳнамо»	A_abdullohi-rahnamo	Abdullohi Rahnamo	W_abdullohi-rahnamo_дуст-дор-зистан_2021	Дӯст дор зистан	2021			2021	erstdruck	Душанбе	identified	erst	126
+ea4b2abef2332019	P16218	Суруди «Литсейи Раҳнамо»	A_abdullohi-rahnamo	Abdullohi Rahnamo	W_abdullohi-rahnamo_дуст-дор-зистан_2021	Дӯст дор зистан	2021			2021	erstdruck	Душанбе	detection_failed	erst	126
 c29c99e8e2cf3443	P16219	Мазмун аз устод Мирсаид Миршакар	A_abdullohi-rahnamo	Abdullohi Rahnamo	W_abdullohi-rahnamo_дуст-дор-зистан_2021	Дӯст дор зистан	2021			2021	erstdruck	Душанбе	identified	erst	85
 0c282ddc7500f829	P16220	ХИРАД…	A_abdullohi-rahnamo	Abdullohi Rahnamo	W_abdullohi-rahnamo_дуст-дор-зистан_2021	Дӯст дор зистан	2021			2021	erstdruck	Душанбе	identified	erst	20
 b948f60497adf17d	P16221	Дар водии Вахон	A_abdullohi-rahnamo	Abdullohi Rahnamo	W_abdullohi-rahnamo_дуст-дор-зистан_2021	Дӯст дор зистан	2021			2021	erstdruck	Душанбе	identified	erst	68
@@ -16126,7 +16126,7 @@ b86c042b51a4b34d	P19131	Аз оғўше зи ишқ афсона рафтӣ,	A_k
 ce426d922af67269	P19132	Ҷони ман, шом шуд, намеойӣ?	A_khovari-abulhay	Khovari Abulhay	W_khovari-abulhay_паимон-дар-андеша-маҷмуаи-ашъор_2018	Паймон дар андеша. Маҷмӯаи ашъор	2018			2018	erstdruck	Душанбе	identified	erst	52
 85f60786b3dfc65b	P19133	Эй чатри паноҳи ман з-ашки ғаму бедодӣ,	A_khovari-abulhay	Khovari Abulhay	W_khovari-abulhay_паимон-дар-андеша-маҷмуаи-ашъор_2018	Паймон дар андеша. Маҷмӯаи ашъор	2018			2018	erstdruck	Душанбе	identified	erst	68
 276a9c50489beb40	P19134	Расми риндонаро чӣ медонӣ?	A_khovari-abulhay	Khovari Abulhay	W_khovari-abulhay_паимон-дар-андеша-маҷмуаи-ашъор_2018	Паймон дар андеша. Маҷмӯаи ашъор	2018			2018	erstdruck	Душанбе	identified	erst	66
-3d1781c099a2a774	P19135	Нахли ишқамро ту имшаб меваи ноб,	A_khovari-abulhay	Khovari Abulhay	W_khovari-abulhay_паимон-дар-андеша-маҷмуаи-ашъор_2018	Паймон дар андеша. Маҷмӯаи ашъор	2018			2018	erstdruck	Душанбе	detection_failed	erst	82
+3d1781c099a2a774	P19135	Нахли ишқамро ту имшаб меваи ноб,	A_khovari-abulhay	Khovari Abulhay	W_khovari-abulhay_паимон-дар-андеша-маҷмуаи-ашъор_2018	Паймон дар андеша. Маҷмӯаи ашъор	2018			2018	erstdruck	Душанбе	identified	erst	82
 8d89d34855146520	P19136	Раҳии ҷон дар қадамат чист, агар меойӣ?	A_khovari-abulhay	Khovari Abulhay	W_khovari-abulhay_паимон-дар-андеша-маҷмуаи-ашъор_2018	Паймон дар андеша. Маҷмӯаи ашъор	2018			2018	erstdruck	Душанбе	identified	erst	103
 d12b526cf0e0ef81	P19137	Бас-бас, ин изтироб яъне чӣ?	A_khovari-abulhay	Khovari Abulhay	W_khovari-abulhay_паимон-дар-андеша-маҷмуаи-ашъор_2018	Паймон дар андеша. Маҷмӯаи ашъор	2018			2018	erstdruck	Душанбе	identified	erst	96
 3818a2cecd1367b4	P19138	РУБОӢ	A_khovari-abulhay	Khovari Abulhay	W_khovari-abulhay_паимон-дар-андеша-маҷмуаи-ашъор_2018	Паймон дар андеша. Маҷмӯаи ашъор	2018			2018	erstdruck	Душанбе	identified	erst	28
@@ -16738,9 +16738,9 @@ cea76e2ef40ef522	P19889	ДАРВЕШ	A_odina-mirak	Odina Mirak	W_odina-mirak_ч�
 7deef65e91a17fae	P19896	НАВРӮЗ ШУД	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	51
 a8bba7b88395217c	P19897	Ҷонро ба саҳроҳо занем,	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	49
 b642870d950baebf	P19898	СОЛИНАВӢ	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	123
-0a67035b5084b684	P19900	РУҶӮИ ДУШАНБЕ	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	detection_failed	erst	131
+0a67035b5084b684	P19900	РУҶӮИ ДУШАНБЕ	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	131
 208f9321fbcda1a4	P19902	РУҶӮИ САМАРҚАНД	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	101
-aa0bfcd6a28aba7d	P19903	РУҶӮЪИ БУХОРО	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	detection_failed	erst	188
+aa0bfcd6a28aba7d	P19903	РУҶӮЪИ БУХОРО	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	188
 e338555167cbeb6f	P19905	ДЕҲҚОН	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	71
 dd3030fbf306e6a6	P19906	МӮЪҶИЗАИ ДЕҲҚОН	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	98
 bbfa7f242c2c05a0	P19908	СУРУДИ ГЕОЛОГ	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	85
@@ -16925,7 +16925,7 @@ d88e064775cb5f31	P20193	ВАФО	A_odina-mirak	Odina Mirak	W_odina-mirak_чаш�
 67c6979e75408282	P20196	ХОТИРА	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	460
 c15f7af3b63ecb35	P20200	ТӮЙ	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	193
 ea3241210bedd535	P20202	ХАЙРБОД	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	104
-d85fad5bd268e241	P20204	МАҚСУДА	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	detection_failed	erst	160
+d85fad5bd268e241	P20204	МАҚСУДА	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	160
 5cf7a8f6a7f0566f	P20206	БА ЁДИ УМРИҚУЛИ ҲАҚБЕРДӢ	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	33
 2891270432571826	P20207	ОДАМИ НАҒЗ	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	373
 49f06394b09a1e12	P20210	МӮЪМИНОБОДНОМА	A_odina-mirak	Odina Mirak	W_odina-mirak_чашмаи-офтоб-шеърҳо_2008	Чашмаи офтоб. Шеърҳо	2008			2008	erstdruck	Душанбе	identified	erst	20
@@ -18984,7 +18984,7 @@ bfe5590aa7b1d015	P22469	ПОМОНДА	A_alimuhammad-murodi	Alimuhammad Murodi	W
 4d3180c66b13b13b	P22473	ЗАМИНИ СУРХ	A_alimuhammad-murodi	Alimuhammad Murodi	W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018	Сунбулкон (гулчини ашъор)	2018			2018	erstdruck		identified	erst	22
 657dae6e4cbd726c	P22474	БАҲОРИ БИЁБОН	A_alimuhammad-murodi	Alimuhammad Murodi	W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018	Сунбулкон (гулчини ашъор)	2018			2018	erstdruck		free_verse	erst	13
 5fa88842e3499a18	P22475	СУРОҒАИ ҶАВОНӢ	A_alimuhammad-murodi	Alimuhammad Murodi	W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018	Сунбулкон (гулчини ашъор)	2018			2018	erstdruck		identified	erst	22
-a78ada76e03bbde7	P22476	КИШТАИ САРИ РОҲ	A_alimuhammad-murodi	Alimuhammad Murodi	W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018	Сунбулкон (гулчини ашъор)	2018			2018	erstdruck		free_verse	erst	21
+a78ada76e03bbde7	P22476	КИШТАИ САРИ РОҲ	A_alimuhammad-murodi	Alimuhammad Murodi	W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018	Сунбулкон (гулчини ашъор)	2018			2018	erstdruck		identified	erst	21
 eb99d2902a2c63f7	P22477	ГУЛИ КАЛЛАКАН	A_alimuhammad-murodi	Alimuhammad Murodi	W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018	Сунбулкон (гулчини ашъор)	2018			2018	erstdruck		identified	erst	27
 0ff822601d109665	P22478	ХАРИТАИ ЗИНДАГӢ	A_alimuhammad-murodi	Alimuhammad Murodi	W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018	Сунбулкон (гулчини ашъор)	2018			2018	erstdruck		identified	erst	13
 95b1c3166c261f0e	P22479	БЕМОРИ ТАНҲОӢ	A_alimuhammad-murodi	Alimuhammad Murodi	W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018	Сунбулкон (гулчини ашъор)	2018			2018	erstdruck		free_verse	erst	15
@@ -20646,7 +20646,7 @@ c03a6bdc96d217cc	P24233	МАРМАРИ ДИЛҲО	A_rustami-vahhob	Rustami Vahho
 51db79759108ed63	P24234	ФИРДАВСӢ:	A_rustami-vahhob	Rustami Vahhob	W_rustami-vahhob_салом-маҷмуаи-ашъор_2015	Салом (маҷмӯаи ашъор)	2015			2015	erstdruck		identified	erst	23
 994111910547dbd2	P24235	МЕҲРИ МОДАР	A_rustami-vahhob	Rustami Vahhob	W_rustami-vahhob_салом-маҷмуаи-ашъор_2015	Салом (маҷмӯаи ашъор)	2015			2015	erstdruck		identified	erst	81
 d81e9c38359f1ca6	P24236	ДОМОНИ КӮҲИСТОН	A_rustami-vahhob	Rustami Vahhob	W_rustami-vahhob_салом-маҷмуаи-ашъор_2015	Салом (маҷмӯаи ашъор)	2015			2015	erstdruck		identified	erst	96
-600b6dfb773ce599	P24237	НУСХАИ ЗАМОНАСОЗ	A_rustami-vahhob	Rustami Vahhob	W_rustami-vahhob_салом-маҷмуаи-ашъор_2015	Салом (маҷмӯаи ашъор)	2015			2015	erstdruck		detection_failed	erst	209
+600b6dfb773ce599	P24237	НУСХАИ ЗАМОНАСОЗ	A_rustami-vahhob	Rustami Vahhob	W_rustami-vahhob_салом-маҷмуаи-ашъор_2015	Салом (маҷмӯаи ашъор)	2015			2015	erstdruck		identified	erst	209
 71c30e36fe8f0f89	P24238	ДОМГУСИЛ	A_rustami-vahhob	Rustami Vahhob	W_rustami-vahhob_салом-маҷмуаи-ашъор_2015	Салом (маҷмӯаи ашъор)	2015			2015	erstdruck		free_verse	erst	22
 00a58869d2bd06d3	P24239	“ЧАШМАИ БАРАҲНА”	A_rustami-vahhob	Rustami Vahhob	W_rustami-vahhob_салом-маҷмуаи-ашъор_2015	Салом (маҷмӯаи ашъор)	2015			2015	erstdruck		identified	erst	21
 6fc76f448f29c2c9	P24240	Эй кӯҳ, ғурури ту писанд аст маро,	A_rustami-vahhob	Rustami Vahhob	W_rustami-vahhob_салом-маҷмуаи-ашъор_2015	Салом (маҷмӯаи ашъор)	2015			2015	erstdruck		identified	erst	25
@@ -24146,7 +24146,7 @@ f1b7c0cb7ace6c57	P28616	Дили ман фасли гулгардонӣ дора
 ad1fce5216dd8aee	P28617	Андар ин шаҳр барои ҳамагон танҳоям,	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	identified	erst	13
 0fc4231008a4b62f	P28618	Дар олами фонӣ ҳамагон меҳмонем,	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	identified	erst	9
 fe676dee4aad6b56	P28619	Базми моро шамъи дидори шумо равшан кунад,	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	identified	erst	13
-d4c6fd83e96fa20b	P28620	Тоза кардам дудаи чашми ҳасудонро,	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	free_verse	erst	10
+d4c6fd83e96fa20b	P28620	Тоза кардам дудаи чашми ҳасудонро,	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	identified	erst	10
 e9f140cf6cd9235e	P28621	Мани зан пеши номардон нагирям,	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	identified	erst	9
 cb5ae05cfee245a4	P28622	Гуле бишкуфту шоир кард булбулро,	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	identified	erst	12
 9223eada05f49e82	P28623	Дар ту ман ҷурму гуноҳи хештанро дӯст дорам,	A_gulruxsor-safieva	Gulruxsor Safieva	W_gulruxsor-safieva_ҷовидона_2008	Ҷовидона	2008			2008	erstdruck	Душанбе	identified	erst	13
