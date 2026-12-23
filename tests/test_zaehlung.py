@@ -47,11 +47,10 @@ def test_block_ohne_abschnitte_ohne_teil_von():
 
 
 def test_aphorismen_zaehlen_nicht(tmp_path, monkeypatch):
-    """Ein als Aphorismus markiertes Stück bleibt im Korpus, zählt aber in keiner Zahl und erscheint im
-    Export erst ab der Version, die die Markierung kennt."""
+    """Ein als Aphorismus markiertes Stück bleibt im Korpus, zählt aber in keiner Zahl und
+    erscheint nicht im öffentlichen Export (der Anfang eines Einzeilers wäre sein ganzer Text)."""
     import json
 
-    from wazan import corpus_core as cc
     from wazan import knowledge_export as ke
     from wazan.corpus_core import Corpus, counted
 
@@ -66,7 +65,5 @@ def test_aphorismen_zaehlen_nicht(tmp_path, monkeypatch):
     c.save()
     master = next((tmp_path / "korpus").rglob("corpus.json"))
     monkeypatch.setattr(ke, "ROOT", tmp_path / "nichts")
-    for version, n in (("2.5.4", 1), ("2.5.5", 2)):
-        monkeypatch.setattr(cc, "__version__", version)
-        aus = ke.export_public_features(master, tmp_path / f"export_{version}.json")
-        assert len(json.loads(aus.read_text(encoding="utf-8"))["poems"]) == n
+    aus = ke.export_public_features(master, tmp_path / "export.json").read_text(encoding="utf-8")
+    assert len(json.loads(aus)["poems"]) == 1 and "Хандаи гул" not in aus

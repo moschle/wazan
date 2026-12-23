@@ -223,11 +223,11 @@ def export_public_features(master_path: Path = MASTER,
         raise FileNotFoundError(f"{master_path} not found")
 
     master = json.loads(master_path.read_text(encoding="utf-8"))
-    from wazan.corpus_core import NICHT_GEZAEHLT, NICHT_GEZAEHLT_AB, __version__
-    markiert_mit = tuple(int(x) for x in __version__.split(".")[:3]) >= NICHT_GEZAEHLT_AB
+    from wazan.corpus_core import NICHT_GEZAEHLT
     poems_out = []
     for poem in master.get("poems", []):
-        if poem.get("form") in NICHT_GEZAEHLT and not markiert_mit:   # older apps would count them
+        # aphorisms are no poems, and the incipit of a one-line piece would publish its whole text
+        if poem.get("form") in NICHT_GEZAEHLT:
             continue
         full_text = poem.get("text", "")
         clean = _strip_private(poem)
