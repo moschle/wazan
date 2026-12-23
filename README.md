@@ -226,7 +226,8 @@ External data belong in `data/extern/`, which is git-ignored.
 
 | Version | DOI | Note |
 |---|---|---|
-| 2.5.4 (22 Dec 2026) | [10.5281/zenodo.25510630](https://doi.org/10.5281/zenodo.25510630) | current version: corrections to the data reach the app even when `main` holds program changes that are not released yet; the first line of a poem is shown as its opening |
+| 2.5.5 (23 Dec 2026) | see all versions | current version: every change between the printings of a poem is kept and shown as a tree, verse by verse and as a table; word search that finds inflected forms, page *Words* rearranged; the first line of a poem counts as a verse unless it is a heading, dedication or motto (237 classifications changed); marked aphorisms are not counted; data as of 22 Dec 2026 (24,904 poems) |
+| 2.5.4 (22 Dec 2026) | [10.5281/zenodo.25510630](https://doi.org/10.5281/zenodo.25510630) | corrections to the data reach the app even when `main` holds program changes that are not released yet; the first line of a poem is shown as its opening |
 | 2.5.3 (22 Dec 2026) | [10.5281/zenodo.25509983](https://doi.org/10.5281/zenodo.25509983) | the local model can read every scanned page once and compare it with the corpus (`scripts/ki/seiten_lesen.py`); data as of 20 Dec 2026, published 22 Dec (36 lines corrected at the page image) |
 | 2.5.2 (20 Dec 2026) | [10.5281/zenodo.25446689](https://doi.org/10.5281/zenodo.25446689) | corrections to the public data reach the app without a release; data as of 20 Dec 2026 (24,888 poems, 135 missing verse lines added) |
 | 2.5.1 (19 Dec 2026) | [10.5281/zenodo.25429458](https://doi.org/10.5281/zenodo.25429458) | installer for Windows; text recognition uses the Tajik model when it is installed |
@@ -244,7 +245,7 @@ Version 2 removed measures without a stated basis (literary scores, haiku and pr
 
 Please cite the version you used. Metadata are in [`CITATION.cff`](CITATION.cff); GitHub offers them as BibTeX or APA under “Cite this repository”.
 
-> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.5.4, 2026. https://doi.org/10.5281/zenodo.25510630
+> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.5.5, 2026. https://doi.org/10.5281/zenodo.22807228
 
 The DOI [10.5281/zenodo.22807228](https://doi.org/10.5281/zenodo.22807228) stands for all versions and always leads to the newest one; to name the state you worked with, cite the DOI of the version.
 
