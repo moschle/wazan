@@ -226,7 +226,7 @@ External data belong in `data/extern/`, which is git-ignored.
 
 | Version | DOI | Note |
 |---|---|---|
-| 2.5.5 (23 Dec 2026) | see all versions | current version: every change between the printings of a poem is kept and shown as a tree, verse by verse and as a table; word search that finds inflected forms, page *Words* rearranged; filter for poems for children; the first line of a poem counts as a verse unless it is a heading, dedication or motto (237 classifications changed); marked aphorisms are not counted; data as of 22 Dec 2026 (24,904 poems) |
+| 2.5.5 (23 Dec 2026) | see all versions | current version: every change between the printings of a poem is kept and shown as a tree, verse by verse and as a table; word search that finds inflected forms, page *Words* rearranged; filter for poems for children; the first line of a poem counts as a verse unless it is a heading, dedication or motto (237 classifications changed); marked aphorisms are not counted; data as of 23 Dec 2026 (24,902 poems) |
 | 2.5.4 (22 Dec 2026) | [10.5281/zenodo.25510630](https://doi.org/10.5281/zenodo.25510630) | corrections to the data reach the app even when `main` holds program changes that are not released yet; the first line of a poem is shown as its opening |
 | 2.5.3 (22 Dec 2026) | [10.5281/zenodo.25509983](https://doi.org/10.5281/zenodo.25509983) | the local model can read every scanned page once and compare it with the corpus (`scripts/ki/seiten_lesen.py`); data as of 20 Dec 2026, published 22 Dec (36 lines corrected at the page image) |
 | 2.5.2 (20 Dec 2026) | [10.5281/zenodo.25446689](https://doi.org/10.5281/zenodo.25446689) | corrections to the public data reach the app without a release; data as of 20 Dec 2026 (24,888 poems, 135 missing verse lines added) |
