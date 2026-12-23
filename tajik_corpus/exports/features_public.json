@@ -751061,6 +751061,134 @@
    "ҷомест": 1
   }
  },
+ "not_counted": [
+  {
+   "id": "P29357",
+   "form": "aphorismus",
+   "author_id": "A_alimuhammad-murodi",
+   "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+   "attestations": [
+    {
+     "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+     "page": 414
+    }
+   ],
+   "lines": 1,
+   "text_sha256": "8c845afd35251892963b7f0fca902c5c4b1bb08eb41f8a4e8d3afb520e410ace"
+  },
+  {
+   "id": "P29358",
+   "form": "aphorismus",
+   "author_id": "A_alimuhammad-murodi",
+   "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+   "attestations": [
+    {
+     "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+     "page": 414
+    }
+   ],
+   "lines": 1,
+   "text_sha256": "95195548f4685eb16beeed7c6992fc18e14c16333a36d473594b82f623bb94df"
+  },
+  {
+   "id": "P29359",
+   "form": "aphorismus",
+   "author_id": "A_alimuhammad-murodi",
+   "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+   "attestations": [
+    {
+     "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+     "page": 415
+    }
+   ],
+   "lines": 1,
+   "text_sha256": "2bdde71d33c0ee9de9f3628f5da670bfdca0a2031f7214dfa2dfa966ccdb4e43"
+  },
+  {
+   "id": "P29360",
+   "form": "aphorismus",
+   "author_id": "A_alimuhammad-murodi",
+   "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+   "attestations": [
+    {
+     "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+     "page": 415
+    }
+   ],
+   "lines": 1,
+   "text_sha256": "a785f79c2266907d3efc755324239436df1330c9729d0617c24ef8fd1f7bae95"
+  },
+  {
+   "id": "P29361",
+   "form": "aphorismus",
+   "author_id": "A_alimuhammad-murodi",
+   "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+   "attestations": [
+    {
+     "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+     "page": 415
+    }
+   ],
+   "lines": 1,
+   "text_sha256": "70b6dabed7981f24e98702e9e2be61b942cc9ed63ace378660c486fbb6c86001"
+  },
+  {
+   "id": "P29362",
+   "form": "aphorismus",
+   "author_id": "A_alimuhammad-murodi",
+   "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+   "attestations": [
+    {
+     "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+     "page": 423
+    }
+   ],
+   "lines": 1,
+   "text_sha256": "1779684169505802cac3e872d1b8b664020dfd9c8f0ac1fda1b2f273eb9604aa"
+  },
+  {
+   "id": "P29363",
+   "form": "aphorismus",
+   "author_id": "A_alimuhammad-murodi",
+   "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+   "attestations": [
+    {
+     "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+     "page": 385
+    }
+   ],
+   "lines": 1,
+   "text_sha256": "33e6e9433b8c50dbfb4674a72a79bc961a52c18a6e32293891c6e2d2b91968c6"
+  },
+  {
+   "id": "P29364",
+   "form": "aphorismus",
+   "author_id": "A_alimuhammad-murodi",
+   "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+   "attestations": [
+    {
+     "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+     "page": 396
+    }
+   ],
+   "lines": 1,
+   "text_sha256": "e567714dff12f4ef054262a8a08f2598a1ec3572a07ab0f81ef73b384d1ecfb3"
+  },
+  {
+   "id": "P29365",
+   "form": "aphorismus",
+   "author_id": "A_alimuhammad-murodi",
+   "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+   "attestations": [
+    {
+     "work_id": "W_alimuhammad-murodi_сунбулкон-гулчини-ашъор_2018",
+     "page": 397
+    }
+   ],
+   "lines": 1,
+   "text_sha256": "5ef1f1a7edff9499261d5188a7aaed61faa27dc2f556e66b7eb3f6184b9ba064"
+  }
+ ],
  "poems": [
   {
    "id": "DT01",
