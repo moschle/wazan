@@ -109,7 +109,7 @@ The interface is available in English, German and Tajik.
 
 **Seeing the versions.** The page *Versions* lists the poems with several printings or every single changed verse, to be filtered by author, volume, kind of change and word. The page of a poem draws its printings as a tree, each hanging from the earlier printing whose wording is closest, and sets any two of them side by side (`src/wazan/synopse.py`): changed, moved, dropped and new verses, with probable reading errors and framing lines marked apart.
 
-**Vocabulary.** Lexical diversity as MTLD (McCarthy & Jarvis 2010). Word fields are editable lists of words; base and inflected forms are counted, without title and dedication.
+**Vocabulary.** Lexical diversity of a poem as MTLD (McCarthy & Jarvis 2010); of a group of poems as the number of different words expected in a random sample of fixed size (rarefaction, Hurlbert 1971; page *Words*), so that groups of different size can be compared. Word fields are editable lists of words; base and inflected forms are counted, without title and dedication.
 
 Every rule that changed since 1.2.0 can be switched back for comparison with an environment variable (`TPA_*`); the list is on the method page.
 
@@ -228,7 +228,8 @@ External data belong in `data/extern/`, which is git-ignored.
 
 | Version | DOI | Note |
 |---|---|---|
-| 2.5.5 (23 Dec 2026) | [10.5281/zenodo.25560168](https://doi.org/10.5281/zenodo.25560168) | current version: every change between the printings of a poem is kept and shown as a tree, verse by verse and as a table; word search that finds inflected forms, page *Words* rearranged; filter for poems for children; the first line of a poem counts as a verse unless it is a heading, dedication or motto (237 classifications changed); marked aphorisms are not counted; data as of 23 Dec 2026 (24,902 poems) |
+| 2.5.6 (23 Dec 2026) | see all versions | current version: interface in the layout of 2.5.4 again, with a flat menu and the explanations gathered under *Guide and method*; page *Compare* renamed *Metre*; on *Review* the poem is shown first, the scansion is corrected verse by verse and a reading by hand names the binding (classical, Nimāʾī, syllabic, no metre) and the family; lexical diversity as the expected number of different words in a sample of fixed size; word fields follow the selection of the page *Words* and are given per 10,000 words; new metre ramal with a single long syllable at the end (61 classifications changed); aphorisms are left out of the public export |
+| 2.5.5 (23 Dec 2026) | [10.5281/zenodo.25560168](https://doi.org/10.5281/zenodo.25560168) | every change between the printings of a poem is kept and shown as a tree, verse by verse and as a table; word search that finds inflected forms, page *Words* rearranged; filter for poems for children; the first line of a poem counts as a verse unless it is a heading, dedication or motto (237 classifications changed); marked aphorisms are not counted; data as of 23 Dec 2026 (24,902 poems) |
 | 2.5.4 (22 Dec 2026) | [10.5281/zenodo.25510630](https://doi.org/10.5281/zenodo.25510630) | corrections to the data reach the app even when `main` holds program changes that are not released yet; the first line of a poem is shown as its opening |
 | 2.5.3 (22 Dec 2026) | [10.5281/zenodo.25509983](https://doi.org/10.5281/zenodo.25509983) | the local model can read every scanned page once and compare it with the corpus (`scripts/ki/seiten_lesen.py`); data as of 20 Dec 2026, published 22 Dec (36 lines corrected at the page image) |
 | 2.5.2 (20 Dec 2026) | [10.5281/zenodo.25446689](https://doi.org/10.5281/zenodo.25446689) | corrections to the public data reach the app without a release; data as of 20 Dec 2026 (24,888 poems, 135 missing verse lines added) |
@@ -247,7 +248,7 @@ Version 2 removed measures without a stated basis (literary scores, haiku and pr
 
 Please cite the version you used. Metadata are in [`CITATION.cff`](CITATION.cff); GitHub offers them as BibTeX or APA under “Cite this repository”.
 
-> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.5.5, 2026. https://doi.org/10.5281/zenodo.25560168
+> Schlenstedt, Moritz. *wazan: metre and free verse in Tajik poetry*. Version 2.5.6, 2026. https://doi.org/10.5281/zenodo.22807228
 
 The DOI [10.5281/zenodo.22807228](https://doi.org/10.5281/zenodo.22807228) stands for all versions and always leads to the newest one; to name the state you worked with, cite the DOI of the version.
 
