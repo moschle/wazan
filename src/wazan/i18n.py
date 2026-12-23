@@ -413,7 +413,7 @@ T = {
     'view_balken': {'en': 'Bars', 'de': 'Balken', 'tg': 'Сутунҳо'},
     'view_tabelle': {'en': 'Table', 'de': 'Tabelle', 'tg': 'Ҷадвал'},
     'axis_linear': {'en': 'Linear axis', 'de': 'Achse linear', 'tg': 'Меҳвари хаттӣ'},
-    'axis_widened': {'en': 'axis widened (root scale)', 'de': 'Achse geweitet (Wurzelskala)', 'tg': 'меҳвар васеъ шудааст (миқёси решавӣ)'},
+    'axis_widened': {'en': 'root scale', 'de': 'Wurzelskala', 'tg': 'миқёси решавӣ'},
     'skip': {'en': 'Skip', 'de': 'Überspringen', 'tg': 'Гузаштан'},
     'corpus_changed': {'en': 'Nothing saved: the corpus was changed meanwhile by an import or a recomputation, or is locked. Please reload the page and add the file again.', 'de': 'Nichts gespeichert: Das Korpus wurde inzwischen von einem Import oder einer Neuberechnung geändert oder ist gesperrt. Bitte die Seite neu laden und die Datei noch einmal aufnehmen.', 'tg': 'Чизе сабт нашуд: корпус дар ин миён бо воридот ё ҳисоби нав тағйир ёфт ё баста аст. Лутфан саҳифаро аз нав бор кунед ва файлро бори дигар илова кунед.'},
 }

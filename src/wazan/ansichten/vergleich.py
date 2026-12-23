@@ -51,7 +51,7 @@ with a_ueb:
     if a_ueb.open:
         abd = abdruck_tabelle()
         df = abd if alle else abd[abd["first"]]
-        st.caption(f"{zahl(len(df))} {t('poems')} \\ {df['wid'].nunique()} {t('volumes')} \\ {df['aid'].nunique()} {t('authors')}")
+        st.caption(f"{len(df):,}".replace(",", ".") + f" {t('poems')} \\ {df['wid'].nunique()} {t('volumes')} \\ {df['aid'].nunique()} {t('authors')}")
         st.markdown(f"### {t('timeline')}")
         c = st.columns(2)
         ansicht = c[0].radio(t("tl_view"), ["linien", "baende"], format_func=lambda k: t("tl_" + k),
