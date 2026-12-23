@@ -19,6 +19,7 @@ from wazan.ansichten import verweise as v
 from wazan.ansichten.analyse import zeige
 from wazan.ansichten.daten import baende, diagramm, frei_ohne_einzelverse, korpus, tabelle
 from wazan.i18n import fehlt, prozent, sprache, t, zahl
+from wazan.kindergedichte import im_werk, teil_von
 
 df = tabelle()
 if df.empty:
@@ -164,6 +165,8 @@ def uebersicht():
             b = B[B["author"].isin(au)] if au else B
             if such.strip():
                 b = b[b["work"].str.contains(such.strip(), case=False, regex=False)]
+            if B["kinder"].any() and st.checkbox(t("children_volumes"), key="k_b_kinder"):
+                b = b[b["kinder"] > 0]
             st.caption(f"{len(b)} {t('volumes')} \\ {t('click_opens')}")
             band_liste(b.reset_index(drop=True), "k_baende")
 
@@ -197,6 +200,11 @@ def uebersicht():
                 mit = {i for r in fb.uebersicht() if r["ueberarbeitung"] + r["starke_ueberarbeitung"] + r["neufassung"]
                        for i in fam.get(r["id"], (r["id"],))}
                 f = f[f["id"].isin(mit)]
+            if df["children"].any():
+                kinder = st.radio(t("children"), ["mit", "ohne", "nur"], format_func=lambda k: t("children_" + k),
+                                  horizontal=True, key="k_kinder")
+                if kinder != "mit":
+                    f = f[f["children"] == (kinder == "nur")]
             if au:
                 f = f[f["author"].isin(au)]
             if wk:  # a volume shows every poem it prints, reprints included
@@ -300,6 +308,16 @@ def band_vermerk(band):
     st.caption("  \n".join(zeilen))
 
 
+def kinder_vermerk(teil):
+    """Why poems count as poems for children: the wording of the volume, or where the assignment comes from."""
+    if not teil:
+        return
+    umfang = t("children_whole") if teil["seiten"] is None else f"{t('pages_short')} {teil['seiten'][0]}–{teil['seiten'][1]}"
+    beleg = (f"„{teil['beleg']}“, {t('pages_short')} {teil['beleg_seite']}" if teil["beleg"]
+             else f"{t('children_no_wording')} {teil['grundlage']}")
+    st.caption(f"{t('children')} ({umfang}): {beleg}")
+
+
 def band_seite(wid):
     w = WK.get(wid)
     if not w:
@@ -314,12 +332,14 @@ def band_seite(wid):
            (t("publisher"), html.escape(b["publisher"])), (t("city"), html.escape(b["city"])),
            (t("source_type"), t("st_" + b["source_type"]))])
     werte([(t("poems_cap"), b["n"]), (t("first_prints"), b["erst"]), (t("changed_versions"), b["fassung"]),
-           (t("reprints"), b["wieder"]), (t("status_free_verse"), anteil(b["frei"])),
+           (t("reprints"), b["wieder"]), (t("children"), b["kinder"] or ""), (t("status_free_verse"), anteil(b["frei"])),
            (t("single_verses"), b["einzel"] or ""), (t("free_share_single"), anteil(b["frei_ohne"]) if b["einzel"] else ""),
            (t("status_identified"), anteil(b["metrisch"])), (t("hand_share"), anteil(b["hand"]))])
     if b["note"]:
         st.caption(f"{t('note')}: {b['note']}")
     band_vermerk(w.get("band"))
+    if b["kinder"]:
+        kinder_vermerk(im_werk(wid))
     o = [len(us.offen(p)) for p in d.get("poems", []) if p.get("work_id") == wid and us.offen(p)]
     if o:
         st.caption(f"{t('uncertain')}: {sum(o)} {t('uncertain_vol')} {len(o)} {t('poems_cap')}")
@@ -422,6 +442,7 @@ def gedicht_seite(pid):
     baum(pid)
     zeige(p["text"], p)
     unsichere_stellen(p)
+    kinder_vermerk(teil_von(p))
     st.caption(t("local_note"))
 
 

@@ -27,6 +27,7 @@ from collections import Counter, defaultdict
 from typing import Any, Callable, Dict, List, Optional
 
 from wazan.corpus_core import Corpus, counted, form_label, without_single_verses
+from wazan.kindergedichte import ist_kindergedicht
 
 logger = logging.getLogger(__name__)
 
@@ -104,7 +105,7 @@ def welch_t(a: List[float], b: List[float]) -> Optional[Dict[str, float]]:
 
 def group_poems(corpus: Corpus, by: str, abdrucke: bool = False) -> Dict[str, List[Dict]]:
     """Group poems by 'author', 'work', 'source_type', 'period', 'decade',
-    'year' or 'draft_status'.
+    'year', 'draft_status' or 'children' (declared to be for children, or not).
 
     By default every poem counts once, at its first printing: a reprint in a
     later volume is not a further poem (also where the full comparison found
@@ -123,6 +124,7 @@ def group_poems(corpus: Corpus, by: str, abdrucke: bool = False) -> Dict[str, Li
         "year": lambda p, w: _work_year(w),
         "decade": lambda p, w: (lambda y: f"{y // 10 * 10}s" if y else None)(_work_year(w)),
         "period": lambda p, w: w.get("period") or _period_of(w),
+        "children": lambda p, w: "children" if ist_kindergedicht(p) else "other",
     }
     if by not in keyfns:
         raise ValueError(f"Unknown grouping '{by}'. Options: {sorted(keyfns)}")

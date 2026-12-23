@@ -1,0 +1,49 @@
+{
+ "stand": "2026-12-23",
+ "hinweis": "Bände und Abteilungen, die als Kindergedichte ausgewiesen sind. quelle = Ordner des eingelesenen Bandes, werk = Kennung im Korpus, seiten = Seiten der Datei wie im Feld page der Gedichte (null: ganzer Band). beleg = Wortlaut im Band; fehlt er, nennt grundlage die Quelle der Einordnung. Gefunden per Skript über alle Bände, Fundstellen im erkannten Text gelesen, nicht am Seitenbild. Nicht ausgewiesene Kindergedichte fehlen hier.",
+ "teile": [
+  {
+   "quelle": "gulnazar-keldi__boroni-besaranjom",
+   "werk": "W_gulnazar-keldi_борони-бесаранҷом_2004",
+   "seiten": null,
+   "beleg": "маҷмӯаи шеърҳо барои хурдсолон",
+   "beleg_seite": 12
+  },
+  {
+   "quelle": "gulnazar-keldi__daryoi-kucha",
+   "werk": "W_gulnazar-keldi_дареи-куча_2010",
+   "seiten": null,
+   "beleg": null,
+   "beleg_seite": null,
+   "grundlage": "kitobkhon.net, Rubrik „Адабиёти бачагона“"
+  },
+  {
+   "quelle": "abdusalom-dehoti__kulliyoti-dehoti-1",
+   "werk": "W_abdusalom-dehoti_куллиет-ҷилди-1-назм_1965",
+   "seiten": [265, 306],
+   "beleg": "Шеърҳо барои бачагон; Шеърҳои ҳаҷвӣ барои бачагон",
+   "beleg_seite": 367
+  },
+  {
+   "quelle": "abdumalik-bahori__davlati-man-sher-va-dostonhoi-muntakhab",
+   "werk": "W_abdumalik-bahori_давлати-ман-шеър-ва-достонҳои-мунтахаб_1983",
+   "seiten": [199, 220],
+   "beleg": "Қисми панҷум. Тӯҳфа ба хурдтаракон",
+   "beleg_seite": 302
+  },
+  {
+   "quelle": "zulfiya-atoi__devoni-zulf",
+   "werk": "W_zulfiya-atoi_девони-зулф_2009",
+   "seiten": [454, 474],
+   "beleg": "Фарзанди ширин (Шеърҳо барои кӯдакон)",
+   "beleg_seite": 454
+  },
+  {
+   "quelle": "zikrullohi-fayzulloh__rozi-musofir",
+   "werk": "W_zikrullohi-fayzulloh_рози-мусофир-маҷмуаи-шеърҳо_2011",
+   "seiten": [109, 115],
+   "beleg": "Ашъори бачагона",
+   "beleg_seite": 109
+  }
+ ]
+}
