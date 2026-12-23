@@ -407,7 +407,14 @@
   "gattung": "lyrik",
   "beleg": "Китоби шеър",
   "beleg_seite": 1,
-  "fremdteile": []
+  "fremdteile": [
+   {
+    "art": "Motto des Abschnitts „БАЙТ“ (ein Bait, auf der Trennseite)",
+    "seiten": "293",
+    "behandlung": "herausgenommen",
+    "umgang": "nicht im Korpus"
+   }
+  ]
  },
  "abulqosim-lohuti__kulliyot-1": {
   "gattung": "lyrik",
@@ -465,7 +472,8 @@
   "gattung": "lyrik",
   "beleg": null,
   "beleg_seite": null,
-  "fremdteile": []
+  "fremdteile": [],
+  "hinweis": "Kinderbuch. Am 23.12.2026 am Seitenbild gegen das Inhaltsverzeichnis berichtigt: 20 Gedichte statt 22. Umzug der Nummern: P13127 → P13126 (letzte Strophe), P13139, P13140, P13141 → P13138 („Яку, дую, сею, чор“, ein Gedicht in vier Teilen); neu P29382 „Дарё“ (S. 16, stand in P13147) und P29383 „Генерал“ (S. 22, stand in P13154, das jetzt „Қалъаи Муғ“ heißt)."
  },
  "loik-sherali__devoni-zamon-e": {
   "gattung": "lyrik",
