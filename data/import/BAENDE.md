@@ -440,8 +440,9 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Im Band steht kein Gattungswort; Einstufung nach dem Inhalt.
 - Inhaltsverzeichnis: 19 Einträge; bei 10 beginnt ein Stück, 3 stehen in einem Stück, 0 sind Abteilungen, 6 ohne Stück im Korpus. Stücke ohne Eintrag: 12 (titellose Gedichte, Ghaselen, Vierzeiler).
 - Zeilenabgleich: 327 von 327 gedruckten Verszeilen im Korpus (100.0 %); Stellen in `abdeckung.tsv`.
-- Stücke im Korpus: 22
-- Prüfung: 10 von Sonnet gelesen, 7 Grenzen vom stärkeren Modell neu gesetzt, 3 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 2 nachgetragen, einmal am Seitenbild gelesen
+- Stücke im Korpus: 20
+- Hinweis: Kinderbuch. Am 23.12.2026 am Seitenbild gegen das Inhaltsverzeichnis berichtigt: 20 Gedichte statt 22. Umzug der Nummern: P13127 → P13126 (letzte Strophe), P13139, P13140, P13141 → P13138 („Яку, дую, сею, чор“, ein Gedicht in vier Teilen); neu P29382 „Дарё“ (S. 16, stand in P13147) und P29383 „Генерал“ (S. 22, stand in P13154, das jetzt „Қалъаи Муғ“ heißt).
+- Prüfung: 7 von Sonnet gelesen, 7 Grenzen vom stärkeren Modell neu gesetzt, 2 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 2 nachgetragen, einmal am Seitenbild gelesen, 2 ohne Vermerk
 
 ## Gulnazar Keldi: Оғӯши саршор (маҷмӯаи шеърҳо) (2011)
 
@@ -520,6 +521,7 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Inhaltsverzeichnis: 186 Einträge; bei 182 beginnt ein Stück, 1 stehen in einem Stück, 0 sind Abteilungen, 3 ohne Stück im Korpus. Stücke ohne Eintrag: 306 (titellose Gedichte, Ghaselen, Vierzeiler).
 - Zeilenabgleich: 5408 von 5425 gedruckten Verszeilen im Korpus (99.7 %); Stellen in `abdeckung.tsv`.
 - Stücke im Korpus: 487
+- Nicht im Korpus: Motto des Abschnitts „БАЙТ“ (ein Bait, auf der Trennseite), S. 293
 - Prüfung: 274 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 209 von Sonnet gelesen, 2 Grenzen vom stärkeren Modell neu gesetzt, 2 nachgetragen, einmal am Seitenbild gelesen
 
 ## Gulruxsor Safieva: Дуньёи дил (1977)
