@@ -555,11 +555,10 @@ with a_vielfalt:
             v = v.sort_values("erwartet", ascending=False, na_position="last")
             p = v.dropna(subset=["erwartet"]).head(60)
             if len(p) > 1:  # groups without an order: points on a common axis, the highest first
-                if v["erwartet"].notna().sum() > len(p):
-                    st.caption(t("shown_of").format(n=len(p), m=int(v["erwartet"].notna().sum())))
+                st.caption(t("with_value_of").format(n=len(p), m=len(v), k=f"{umfang:,}".replace(",", ".")))
                 st.altair_chart(diagramm(alt.Chart(p).mark_point(color="#000", filled=True, size=50).encode(
                     x=alt.X("erwartet:Q", title=mass, scale=alt.Scale(zero=False)),
-                    y=alt.Y("gruppe:N", sort=list(p["gruppe"]), title=None, axis=alt.Axis(labelLimit=320, grid=True)),
+                    y=alt.Y("gruppe:N", sort=list(p["gruppe"]), title=None, axis=alt.Axis(labelLimit=560, grid=True)),
                     tooltip=[alt.Tooltip("gruppe:N", title=" "), alt.Tooltip("erwartet:Q", title=mass, format=".0f"),
                              alt.Tooltip("woerter:Q", title=t("wi_tokens")), alt.Tooltip("gedichte:Q", title=t("poems"))])
                     .properties(height=alt.Step(20))), width="stretch")
@@ -567,10 +566,13 @@ with a_vielfalt:
                    "gedichte": t("poems"), "woerter": t("wi_tokens"), "verschiedene": t("wi_types"),
                    "erwartet": mass, "einmal": t("wi_once")}
         v = v.reset_index(drop=True)
+        v["einmal"] = 100 * v["einmal"]
         st.dataframe(v[list(spalten)].rename(columns=spalten), hide_index=True,
                      height=min(520, 38 + 35 * len(v)), column_config={
             mass: st.column_config.NumberColumn(format="%.0f"),
-            t("wi_once"): st.column_config.NumberColumn(format="percent")})
+            t("wi_tokens"): st.column_config.NumberColumn(format="localized"),
+            t("wi_types"): st.column_config.NumberColumn(format="localized"),
+            t("wi_once"): st.column_config.NumberColumn(format="%.1f %%")})
         st.download_button(t("wi_download"), v.to_csv(index=False).encode("utf-8"), file_name="diversitaet.csv",
                            mime="text/csv", key="w_dl_vielfalt")
 
@@ -609,6 +611,6 @@ with a_felder:
     if a_felder.open:
         if KORPUS.exists():
             from wazan.ansichten import wortfelder_reiter
-            wortfelder_reiter.zeige(zaehl == "all")
+            wortfelder_reiter.zeige(zaehl == "all", set(auswahl["id"]))
         else:  # word fields are counted in the texts, which the index does not hold
             st.write(t("no_texts_here"))

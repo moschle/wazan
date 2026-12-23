@@ -86,7 +86,7 @@ def korrektur_formular(p: dict, reihen: list, weiter=None):
         familie = c1.radio(t("family"), list(FAMILIEN), format_func=FAMILIEN.get, horizontal=True, index=None,
                            key=f"familie_{p['id']}")
         wer = c2.text_input(t("initials"), key=f"kuerzel_{p['id']}", value=st.session_state.get("kuerzel", ""))
-        k = st.columns([1, 1, 3])
+        k = st.columns([2, 2, 3])
         lesung = k[0].form_submit_button(t("save_reading"))
         skansion = k[1].form_submit_button(t("save_scansion"))
         if (lesung or skansion) and korpus_gesperrt():

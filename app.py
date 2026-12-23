@@ -43,6 +43,7 @@ a { color: inherit !important; text-decoration: underline; text-decoration-thick
 .tg { font-size: 1.15rem; line-height: 1.4; }
 .skansion, .zeichen { font-family: Menlo, 'DejaVu Sans Mono', 'Cascadia Mono', Consolas, monospace; }
 .skansion { font-size: .85rem; letter-spacing: .15em; }
+[data-testid="stForm"] [data-testid="stTextInput"] input { font-family: Menlo, 'DejaVu Sans Mono', 'Cascadia Mono', Consolas, monospace !important; font-size: 1.05rem; letter-spacing: .12em; }
 .zeichen { font-size: .85em; }
 .vers { display: grid; grid-template-columns: 2.25rem minmax(0, 3fr) minmax(9rem, 2fr); column-gap: .5rem;
   align-items: baseline; margin: 0 0 .9rem 0; }

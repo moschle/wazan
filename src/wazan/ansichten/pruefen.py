@@ -12,7 +12,7 @@ if df.empty:
     from wazan.ansichten.daten import keine_texte
     keine_texte()
 
-c = st.columns([2, 2, 2, 2], vertical_alignment="bottom")
+c = st.columns([2, 2, 2, 3], vertical_alignment="bottom")
 au = c[0].multiselect(t("author"), sorted(df["author"].unique()), placeholder=t("all"), key="r_au")
 wk = c[1].multiselect(t("work"), sorted(df["work"].unique()), placeholder=t("all"), key="r_wk")
 arten = c[2].multiselect(t("status"), sorted(x for x in df["status"].dropna().unique()), placeholder=t("all"),

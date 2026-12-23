@@ -67,7 +67,6 @@ if INDEX_STAND.exists():
     st.markdown(f"## {t('wi_index')}")
     st.markdown(t("wi_file_txt").format(g=zahl_t(stand_index.get("gedichte", 0)), f=zahl_t(stand_index.get("wortformen", 0)),
                                         d=stand_index.get("erstellt", "?")))
-    st.code(wi.__doc__.split("\n\n")[2].strip(), language=None)
     st.code("import pandas as pd\n"
             "w = pd.read_csv('data/wortindex/woerter.tsv.gz', sep='\\t')\n"
             "g = pd.read_csv('data/wortindex/gedichte.tsv', sep='\\t')\n"

@@ -98,9 +98,10 @@ with a_ueb:
             c1, c2, c3 = st.columns([3, 1, 1], vertical_alignment="bottom")
             # with many poets the lines run together: choose who is shown, or click a name in the legend
             alle_namen = list(bd.groupby("author")["n"].sum().sort_values(ascending=False).index)
+            # with more than a dozen authors the ten with the most poems come first; the others can be added
             gezeigt = c1.multiselect(t("authors_cap"), alle_namen, placeholder=t("tl_alle_dichter"),
-                                     key="v_linien_wahl")
-            massstab = c2.checkbox(t("tl_massstab"), key="v_massstab")
+                                     default=alle_namen[:10] if len(alle_namen) > 12 else None, key="v_linien_wahl")
+            massstab = c2.checkbox(t("tl_massstab"), value=True, key="v_massstab")
             linear = c3.checkbox(t("axis_linear"), key="v_linear")
             # volumes of one author in one year are one point, weighed by their poems; a point is hollow
             # when only volumes of short forms (median at most 4 lines) stand behind it
@@ -268,7 +269,7 @@ with a_prof:
                 st.caption(t("shown_of").format(n=len(b), m=len(rows)))
             st.altair_chart(diagramm(alt.Chart(b).mark_bar(color="#000", size=12).encode(
                 x=alt.X("w:Q", title=wert_p, axis=alt.Axis(format=".0%" if b["w"].max() >= 0.1 else ".1%", tickCount=5)),
-                y=alt.Y("gruppe:N", sort=list(b["gruppe"]), title=None, axis=alt.Axis(labelLimit=320)),
+                y=alt.Y("gruppe:N", sort=list(b["gruppe"]), title=None, axis=alt.Axis(labelLimit=560)),
                 tooltip=[alt.Tooltip("gruppe:N", title=GRUPPEN[by]), alt.Tooltip("w:Q", title=wert_p, format=".1%"),
                          alt.Tooltip("n:Q", title=t("poems"))]).properties(height=alt.Step(22))), width="stretch")
         else:
