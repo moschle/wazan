@@ -125,3 +125,13 @@ def test_software_commit_ist_der_letzte_mit_programm(tmp_path, monkeypatch):
     assert corpus_core._git_commit() == code
     regeln = commit("data/vokallaengen.json", "{}", "Regeldaten")              # read by the rules: software
     assert corpus_core._git_commit() == regeln
+
+
+def test_weicher_zeilenumbruch_trennt_verse():
+    """Aus Word oder Pages kopierter Text bricht Zeilen mit U+2028: jede Zeile ist ein Vers."""
+    from wazan.poem_splitter import EnhancedPoemSplitter, zeilenumbrueche
+    text = "Қатораҳои осмонӣ\u2028Туро бурд, бо хонадони дирӯзҳоят.\u2028Хоки танҳо монд\r\nва боди сард."
+    assert zeilenumbrueche(text).split("\n") == ["Қатораҳои осмонӣ", "Туро бурд, бо хонадони дирӯзҳоят.",
+                                                  "Хоки танҳо монд", "ва боди сард."]
+    gedichte = EnhancedPoemSplitter().split_text(text)
+    assert gedichte and "\u2028" not in gedichte[0].get_full_text()

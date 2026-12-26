@@ -168,3 +168,37 @@ def test_erwartete_typen():
     assert math.isnan(erwartete_typen(f, 11))
     # two words, drawn by hand: 1 - P(both the same) for [2, 2] and n = 2 is 1 + 2/3
     assert erwartete_typen(np.array([2, 2]), 2) == pytest.approx(1 + 2 / 3)
+
+
+def test_grundform_bindewort():
+    """Das angehängte «und» gehört nicht zum Wort: дилу ist дил. Die Wortfelder zählen es weiter nicht mit."""
+    n = {"дил": 90, "дилу": 6, "хона": 40, "хонаю": 3, "хонаву": 2, "шодӣ": 30, "шодию": 4, "шодиву": 2,
+         "орзу": 80, "орз": 1, "оҳ": 50, "оҳу": 9, "нав": 60, "на": 900, "наву": 5, "мо": 500, "мову": 7,
+         "тӯй": 20, "тӯ": 2, "тӯю": 3, "гулҳо": 15, "гулҳою": 2, "гул": 70, "ҳамчу": 30}
+    gf = wi.Grundformen(lexikon=list(n), haeufigkeit=n)
+    assert gf("дилу") == "дил" and gf("хонаю") == "хона" and gf("хонаву") == "хона"
+    assert gf("шодию") == "шодӣ" and gf("шодиву") == "шодӣ"     # -ӣ schreibt vor dem Bindewort -и-
+    assert gf("орзу") == "орзу" and gf("ҳамчу") == "ҳамчу"      # орз, ҳамч stehen nicht allein
+    assert gf("оҳу") == "оҳу"                                    # die Gazelle, von Hand geführt
+    assert gf("наву") == "нав" and gf("мову") == "мо" and gf("тӯю") == "тӯй"
+    assert gf("гулҳою") == "гул"
+    assert not wf.passt("дилу", "дил")                           # Zählung der Wortfelder wie im Buch
+
+
+def test_grundform_bruchstuecke_und_kurze_woerter():
+    """Ein Stamm, der allein kaum vorkommt, trägt kein häufiges Wort; ёр, об, рӯ gelten als Stämme."""
+    n = {"забон": 500, "заб": 10, "одам": 1100, "ода": 1, "мисли": 1900, "мисл": 2, "чашми": 3900, "чашм": 880,
+         "ёр": 900, "ёри": 300, "ёрам": 110, "ёрон": 200, "ёрӣ": 40, "ёрии": 5, "ҷом": 300, "ҷо": 800,
+         "турбат": 9, "турбати": 12, "поён": 60, "по": 400}
+    gf = wi.Grundformen(lexikon=["заб", "ода", "мисл", "чашм", "ёра", "ёрӣ", "турб"], haeufigkeit=n)
+    assert gf("забон") == "забон" and gf("одам") == "одам"
+    assert gf("мисли") == "мисл" and gf("чашми") == "чашм"     # nach der Izofa steht das Wort oft nur so
+    assert gf("ёри") == "ёр" and gf("ёрам") == "ёр" and gf("ёрон") == "ёр" and gf("ёрии") == "ёрӣ"
+    assert gf("ҷом") == "ҷом" and gf("поён") == "поён"
+    assert gf("турбати") == "турбат"                            # nicht im Lexikon, im Korpus belegt
+
+
+def test_grundformen_neu(tmp_path):
+    (tmp_path / wi.FORMEN).write_text("wort\tgrundform\tn\nдил\tдил\t9\nдилу\tдилу\t2\n", encoding="utf-8")
+    assert wi.grundformen_neu(tmp_path) == 1
+    assert (tmp_path / wi.FORMEN).read_text(encoding="utf-8") == "wort\tgrundform\tn\nдил\tдил\t9\nдилу\tдил\t2\n"

@@ -140,7 +140,8 @@ with a_text:
     text = st.text_area(t("poem_input"), height=260, label_visibility="collapsed", placeholder=t("poem_input"), key="start_text")
     if text.strip():
         try:
-            zeige(text)
+            from wazan.poem_splitter import zeilenumbrueche
+            zeige(zeilenumbrueche(text))
         except ValueError as e:
             st.warning(str(e))
         st.caption(t("not_saved"))

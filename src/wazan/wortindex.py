@@ -24,8 +24,10 @@ wenn jedes Gedicht einmal zählt (wie die Zählung „Erstdruck“ im Vergleich)
 
 Gezählt werden die Verse ohne Titel und Widmung, wie bei den Wortfeldern. Die Wortform ist klein
 geschrieben und typografisch angeglichen (ў als ӯ; analyzer.angleichen). Die Grundform ist ein
-Vorschlag: ein Stamm (mindestens drei Buchstaben), der nach Abtrennen der Endungen der Wortfelder im
-Lexikon steht, unter mehreren der im Korpus häufigste; sonst die Wortform.
+Vorschlag: ein Stamm (mindestens drei Buchstaben, dazu einige kurze Wörter wie ёр, об, рӯ), der nach
+Abtrennen der Endungen der Wortfelder im Lexikon steht, unter mehreren der im Korpus häufigste; sonst die
+Wortform. Das angehängte Bindewort «und» (дилу, хонаю, хонаву) wird vorher abgetrennt. Ein Stamm, der allein
+kaum vorkommt, während die Form häufig ist, gilt nicht (забон bleibt забон, nicht заб).
 
 Gebaut wird der Index aus corpus.json, das nur gelesen wird: python scripts/wortindex_bauen.py
 """
@@ -94,26 +96,87 @@ class Grundformen:
     NACH_VOKAL = {"м", "т", "ш", "мон", "тон", "шон"}  # Possessiv ohne а- nur nach Vokal (дилам, aber модарам)
     VOKALE = set("аеиоуӯӣэяюё")
 
+    # Wörter aus zwei Buchstaben, die als Stamm gelten (ёрам -> ёр, оби -> об); sonst hat ein Stamm mindestens
+    # drei. Ein einzelnes -м, -т, -ш trennt hier nichts ab: ҷом, бӯм, рӯм, пош sind eigene Wörter.
+    KURZE = frozenset("об ёр рӯ мӯ по ҷо бӯ хӯ сӯ оҳ".split())
+    EINDEUTIG = frozenset("и йи е ро ҳо ҳои ҳоро еро".split())
+    # eigene Wörter, die wie ein kürzeres mit Endung aussehen (по + ён, тан + ҳо, саф + ед); von Hand geführt
+    KEINE_FORM = frozenset("поён обод обон рӯйиш поиш рӯёнанд танҳо сафед дафтар дониш ором мардум қадам рустам "
+                           "фарзанд мотам суруш".split())
+
     def _staemme(self, wort: str, tiefe: int = 0):
-        if tiefe > 3:
+        if tiefe > 3 or wort in self.KEINE_FORM:
             return
         for e in self.endungen:
-            if wort.endswith(e) and len(wort) - len(e) >= 3:
-                s = wort[: -len(e)]
-                if e in self.NACH_VOKAL and s[-1] not in self.VOKALE:
-                    continue
-                yield s
-                yield from self._staemme(s, tiefe + 1)
+            if not wort.endswith(e):
+                continue
+            s = wort[: -len(e)]
+            if len(s) < 3 and not (s in self.KURZE and len(e) > 1 or s in self.KURZE and e in ("и", "е")):
+                continue
+            if e in self.NACH_VOKAL and s[-1] not in self.VOKALE:
+                continue
+            yield s
+            yield from self._staemme(s, tiefe + 1)
+
+    def _traegt(self, wort: str, stamm: str) -> bool:
+        """Ist der Stamm als eigenes Wort belegt genug, um die Form zu tragen? Das Lexikon führt auch
+        Bruchstücke (ода, заб, милл): ein Stamm, der allein kaum vorkommt, während die Form häufig ist, ist
+        keiner (одам, забон, миллат bleiben sie selbst). Die Izofa ist davon ausgenommen: nach ihr steht das
+        Wort oft nur in dieser Form (мисли, зидди)."""
+        if not self.haeufigkeit or wort[len(stamm):] in ("и", "йи"):
+            return True
+        return self.haeufigkeit.get(wort, 0) < 10 * max(self.haeufigkeit.get(stamm, 0), 1)
+
+    # Eigene Wörter auf -у, die wie ein kürzeres Wort mit angehängtem «und» aussehen (оҳу Gazelle, nicht оҳ + у).
+    # Von Hand geführt und nicht vollständig; die übrigen schützt die Häufigkeit (орзу: орз kommt nicht vor).
+    AUF_U = frozenset("оҳу дору бозу зону ҷоду орзу тарозу каду ҳинду бону олу парасту ёҳу ҳаёҳу паҳлу ҳарду ҳамчу "
+                      "пату шафтолу зардолу мину ому".split())
+
+    def _belegt(self, form: str) -> int:
+        """Wie oft die Form im Korpus allein steht; ohne Zählung: ob sie im Lexikon steht."""
+        return self.haeufigkeit.get(form, 0) if self.haeufigkeit else int(form in self.lexikon)
+
+    def _ohne_und(self, wort: str) -> Optional[str]:
+        """Das Wort vor dem angehängten Bindewort «und» (-у nach Konsonant, -ю und -ву nach Vokal: дилу, хонаю,
+        хонаву), wenn es im Korpus auch allein steht; sonst None. Ein -ӣ schreibt davor -и- (шодию -> шодӣ).
+        Nach Vokal + в kann das в zum Wort gehören (наву = нав + у): dann entscheidet die Häufigkeit."""
+        if wort in self.AUF_U or len(wort) < 3:
+            return None
+
+        def mit_i(rest: str) -> str:
+            return rest[:-1] + "ӣ" if rest.endswith("и") and self._belegt(rest[:-1] + "ӣ") else rest
+
+        def waehlen(offen: str, geschlossen: str) -> Optional[str]:
+            # хонаву ist хона + ву, наву aber нав + у; хонаю ist хона + ю, тӯю aber тӯй + у
+            n_offen, n_zu = self._belegt(offen), self._belegt(geschlossen)
+            if n_zu > n_offen or (len(offen) < 3 and n_zu >= 5):
+                return geschlossen
+            return offen if n_offen else None
+
+        if wort.endswith("ю") and wort[-2] in self.VOKALE:
+            return waehlen(mit_i(wort[:-1]), wort[:-1] + "й")
+        if wort.endswith("ву") and len(wort) > 3 and wort[-3] in self.VOKALE:
+            return waehlen(mit_i(wort[:-2]), wort[:-1])
+        if wort.endswith("у") and wort[-2] not in self.VOKALE:
+            rest = wort[:-1]
+            # das Wort allein muss mindestens halb so oft stehen wie die Form mit «und» (орзу, ҳамчу bleiben)
+            return rest if self._belegt(rest) and 2 * self._belegt(rest) >= self.haeufigkeit.get(wort, 0) else None
+        return None
 
     def _suchen(self, wort: str) -> str:
         if "-" in wort:
             return wort
+        # das angehängte «und» ist keine Endung des Wortes: дилу ist дил und «und». Die Wortfelder zählen es
+        # weiter nicht mit (wortfelder.passt), die Grundform hier nennt das Wort, das dasteht.
+        rest = self._ohne_und(wort)
+        if rest:
+            return self(rest)
         # das Lexikon führt auch gebeugte Formen (дили, сари): ein Stamm im Lexikon geht der Form vor.
         # Unter mehreren Stämmen der im Korpus häufigste als eigenes Wort (одамон -> одам, nicht ода),
         # bei Gleichstand der kürzeste (гулҳоям -> гул); ein -е allein bleibt am Wort, das selbst im Lexikon steht (бале)
         from wazan.wortfelder import EIGENE_WOERTER, _rest_ist_endung, nach_i
         # ein Wort auf -ӣ schreibt vor einer Endung -и- (озодии, озодиро): seine Form, nicht die von озод
-        for i in range(len(wort) - 1, 3, -1):
+        for i in range(len(wort) - 1, 2 if wort[:2] in self.KURZE else 3, -1):  # ёрии -> ёрӣ, aber ёри -> ёр
             if wort[i - 1] == "и" and wort[:i - 1] + "ӣ" in self.lexikon and nach_i(wort[i:]):
                 return wort[:i - 1] + "ӣ"
         # ein eigenes Wort, das wie ein kürzeres mit Endung aussieht (шабон, борон), bleibt es selbst;
@@ -121,7 +184,11 @@ class Grundformen:
         for e in EIGENE_WOERTER:
             if wort.startswith(e) and "ӣ" not in wort[len(e):] and _rest_ist_endung(wort[len(e):]):
                 return e
-        treffer = set(s for s in self._staemme(wort) if s in self.lexikon)
+        staemme = set(self._staemme(wort))
+        treffer = set(s for s in staemme if (s in self.lexikon or s in self.KURZE) and self._traegt(wort, s))
+        if not treffer:
+            # kein Stamm im Lexikon: ein im Korpus selbst belegtes Wort vor einer eindeutigen Endung (турбати -> турбат)
+            treffer = set(s for s in staemme if self.haeufigkeit.get(s, 0) >= 5 and wort[len(s):] in self.EINDEUTIG)
         if wort in self.lexikon and wort.endswith("е"):
             treffer.discard(wort[:-1])
         if not treffer:
@@ -205,6 +272,22 @@ def schreiben(data: Dict, ordner: Path = ORDNER) -> Dict:
              "woerter": sum(z["woerter"] for z in tab[GEDICHTE])}
     (ordner / STAND).write_text(json.dumps(stand, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return stand
+
+
+def grundformen_neu(ordner: Path = ORDNER) -> int:
+    """Schreibt die Spalte grundform von formen.tsv nach den geltenden Regeln neu, aus den Formen und ihren
+    Häufigkeiten allein (ohne Korpus). Gibt die Zahl der geänderten Formen zurück."""
+    with open(ordner / FORMEN, encoding="utf-8", newline="") as f:
+        zeilen = list(csv.DictReader(f, delimiter="\t"))
+    gf = Grundformen(haeufigkeit={z["wort"]: int(z["n"]) for z in zeilen})
+    anders = 0
+    for z in zeilen:
+        neu = gf(z["wort"])
+        anders += neu != z["grundform"]
+        z["grundform"] = neu
+    with open(ordner / FORMEN, "w", encoding="utf-8", newline="") as f:
+        _tsv(zeilen, FELDER[FORMEN], f)
+    return anders
 
 
 def als_zip(ordner: Path = ORDNER) -> bytes:
@@ -332,6 +415,7 @@ FUNKTIONSWOERTER = set("""
 эй ай маро туро моро шуморо инро онро худро ки-ш к-аз к-ин к-он з-он з-ин
 аст ҳаст нест буд будам будӣ буданд бувад бошад бошам бошӣ бошанд шуд шуда мешавад мешаванд шавад
 кард карда мекунад мекунам кунад кунам гашт гашта гардад мегардад бигзор хоҳад хоҳам метавон
+сӯ ҳарчанд агарчи агарчанд мешавам мекунанд
 """.split())
 
 
