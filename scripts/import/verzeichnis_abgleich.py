@@ -232,7 +232,9 @@ def vor_import(ordner):
 def main():
     if sys.argv[1:2] == ["--vor-import"]:
         return vor_import(sys.argv[2:])
-    korpus = json.loads((W / "tajik_corpus/corpus/corpus.json").read_text(encoding="utf-8"))["poems"]
+    sys.path.insert(0, str(W / "src"))
+    from wazan.corpus_core import oeffentlich
+    korpus = oeffentlich(json.loads((W / "tajik_corpus/corpus/corpus.json").read_text(encoding="utf-8")))["poems"]
     je = defaultdict(list)
     werk = defaultdict(Counter)
     for p in korpus:

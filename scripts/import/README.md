@@ -73,3 +73,11 @@ Repository nicht.
 | 18. Vermerke je Band | `band_vermerke.py [--ausfuehren]` schreibt Gattung, Fremdteile, Verzeichnisabgleich und Prüfart je Band in die Dokumentation und ins Werk (Feld `band`, sichtbar in der App). | `data/import/BAENDE.md` |
 | 19. Wortlaut berichtigen und ergänzen | `korrekturen_eintragen.py PLAN.json [--ausfuehren]` trägt geprüfte Korrekturen, fehlende Zeilen und fehlende Gedichte aus einer lokalen Plandatei in `tajik_corpus/corpus/` ein; unsichere Stellen kommen in das Feld `unsicherheiten` des Gedichts. `unsicherheiten_liste.py` schreibt daraus die Listen je Band. Was noch am Seitenbild nachzusehen ist, steht in der Warteschlange. | `textkorrekturen_*.tsv`, `unsicherheiten.tsv`, `besserer_scan_gesucht.tsv`, `gegenkontrolle/warteschlange.tsv` |
 | 20. Gegenkontrolle mit der lokalen KI (optional) | `gegenkontrolle.py messen` misst das Modell an 200 am Bild gelesenen Zeilen (lokaler Prüfsatz); `gegenkontrolle.py lauf` legt ihm danach verdächtige Wörter als Zeilenbild mit zwei Lesarten vor. Das Korpus ändert es nie, es sammelt Vorschläge zur Gegenlese. Prompt und Aufruf stehen in `wazan.ki`. | `gegenkontrolle/messung.tsv`, `gegenkontrolle/ergebnisse.tsv`, lokal `gegenkontrolle_vorschlaege.tsv` |
+
+## Bände nur für das lokale Korpus
+
+Ein Band, der noch nicht veröffentlicht werden soll, trägt `nur_lokal: true` am Werk, an jedem seiner Gedichte und an
+seinen Belegen bei Gedichten anderer Bände. `wazan.corpus_core.oeffentlich` lässt ihn aus allen Dateien heraus, die ins
+Repository gehen: öffentlicher Export (und damit `docs/daten.json`), Wortindex, `data/gemeinfrei/`, `BAENDE.md`,
+Verzeichnisabgleich und Bericht je Band. Zur Freigabe das Feld an allen drei Stellen entfernen und neu exportieren.
+Die Sicherung (`knowledge_export.py snapshot`) enthält ihn weiterhin.

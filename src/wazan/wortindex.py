@@ -46,7 +46,7 @@ from typing import Dict, Iterable, List, Optional, Tuple
 import numpy as np
 
 from wazan import WURZEL
-from wazan.corpus_core import abdruck_arten, counted
+from wazan.corpus_core import abdruck_arten, counted, oeffentlich
 
 ORDNER = WURZEL / "data" / "wortindex"
 WOERTER, FORMEN, GEDICHTE, DRUCKE, STAND = ("woerter.tsv.gz", "formen.tsv", "gedichte.tsv", "drucke.tsv",
@@ -257,7 +257,7 @@ def _tsv(zeilen: List[Dict], felder: List[str], f) -> None:
 
 def schreiben(data: Dict, ordner: Path = ORDNER) -> Dict:
     """Schreibt den Index nach ordner. Dieselben Zählungen geben dieselben Dateien (kein Zeitstempel im gzip)."""
-    tab = zaehlen(data)
+    tab = zaehlen(oeffentlich(data))         # data/wortindex is public: without volumes marked nur_lokal
     ordner.mkdir(parents=True, exist_ok=True)
     with open(ordner / WOERTER, "wb") as roh, gzip.GzipFile(fileobj=roh, mode="wb", mtime=0) as gz:
         text = io.TextIOWrapper(gz, encoding="utf-8", newline="")
