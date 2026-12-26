@@ -37,7 +37,17 @@ import logging
 logger = logging.getLogger(__name__)
 
 
+_UMBRUCH = re.compile("\r\n|[\r\u2028\u2029\u0085\x0b]")
+
+
+def zeilenumbrueche(text: str) -> str:
+    """Every kind of line break as \\n. Text copied from Word or Pages breaks lines with U+2028 (soft return);
+    read as one line, a whole poem would count as a single verse."""
+    return _UMBRUCH.sub("\n", text)
+
+
 @dataclass
+
 class PoemMetadata:
     """
     Metadata about a poem's structure and provenance.
@@ -248,7 +258,7 @@ class EnhancedPoemSplitter:
             List of PoemData with proper metadata
         """
         # Normalize text
-        text = unicodedata.normalize('NFC', text)
+        text = zeilenumbrueche(unicodedata.normalize('NFC', text))
         
         # Split by separators
         blocks = self.separator_pattern.split(text)
