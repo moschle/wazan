@@ -35,6 +35,14 @@ repository: six lines by Rūdakī (10th century, in the public domain) and a
 short free-verse text written for the tests, which may be used under the MIT
 licence like the code.
 
+**Lines of classical poets from printed editions.** `data/goldmenge_drucke/`
+holds 2,915 single hemistichs and 282 passages of eight hemistichs by poets of
+the 10th to 17th century and by Muḥammad Iqbāl (d. 1938), all in the public
+domain, each with the address of the poem at Ganjoor. The Cyrillic spelling is
+that of the printed Tajik editions named in `quellen.json`; no whole work is
+reproduced. If a rights holder of an edition objects, the lines concerned will
+be removed.
+
 **Vowel-length lexicon.** `data/vokallaengen.json` lists, for each word, only
 whether its и, у, е and э are long or short. It was derived from the parallel
 Persian–Tajik texts and the transliteration model published with ParsTranslit

@@ -1,0 +1,165 @@
+{
+ "baende": {
+  "kitobkhon-net-1.-ahtaroni-adab-28.pdf": {
+   "band": "Носири Бухороӣ, Убайди Зоконӣ (Ахтарони адаб 28)",
+   "adresse": "https://kitobkhon.net/storage/books/kitobkhon-net-1.-ahtaroni-adab-28.pdf",
+   "sha256": "9feac21856032821634b84bb96c64eb1c201454acc804dbc74bd0e8346a4ce90",
+   "zeilen": 16093,
+   "zugeordnet": 3290,
+   "verwendbar": 2793
+  },
+  "kitobkhon-net-1.-ahtaroni-adab-32.pdf": {
+   "band": "Ҳилолӣ, Девон (Ахтарони адаб 32)",
+   "adresse": "https://kitobkhon.net/storage/books/kitobkhon-net-1.-ahtaroni-adab-32.pdf",
+   "sha256": "2d9d4af1334678ab87de3bb34b895a74026548b1899e6323020a9a056e1cb564",
+   "zeilen": 11781,
+   "zugeordnet": 7870,
+   "verwendbar": 7689
+  },
+  "kitobkhon-net-1.-ahtaroni-adab-34.pdf": {
+   "band": "Соиб, Девон (Ахтарони адаб 34)",
+   "adresse": "https://kitobkhon.net/storage/books/kitobkhon-net-1.-ahtaroni-adab-34.pdf",
+   "sha256": "f73b25b7d75cd103b2dd324506eee5b18f9b31df5771a19a24018d1d165f6e4e",
+   "zeilen": 11293,
+   "zugeordnet": 8024,
+   "verwendbar": 7895
+  },
+  "kitobkhon-net-1.-ahtaroni-adab-36.pdf": {
+   "band": "Чаҳорбоғи ғазал (Ахтарони адаб 36)",
+   "adresse": "https://kitobkhon.net/storage/books/kitobkhon-net-1.-ahtaroni-adab-36.pdf",
+   "sha256": "a7b483a2a470f4dbcf6b5565ccf0f5ee78f50c77bda3b5f3451c5ed749b63a47",
+   "zeilen": 11337,
+   "zugeordnet": 1410,
+   "verwendbar": 1400
+  },
+  "kitobkhon-net-1.-ahtaroni-adab-42.pdf": {
+   "band": "Иқбол, Халилӣ, Нодирпур (Ахтарони адаб 42)",
+   "adresse": "https://kitobkhon.net/storage/books/kitobkhon-net-1.-ahtaroni-adab-42.pdf",
+   "sha256": "6d6ca390a3e5c31ef3d485967956789c0d7f45630d1ce9f8d4ed773e9f5a1b0b",
+   "zeilen": 10123,
+   "zugeordnet": 2794,
+   "verwendbar": 2133
+  },
+  "kitobkhon-net-ahtaroni-adab-26.pdf": {
+   "band": "Хусрави Деҳлавӣ, Ғазалиёт (Ахтарони адаб 26)",
+   "adresse": "https://kitobkhon.net/storage/books/kitobkhon-net-ahtaroni-adab-26.pdf",
+   "sha256": "46e1a12e8d20308e4d5addf5afde13ce9757ff0d25fc3d3f2b041f49922b98cb",
+   "zeilen": 14371,
+   "zugeordnet": 8684,
+   "verwendbar": 8585
+  },
+  "kitobkhon-net-ashori_hamasroni_rudaki_.pdf": {
+   "band": "Ашъори ҳамасрони Рӯдакӣ (Ахтарони адаб 2)",
+   "adresse": "https://kitobkhon.net/storage/books/kitobkhon-net-ashori_hamasroni_rudaki_.pdf",
+   "sha256": "9eb09a684c978d8576cd15a0488ac8863df996fcae95b52810d29cfc67f86a02",
+   "zeilen": 8991,
+   "zugeordnet": 1362,
+   "verwendbar": 179
+  },
+  "kitobkhon-net-ashori_sanoii_ghaznavi_17.pdf": {
+   "band": "Саноӣ, Мунтахаби ашъор (Ахтарони адаб 17)",
+   "adresse": "https://kitobkhon.net/storage/books/kitobkhon-net-ashori_sanoii_ghaznavi_17.pdf",
+   "sha256": "438240f10e2d8faed70991edd89ddc8edd97d6e181868cda3bb327b32df5dd92",
+   "zeilen": 16511,
+   "zugeordnet": 12358,
+   "verwendbar": 12011
+  },
+  "kitobkhon-net-dar_partavi_hurshed_16.pdf": {
+   "band": "Дар партави хуршед (Ахтарони адаб 16)",
+   "adresse": "https://kitobkhon.net/storage/books/kitobkhon-net-dar_partavi_hurshed_16.pdf",
+   "sha256": "d340f5efd6bc62292765edba41f5d722e29082607447d3ab9392c0081fdb4f8e",
+   "zeilen": 10406,
+   "zugeordnet": 6066,
+   "verwendbar": 5890
+  },
+  "kitobkhon-net-ghazaliyot-muntakhabi-ashori-shoiro.pdf": {
+   "band": "Анварӣ, Ғазалиёт ва дигарон (Ахтарони адаб 18)",
+   "adresse": "https://kitobkhon.net/storage/books/kitobkhon-net-ghazaliyot-muntakhabi-ashori-shoiro.pdf",
+   "sha256": "15b7da7f10cd86ac2d35ac35e8daa49351dc0d5eaa7bd6c609a59ccb98747f01",
+   "zeilen": 13991,
+   "zugeordnet": 10567,
+   "verwendbar": 9949
+  },
+  "kitobkhon-net-kulliyoti-muhammad-ikboli-lohuri.pdf": {
+   "band": "Иқбол, Куллиёт (Паёми ошно 2008)",
+   "adresse": "https://kitobkhon.net/storage/books/kitobkhon-net-kulliyoti-muhammad-ikboli-lohuri.pdf",
+   "sha256": "91e7bb056e021862bc4d20b4d0a32d804814913812a94f0370e9333d54771adc",
+   "zeilen": 19325,
+   "zugeordnet": 14860,
+   "verwendbar": 11307
+  },
+  "kitobkhon-net-mantik_ut_tayr_va_asrornoma22.pdf": {
+   "band": "Аттор, Мантиқу-т-тайр ва Асрорнома (Ахтарони адаб 22)",
+   "adresse": "https://kitobkhon.net/storage/books/kitobkhon-net-mantik_ut_tayr_va_asrornoma22.pdf",
+   "sha256": "7afbd0e7699e0a2b2445bca32528195fe16d1ccd0d9fa1d2d8983d2bc294f230",
+   "zeilen": 18727,
+   "zugeordnet": 12983,
+   "verwendbar": 12843
+  }
+ },
+ "ganjoor": {
+  "url": "https://github.com/ganjoor/ganjoor-data",
+  "commit": "2cdd8344dcaa40e6a1082525993b958b89025cad"
+ },
+ "parstranslit": {
+  "url": "https://github.com/merchantrayyan/ParsTranslit",
+  "commit": "29ac039694e43f149ece6087cf14abbf86e5c552",
+  "zweck": "nur zum Ausschluss des Lernstoffs"
+ },
+ "ausgeschlossen": {
+  "dichter_im_lernstoff": [
+   "asadi",
+   "bidel",
+   "ferdousi",
+   "hafez",
+   "jami",
+   "khayyam",
+   "khojandi",
+   "moulavi",
+   "naserkhosro",
+   "nezami",
+   "roodaki",
+   "saadi"
+  ],
+  "gedichte_im_lernstoff": 9721,
+  "geschuetzt": [
+   "khalili",
+   "rahi",
+   "sepehri",
+   "shahriar"
+  ]
+ },
+ "zugeordnete_zeilen": 90268,
+ "verwendbare_zeilen": 80100,
+ "etikett_zweifel": {
+  "gedichte": 178,
+  "zeilen": 2574
+ },
+ "verwendbar_je_dichter": {
+  "anvari": 3838,
+  "asjadi": 73,
+  "attar": 12843,
+  "daghighi": 179,
+  "farrokhi": 2999,
+  "helali": 6597,
+  "iqbal": 13208,
+  "kalim": 1400,
+  "khaghani": 4247,
+  "khosro": 8574,
+  "manoochehri": 2003,
+  "obeyd": 2793,
+  "onsori": 743,
+  "saber": 1762,
+  "saeb": 7869,
+  "sanaee": 10972
+ },
+ "halbverse": 2915,
+ "halbverse_dichter": 16,
+ "halbverse_masse": 28,
+ "gedichte": 282,
+ "sha256": {
+  "etikett_zweifel.tsv": "e768ae841459cbf05300fae2badbc5e2532805297f40ecec225b84d32881be87",
+  "gedichte.tsv": "020e5b0bf8f37b9f00d34b4b4c29f752529702cf47868caf8e50f395b2f3a9f2",
+  "halbverse.tsv": "65ec14645ae7494ae2050dacb622240d5b599a1a66f0300aff7cced22695cd04"
+ }
+}
