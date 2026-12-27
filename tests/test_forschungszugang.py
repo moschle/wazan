@@ -152,6 +152,69 @@ def test_widerruf_sperre_und_aufraeumen(umgebung, monkeypatch):
     assert fz.zulassung(i) is None
 
 
+def test_sperre_einzeln(umgebung, monkeypatch):
+    """A single page and a single poem can be blocked, not only a whole volume."""
+    tmp, server = umgebung
+    kf, scans = korpus(tmp)
+    _, d, u = antrag_von(monkeypatch, tmp, "voll")
+    zv.aufnehmen(d, "voll", "geprüft", u, heute=HEUTE)
+    zv.ablage_bauen(kf, scans, server, heute=HEUTE)
+    assert fz.seitenbild("W_neu", 7) and fz.seitenbild("W_neu", 9) and fz.gedicht("P0003")
+    zv.sperren("seiten/W_neu/7", "Hinweis der Erben")
+    zv.sperren("texte/P0003", "Hinweis der Erben")
+    zv.ablage_bauen(kf, scans, server, heute=HEUTE)
+    i = fz.verzeichnis()
+    assert i["gesperrt"] == ["seiten/W_neu/0007", "texte/P0003"]
+    assert fz.aufraeumen(fz.zulassung(i, heute=HEUTE), i) == 1
+    assert fz.seitenbild("W_neu", 7) is None and fz.gedicht("P0003") is None
+    assert fz.seitenbild("W_neu", 9) and fz.seitenbild("W_neu", 10) and fz.gedicht("P0002")  # the rest stays
+    with pytest.raises(ValueError):
+        zv.sperren("P0003", "Pfad ohne texte/")
+
+
+def test_seite_zugang_loescht_gesperrte_seiten(umgebung, monkeypatch):
+    """The button that checks the access also removes fetched pages that were blocked since."""
+    from streamlit.testing.v1 import AppTest
+    from wazan.i18n import T
+    tmp, server = umgebung
+    kf, scans = korpus(tmp)
+    _, d, u = antrag_von(monkeypatch, tmp, "voll")
+    zv.aufnehmen(d, "voll", "geprüft", u)
+    zv.ablage_bauen(kf, scans, server)
+    seite = fz.seitenbild("W_neu", 7)
+    zv.sperren("seiten/W_neu/0007", "Hinweis der Erben")
+    zv.ablage_bauen(kf, scans, server)
+    at = AppTest.from_file(str(Path(zv.__file__).parent / "ansichten" / "forschungszugang.py"), default_timeout=60).run()
+    next(b for b in at.button if b.label in T["fz_pruefen"].values()).click().run()
+    assert not at.exception and not seite.exists()
+
+
+def test_fremdes_im_eingang_haelt_nichts_auf(umgebung, monkeypatch, tmp_path):
+    """Anyone can post to the inbox: what is not from the app is set aside, the rest is read."""
+    tmp, _ = umgebung
+    leitung = zv.admin_kennung()
+    als(monkeypatch, tmp, "leser")
+    a = fz.antrag(felder(), heute=HEUTE)
+    antrag = {"art": "antrag", "antrag": a, "datum": "2026-12-19"}
+    eingang = tmp_path / "eingang"
+    eingang.mkdir()
+    fremd = [[], {"art": "text"}, {"art": "antrag", "datum": "2026-12-19"},
+             {**antrag, "antrag": {**a, "bis": "0001-01-01"}}, {**antrag, "antrag": {**a, "kennung": "age1x"}}]
+    for n, x in enumerate(fremd):
+        (eingang / f"{n}.age").write_bytes(fz.verschluesseln_bytes(json.dumps(x).encode(), [leitung]))
+    (eingang / "5.age").write_bytes(b"age-encryption.org/v1\nkein age")
+    (eingang / "6.age").write_bytes(fz.verschluesseln_bytes(json.dumps(antrag).encode(), [leitung]))
+    m = {**fz.meldung("text", "Wort 3 falsch", poem_id="P0002"), "status": "geprüft"}
+    (eingang / "7.age").write_bytes(fz.verschluesseln_bytes(json.dumps(m).encode(), [leitung]))
+    teil = eingang / "scans" / "0123456789abcdef"
+    teil.mkdir(parents=True)
+    (teil / "0000-0001.teil").write_bytes(b"age-encryption.org/v1\nkein age")
+    assert [n["art"] for n in zv.eingang_einlesen(eingang)] == ["antrag", "text"]
+    assert len(zv.antraege()) == 1 and len(zv.meldungen()) == 1  # the lead decides, not the sender
+    assert {f.stem for f in zv.unlesbare()} == {"0", "1", "2", "3", "4", "5", "0123456789abcdef"}
+    assert not teil.exists() and zv.eingereichte_scans() == []
+
+
 def test_fristen():
     m = {"fingerabdruck": "x", "bis": "2027-06-30", "widerrufen": None}
     assert zv.ende(m) == "2027-06-30"

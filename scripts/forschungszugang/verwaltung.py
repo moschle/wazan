@@ -110,7 +110,10 @@ def main(argv=None):
         zv.ablage_hochladen(o.ausgabe)
         print("hochgeladen")
     elif o.befehl == "sperren":
-        zv.sperren(o.pfad, o.grund)
+        try:
+            zv.sperren(o.pfad, o.grund)
+        except ValueError as err:
+            sys.exit(str(err))
         print("gesperrt; jetzt Ablage neu bauen und hochladen (oder die Datei auf dem Server löschen).")
     elif o.befehl == "eingang":
         for m in zv.eingang_einlesen(o.ordner):
