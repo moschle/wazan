@@ -93,6 +93,9 @@ class Korpus:
         self.inv, self.zeilen, self.nr = defaultdict(list), [], {}
         for n, p in enumerate(self.K):
             bei = [b["zeile"] for b in p.get("beitext") or []] + [p.get("title") or "", p.get("motto") or ""]
+            # Wortlaut der anderen Ausgaben (Fassung eines Belegs): eine umgearbeitete Strophe ist kein Fund
+            # (Nacht 26./27.12.2026: die meisten Vers-Funde standen nur in einer solchen Fassung)
+            bei += [a["text"] for a in p.get("attestations") or [] if a.get("text")]
             z = [A.norm(x) for x in "\n".join([p["text"], *bei]).split("\n")]
             self.zeilen.append([x for x in z if x])
             self.nr[p["id"]] = n
