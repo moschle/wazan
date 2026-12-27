@@ -903,5 +903,129 @@
   "beleg_seite": 2,
   "fremdteile": [],
   "hinweis": "Auswahl; Druckseite 420 fehlt im Scan (Ende von „Ҷӯ мекашад зи гӯшаи чашмони осмон“)."
+ },
+ "alimuhammad-murodi__boghi-murod": {
+  "gattung": "lyrik",
+  "beleg": "маҷмӯаи ашъор",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Prosastücke",
+    "seiten": "im Band",
+    "umgang": "nicht im Korpus"
+   }
+  ],
+  "hinweis": "Verzeichnis nennt nur die vier Abteilungen"
+ },
+ "aminjon-shukuhi__barghoi-tilloi": {
+  "gattung": "lyrik",
+  "beleg": "маҷмӯаи ашъор",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Vorwort",
+    "seiten": "3–6",
+    "umgang": "nicht im Korpus"
+   }
+  ],
+  "hinweis": "Postume Auswahl; Verzeichnis nennt nur die Abteilungen"
+ },
+ "ashur-safar__boroni-hidoyat": {
+  "gattung": "lyrik",
+  "beleg": "мунтахаби ашъор",
+  "beleg_seite": 1,
+  "fremdteile": [],
+  "hinweis": "Auswahl"
+ },
+ "bahrom-firuz__nidoi-ishk": {
+  "gattung": "lyrik",
+  "beleg": "интихобан аз маҷмуаҳои ашъори",
+  "beleg_seite": 3,
+  "fremdteile": [],
+  "hinweis": "Postume Auswahl"
+ },
+ "bozor-sobir__payvand": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": [],
+  "hinweis": "Scan ohne Textebene; Text aus Texterkennung, je Seite von Fable gelesen"
+ },
+ "gulrukhsor-safieva__oftob-dar-soya": {
+  "gattung": "lyrik",
+  "beleg": "Дафтари ғазал",
+  "beleg_seite": 3,
+  "fremdteile": [],
+  "hinweis": "Jahreszahl unter fast jedem Gedicht"
+ },
+ "gurez-safar__shami-saodat": {
+  "gattung": "lyrik",
+  "beleg": "маъмӯаи ашъор",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Parodien mit Koautor",
+    "seiten": "81–85",
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "ismoil-zarifi__ghurubi-zindagi": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": []
+ },
+ "kutbi-kirom__minbari-vijdon": {
+  "gattung": "lyrik",
+  "beleg": "Мунтахаби ашъор",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Vorwort",
+    "seiten": "3–10",
+    "umgang": "nicht im Korpus"
+   },
+   {
+    "art": "Übersetzungen (4) und Prosastücke (8)",
+    "seiten": "im Band",
+    "umgang": "nicht im Korpus"
+   }
+  ],
+  "hinweis": "Auswahl"
+ },
+ "muhtaram-hotam__sukhandoru": {
+  "gattung": "lyrik",
+  "beleg": "Маҷмӯаи шеърҳо",
+  "beleg_seite": 2,
+  "fremdteile": []
+ },
+ "naimjon-naziri__shokhjorub": {
+  "gattung": "lyrik",
+  "beleg": "маҷмӯаи шеърҳои ҳаҷвӣ",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Übersetzungen (3)",
+    "seiten": "im Band",
+    "umgang": "nicht im Korpus"
+   }
+  ],
+  "hinweis": "Ein Verzeichniseintrag (Мор, S. 177) ohne Gedicht im Druck"
+ },
+ "rustami-vahhob__hazor-bayt": {
+  "gattung": "lyrik",
+  "beleg": "Муфрадоти бадеҳа",
+  "beleg_seite": 1,
+  "fremdteile": [],
+  "hinweis": "Einzelverse; der persische Paralleltext ist nicht übernommen",
+  "kein_verzeichnis": true
+ },
+ "subhon-jalilov__61-alami-bemodari": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": [],
+  "kein_verzeichnis": true
  }
 }
