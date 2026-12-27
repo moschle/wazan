@@ -43,14 +43,17 @@ c[3].metric("Eingereichte Scans", u["scans"])
 c[4].metric("Löschung fällig", u["faellig"])
 
 if st.button("Eingang vom Server abholen", type="primary"):
+    vorher = len(zv.unlesbare())
     try:
         neu = zv.eingang_abholen()
     except RuntimeError as err:
         st.error(f"Abholen ging nicht: {err}")
     else:
         n = {a: sum(1 for x in neu if x.get("art") == a) for a in ("antrag", "scan")}
+        unlesbar = len(zv.unlesbare()) - vorher
         gemeldet(f"Abgeholt: {n['antrag']} Anträge, {len(neu) - n['antrag'] - n['scan']} Meldungen, {n['scan']} Scans. "
-                 "Auf dem Server ist das Abgeholte gelöscht.")
+                 "Auf dem Server ist das Abgeholte gelöscht."
+                 + (f" {unlesbar} unlesbare Einträge liegen in {zv.ordner() / 'unlesbar'}." if unlesbar else ""))
 
 reiter = st.tabs(["Anträge", "Meldungen", "Mitglieder", "Ablage und Sperren", "Scans", "Fristen und Protokoll", "Einstellungen"])
 

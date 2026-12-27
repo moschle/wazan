@@ -9,7 +9,7 @@ Forschende im gemeinsamen Vorhaben wazan rufen Texte einzelner Gedichte und einz
 - **Abruf auf Klick.** Die App holt ein Gedicht oder eine Seite erst, wenn man darauf klickt. Abgerufene Seiten liegen im Zwischenspeicher und werden gelöscht, sobald der Zugang endet oder die Seite gesperrt wird.
 - **Umfang je Mitglied:** `voll` (alles), `gemeinfrei` (Dichter, die vor mehr als 50 Jahren starben), `auszug` (nur die genannten Gedichte und ihre Seiten, z. B. für Prüfaufgaben).
 - **Eigene Scans.** Wer einen besseren Scan hat, verlinkt ihn je Band (PDF, Ordner mit Seitenbildern oder Webadresse, mit Seitenversatz). Die App zeigt dann zuerst dessen Seiten. Komplette Scans lassen sich einreichen; sie kommen verschlüsselt im Eingang an. Wer die App nicht nutzt, schreibt an scans@moritzschlenstedt.de.
-- **Meldungen.** Gedicht anzweifeln, falsches Wort (Zeile, Wort), andere Lesung, falsche Zuschreibung, besserer Scan. Die App sammelt sie und schickt sie verschlüsselt für die Projektleitung an `eingang.php`. Jede wird geprüft; bestätigte und verworfene landen im Feld `unsicherheiten` des Gedichts (Herkunft „gemeldet“ mit Fingerabdruck).
+- **Meldungen.** Gedicht anzweifeln, falsches Wort (Zeile, Wort), andere Lesung, falsche Zuschreibung, besserer Scan. Die App sammelt sie und schickt sie verschlüsselt für die Projektleitung an `eingang.php`. Jede wird geprüft; bestätigte und verworfene landen im Feld `unsicherheiten` des Gedichts (Herkunft „gemeldet“ mit Fingerabdruck). Was sich nicht entschlüsseln lässt oder nicht die Form der App hat, kommt nach `~/wazan-zugang/unlesbar/`.
 
 ## Ablauf für die Projektleitung
 
@@ -28,7 +28,7 @@ python scripts/forschungszugang/verwaltung.py hochladen ablage/   # ssh und tar,
 python scripts/forschungszugang/verwaltung.py meldungen
 python scripts/forschungszugang/verwaltung.py entscheiden 3 geprüft --korpus tajik_corpus/corpus/corpus.json
 # Rechteinhaber: sofort sperren, dann Ablage neu bauen und hochladen
-python scripts/forschungszugang/verwaltung.py sperren seiten/W_… --grund "Hinweis der Erben, 20.12.2026"
+python scripts/forschungszugang/verwaltung.py sperren seiten/W_… --grund "Hinweis der Erben, 20.12.2026"   # Band; Seite: seiten/W_…/0012; Gedicht: texte/P0001
 python scripts/forschungszugang/verwaltung.py fristen --loeschen   # monatlich
 ```
 

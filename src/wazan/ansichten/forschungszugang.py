@@ -38,12 +38,13 @@ with reiter[0]:
         st.caption(t("fz_kennung_txt"))
         if st.button(t("fz_pruefen")):
             try:
-                z = fz.zulassung()
+                index = fz.verzeichnis()
+                z = fz.zulassung(index)
             except Exception as err:
                 st.error(f"{t('fz_server_fehlt')} ({err})")
             else:
                 st.session_state["fz_zulassung"] = z or {}
-                n = fz.aufraeumen(z)
+                n = fz.aufraeumen(z, index)
                 if z:
                     st.success(t("fz_zugelassen").format(umfang=t(f"fz_umfang_{z['umfang']}"), bis=z["bis"]))
                 else:

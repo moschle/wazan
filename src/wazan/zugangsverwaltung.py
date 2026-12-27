@@ -264,6 +264,9 @@ def sperrliste() -> List[str]:
 
 def sperren(pfad: str, grund: str) -> None:
     """Block a page, a volume or a poem at once (rights holder's request): seiten/<werk>[/<nnnn>], texte/<id>."""
+    pfad = fz.sperrform(pfad)
+    if not re.fullmatch(r"texte/[^/\\]+|seiten/[^/\\]+(/[0-9]{4})?", pfad):
+        raise ValueError(f"weder Gedicht noch Seite noch Band: {pfad}")
     s = sperrliste()
     if pfad not in s:
         s.append(pfad)
@@ -290,7 +293,7 @@ def ablage_bauen(korpus_datei: Path, scans: Optional[Path], ausgabe: Path, heute
         return m["umfang"] == "voll" or (m["umfang"] == "gemeinfrei" and pid in pd_ids) or pid in m.get("gedichte", [])
 
     def frei(pfad: str) -> bool:
-        return not any(pfad == g or pfad.startswith(g.rstrip("/") + "/") for g in gesperrt)
+        return not fz.gesperrt({"gesperrt": gesperrt}, pfad)
 
     for alt in ("texte", "seiten"):
         shutil.rmtree(ausgabe / alt, ignore_errors=True)
@@ -334,15 +337,68 @@ def ablage_bauen(korpus_datei: Path, scans: Optional[Path], ausgabe: Path, heute
 
 # ------------------------------------------------------------ the inbox
 
+def _eingang_pruefen(m) -> Dict:
+    """What came through the inbox, if it has the form the app sends. Anyone can post there, since
+    the lead's public key is in the repository; ValueError for everything else."""
+    def text(d: Dict, *namen: str) -> bool:
+        return all(isinstance(d.get(n), str) and d[n].strip() for n in namen)
+
+    def text_oder_leer(d: Dict, *namen: str) -> bool:
+        return all(d.get(n) is None or isinstance(d[n], str) for n in namen)
+
+    if not isinstance(m, dict) or not text(m, "datum"):
+        raise ValueError("kein Eintrag der App")
+    if m.get("art") == "antrag":
+        from pyrage import RecipientError, x25519
+        a = m.get("antrag")
+        if not isinstance(a, dict) or a.get("form") != fz.FORMULAR or not text(a, "kennung", "fingerabdruck", *fz.PFLICHT) \
+                or not text_oder_leer(a, "land") or not isinstance(a.get("unterschrift") or {}, dict):
+            raise ValueError("kein wazan-Antrag")
+        bis = dt.date.fromisoformat(a["bis"])
+        if a["bis"] != bis.isoformat() or not 2000 <= bis.year <= 2100:
+            raise ValueError("bis")
+        try:
+            x25519.Recipient.from_str(a["kennung"].strip())
+        except RecipientError as err:
+            raise ValueError("kennung") from err
+        return m
+    if m.get("form") != fz.MELDUNG or m.get("art") not in fz.ARTEN or not isinstance(m.get("herkunft"), dict) \
+            or not text_oder_leer(m, "poem_id", "werk_id", "notiz", "link") \
+            or not all(m.get(n) is None or isinstance(m[n], int) for n in ("zeile", "wort")):
+        raise ValueError("keine wazan-Meldung")
+    return {**m, "status": "offen"}
+
+
+def _beiseite(datei: Path, name: str) -> None:
+    """Keep what cannot be read in unlesbar/, so that it does not hold up the rest of the inbox."""
+    ziel = ordner() / "unlesbar" / name
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(datei), str(ziel))
+    _protokoll({"art": "eingang unlesbar", "datei": name})
+
+
+def unlesbare() -> List[Path]:
+    d = ordner() / "unlesbar"
+    return sorted(d.glob("*")) if d.is_dir() else []
+
+
 def eingang_einlesen(ordner_eingang: Path) -> List[Dict]:
     """Read the files fetched from the server inbox (scp -r server:…/eingang .): reports are decrypted
     into the encrypted record, scan parts are joined and decrypted into eingereicht/. The fetched
-    files are deleted afterwards (delete them on the server too)."""
+    files are deleted afterwards (delete them on the server too). What cannot be decrypted or does
+    not have the app's form goes to unlesbar/."""
+    from pyrage import DecryptError, decrypt_file
+    if _admin(anlegen=False) is None:
+        raise RuntimeError("Schlüssel der Projektleitung fehlt")
     neu = []
     alle = _lesen("meldungen", [])
     antr = _lesen("antraege", [])
     for f in sorted(Path(ordner_eingang).glob("*.age")):
-        m = json.loads(_entschluesselt_lesen(f))
+        try:
+            m = _eingang_pruefen(json.loads(_entschluesselt_lesen(f)))
+        except (DecryptError, ValueError, RecursionError):
+            _beiseite(f, f.name)
+            continue
         if m.get("art") == "antrag":
             e = {"nr": max((x["nr"] for x in antr), default=0) + 1, "eingang": m.get("datum"),
                  "status": "offen", "antrag": m["antrag"]}
@@ -365,8 +421,13 @@ def eingang_einlesen(ordner_eingang: Path) -> List[Dict]:
                 aus.write(t.read_bytes())
         ziel = ordner() / "eingereicht" / d.name
         ziel.parent.mkdir(parents=True, exist_ok=True)
-        from pyrage import decrypt_file
-        decrypt_file(str(verschl), str(ziel), [_admin(anlegen=False)])
+        try:
+            decrypt_file(str(verschl), str(ziel), [_admin(anlegen=False)])
+        except DecryptError:
+            ziel.unlink(missing_ok=True)
+            _beiseite(verschl, f"{d.name}.age")
+            shutil.rmtree(d)
+            continue
         shutil.rmtree(d)
         _protokoll({"art": "scan eingegangen", "einreichung": d.name})
     return neu

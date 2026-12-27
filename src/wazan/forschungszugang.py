@@ -15,6 +15,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import tempfile
 import urllib.error
 import urllib.parse
@@ -342,14 +343,19 @@ def _holen(url: str, zeit: int = 30) -> Optional[bytes]:
         raise
 
 
+def verzeichnis() -> Dict:
+    """The public list on the server: members by fingerprint, blocked paths; empty if there is none."""
+    roh = _holen(_server() + "forschungsdaten.json")
+    return json.loads(roh) if roh else {}
+
+
 def zulassung(index: Optional[Dict] = None, heute: Optional[dt.date] = None) -> Optional[Dict]:
     """Scope and end of access of this installation, from the member list on the server; None if not admitted."""
     pub = kennung(anlegen=False)
     if not pub:
         return None
     if index is None:
-        roh = _holen(_server() + "forschungsdaten.json")
-        index = json.loads(roh) if roh else {}
+        index = verzeichnis()
     m = index.get("mitglieder", {}).get(fingerabdruck(pub))
     if not m or m.get("bis", "") < (heute or dt.date.today()).isoformat():
         return None
@@ -570,9 +576,18 @@ def senden() -> int:
     return n
 
 
+def sperrform(pfad: str) -> str:
+    """A path in the form of the block list: no file ending, page number with four digits
+    (seiten/W/12.jpg -> seiten/W/0012)."""
+    pfad = re.sub(r"\.(json|jpg)(\.age)?$", "", pfad.strip().rstrip("/"))
+    seite = re.fullmatch(r"(seiten/[^/]+/)([0-9]+)", pfad)
+    return f"{seite[1]}{int(seite[2]):04d}" if seite else pfad
+
+
 def gesperrt(index: Dict, pfad: str) -> bool:
     """Pages and poems a rights holder had blocked are not fetched and not shown."""
-    return any(pfad == s or pfad.startswith(s.rstrip("/") + "/") for s in index.get("gesperrt", []))
+    pfad = sperrform(pfad)
+    return any(pfad == s or pfad.startswith(s + "/") for s in map(sperrform, index.get("gesperrt", [])))
 
 
 # ------------------------------------------------- submitting complete scans
