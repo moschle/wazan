@@ -298,6 +298,19 @@ def test_ramal_majhuf(zeile):
     assert grundmass(r.identified_meter) == "ramal musamman"
 
 
+@pytest.mark.parametrize("zeile", [
+    "Ман Ватандорам, Ватан дорам,",  # Gurez Safar
+    "Мешитобам, мешитобам ман,",  # Zulfiya Atoi
+    "Бонги пои сабза меояд,",  # Gulnazar Keldi
+])
+def test_ramal_musaddas_majhuf(zeile):
+    """fāʿilātun ×2 faʿ: the stanza metre of nine syllables."""
+    from wazan.persian_meters import grundmass
+    r = AruzMeterAnalyzer().analyze_meter(zeile)
+    assert r.identified_meter == "ramal musaddas majḥūf (fāʿilātun ×2 faʿ)"
+    assert grundmass(r.identified_meter) == "ramal musaddas"
+
+
 @pytest.mark.parametrize("zeile, mass", [
     ("Омад баҳори хуррам бо рангу бӯйи тиб", "muḍāriʿ musamman akhrab"),
     ("Бишнав аз най чун ҳикоят мекунад", "ramal musaddas"),
