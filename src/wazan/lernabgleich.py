@@ -30,7 +30,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from wazan.persian_meters import MUSTER, grundmass, zaesur
+from wazan.persian_meters import MUSTER, _bayt, _passung, grundmass, zaesur
 
 _DATEI = Path(__file__).resolve().parents[2] / "data" / "abgleich_gewichte.json"
 _G = None
@@ -142,3 +142,39 @@ def bestes_metrum(silben):
     """(name, accuracy) of the best accepted metre, or (None, 0.0)."""
     r = bewerten(silben)
     return r[0] if r else (None, 0.0)
+
+
+# Fit of a whole poem. The 85 % rule asks line by line; in prose cut to verse length 40 % of the lines often
+# reach some metre by chance. Such lines need many unlikely syllables, so their learned log-probability
+# per fixed syllable is low. A line that does not carry the poem's basic measure counts _ZEILE_OHNE.
+_ZEILE_OHNE = -1.5
+
+
+def passung_zeile(silben, basis):
+    """Learned log-probability per fixed syllable of the best pattern of the basic measure `basis`
+    (one hemistich, or a whole bayt in one line); _ZEILE_OHNE without a pattern at 85 %; None for a
+    line of fewer than three fixed syllables."""
+    silben = tuple(silben)
+    fest = sum(x not in "oX" for x in silben)
+    if fest < 3:
+        return None
+    werte = []
+    for name, m in MUSTER:
+        if grundmass(name) != basis:
+            continue
+        r = _passung(silben, m)
+        if r is not None and r / len(m) >= 0.85:
+            werte.append(loglik(silben, m))
+        elif len(silben) >= 16 and (_bayt(silben, m) or 0) >= 0.85:
+            for i in range(len(m) - 1, min(len(silben) - len(m) + 2, len(m) + 4)):
+                a, b = loglik(silben[:i], m), loglik(silben[i:], m)
+                if a is not None and b is not None:
+                    werte.append(a + b)
+    werte = [w / fest for w in werte if w is not None]
+    return max(_ZEILE_OHNE, max(werte)) if werte else _ZEILE_OHNE
+
+
+def passung_gedicht(zeilen, basis):
+    """Mean of passung_zeile over the lines of a poem (symbols L, S, u, a, o, X), None without lines."""
+    werte = [w for w in (passung_zeile(z, basis) for z in zeilen) if w is not None]
+    return sum(werte) / len(werte) if werte else None

@@ -7,7 +7,7 @@ PARSTRANSLIT and GANJOOR as for scripts/pruefung/goldmenge_bauen.py (clones of P
 Ganjoor export). Training material: the Tajik hemistichs whose Persian spelling Ganjoor names a metre
 for, without the poems of the gold set data/goldmenge (kept for measuring), at most 1,500 per metre;
 prose stretches of 10-15 vowels from ParsTranslit prose_parts, without the gold set's prose.
-Every line is weighed by the analyzer as it stands (symbols L, S, u, o, X) and aligned with the best
+Every line is weighed by the analyzer as it stands (symbols L, S, u, a, o, X) and aligned with the best
 pattern of its Ganjoor metre family. Fitted, with add-one smoothing:
   emission   P(position of the metre | symbol): how often a symbol stands on a long or short position,
              and how often an optional overlength 'o' is left out
@@ -129,13 +129,13 @@ def main():
         for s, (_, soll) in zip(sym, lesung or []):
             zaehl[(s, soll or "skip")] += 1
     emission = {}
-    for s in "LSuo":
+    for s in "LSuao":
         ziele = ("L", "S", "skip") if s == "o" else ("L", "S")
         n = sum(zaehl[(s, z)] for z in ziele) + len(ziele)
         for z in ziele:
             emission[f"{s}>{z}"] = round(math.log((zaehl[(s, z)] + 1) / n), 6)
     rand = collections.Counter(s for sym in p_sym for s in sym if s != "X")
-    null = {s: round(math.log((rand[s] + 1) / (sum(rand.values()) + 4)), 6) for s in "LSuo"}
+    null = {s: round(math.log((rand[s] + 1) / (sum(rand.values()) + 5)), 6) for s in "LSuao"}
     gesamt = sum(gedichte.values())
     prior = {f: round(math.log((c + 1) / (gesamt + len(gedichte))), 6) for f, c in sorted(gedichte.items())}
     out = {"beschreibung": "Gewichte des lernenden Abgleichs (src/wazan/lernabgleich.py), gebaut mit "
