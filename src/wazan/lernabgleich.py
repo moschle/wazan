@@ -174,7 +174,30 @@ def passung_zeile(silben, basis):
     return max(_ZEILE_OHNE, max(werte)) if werte else _ZEILE_OHNE
 
 
+def _zwei_laengen(laengen):
+    """True if two line lengths at least three syllables apart (each ±1) cover nine lines in ten and both
+    occur more than once: stanzas with a refrain or closing lines of their own length."""
+    beste = 0
+    for a in set(laengen):
+        for b in set(laengen):
+            if b - a >= 3:
+                kurz, lang = (sum(abs(n - x) <= 1 for n in laengen) for x in (a, b))
+                if min(kurz, lang) >= 2:
+                    beste = max(beste, kurz + lang)
+    return beste >= 0.9 * len(laengen)
+
+
 def passung_gedicht(zeilen, basis):
-    """Mean of passung_zeile over the lines of a poem (symbols L, S, u, a, o, X), None without lines."""
-    werte = [w for w in (passung_zeile(z, basis) for z in zeilen) if w is not None]
-    return sum(werte) / len(werte) if werte else None
+    """Mean of passung_zeile over the lines of a poem (symbols L, S, u, a, o, X), None without lines.
+
+    In a poem of two line lengths, lines without the measure whose length differs from that of the measure
+    (refrains) are left out, if at least five lines carry the measure and fit it well (mean ≥ −0.5)."""
+    paare = [(sum(x not in "oX" for x in z), passung_zeile(z, basis)) for z in zeilen]
+    paare = [(n, w) for n, w in paare if w is not None]
+    if not paare:
+        return None
+    treffer = [(n, w) for n, w in paare if w > _ZEILE_OHNE]
+    if len(treffer) >= 5 and sum(w for _, w in treffer) / len(treffer) >= -0.5 and _zwei_laengen([n for n, _ in paare]):
+        mitte = sorted(n for n, _ in treffer)[len(treffer) // 2]
+        paare = [(n, w) for n, w in paare if w > _ZEILE_OHNE or 0.8 * mitte <= n <= 1.25 * mitte]
+    return sum(w for _, w in paare) / len(paare)

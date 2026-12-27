@@ -37,6 +37,15 @@ def test_zu_kurze_zeilen_zaehlen_nicht():
     assert la.passung_gedicht(["LX", ""], "ramal musaddas") is None
 
 
+def test_kehrreim_anderer_laenge_zaehlt_nicht_gegen_das_mass():
+    kehrreim = "SSSSX"
+    strophen = ([RAMAL] * 2 + [kehrreim] * 2) * 3
+    assert la.passung_gedicht(strophen, "ramal musaddas") > -0.1
+    # too few lines in the measure, or misses of the same length: they count
+    assert la.passung_gedicht([RAMAL] * 4 + [kehrreim] * 4, "ramal musaddas") < -0.7
+    assert la.passung_gedicht(([RAMAL] * 2 + ["SSSSLSSSSSX"] * 2) * 3, "ramal musaddas") < -0.7
+
+
 def test_prosa_wird_seltener_gebunden(monkeypatch):
     with open(W / "data/goldmenge/prosa.tsv", encoding="utf-8", newline="") as f:
         prosa = [z["text"] for z in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)][:320]
