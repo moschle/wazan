@@ -117,3 +117,13 @@ def test_restore_sichert_ersetzte_dateien(tmp_path):
     assert restore_snapshot(archiv, ziel, sicherung=tmp_path / "vorher") == 1
     assert (ziel / "exports" / "a.txt").read_text() == "neu"
     assert (tmp_path / "vorher" / "exports" / "a.txt").read_text() == "alt"
+
+
+def test_lange_abweichende_stellen_werden_nicht_oeffentlich():
+    from wazan.knowledge_export import clean_public
+    lang = "як ду се чор панҷ шаш"
+    p = {"poems": [{"id": "P1", "attestations": [
+        {"work_id": "W", "geaendert": 0.4, "stellen": [["дил", "ҷон"], ["", lang], [lang, "дил"]]}, {"work_id": "V"}]}]}
+    belege = clean_public(p)["poems"][0]["attestations"]
+    assert belege[0]["stellen"] == [["дил", "ҷон"]]
+    assert belege[0]["geaendert"] == 0.4 and "stellen" not in belege[1]

@@ -155,6 +155,10 @@ def _public_analysis(analysis: dict) -> dict:
     return out
 
 
+# longest differing passage between two printings (attestations[].stellen) that is published, in words
+MAX_VARIANT_WORDS = 5
+
+
 def clean_public(public: dict) -> dict:
     """Bring a public export to the published schema: one free-verse decision (meter_status),
     stanza_form without 'free_verse', no unpublished fields. Idempotent; also applied to exports
@@ -171,6 +175,10 @@ def clean_public(public: dict) -> dict:
             f["stanza_form"] = form_label(f["stanza_form"])
         if "analysis" in p:
             p["analysis"] = _public_analysis(p["analysis"])
+        for beleg in p.get("attestations") or []:
+            if beleg.get("stellen"):  # a long differing passage is verse text, a few words are a variant
+                beleg["stellen"] = [s for s in beleg["stellen"]
+                                    if all(len(str(t).split()) <= MAX_VARIANT_WORDS for t in s)]
     stats = public.get("statistics") or {}
     if isinstance(stats.get("by_form"), dict):
         neu: dict = {}
