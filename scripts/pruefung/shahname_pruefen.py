@@ -1,5 +1,5 @@
-"""shahname_pruefen.py AV.json [N] -- the Tajik Shahnameh as a test of the scansion: every hemistich is
-in mutaqārib (∪ — — ∪ — — ∪ — — ∪ —). Text: Tajiki-Shahname (github.com/language-ml/Tajiki-Shahname,
+"""shahname_pruefen.py AV.json [N] -- the Tajik Shahnameh as a check of the scansion (not an independent test:
+since 18 Dec 2026 it is part of the learning material). Every hemistich is in mutaqārib (∪ — — ∪ — — ∪ — — ∪ —). Text: Tajiki-Shahname (github.com/language-ml/Tajiki-Shahname,
 02_Align Verses/aligned_verse_and_chapters.json; OCR of a Tajik edition), not part of this repository.
 Prints: share of hemistichs recognised as mutaqārib (line level), share of 20-hemistich sections
 recognised (poem level, rule: >= 40 % of lines at >= 85 %), and which syllables are weighed wrongly

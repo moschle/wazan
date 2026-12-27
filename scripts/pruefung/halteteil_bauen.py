@@ -1,4 +1,4 @@
-"""halteteil_bauen.py PARSTRANSLIT GANJOOR -- build the unseen comparison set data/goldmenge_halteteil/.
+"""halteteil_bauen.py PARSTRANSLIT GANJOOR -- build the hold-out comparison set data/goldmenge_halteteil/.
 
 Same sources and method as goldmenge_bauen.py, but only lines of Ganjoor poets that are NOT in its list
 DICHTER and that match no poem of those poets. Neither the gold set nor the learned matching
