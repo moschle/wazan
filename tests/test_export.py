@@ -119,11 +119,24 @@ def test_restore_sichert_ersetzte_dateien(tmp_path):
     assert (tmp_path / "vorher" / "exports" / "a.txt").read_text() == "alt"
 
 
-def test_lange_abweichende_stellen_werden_nicht_oeffentlich():
+def test_abweichungen_bis_zu_einem_drittel_des_gedichts():
     from wazan.knowledge_export import clean_public
     lang = "як ду се чор панҷ шаш"
-    p = {"poems": [{"id": "P1", "attestations": [
-        {"work_id": "W", "geaendert": 0.4, "stellen": [["дил", "ҷон"], ["", lang], [lang, "дил"]]}, {"work_id": "V"}]}]}
+    p = {"poems": [{"id": "P1", "features": {"words": 24}, "attestations": [
+        {"work_id": "W", "geaendert": 0.4, "stellen": [[lang, "дил"], ["", " ".join([lang] * 2)], ["дил", "ҷон"]]},
+        {"work_id": "U", "stellen": [[lang, "дил"]]}, {"work_id": "V"}]}]}
     belege = clean_public(p)["poems"][0]["attestations"]
-    assert belege[0]["stellen"] == [["дил", "ҷон"]]
-    assert belege[0]["geaendert"] == 0.4 and "stellen" not in belege[1]
+    # a third are 8 words: 1 + 6, the passage found in two volumes counted once; the 12 words are left out
+    assert belege[0]["stellen"] == [[lang, "дил"], ["дил", "ҷон"]] and belege[1]["stellen"] == [[lang, "дил"]]
+    assert belege[0]["stellen_gesperrt"] == [[0, 12]] and "stellen_gesperrt" not in belege[1]
+    assert belege[0]["geaendert"] == 0.4 and "stellen" not in belege[2]
+    vorher = json.dumps(p["poems"])
+    assert json.dumps(clean_public(p)["poems"]) == vorher  # repeatable
+
+
+def test_abweichung_wird_zitiert_wie_gedruckt():
+    from wazan.knowledge_export import _im_wortlaut
+    text = "Эй дил,\nДар чашми Ту нур аст!"
+    assert _im_wortlaut("дил дар чашми", text) == "дил, / Дар чашми"
+    assert _im_wortlaut("ту", text) == "Ту" and _im_wortlaut("", text) == "" and _im_wortlaut("ҷон", text) == "ҷон"
+

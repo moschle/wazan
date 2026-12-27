@@ -135,6 +135,23 @@ def test_abruf_je_umfang(umgebung, monkeypatch):
     assert fz.zulassung(heute=HEUTE) is None and fz.gedicht("P0001") is None
 
 
+def test_abruf_mit_allen_fassungen(umgebung, monkeypatch):
+    """A member gets the wording of every printing that differs from the text of the poem."""
+    tmp, server = umgebung
+    kf, scans = korpus(tmp)
+    k = json.loads(kf.read_text(encoding="utf-8"))
+    k["works"]["W_neu"]["publication_year"] = 1990
+    k["poems"][0]["attestations"] += [{"work_id": "W_neu", "text": "a\nc", "beziehung": "ueberarbeitung", "geaendert": 0.5},
+                                      {"work_id": "W_neu", "text": "a\nb", "beziehung": "wiederabdruck"}]
+    kf.write_text(json.dumps(k), encoding="utf-8")
+    _, d, u = antrag_von(monkeypatch, tmp, "voll")
+    zv.aufnehmen(d, "voll", "geprüft", u, heute=HEUTE)
+    zv.ablage_bauen(kf, scans, server, heute=HEUTE)
+    selbst, andere, gleich = fz.gedicht("P0001")["attestations"]
+    assert andere["text"] == "a\nc" and andere["work"] == "Neu" and andere["year"] == 1990 and andere["geaendert"] == 0.5
+    assert "text" not in selbst and "text" not in gleich
+
+
 def test_widerruf_sperre_und_aufraeumen(umgebung, monkeypatch):
     tmp, server = umgebung
     kf, scans = korpus(tmp)
@@ -467,3 +484,18 @@ def test_ablage_hochladen_ersetzt_nur_die_ablage(umgebung, monkeypatch, tmp_path
     assert json.loads((server / "forschungsdaten.json").read_text()) == {"version": 1}
     assert (server / "eingang" / "x.age").exists() and (server / "eingang.php").exists() and (server / ".htaccess").exists()
     assert not (server / ".neu").exists() and not (server / ".alt").exists()
+
+
+def test_seite_zeigt_die_fassungen(umgebung, monkeypatch):
+    """A poem fetched with another wording is shown beside it, the earlier printing on the left."""
+    from streamlit.testing.v1 import AppTest
+    als(monkeypatch, umgebung[0], "a")
+    at = AppTest.from_file(str(Path(__file__).parent.parent / "src/wazan/ansichten/forschungszugang.py"), default_timeout=60)
+    at.session_state["fz_gedicht"] = {
+        "id": "P1", "title": "Дил", "author": "Loiq", "work": "Eins", "year": 1980, "text": "дили ман дар ватан\nшод аст",
+        "attestations": [{"work_id": "W1"}, {"work_id": "W2", "work": "Zwei", "year": 1975, "text": "дили ман дар сафар\nшод аст"}]}
+    at.run()
+    assert not at.exception
+    assert any("Zwei (1975) → Eins (1980)" in c.value for c in at.caption)
+    tafel = next(m.value for m in at.markdown if "class='synopse'" in m.value)
+    assert tafel.index("сафар") < tafel.index("ватан")

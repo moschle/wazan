@@ -5,6 +5,8 @@ from pathlib import Path
 import streamlit as st
 
 from wazan import forschungszugang as fz
+from wazan import synopse
+from wazan.ansichten import synopse_html as sh
 from wazan.i18n import sprache, t
 
 st.title(t("nav_access"))
@@ -117,6 +119,16 @@ with reiter[2]:
                     unsafe_allow_html=True)
         st.markdown("\n".join(f"> {z}" if z.strip() else ">" for z in (g.get("text") or "").split("\n")))
         st.caption(t("fz_zitat"))
+        andere = [x for x in g.get("attestations", []) if x.get("text")]
+        if andere:   # the other wordings of the poem, each beside the text above, the earlier one on the left
+            st.markdown(f"### {t('versions_tab')}")
+            x = st.selectbox(t("work"), andere, key=f"fz_fassung_{g['id']}", label_visibility="collapsed",
+                             format_func=lambda x: " \\ ".join(str(y) for y in (x.get("year"), x.get("work")) if y))
+            paar = [g, x] if (g.get("year") or 9999) <= (x.get("year") or 9999) else [x, g]
+            reihen = synopse.gegenueberstellen(paar[0]["text"], paar[1]["text"], namen=[g["author"]] if g.get("author") else [])
+            st.caption(" → ".join(f"{y.get('work')} ({y.get('year') or 'o. J.'})" for y in paar))
+            st.markdown(sh.tafel(reihen), unsafe_allow_html=True)
+            st.caption(t("synopsis_note"))
         for w, n in g.get("seiten", []):
             if st.button(t("fz_seite").format(n=n), key=f"fz_s_{w}_{n}"):
                 bild = fz.seitenbild(w, n)
