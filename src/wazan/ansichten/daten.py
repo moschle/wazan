@@ -1,5 +1,6 @@
 """Shared, cached access to the local corpus for the views."""
 import gc
+import json
 import time
 
 import pandas as pd
@@ -13,6 +14,7 @@ from wazan.kindergedichte import DATEI as KINDER, ist_kindergedicht
 
 _STAND = [float("-inf"), 0.0, 0.0]  # when last looked, what was found: corpus or readings, corpus alone
 KORPUS = W / "tajik_corpus" / "corpus" / "corpus.json"
+OEFFENTLICH = W / "tajik_corpus" / "exports" / "features_public.json"   # the data without texts, in every copy
 
 
 def neu_lesen():
@@ -28,7 +30,7 @@ def stand() -> float:
     jetzt = time.monotonic()
     if jetzt - _STAND[0] > 1:
         from wazan.corpus_core import VALIDIERUNG
-        pfade = [KORPUS, KINDER, *VALIDIERUNG.glob("*.json*")]
+        pfade = [KORPUS if KORPUS.exists() else OEFFENTLICH, KINDER, *VALIDIERUNG.glob("*.json*")]
         _STAND[:] = [jetzt, max((q.stat().st_mtime for q in pfade if q.exists()), default=0.0),
                      KORPUS.stat().st_mtime if KORPUS.exists() else 0.0]
     return _STAND[1]
@@ -68,6 +70,21 @@ def korpus_objekt():
 def korpus() -> dict:
     """The data of the corpus, shared and read only (see korpus_objekt)."""
     return korpus_objekt().data
+
+
+def fassungskorpus() -> dict:
+    """What the views of the versions read: the corpus, or the public data where this computer has no texts.
+    The public data name every printing, its relation and the deviations as far as they are published."""
+    return korpus() if KORPUS.exists() else _oeffentlich(stand())
+
+
+@st.cache_resource(show_spinner=False, max_entries=1)
+def _oeffentlich(zeitpunkt: float) -> dict:
+    if not OEFFENTLICH.exists():
+        return {}
+    d = json.loads(OEFFENTLICH.read_text(encoding="utf-8"))
+    return {k: d.get(k) or {} for k in ("authors", "works")} | {"poems": [
+        {k: p.get(k) for k in ("id", "title", "author_id", "work_id", "attestations", "fassungen")} for p in d["poems"]]}
 
 
 def _sicherheit(f):

@@ -18,7 +18,7 @@ import streamlit as st
 
 from wazan import synopse
 from wazan.abgleich import dichternamen, ohne_beitext, vergleiche
-from wazan.ansichten.daten import korpus, stand
+from wazan.ansichten.daten import fassungskorpus, stand
 from wazan import WURZEL
 from wazan.corpus_core import GEAENDERT, software_version, text_hash
 from wazan.i18n import prozent, t
@@ -64,17 +64,48 @@ def _familien(zeitpunkt: float) -> dict:
 
 @st.cache_resource(show_spinner=False, max_entries=1)
 def _index(zeitpunkt: float):
-    return {p["id"]: p for p in korpus().get("poems", [])}
+    return {p["id"]: p for p in fassungskorpus().get("poems", [])}
 
 
 def _daten():
     """The shared corpus and its poems by id (both read only)."""
-    return korpus(), _index(stand())
+    return fassungskorpus(), _index(stand())
 
 
 def gedicht(pid) -> dict:
-    """The poem record (read only)."""
-    return _daten()[1][pid]
+    """The poem record (read only); empty if there is none."""
+    return _daten()[1].get(pid) or {}
+
+
+def abweichungen(pid) -> list:
+    """The published deviations of a poem's printings, for a computer without the texts: one row per passage,
+    in the terms of fassungen.aenderungen. Of a passage that needs research access only the length is known."""
+    d, P = _daten()
+    p, W = P[pid], d.get("works", {})
+    basis = p["work_id"]
+
+    def lang(n):
+        return t("words_with_access").format(n=n) if n else ""
+    zeilen = []
+    for a in p.get("attestations") or []:
+        wid = a.get("work_id")
+        if wid == basis:
+            continue
+        # the pairs run from the poem's own text to the printing; shown is always the earlier volume first
+        gedreht = (_jahr(W.get(wid, {})) or 9999) < (_jahr(W.get(basis, {})) or 9999)
+        von, nach = (wid, basis) if gedreht else (basis, wid)
+        paare = [(x, y, False) for x, y in a.get("stellen") or []]
+        paare += [(lang(x), lang(y), True) for x, y in a.get("stellen_gesperrt") or []]
+        for x, y, gesperrt in paare:
+            x, y = (y, x) if gedreht else (x, y)
+            zeilen.append({"id": pid, "aid": p["author_id"], "von": von, "fassung": nach,
+                           "title": a.get("title_as_given") or p.get("title", ""),
+                           "author": d["authors"].get(p["author_id"], {}).get("name", "?"),
+                           "band_a": W.get(von, {}).get("title", von), "jahr_a": _jahr(W.get(von, {})),
+                           "band_b": W.get(nach, {}).get("title", nach), "jahr_b": _jahr(W.get(nach, {})),
+                           "beziehung": a.get("beziehung"), "art": "geaendert" if x and y else "entfallen" if x else "neu",
+                           "frueher": x, "spaeter": y, "gesperrt": gesperrt})
+    return zeilen
 
 
 def textzeugen(familie) -> dict:
@@ -83,7 +114,8 @@ def textzeugen(familie) -> dict:
     aus = {}
     for pid in familie:
         p = P[pid]
-        aus[(pid, p["work_id"])] = p.get("text", "")
+        if p.get("text"):
+            aus[(pid, p["work_id"])] = p["text"]
         for a in p.get("attestations") or []:
             if a.get("text") and a.get("work_id") != p["work_id"]:
                 aus[(pid, a["work_id"])] = a["text"]
@@ -246,8 +278,10 @@ def svg(familie, aktuell=(), adresse=None) -> str:
         titel = " \\ ".join(x for x in (t("rel_" + rel) if rel else t("rel_offen"), zahlen, anteil,
                                        t("decided") if k["entschieden"] else "") if x)
         kante = f"<title>{html.escape(titel)}</title>{html.escape(t('kurz_' + (rel or 'offen')))}"
-        if zahlen:  # the verses concerned, below the line
-            kante += f"</text><text x='{lx}' y='{ly + 19}' class='kante' text-anchor='{anker}'>{html.escape(_kurz(verse_kurz(k['verse']), 22))}"
+        # below the line the verses concerned or, where the wording is not at hand, the share of words changed
+        unten = _kurz(verse_kurz(k["verse"]), 22) if zahlen else prozent(k["geaendert"], 1) if k.get("geaendert") else ""
+        if unten:
+            kante += f"</text><text x='{lx}' y='{ly + 19}' class='kante' text-anchor='{anker}'>{html.escape(unten)}"
         teile.append(f"<text x='{lx}' y='{ly}' class='kante' text-anchor='{anker}'>{kante}</text>")
     for n, k in knoten.items():
         x, y = xy(n)
@@ -266,14 +300,16 @@ def svg(familie, aktuell=(), adresse=None) -> str:
     return "".join(teile)
 
 
-def legende() -> str:
+def legende(zeichen: bool = True) -> str:
+    """The relations; zeichen: also the signs for verses, which need the wording."""
     eintraege = []
     for rel in ("wiederabdruck", "ueberarbeitung", "starke_ueberarbeitung", "neufassung", "offen"):
         farbe, staerke, muster = STRICH.get(rel, STRICH[None])
         eintraege.append(f"<span><svg width='36' height='8'><line x1='0' y1='4' x2='36' y2='4' stroke='{farbe}' "
                          f"stroke-width='{staerke}'" + (f" stroke-dasharray='{muster}'" if muster else "") +
                          f"/></svg> {html.escape(t('rel_' + rel))}</span>")
-    eintraege.append("<span>" + " ".join(f"{z} {html.escape(t('art_' + k))}" for k, z in ZEICHEN.items()) + "</span>")
+    if zeichen:
+        eintraege.append("<span>" + " ".join(f"{z} {html.escape(t('art_' + k))}" for k, z in ZEICHEN.items()) + "</span>")
     return "<div class='baum-legende'>" + "".join(eintraege) + "</div>"
 
 

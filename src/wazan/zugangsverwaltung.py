@@ -248,14 +248,23 @@ def seiten_von(p: Dict) -> List[tuple]:
 
 
 def _gedicht_daten(p: Dict, korpus: Dict) -> Dict:
-    """What a member gets for one poem: text, place in the volumes, uncertainties; no analysis (the app computes it)."""
+    """What a member gets for one poem: text, place in the volumes, the wording of every printing that differs,
+    uncertainties; no analysis (the app computes it)."""
     w = korpus["works"].get(p["work_id"], {})
+
+    def druck(x):
+        b = korpus["works"].get(x["work_id"], {})
+        aus = {"work_id": x["work_id"], "seiten": x.get("seiten"), "work": b.get("title"),
+               "year": b.get("publication_year")}
+        if x.get("text") and x["text"] != p.get("text"):
+            aus.update(text=x["text"], beziehung=x.get("beziehung"), geaendert=x.get("geaendert"))
+        return aus
     a = korpus["authors"].get(p.get("author_id"), {})
     return {"id": p["id"], "title": p.get("title"), "form": p.get("form"), "text": p.get("text"),
             "author": a.get("name"),
             "work_id": p["work_id"], "work": w.get("title"), "year": w.get("publication_year"),
             "seiten": [list(s) for s in seiten_von(p)], "unsicherheiten": p.get("unsicherheiten", []),
-            "attestations": [{"work_id": x["work_id"], "seiten": x.get("seiten")} for x in p.get("attestations", [])]}
+            "attestations": [druck(x) for x in p.get("attestations", [])]}
 
 
 def sperrliste() -> List[str]:

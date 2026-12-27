@@ -9,7 +9,7 @@ from wazan import synopse
 from wazan.abgleich import dichternamen, woerter
 from wazan.ansichten import fassungsbaum as fb
 from wazan.ansichten import verweise as v
-from wazan.ansichten.daten import korpus, stand
+from wazan.ansichten.daten import KORPUS, fassungskorpus, stand
 from wazan.i18n import t
 
 ARTEN = (*synopse.ARTEN, "beitext")
@@ -19,7 +19,9 @@ RELATIONEN = ("ueberarbeitung", "starke_ueberarbeitung", "neufassung", "wiederab
 @st.cache_resource(show_spinner=False, max_entries=1)
 def aenderungen(zeitpunkt: float) -> pd.DataFrame:
     """One row per changed verse of every printing whose wording is at hand, against the text it derives from."""
-    d = korpus()
+    d = fassungskorpus()
+    if not KORPUS.exists():
+        return pd.DataFrame([z for p in d["poems"] for z in fb.abweichungen(p["id"])])
     P, A = {p["id"]: p for p in d["poems"]}, d["authors"]
     zeilen = []
     for familie in sorted(set(fb.familien().values())):
@@ -97,7 +99,7 @@ def einzeln(f):
 
 
 st.title(t("versions_tab"))
-if not korpus().get("poems"):
+if not fassungskorpus().get("poems"):
     from wazan.ansichten.daten import keine_texte
     keine_texte()
 with st.spinner(t("versions_tab")):   # compared once per state of the corpus, then read from a file
