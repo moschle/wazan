@@ -26,7 +26,7 @@ import math
 from collections import Counter, defaultdict
 from typing import Any, Callable, Dict, List, Optional
 
-from wazan.corpus_core import Corpus, counted, form_label, is_nimai, without_single_verses
+from wazan.corpus_core import Corpus, counted, form_label, is_loosened, is_nimai, without_single_verses
 from wazan.kindergedichte import ist_kindergedicht
 
 logger = logging.getLogger(__name__)
@@ -176,6 +176,8 @@ def profile_groups(corpus: Corpus, by: str = "work", abdrucke: bool = False) -> 
             "nimai_share": round(sum(is_nimai(f) for f in feats) / len(feats), 3),
             "free_narrow_share": round(sum(f.get("meter_status") == "free_verse" and not is_nimai(f)
                                            for f in feats) / len(feats), 3),
+            # bound by computation, the metre in fewer than 90 % of the lines: between bound and free
+            "loosened_share": round(sum(is_loosened(f) for f in feats) / len(feats), 3),
             "syllabic_share": round(sum(f.get("binding_read") == "silben" for f in feats) / len(feats), 3),
             "numeric": {k: describe([f.get(k) for f in feats]) for k in NUMERIC_FEATURES},
         }

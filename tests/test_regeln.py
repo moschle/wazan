@@ -214,3 +214,12 @@ def test_fusszahl_nimai():
     an = E(enable_corpus=False)
     assert not an._fusszahl_wechselt(RUDAKI)               # classical hemistichs keep one count
     assert not an._fusszahl_wechselt("\n".join(RUDAKI.split("\n")[:4]))   # fewer than 8 verses
+
+
+def test_gelockert_gebunden():
+    from wazan.corpus_core import is_loosened
+    assert is_loosened({"meter_status": "identified", "meter_share": 0.7})
+    assert not is_loosened({"meter_status": "identified", "meter_share": 0.95})
+    assert not is_loosened({"meter_status": "free_verse", "meter_share": 0.7})
+    assert not is_loosened({"meter_status": "identified", "meter_share": 0.7, "meter_status_source": "human"})
+    assert not is_loosened({"meter_status": "identified"})

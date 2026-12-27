@@ -749,6 +749,17 @@ def is_nimai(f: Dict) -> bool:
     return (f.get("foot_share") or 0) >= 0.7
 
 
+def is_loosened(f: Dict) -> bool:
+    """Bound verse that keeps its metre only in part: computed as bound, not read by hand, and fewer
+    than 90 % of the lines fit the metre found. The class between classical verse and free verse; what
+    stands in it -- a classical poem with damaged or broken lines, or free verse leaning on a metre --
+    only a reading decides."""
+    if f.get("meter_status") != "identified" or f.get("meter_status_source") == "human":
+        return False
+    anteil = f.get("meter_share")
+    return anteil is not None and anteil < 0.9
+
+
 def certainty(f: Dict) -> Optional[float]:
     """Certainty of the computed status: distance of the deciding quantities to the nearest
     threshold of the free-verse rules, in steps of 0.1 (= 10 percentage points), capped at 1.
