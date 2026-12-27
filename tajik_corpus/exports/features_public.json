@@ -6,9 +6,9 @@
   "script": "Cyrillic",
   "license_data": "CC-BY-4.0 (derived data only)",
   "description": "Tajik poetry research corpus",
-  "updated": "2026-12-27T12:41:19",
+  "updated": "2026-12-27T13:06:14",
   "export_type": "public_features",
-  "export_date": "2026-12-27T12:42:17",
+  "export_date": "2026-12-27T13:07:49",
   "note": "Derived data only. Poem texts are identified by SHA-256 hash and incipit; full texts are not part of this export.",
   "license": "CC-BY-4.0 (derived data)",
   "software_version": "2.5.6 (4eeb8a5)",
@@ -1059889,7 +1059889,8 @@
     "line_length_max": 14,
     "enjambment_score": 0.2857142857142857,
     "line_variation_score": 0.513093296665068,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1060417,7 +1060418,8 @@
     "line_length_max": 15,
     "enjambment_score": 0.06666666666666667,
     "line_variation_score": 0.2540162585531205,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1064596,7 +1064598,8 @@
     "line_length_max": 13,
     "enjambment_score": 0.3157894736842105,
     "line_variation_score": 0.3028817828293617,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1064926,7 +1064929,8 @@
     "line_length_max": 14,
     "enjambment_score": 0.3076923076923077,
     "line_variation_score": 0.30255323752764823,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
