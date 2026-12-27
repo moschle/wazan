@@ -561,20 +561,6 @@
 ]
 },
 {
-"geht": "P26753",
-"bleibt": "P18973",
-"deckung": 0.75,
-"verse": [
-4,
-14
-],
-"art": "doppelt im Band",
-"vorher": [
-"6e51d18e17be35a01c94937b1bc7aceb7ce0f7511765ad762a92229e87de35cd",
-"282e7697bbdee889b5199644b173d95979da92faca0e38afd1968a8eb3d7fea9"
-]
-},
-{
 "geht": "P22319",
 "bleibt": "P22078",
 "deckung": 0.75,

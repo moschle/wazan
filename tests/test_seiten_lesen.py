@@ -131,6 +131,22 @@ def test_zeile_einer_anderen_ausgabe_ist_lesart(tmp_path, monkeypatch):
     assert funde == [FREMD, "Чашмаҳои куҳистон зи ман шаванд оғоз,"] and im == 2
 
 
+def test_zeile_aus_der_fassung_eines_belegs_ist_kein_fund(tmp_path, monkeypatch):
+    """Nacht 26./27.12.2026: Die meisten Vers-Funde standen im Wortlaut einer anderen Ausgabe, den das Korpus beim
+    Beleg führt (attestations[].text), nicht im Gedichttext selbst."""
+    schluss = ["Сабза аз нав дамиду лола шукуфт,", "Боз дар дашт бӯи гул пайдост."]
+    korpus = tmp_path / "corpus"
+    korpus.mkdir()
+    (korpus / "corpus.json").write_text(json.dumps({"poems": [
+        {"id": "P1", "title": "", "text": "\n".join(VERSE), "contributor": {"source_filename": "alt", "page": 3},
+         "attestations": [{"work_id": "W_neu", "page": 1, "text": "\n".join(VERSE + schluss)}]}]}), encoding="utf-8")
+    monkeypatch.setattr(L.G, "KORPUS", korpus)
+    monkeypatch.setattr(L.Z.Korpus, "kolumnentitel", lambda self, band: set())
+    K = L.Z.Korpus()
+    im, funde, lesarten = L.pruefen(K, "neu", 1, set(), [*VERSE[2:], *schluss, FREMD])
+    assert funde == [FREMD] and im == 4
+
+
 def test_trugbild_viele_aehnliche_erfundene_zeilen():
     """Durchscheinende Rückseite: das Modell schreibt viele Abwandlungen einer Zeile (Dehoti S. 224)."""
     kern = "дӯстони миллати аҷнабӣ"

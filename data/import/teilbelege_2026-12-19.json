@@ -8191,20 +8191,6 @@
 ]
 },
 {
-"geht": "P12373",
-"bleibt": "P12906",
-"deckung": 0.75,
-"verse": [
-4,
-48
-],
-"art": "Bruchstück",
-"vorher": [
-"a755ff0013c4caedaf5e37818eedb89cf32b32b6243e849a288c306dcbaaac87",
-"863516d0c65a157170a28742861291b327f85b7b498b04287e46e06e1d0c0494"
-]
-},
-{
 "geht": "P15982",
 "bleibt": "P5252",
 "deckung": 0.75,
@@ -8300,20 +8286,6 @@
 "vorher": [
 "d89b32c950092dd8dec19ccfd5414bf6034c16dcaeb106497e2fc62a42ef5712",
 "5d3203e3677ae5fa84858fa1825a28fb8a8f0c515b75114b26e67213c200f241"
-]
-},
-{
-"geht": "P28416",
-"bleibt": "P4308",
-"deckung": 0.75,
-"verse": [
-4,
-14
-],
-"art": "Bruchstück",
-"vorher": [
-"6f4cd5d221d085b96dde74d51b8a9cba4d22aea90ca5a166df873d65e36024cf",
-"bd6da0a2e71c46945a4c2d9f428f4cc39c0e87baefb04e69891c9d766d046f46"
 ]
 },
 {
