@@ -806,13 +806,15 @@ def add_scansion_reading(sha: str, zeilen, poem_id: str = "", reviewer: str = ""
 
 def apply_reading_check(data: Dict, records: Optional[Dict[str, Tuple[str, str]]] = None,
                         bindungen: Optional[Dict[str, Tuple[str, Optional[str]]]] = None) -> int:
-    """A reading outranks the computation.
+    """A reading by hand outranks the computation; a reading by a language model does not.
 
     features.meter_status_auto keeps the analyzer's result; features.meter_status is the
-    result; features.meter_status_source is 'human', 'llm' or 'automatic'. Unclear labels
+    result; features.meter_status_source is 'human' or 'automatic'. Unclear labels
     ('?', 'ocr') leave the computed result in place. 'geb' (bound, family not read) gives
     'identified' if the analyzer found a metre, else 'detection_failed' -- never free verse.
-    Returns the number of poems decided by a reading."""
+    A reading by a language model that no person has checked decides nothing: its label is
+    kept in features.model_reading, so that the two can be compared, and the computed
+    result stands. Returns the number of poems decided by a reading."""
     if bindungen is None:
         bindungen = reading_bindings() if records is None else {}
     records = reading_records() if records is None else records
@@ -822,6 +824,11 @@ def apply_reading_check(data: Dict, records: Optional[Dict[str, Tuple[str, str]]
         auto = f.get("meter_status_auto") or f.get("meter_status")
         f["meter_status_auto"] = auto
         lab, quelle = records.get(p.get("text_sha256"), (None, None))
+        if quelle == "llm":
+            f["model_reading"] = lab
+            lab = None
+        else:
+            f.pop("model_reading", None)
         if lab and lab not in UNKLAR:
             if lab == "frei":
                 f["meter_status"] = "free_verse"

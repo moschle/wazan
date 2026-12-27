@@ -115,6 +115,20 @@ def test_lesung_hat_vorrang():
     assert f1["meter_status"] == "identified" and f1["meter_status_source"] == "automatic"
 
 
+def test_modelllesung_entscheidet_nicht():
+    d = {"poems": [{"text_sha256": "x", "features": {"meter_status": "free_verse", "meter": "unknown"}},
+                   {"text_sha256": "y", "features": {"meter_status": "identified", "meter": "ramal",
+                                                     "model_reading": "hazaj"}}]}
+    n = apply_reading_check(d, {"x": ("ramal", "llm")})
+    f0, f1 = d["poems"][0]["features"], d["poems"][1]["features"]
+    assert n == 0
+    assert f0["meter_status"] == "free_verse" and f0["meter_status_source"] == "automatic"
+    assert f0["model_reading"] == "ramal" and "meter_family_read" not in f0
+    assert "model_reading" not in f1
+    apply_reading_check(d, {"x": ("ramal", "human")})
+    assert f0["meter_status"] == "identified" and "model_reading" not in f0
+
+
 def test_sicherheit_und_lesung(tmp_path):
     from wazan.corpus_core import add_hand_reading, certainty, reading_records
     assert certainty({}) is None
