@@ -1027,5 +1027,104 @@
   "beleg_seite": null,
   "fremdteile": [],
   "kein_verzeichnis": true
+ },
+ "loiq-sherali__khoki_vatan": {
+  "gattung": "lyrik",
+  "beleg": "[Шеърҳо]",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "loiq-sherali__mardi_roh": {
+  "gattung": "lyrik",
+  "beleg": "(Шеърҳо)",
+  "beleg_seite": 5,
+  "fremdteile": [
+   {
+    "art": "Übersetzungen (Heine, Whitman)",
+    "seiten": "197–229",
+    "umgang": "nicht im Korpus"
+   }
+  ],
+  "hinweis": "Titelblatt 1979, Impressum 1978; im Scan sind Seiten zwischen PDF 57 und 67 vertauscht"
+ },
+ "loiq-sherali__khonai_chashm": {
+  "gattung": "lyrik",
+  "beleg": "(Маҷмӯа)",
+  "beleg_seite": 4,
+  "fremdteile": [
+   {
+    "art": "Übersetzungen (Goethe, Neruda)",
+    "seiten": "355–379",
+    "umgang": "nicht im Korpus"
+   }
+  ]
+ },
+ "loiq-sherali__ruzi_safed": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": [],
+  "hinweis": "Für ältere Schüler; im Scan fehlen die Druckseiten 27–32 und 97–98, drei Bruchstücke sind nicht aufgenommen"
+ },
+ "loiq-sherali__manu_daryo": {
+  "gattung": "lyrik",
+  "beleg": "(ашъори барчида)",
+  "beleg_seite": 3,
+  "fremdteile": [],
+  "hinweis": "Auswahl; im Scan fehlen die Druckseiten 206–207"
+ },
+ "loiq-sherali__avv_ox_ishq": {
+  "gattung": "lyrik",
+  "beleg": "шеърҳо",
+  "beleg_seite": 6,
+  "fremdteile": [],
+  "hinweis": "Auswahl"
+ },
+ "loiq-sherali__faryodi_befaryodras": {
+  "gattung": "lyrik",
+  "beleg": "(Маҷмӯаи ашъор)",
+  "beleg_seite": 3,
+  "fremdteile": []
+ },
+ "loiq-sherali__devoni_dil": {
+  "gattung": "lyrik",
+  "beleg": "Маҷмӯаи ашъор",
+  "beleg_seite": 3,
+  "fremdteile": [],
+  "hinweis": "Postum; Entstehungsdatum unter fast jedem Gedicht; im Scan fehlen die Druckseiten 216–217 und 264–265"
+ },
+ "loiq-sherali__devoni_piri": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": [
+   {
+    "art": "Vorwort",
+    "seiten": "3",
+    "umgang": "nicht im Korpus"
+   }
+  ],
+  "hinweis": "Postum; Scan mit vertauschten Seiten"
+ },
+ "loiq-sherali__munt_ash-or": {
+  "gattung": "lyrik",
+  "beleg": "Мунтахаби ашъор",
+  "beleg_seite": 2,
+  "fremdteile": [
+   {
+    "art": "Vorwort",
+    "seiten": "4–14",
+    "umgang": "nicht im Korpus"
+   }
+  ],
+  "hinweis": "Postume Auswahl; im Scan fehlen Druckseiten 212, 214, 215, 218, 219, 250, 251, sieben Bruchstücke sind nicht aufgenommen"
+ },
+ "loiq-sherali__ilhom_az_shohn": {
+  "gattung": "lyrik",
+  "beleg": null,
+  "beleg_seite": null,
+  "fremdteile": [],
+  "hinweis": "Postume Auswahl, Reihe Ганҷинаи ҳикмат",
+  "kein_verzeichnis": true
  }
 }
