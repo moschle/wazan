@@ -48,3 +48,17 @@ def test_prior_nach_versen(monkeypatch):
     L._G = None
     # counted by poems the rubāʿī (four lines) weighed far more than counted by lines
     assert gedichte["rubāʿī"] - vers["rubāʿī"] > 1
+
+
+def test_zeilenlaenge_ohne_schema_ist_frei():
+    from wazan.analyzer import EnhancedTajikPoemAnalyzer as A
+    u = A._laengen_unregelmaessig
+    assert not u([12, 12, 13, 12, 11, 12, 12, 12])               # one measure
+    assert not u([12, 12, 12, 5, 12, 12, 12, 12, 12, 12, 12])     # a single damaged line
+    assert not u([12, 12, 12, 8, 8] * 3)                          # strophes of long and short lines
+    assert not u([5, 12, 5, 5] * 4)
+    assert not u([14, 6] * 5)                                     # mustazād
+    assert not u([9, 9, 4, 10])                                   # under 5 lines: rule for short poems
+    assert u([12, 8, 15, 6, 12, 13, 4, 12, 9, 14, 12, 7])         # lengths change without a scheme
+    assert u([8, 10, 18, 9, 13, 8, 16, 11, 8, 14])
+    assert u([12, 12, 12, 12, 7, 12, 15, 12, 12, 12, 12, 6, 12, 9, 12, 12])   # a metre shows through
