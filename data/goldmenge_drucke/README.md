@@ -37,18 +37,28 @@ trägt etwa jedes fünfte Gedicht das Maß eines anderen (Hilālī, Ghasel 357: 
 mindestens 6 Zeilen, wie viele Zeilen nach ihren Silbengewichten auf das angegebene Muster oder eine seiner üblichen
 Varianten passen; welches Maß wazan wählt, spielt dabei keine Rolle. Die Verteilung hat zwei Haufen: Bei 3.594 von
 4.044 Gedichten passen mindestens 90 % der Zeilen, bei 160 weniger als 10 %, dazwischen liegt wenig. Unter 25 % gilt
-die Angabe als falsch (178 Gedichte, 2.574 Zeilen; 90 davon Ghaselen Hilālīs, 70 aus Sanāʾīs Dīvān). Die 18 übrigen
-wurden einzeln am Text gelesen: 15 falsche Angaben, zwei Gedichte Iqbāls, deren Halbverse im Druck geteilt sind,
-und ein Abschnitt des Jāvīdnāma mit wechselndem Maß.
+die Angabe als falsch (178 Gedichte, 2.574 Zeilen; 90 davon Ghaselen Hilālīs, 70 aus Sanāʾīs Dīvān).
+
+Dieses Aussondern beruht auf wazans eigenen Silbengewichten und ist darum nicht unabhängig von wazan. Zur Kontrolle
+hat ein Sprachmodell (Claude), kein Mensch, 38 der 178 Gedichte ohne wazans Ergebnis gegen die Angabe gelesen: die 18
+außerhalb der beiden Abteilungen ganz (15 falsche Angaben, zwei Gedichte Iqbāls, deren Halbverse im Druck geteilt
+sind, ein Abschnitt des Jāvīdnāma mit wechselndem Maß) und 20 zufällig gezogene aus den beiden Abteilungen (19 falsche
+Angaben, meist schon an Silbenzahl oder Versanfang zu sehen, ein unklarer Fall: Sanāʾī, Qasida 172). Beide Zahlen
+stehen deshalb unten nebeneinander; die ohne Aussondern ist die untere Grenze.
 
 Die Liste ist mit den Regeln von 2.5.7 geschrieben und wird nicht erneuert, damit die Menge dieselbe bleibt.
 
 ## Stand 27.12.2026
 
-Einmal gemessen, mit den Regeln von 2.5.7: richtiges Grundmaß bei 94,5 % der Halbverse, Skansion passt bei 96,6 %,
-fest gewogene Silben zu 98,8 % richtig, 96,1 % der 282 Pseudogedichte gebunden mit richtigem Grundmaß (96,5 % ohne
-die Prüfung des ganzen Gedichts, `TPA_GEDICHTPASSUNG=-9`). Ohne das Aussondern der falschen Angaben wären es 88,4 %
-der Halbverse und 90,3 % der Pseudogedichte.
+Einmal gemessen, mit den Regeln von 2.5.7:
+
+| | Halbverse im richtigen Grundmaß | Pseudogedichte gebunden mit richtigem Grundmaß |
+|---|---|---|
+| alle zugeordneten Gedichte (untere Grenze, enthält falsche Angaben von Ganjoor) | 88,4 % von 2.987 | 90,3 % von 289 |
+| ohne die 178 Gedichte der Liste (diese Dateien) | 94,5 % von 2.915 | 96,1 % von 282 |
+
+In den Dateien passt die Skansion bei 96,6 % der Halbverse, fest gewogene Silben sind zu 98,8 % richtig; ohne die
+Prüfung des ganzen Gedichts (`TPA_GEDICHTPASSUNG=-9`) sind 96,5 % der Pseudogedichte richtig.
 
 Je Dichter liegen die Werte zwischen 85,4 % (Manūčihrī) und 98,8 % (ʿUbayd, ʿUnṣurī). Schwach sind die Qasiden des
 11. Jahrhunderts (Farrukhī 88,6 %, Manūčihrī 85,4 %): Dort zählt -н nach langem Vokal noch als eigene Kürze
