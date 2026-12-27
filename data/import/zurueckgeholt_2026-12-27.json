@@ -1,0 +1,53 @@
+{
+ "hinweis": "Am 19.12.2026 entfernte Stücke, die am Seitenbild eigene Gedichte sind; aus den Listen der Entfernungen genommen und mit derselben Nummer wieder im Korpus.",
+ "stuecke": [
+  {
+   "geht": "P12373",
+   "bleibt": "P12906",
+   "deckung": 0.75,
+   "verse": [
+    4,
+    48
+   ],
+   "art": "Bruchstück",
+   "vorher": [
+    "a755ff0013c4caedaf5e37818eedb89cf32b32b6243e849a288c306dcbaaac87",
+    "863516d0c65a157170a28742861291b327f85b7b498b04287e46e06e1d0c0494"
+   ],
+   "quelle": "teilbelege_2026-12-19.json",
+   "grund": "Vierzeiler mit eigenem Radif (Куллиёти ашъор S. 721), am Seitenbild 27.12.2026 bestätigt"
+  },
+  {
+   "geht": "P28416",
+   "bleibt": "P4308",
+   "deckung": 0.75,
+   "verse": [
+    4,
+    14
+   ],
+   "art": "Bruchstück",
+   "vorher": [
+    "6f4cd5d221d085b96dde74d51b8a9cba4d22aea90ca5a166df873d65e36024cf",
+    "bd6da0a2e71c46945a4c2d9f428f4cc39c0e87baefb04e69891c9d766d046f46"
+   ],
+   "quelle": "teilbelege_2026-12-19.json",
+   "grund": "eigener Vierzeiler nach Sternen (Офтобборон S. 385, Куллиёт 2008 S. 532); P4308 am Seitenbild 27.12.2026 in vier Stücke geteilt"
+  },
+  {
+   "geht": "P26753",
+   "bleibt": "P18973",
+   "deckung": 0.75,
+   "verse": [
+    4,
+    14
+   ],
+   "art": "doppelt im Band",
+   "vorher": [
+    "6e51d18e17be35a01c94937b1bc7aceb7ce0f7511765ad762a92229e87de35cd",
+    "282e7697bbdee889b5199644b173d95979da92faca0e38afd1968a8eb3d7fea9"
+   ],
+   "quelle": "doppelt_im_band_2026-12-19.json",
+   "grund": "eigener Vierzeiler in der Dubaiti-Abteilung (Ишқи захмин S. 205), am Seitenbild 27.12.2026 bestätigt"
+  }
+ ]
+}
