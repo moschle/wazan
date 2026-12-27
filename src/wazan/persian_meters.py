@@ -121,6 +121,18 @@ if __import__("os").environ.get("TPA_MAJHUF") != "0":
     METREN += [("ramal musamman majḥūf (fāʿilātun ×3 faʿ)", "LSLL LSLL LSLL L")]
 
 
+# Die häufigsten Maße der offenen Ganjoor-Ausgabe (2,2 Mio. Halbverse), die im Verzeichnis noch fehlten,
+# ausgezählt am 27.12.2026: mafāʿilun faʿ ×4 (586 Halbverse, vor allem Bēdil), dessen Hälfte (208) und
+# mafʿūlu fāʿilun ×2 (240). Bei Farzona sind sie belegt (»Шаб, эй шаб, эй шаб, шаби лаболаб«, »Эй дӯст, аз
+# ҷаҳон бо худ чӣ мебарӣ«); wazan gab diesen Ghaselen bisher ein falsches Maß. TPA_MASSE_2712=0: ohne.
+if __import__("os").environ.get("TPA_MASSE_2712") != "0":
+    METREN += [
+        ("mutaqārib musamman maqbūḍ athlam (faʿūlu faʿlun ×2)", "SLS LL SLS LL"),
+        ("mutaqārib muḍāʿaf maqbūḍ athlam (faʿūlu faʿlun ×4)", "SLS LL SLS LL SLS LL SLS LL"),
+        ("muḍāriʿ musamman akhrab maḥdhūf (mafʿūlu fāʿilun ×2)", "LLS LSL LLS LSL"),
+    ]
+
+
 def _rubai():
     """Die 24 Rubai-Varianten als Schema: LL SS LL SS LL SS L; jedes SS darf zu L werden,
     das mittlere LSS (mafaʿilu) darf als SLS (mafaʿilun) stehen."""

@@ -2319,6 +2319,17 @@ class StructuralAnalyzer:
                                 basis = "hazaj musaddas akhrab"
                             else:
                                 return self._determine_overall_meter([])
+                    grenze = float(os.environ.get("TPA_GEDICHTPASSUNG", "-0.95"))
+                    if grenze > -9 and len(meters) > 4:
+                        # The lines together must fit the measure better than chance matches do: mean learned
+                        # log-probability per syllable (lernabgleich.passung_gedicht). Otherwise no metre is
+                        # named. Not for up to four lines: without a metre they would count as free verse, and
+                        # 43 quatrains of the corpus, most of them rubāʿīs and dubaytīs with a misprint or an
+                        # irregular line, would turn free. TPA_GEDICHTPASSUNG=-9 switches it off.
+                        from wazan.lernabgleich import passung_gedicht
+                        wert = passung_gedicht([m.full_pattern for m in meters], basis)
+                        if wert is not None and wert < grenze:
+                            return self._determine_overall_meter([])
                     k = zaehl[basis]
                     self._meter_anteil = k / len(meters)
                     treffer = [m for m in meters if m.identified_meter != "unknown"

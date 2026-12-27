@@ -208,9 +208,10 @@ def test_kurzes_gedicht_ohne_metrum_ist_frei():
     assert status("\n".join(fuenf))["meter_status"] == "detection_failed"
 
 
-def test_metrum_mindestens_vierzig_prozent():
-    """A poem has a metre when ≥ 40 % of its lines, and at least two, share one basic measure:
+def test_metrum_mindestens_vierzig_prozent(monkeypatch):
+    """The 40 % rule alone (without the check of the whole poem, see test_gedichtpassung.py): a poem has a metre when ≥ 40 % of its lines, and at least two, share one basic measure:
     2 of 5 lines suffice, 1 of 5 and 2 of 6 do not, and 1 of 2 does not either (fewer than two)."""
+    monkeypatch.setenv("TPA_GEDICHTPASSUNG", "-9")
     ramal = [RUDAKI[0], RUDAKI[3]]
     prosa = ["Ман имрӯз ба бозор рафтам зуд", "Ту дирӯз ба мактаб омадӣ зуд",
              "Вай пагоҳ ба хона меояд зуд", "Мо ҳамеша ба кор меравем зуд"]

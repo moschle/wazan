@@ -1646,7 +1646,7 @@
    "verse": 15,
    "modell_mass": 3,
    "modell_anteil": 0.8,
-   "wazan_17_12": 3,
+   "wazan_17_12": null,
    "stichprobe": false
   },
   {
@@ -4160,5 +4160,6 @@
    "stichprobe": false
   }
  ],
+ "ohne_klasse": "27.12.2026: P1199 galt bis dahin als Maß 3 (khafīf). Seine Verse sind zwei gleiche Hälften aus fünf Silben (Мекунад лай-лай | ғунчаи сурӣ), kein khafīf; das Modell hat dafür keine Klasse. Das Gedicht bleibt in der Liste und zählt als Abweichung (wazan_17_12 leer).",
  "umbenannt": "19.12.2026: P1189, P1191, P1193 sind als Nachdruck erkannt und stehen unter dem Erstdruck (P0316, P0686, P0738); P0750 entfällt, sein Erstdruck P0696 stand schon in der Liste. P0274 enthielt zwei Ghaselen; das Urteil des Modells (S. 138) gilt der zweiten, jetzt P28341."
 }
