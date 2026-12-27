@@ -40,7 +40,7 @@ Varianten passen; welches Maß wazan wählt, spielt dabei keine Rolle. Die Verte
 die Angabe als falsch (178 Gedichte, 2.574 Zeilen; 90 davon Ghaselen Hilālīs, 70 aus Sanāʾīs Dīvān).
 
 Dieses Aussondern beruht auf wazans eigenen Silbengewichten und ist darum nicht unabhängig von wazan. Zur Kontrolle
-hat ein Sprachmodell (Claude), kein Mensch, 38 der 178 Gedichte ohne wazans Ergebnis gegen die Angabe gelesen: die 18
+hat ein Sprachmodell (Claude), kein Mensch, 38 der 178 Gedichte ohne wazans Ergebnis an ihren Anfangszeilen gegen die Angabe gelesen: die 18
 außerhalb der beiden Abteilungen ganz (15 falsche Angaben, zwei Gedichte Iqbāls, deren Halbverse im Druck geteilt
 sind, ein Abschnitt des Jāvīdnāma mit wechselndem Maß) und 20 zufällig gezogene aus den beiden Abteilungen (19 falsche
 Angaben, meist schon an Silbenzahl oder Versanfang zu sehen, ein unklarer Fall: Sanāʾī, Qasida 172). Beide Zahlen
