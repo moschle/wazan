@@ -20,7 +20,7 @@ waren es 86,7 %), Skansion passt bei 93,0 %, fest gewogene Silben zu 96,8 % rich
 gebunden mit richtigem Grundmaß (vorher 149).
 
 Seitdem nach jeder Regeländerung neu gemessen: 92,7 % (Silbentrennung, 18.12.), 98,2 % (klassische Silbengewichte, 2.5.0,
-und unverändert mit den Regeln vom 23.12.2026). `stand.json` gibt den Stand von 2.5.0.
+unverändert mit den Regeln vom 23.12.2026), 98,0 % (Prüfung des ganzen Gedichts, 27.12.2026). `stand.json` gibt den Stand von 2.5.0.
 
 Grenzen:
 
@@ -32,6 +32,6 @@ Grenzen:
   Die Menge prüft also Silbenwägung und Umschrift an neuem Text, nicht die Unterscheidung der Maße.
 - Die Zeilen stehen in `poetry_parts.tsv` und waren damit Quelle des Vokallängen-Lexikons
   (`data/vokallaengen.json`), das seit 2.5.0 die Reihenfolge der angenommenen Maße mitbestimmt. Ohne Lexikon
-  (`TPA_LEXIKON=0`) sind es 97,9 statt 98,2 %. `vokallaengen_bauen.py` lässt sie beim
+  (`TPA_LEXIKON=0`) sind es 97,8 statt 98,0 %. `vokallaengen_bauen.py` lässt sie beim
   nächsten Bau aus; das eingecheckte Lexikon ist noch nicht neu gebaut.
 - Kein Nullmodell: Prosa steht in `data/goldmenge/prosa.tsv`.
