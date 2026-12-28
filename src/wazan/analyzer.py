@@ -393,6 +393,7 @@ class AruzAnalysis:
     caesura_positions: List[int] = field(default_factory=list)
     feet_breakdown: List[Any] = field(default_factory=list)
     alternative_meters: List[Tuple[str, float]] = field(default_factory=list)
+    raster: str = ""                            # full_pattern with l/s where the lexicon names a length (TPA_LAENGEN=weich)
 
 @dataclass
 class StructuralAnalysis:
@@ -911,10 +912,12 @@ class AruzMeterAnalyzer:
             line_scansion = self._create_line_scansion(syllable_tuples, syllable_weights)
             
             # Persian half-verse patterns (persian_meters.py); a line without a fit stays unknown
+            self._letztes_raster = ""
             pm = self._match_persian(syllable_tuples, syllable_weights)
             if pm:
                 name, acc, sym = pm
                 return AruzAnalysis(
+                    raster=self._letztes_raster,
                     identified_meter=name, meter_arabic="", pattern_match="persisches Halbversmuster",
                     full_pattern=sym,
                     confidence=MeterConfidence.HIGH if acc >= 0.95 else MeterConfidence.MEDIUM,
@@ -922,6 +925,7 @@ class AruzMeterAnalyzer:
                     caesura_positions=[], feet_breakdown=[],
                     alternative_meters=getattr(self, "_letzte_kandidaten", []))
             return AruzAnalysis(
+                raster=self._letztes_raster,
                 identified_meter="unknown", meter_arabic="", pattern_match="",
                 full_pattern="".join(self._letzte_symbole), confidence=MeterConfidence.NONE,
                 pattern_accuracy=0.0, variations_detected=[], line_scansion=line_scansion,
@@ -991,7 +995,8 @@ class AruzMeterAnalyzer:
             # only says which of them comes first. So the poem's count of lines per basic measure is the
             # same as without the lexicon, and a wrong length in the lexicon cannot take a metre away.
             r1 = self._match_persian_einmal(syllable_tuples, weights)
-            if r1 is None or len(self._letzte_kandidaten) < 2:
+            weich = os.environ.get("TPA_LAENGEN") == "weich"
+            if not weich and (r1 is None or len(self._letzte_kandidaten) < 2):
                 return r1
             stand = (self._letzte_silben, self._letzte_symbole, self._letzte_kandidaten)
             try:
@@ -1005,6 +1010,30 @@ class AruzMeterAnalyzer:
                 self._lexikon_jetzt = None
             self._letzte_silben, self._letzte_symbole, self._letzte_kandidaten = stand
             ohne = dict(stand[2])
+            if weich:
+                # one field per syllable, the optional short of an overlong syllable stays with it: an open
+                # syllable whose length the lexicon names becomes l or s, everything else stands as weighed
+                # without the lexicon. The learned matching reads l and s with their own probabilities.
+                kern = [x for x in sym2 if x != "o"]
+                raster, k = [], 0
+                for x in stand[1]:
+                    if x == "o":
+                        raster.append(x)
+                        continue
+                    y = kern[k] if k < len(kern) else x
+                    k += 1
+                    raster.append({"L": "l", "S": "s"}.get(y, x) if x == "u" else x)
+                if k != len(kern):
+                    raster = list(stand[1])
+                self._letztes_raster = "".join(raster)
+                if r1 is None or len(stand[2]) < 2:
+                    return r1
+                if os.environ.get("TPA_LAENGEN_WAHL") == "raster":   # experimental: choose by the grid alone
+                    from wazan.lernabgleich import _werte
+                    w = _werte(raster, set(ohne))
+                    self._letzte_kandidaten = sorted(stand[2], key=lambda kd: -w.get(kd[0], (-9.0,))[0])
+                    name, acc = self._letzte_kandidaten[0]
+                    return name, acc, r1[2]
             vorn = [n for n, _ in mit if n in ohne]
             if r2 is not None and vorn and os.environ.get("TPA_LEXIKON_SUMME") != "0" \
                     and os.environ.get("TPA_LERNABGLEICH") != "0":
@@ -2320,14 +2349,14 @@ class StructuralAnalyzer:
                             else:
                                 return self._determine_overall_meter([])
                     grenze = float(os.environ.get("TPA_GEDICHTPASSUNG", "-0.95"))
-                    if grenze > -9 and len(meters) > 4:
+                    if grenze > -9 and len(meters) >= int(os.environ.get("TPA_GEDICHTPASSUNG_AB", "5")):
                         # The lines together must fit the measure better than chance matches do: mean learned
                         # log-probability per syllable (lernabgleich.passung_gedicht). Otherwise no metre is
                         # named. Not for up to four lines: without a metre they would count as free verse, and
                         # 43 quatrains of the corpus, most of them rubāʿīs and dubaytīs with a misprint or an
                         # irregular line, would turn free. TPA_GEDICHTPASSUNG=-9 switches it off.
                         from wazan.lernabgleich import passung_gedicht
-                        wert = passung_gedicht([m.full_pattern for m in meters], basis)
+                        wert = passung_gedicht([m.raster or m.full_pattern for m in meters], basis)
                         if wert is not None and wert < grenze:
                             return self._determine_overall_meter([])
                     k = zaehl[basis]

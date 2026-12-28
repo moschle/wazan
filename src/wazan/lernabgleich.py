@@ -41,6 +41,8 @@ def gewichte():
     if _G is None:
         g = json.loads(_DATEI.read_text(encoding="utf-8"))
         g["emission"] = {tuple(k.split(">")): v for k, v in g["emission"].items()}
+        # l, s: an open syllable that the vowel-length lexicon calls long or short (TPA_LAENGEN=weich)
+        g["emission"].update({tuple(k.split(">")): v for k, v in g.get("emission_lexikon", {}).items()})
         vers = _DATEI.with_name("abgleich_prior_vers.json")
         if os.environ.get("TPA_PRIOR") != "gedichte" and vers.exists():
             g["prior"] = json.loads(vers.read_text(encoding="utf-8"))["prior"]
@@ -159,13 +161,14 @@ def passung_zeile(silben, basis):
     if fest < 3:
         return None
     werte = []
+    roh = tuple("u" if x in "ls" else x for x in silben)   # the rule knows no lexicon lengths
     for name, m in MUSTER:
         if grundmass(name) != basis:
             continue
-        r = _passung(silben, m)
+        r = _passung(roh, m)
         if r is not None and r / len(m) >= 0.85:
             werte.append(loglik(silben, m))
-        elif len(silben) >= 16 and (_bayt(silben, m) or 0) >= 0.85:
+        elif len(silben) >= 16 and (_bayt(roh, m) or 0) >= 0.85:
             for i in range(len(m) - 1, min(len(silben) - len(m) + 2, len(m) + 4)):
                 a, b = loglik(silben[:i], m), loglik(silben[i:], m)
                 if a is not None and b is not None:
