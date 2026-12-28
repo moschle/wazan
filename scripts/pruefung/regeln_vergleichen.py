@@ -56,16 +56,28 @@ def rechnen(aus):
             sys.exit(f"{zu} fehlt: ohne Schlüssel würde der verschlossene Testanteil mitgerechnet "
                      "(WAZAN_MIT_TESTANTEIL=1 rechnet ihn bewusst mit).")
         verschlossen = set(json.loads(zu.read_text(encoding="utf-8"))["ids"])
-    for p in json.loads(korpus.read_text(encoding="utf-8"))["poems"]:
+    teil = [int(x) for x in os.environ.get("WAZAN_TEIL", "0/1").split("/")]   # k/n: only every n-th poem from k
+
+    def gedichte():
+        # read line by line (one poem per line in the compact corpus file): the whole file would need gigabytes
+        with open(korpus, encoding="utf-8") as fh:
+            k = 0
+            for z in fh:
+                if z.startswith('{"id"'):
+                    k += 1
+                    if k % teil[1] == teil[0]:
+                        yield json.loads(z.rstrip().rstrip(","))
+    for p in gedichte():
         if p.get("id") in verschlossen:
             continue
         try:
-            f = extract_features(json.loads(json.dumps(asdict(an.analyze_poem(p["text"])), default=str)))
+            f = extract_features(json.loads(json.dumps(asdict(an.analyze_poem(
+                p["text"], verse=(p.get("verse") or {}).get("gruppen"))), default=str)))
         except ValueError:
             f = {"meter_status": "too_short", "meter": None, "meter_share": None}
         w = [x for x in re.findall(r"[а-яёӣӯҳқғҷъ]+", p["text"].lower()) if any(c in "иуеэ" for c in x)]
         out["gedichte"][p["text_sha256"]] = {
-            "status": f["meter_status"], "mass": grundmass(f["meter"]) if f.get("meter") not in (None, "unknown") else "",
+            "id": p["id"], "autor": p.get("author_id"), "meter": f.get("meter"), "status": f["meter_status"], "mass": grundmass(f["meter"]) if f.get("meter") not in (None, "unknown") else "",
             "anteil": f.get("meter_share"), "fuss": f.get("foot_base"), "fussanteil": f.get("foot_share"), "lexikon": round(sum(x in lex for x in w) / len(w), 3) if w else None}
     Path(aus).write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     print(len(out["gedichte"]), "Gedichte gerechnet")

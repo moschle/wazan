@@ -2166,7 +2166,8 @@ class StructuralAnalyzer:
         syllable_std_dev = statistics.stdev(syllable_counts) if len(syllable_counts) > 1 else 0
 
         meters = [la['aruz'] for la in line_analyses]
-        if os.environ.get("TPA_OHNE_ZEILENVERBUND") != "1":
+        from wazan.versgliederung import aktiv as _versgliederung_aktiv
+        if os.environ.get("TPA_OHNE_ZEILENVERBUND") != "1" and not _versgliederung_aktiv():
             # Printed verse is often broken typographically ("staircase"): a line that starts
             # with a lowercase letter continues the previous one. Scan the joined hemistichs
             # for the poem's metre.
@@ -2181,6 +2182,7 @@ class StructuralAnalyzer:
                 meters = [self.aruz_analyzer.analyze_meter(l) for l in joined]
         overall_aruz = self._determine_overall_meter(meters)
         if overall_aruz.identified_meter == "unknown" and os.environ.get("TPA_OHNE_PAARE") != "1" \
+                and not _versgliederung_aktiv() \
                 and len(clean_lines) >= 6 and syllable_counts \
                 and statistics.median(syllable_counts) <= 8:
             # Short-line strophes: two printed lines often form one hemistich. Scan pairs.
@@ -2586,6 +2588,11 @@ class ContentAnalyzer:
 # ENHANCED TAJIK POEM ANALYZER
 # =============================================================================
 
+def _vg_aktiv() -> bool:
+    from wazan.versgliederung import aktiv
+    return aktiv()
+
+
 class EnhancedTajikPoemAnalyzer:
     """
     Enhanced analyzer with free verse detection and modern metrics
@@ -2601,12 +2608,14 @@ class EnhancedTajikPoemAnalyzer:
 
         logger.info("EnhancedTajikPoemAnalyzer initialized with free verse detection")
 
-    def analyze_poem(self, poem_content: str) -> ComprehensiveAnalysis:
+    def analyze_poem(self, poem_content: str, verse=None) -> ComprehensiveAnalysis:
         """Analysis of a poem. A poem that gets no metre or comes out as free verse is analysed a second
         time with the fallback rows (persian_meters, »Rückfallreihen«); the second result counts only if
-        the poem is then bound in one of those rows."""
+        the poem is then bound in one of those rows.
+
+        verse: the read verse structure of the poem (field ``verse``, see versgliederung.py), or None."""
         from wazan import persian_meters as pm
-        erg = self._analyze_poem_einmal(poem_content)
+        erg = self._analyze_poem_einmal(poem_content, verse)
         frei = erg.structural.is_free_verse
         # "without a metre" means not recognised: free-verse poems mostly have no metre either
         ohne_mass = not frei and erg.structural.aruz_analysis.identified_meter in ("unknown", "", None)
@@ -2615,14 +2624,14 @@ class EnhancedTajikPoemAnalyzer:
         with pm.mit_rueckfall(ohne_mass) as reihen:
             if not reihen:
                 return erg
-            zweit = self._analyze_poem_einmal(poem_content)
+            zweit = self._analyze_poem_einmal(poem_content, verse)
         if zweit.structural.aruz_analysis.identified_meter in {n for n, _ in reihen} \
                 and not zweit.structural.is_free_verse:
             return zweit
         return erg
 
-    def _analyze_poem_einmal(self, poem_content: str) -> ComprehensiveAnalysis:
-        """Perform enhanced analysis of a single poem with proper preprocessing"""
+    def _analyze_poem_einmal(self, poem_content: str, verse=None, _gliedern=None) -> ComprehensiveAnalysis:
+        """Perform enhanced analysis of a single poem with proper preprocessing (one pass)."""
         
         # Input validation
         if not isinstance(poem_content, str):
@@ -2632,11 +2641,51 @@ class EnhancedTajikPoemAnalyzer:
             raise ValueError(f"Poem content is too short. Minimum length is {self.config.min_poem_length} characters.")
 
         poem_content = angleichen(poem_content)  # ў for ӯ etc.; the stored text is not changed
+        from wazan import versgliederung as VG
+        if verse:
+            poem_content = VG.nach_gruppen(poem_content, verse)
+            # Layer A: the read verses are the units, so the pair rule does not join them again. A reading often
+            # names only the few broken verses; where the pair rule on the read verses still finds a metre that
+            # the read verses alone lose (or a bound poem would turn free), the reading must not make it worse.
+            ra = self._analyze_poem_einmal(poem_content, None, _gliedern="gelesen")
+            rb = self._analyze_poem_einmal(poem_content, None, _gliedern=False)
+            ma = getattr(ra.structural.aruz_analysis, "identified_meter", "unknown")
+            mb = getattr(rb.structural.aruz_analysis, "identified_meter", "unknown")
+            frei_a = getattr(ra.structural, "is_free_verse", False)
+            frei_b = getattr(rb.structural, "is_free_verse", False)
+            if (ma == "unknown" and mb != "unknown") or (frei_a and not frei_b and mb != "unknown"):
+                return rb
+            return ra
+        if not verse and _gliedern is None and VG.schalter():
+            # Computed verse structure only as a second attempt (decided 2026-12-28): the printed lines first;
+            # a found metre carried by >= 90 % of evenly long verses stays as it is. Otherwise the joined verses
+            # are taken only if clearly better: metre found instead of none, or the same basic measure with a
+            # share at least 15 points higher, and at least half as many verses. A found metre is never given up.
+            r0 = self._analyze_poem_einmal(poem_content, None, _gliedern=False)
+            s0 = r0.structural
+            m0 = getattr(s0.aruz_analysis, "identified_meter", "unknown")
+            if m0 != "unknown" and s0.meter_share >= 0.9 and s0.line_deviation <= 0.15:
+                return r0
+            r1 = self._analyze_poem_einmal(poem_content, None, _gliedern=True)
+            s1 = r1.structural
+            m1 = getattr(s1.aruz_analysis, "identified_meter", "unknown")
+            if m1 == "unknown" or s1.lines < s0.lines / 2:
+                return r0
+            if getattr(s0, "is_free_verse", False) and s1.meter_share < 0.85:
+                # A free-verse finding on the printed lines (often Nimāʾī: one foot, changing counts) outranks a
+                # joining that only partly fits a measure: joined lines can even out changing foot counts.
+                return r0
+            if m0 == "unknown" or (m0.split()[0] == m1.split()[0] and s1.meter_share >= s0.meter_share + 0.15):
+                return r1
+            return r0
+        VG._AKTIV = bool(verse) or bool(_gliedern)
 
         # PREPROCESSING STEP - Remove titles/dedications BEFORE analysis
         preprocessor = PoemPreprocessor()
         processed_data = preprocessor.extract_poem_body(poem_content)
         clean_content = processed_data['body']  # This excludes titles/dedications
+        if not verse and _gliedern is True:
+            clean_content = VG.errechnen(clean_content, self.structural_analyzer.aruz_analyzer)
         
         # Perform basic analysis on cleaned content
         fehler_vorher = self.structural_analyzer.aruz_analyzer.fehler
@@ -2735,7 +2784,7 @@ class EnhancedTajikPoemAnalyzer:
             if not l:
                 continue
             f = next((c for c in l if c.isalpha()), "")
-            if joined and f and f.islower():
+            if joined and f and f.islower() and not _vg_aktiv():
                 joined[-1] += " " + l
             else:
                 joined.append(l)
@@ -2790,7 +2839,7 @@ class EnhancedTajikPoemAnalyzer:
         for z in (z.strip() for z in text.split("\n")):
             if not z:
                 continue
-            if verse and z[:1].islower():
+            if verse and z[:1].islower() and not _vg_aktiv():
                 verse[-1] += " " + z
             else:
                 verse.append(z)
@@ -2873,7 +2922,7 @@ class EnhancedTajikPoemAnalyzer:
             if not l:
                 continue
             f = next((c for c in l if c.isalpha()), "")
-            if joined and f and f.islower():
+            if joined and f and f.islower() and not _vg_aktiv():
                 joined[-1] += " " + l
             else:
                 joined.append(l)

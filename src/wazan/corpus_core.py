@@ -944,7 +944,7 @@ def analyse_eintragen(poem: Dict[str, Any], analyzer) -> None:
     An error is stored as {'error': ...} and leaves the poem with status detection_failed."""
     from dataclasses import asdict
     try:
-        poem["analysis"] = json.loads(json.dumps(asdict(analyzer.analyze_poem(poem["text"])), default=str))
+        poem["analysis"] = json.loads(json.dumps(asdict(analyzer.analyze_poem(poem["text"], verse=(poem.get("verse") or {}).get("gruppen"))), default=str))
     except Exception as ex:  # noqa: BLE001 - kept in the poem, counted by the check pipeline
         poem["analysis"] = {"error": str(ex)[:200]}
     poem["features"] = extract_features(poem["analysis"])
