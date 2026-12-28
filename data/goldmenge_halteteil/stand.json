@@ -1,10 +1,10 @@
 {
  "regeln": {
   "version": "2.5.7",
-  "commit": "ad76855",
+  "commit": "0d5ad90",
   "schalter": {},
   "code": {
-   "analyzer.py": "93c08fde909c",
+   "analyzer.py": "62d0dc8f8521",
    "persian_meters.py": "6693b1deec9e",
    "lernabgleich.py": "3137fd1b6e94",
    "typografie.py": "d8a709a01ad7",
@@ -17,7 +17,7 @@
    "abgleich_gewichte.json": "928f866010be",
    "abgleich_prior_vers.json": "bb433679e1b6"
   },
-  "hash": "6bb30b98fac4"
+  "hash": "3ad224eee296"
  },
  "goldmenge": {
   "gedichte.tsv": "57947768d6aa6b284647de50f1e37240f133afb9f8f7eb24b02e62f009c809a2",
