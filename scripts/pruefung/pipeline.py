@@ -5,7 +5,7 @@ Stages (each one is skipped with a reason when what it needs is missing, never s
   regelstand      the rules hash now (corpus_core.regelstand: switches, analysis code, data files);
                   which rules the corpus and the public export were computed with. Mixed or old rules
                   are reported, and with --streng they fail the run.
-  neu_rechnen     (only with --neu-rechnen, local corpus) back up the corpus, analyse every poem again
+  neu_rechnen     (only with --neu-rechnen, local corpus) back up the corpus (compressed), analyse every poem again
                   with the current rules, apply the readings, save. Status changes are counted; in the
                   sealed test share (data/validierung/testanteil_*/schluessel.json) only how many changed,
                   never which way. Then the public export and the public page are written anew.
@@ -39,7 +39,6 @@ numbers are set beside those of an earlier run. Exit code 1 if a stage failed.""
 import json
 import math
 import os
-import shutil
 import subprocess
 import sys
 import time
@@ -126,11 +125,11 @@ def st_regelstand(e, korpus):
 def st_neu_rechnen(e, korpus):
     from wazan.analyzer import EnhancedTajikPoemAnalyzer
     from wazan.corpus_core import Corpus, analyse_eintragen, apply_reading_check
+    from wazan.sicherung import sichern
     import logging
     logging.disable(logging.WARNING)
     c = Corpus(W / "tajik_corpus")
-    sicherung = c.path.with_name(f"corpus_vor_neuberechnung_{datetime.now():%Y-%m-%d_%H%M}.json")
-    shutil.copy2(c.path, sicherung)
+    sicherung = sichern(c.path, "neuberechnung", f"{datetime.now():%Y-%m-%d_%H%M}")
     zu = versiegelt()
     vorher = {p["id"]: (p.get("features") or {}).get("meter_status") for p in c.data["poems"]}
     vorher_auto = {p["id"]: (p.get("features") or {}).get("meter_status_auto") for p in c.data["poems"]}

@@ -15,7 +15,6 @@ Aufruf: python scripts/import/altkodierung_berichtigen.py [--ausfuehren]
 """
 import collections
 import json
-import shutil
 import sys
 from dataclasses import asdict
 from datetime import date
@@ -25,6 +24,7 @@ WURZEL = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(WURZEL / "src"))
 from wazan.analyzer import EnhancedTajikPoemAnalyzer  # noqa: E402
 from wazan.corpus_core import Corpus, apply_reading_check, extract_features, software_version  # noqa: E402
+from wazan.sicherung import sichern  # noqa: E402
 from wazan.typografie import DATUM  # noqa: E402
 
 ORDNER = WURZEL / "data" / "dushanbe_neu_2026-12-17"
@@ -107,8 +107,7 @@ def main():
         print("nicht gefunden:", *n)
     if not ausfuehren:
         return
-    sicherung = c.path.with_name(f"corpus_vor_altkodierung_{date.today().isoformat()}.json")
-    shutil.copy2(c.path, sicherung)
+    sicherung = sichern(c.path, "altkodierung")
     an = EnhancedTajikPoemAnalyzer(enable_corpus=False)
     for pid, text in geaendert.items():
         p = gedichte[pid]

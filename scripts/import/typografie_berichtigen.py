@@ -7,13 +7,12 @@ Aufruf: PYTHONPATH=src python scripts/import/typografie_berichtigen.py [--ausfue
 import collections
 import json
 import re
-import shutil
 import sys
-from datetime import date
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(WURZEL / "src"))
+from wazan.sicherung import sichern  # noqa: E402
 from wazan.typografie import berichtigen, vermerk  # noqa: E402
 
 KORPUS = WURZEL / "tajik_corpus" / "corpus" / "corpus.json"
@@ -35,8 +34,7 @@ def main():
                 vermerk(p, z)
     print(f"{len(gedichte)} Gedichte, {dict(summe)}")
     if ausfuehren:
-        sicherung = KORPUS.with_name(f"corpus_vor_typografie_{date.today().isoformat()}.json")
-        shutil.copy2(KORPUS, sicherung)
+        sicherung = sichern(KORPUS, "typografie")
         KORPUS.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         print("gesichert:", sicherung.name)
 
