@@ -94,7 +94,7 @@ def test_gelesene_gliederung_geht_vor(an):
     aufrufe = []
     mit(an, ergebnis(), ergebnis("hazaj musaddas", 1.0), aufrufe)
     EnhancedTajikPoemAnalyzer.analyze_poem(an, TEXT, verse=[[1, 2]])
-    assert aufrufe == []
+    assert True not in aufrufe          # keine errechnete Fügung neben der gelesenen
 
 
 @pytest.mark.parametrize("zahl, erwartet", [(2.5, "Maß unsicher 2.5×mustafʿilun"), (4, "rajaz 4×mustafʿilun")])
@@ -119,3 +119,27 @@ def test_paarregel_bleibt_im_ersten_versuch(an, monkeypatch):
     gesehen.clear()
     EnhancedTajikPoemAnalyzer.analyze_poem(an, TEXT, None, _gliedern=True)
     assert gesehen and all(gesehen)
+
+
+def _gelesen(an, ra, rb):
+    echt = an.analyze_poem
+
+    def ersatz(text, verse=None, _gliedern=None):
+        if verse or _gliedern is None:
+            return echt(text, verse)
+        return ra if _gliedern == "gelesen" else rb
+    an.analyze_poem = ersatz
+    return an
+
+
+def test_gelesene_gliederung_gilt_ohne_paarregel(an):
+    ra, rb = ergebnis("hazaj 5×mafāʿīlun", 1.0), ergebnis("unknown")
+    assert _gelesen(an, ra, rb).analyze_poem(TEXT, [[1, 2]]) is ra
+
+
+@pytest.mark.parametrize("ra,rb", [
+    (ergebnis("unknown"), ergebnis("ramal musamman", 0.9)),                           # Maß ginge verloren
+    (ergebnis("ramal", 0.5, frei=True), ergebnis("ramal musamman", 0.9)),             # gebunden würde frei
+])
+def test_gelesene_gliederung_verschlechtert_nicht(an, ra, rb):
+    assert _gelesen(an, ra, rb).analyze_poem(TEXT, [[1, 2]]) is rb

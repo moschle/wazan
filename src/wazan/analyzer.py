@@ -2666,6 +2666,18 @@ class EnhancedTajikPoemAnalyzer:
         from wazan import versgliederung as VG
         if verse:
             poem_content = VG.nach_gruppen(poem_content, verse)
+            # Layer A: the read verses are the units, so the pair rule does not join them again. A reading often
+            # names only the few broken verses; where the pair rule on the read verses still finds a metre that
+            # the read verses alone lose (or a bound poem would turn free), the reading must not make it worse.
+            ra = self.analyze_poem(poem_content, None, _gliedern="gelesen")
+            rb = self.analyze_poem(poem_content, None, _gliedern=False)
+            ma = getattr(ra.structural.aruz_analysis, "identified_meter", "unknown")
+            mb = getattr(rb.structural.aruz_analysis, "identified_meter", "unknown")
+            frei_a = getattr(ra.structural, "is_free_verse", False)
+            frei_b = getattr(rb.structural, "is_free_verse", False)
+            if (ma == "unknown" and mb != "unknown") or (frei_a and not frei_b and mb != "unknown"):
+                return rb
+            return ra
         if not verse and _gliedern is None and VG.schalter():
             # Computed verse structure only as a second attempt (decided 2026-12-28): the printed lines first;
             # a found metre carried by >= 90 % of evenly long verses stays as it is. Otherwise the joined verses
@@ -2694,7 +2706,7 @@ class EnhancedTajikPoemAnalyzer:
         preprocessor = PoemPreprocessor()
         processed_data = preprocessor.extract_poem_body(poem_content)
         clean_content = processed_data['body']  # This excludes titles/dedications
-        if not verse and _gliedern:
+        if not verse and _gliedern is True:
             clean_content = VG.errechnen(clean_content, self.structural_analyzer.aruz_analyzer)
         
         # Perform basic analysis on cleaned content
