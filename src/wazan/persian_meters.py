@@ -155,6 +155,11 @@ _RAJAZ = {"f": ("rajaz musamman aḥadhdh (mustafʿilun ×3 faʿlun)", "LLSL LLS
           "l": ("mutadārik musaddas sālim (fāʿilun ×3)", "LSL LSL LSL")}
 _wahl = __import__("os").environ.get("TPA_MASSE_RAJAZ", "0")
 METREN += [v for k, v in _RAJAZ.items() if _wahl == "1" or k in _wahl]
+# Als Rückfall (TPA_MASSE_RUECKFALL, Buchstabenfolge oder 1) gelten dieselben Reihen nur für Gedichte, die mit dem
+# übrigen Verzeichnis kein Maß bekommen oder frei gerechnet werden. Am Korpus (28.12.2026) nahmen sie, voll
+# eingeschaltet, 20 richtig gebundenen Gedichten ihr Maß (muḍāriʿ und hazaj wurden rajaz) und 6 die Bindung.
+_wahl = __import__("os").environ.get("TPA_MASSE_RUECKFALL", "0")
+_RUECKFALL = [v for k, v in _RAJAZ.items() if (_wahl == "1" or k in _wahl) and v not in METREN]
 
 
 # Die häufigsten Maße der offenen Ganjoor-Ausgabe (2,2 Mio. Halbverse), die im Verzeichnis noch fehlten,
@@ -179,6 +184,18 @@ def _rubai():
 METREN = [m for m in METREN if not m[0].startswith("rubāʿī")] + \
     [("rubāʿī", r) for r in _rubai()]
 MUSTER = [(n, m.replace(" ", "")) for n, m in METREN]
+RUECKFALL = [(n, m.replace(" ", "")) for n, m in _RUECKFALL]
+
+
+class mit_rueckfall:
+    """Für die Dauer des Blocks gehören die Rückfallreihen zum Verzeichnis."""
+
+    def __enter__(self):
+        MUSTER.extend(RUECKFALL)
+
+    def __exit__(self, *a):
+        if RUECKFALL:
+            del MUSTER[-len(RUECKFALL):]
 import os as _os
 BAYT = _os.environ.get("TPA_OHNE_BAYT") != "1"
 

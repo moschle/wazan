@@ -369,3 +369,17 @@ def test_kurzgedicht_ungleich(monkeypatch):
     assert status("\n".join([RUDAKI[0], RUDAKI[3]]))["meter_status"] == "identified"
     monkeypatch.setenv("TPA_OHNE_KURZGEDICHT", "1")
     assert status(text)["meter_status"] == "identified"
+
+
+def test_rueckfallreihen_nur_im_block():
+    """Die Rückfallreihen gehören nur innerhalb von mit_rueckfall() zum Verzeichnis."""
+    from wazan import persian_meters as pm
+    vorher = list(pm.MUSTER)
+    alt = pm.RUECKFALL[:]
+    pm.RUECKFALL[:] = [("rajaz musamman aḥadhdh (mustafʿilun ×3 faʿlun)", "LLSLLLSLLLSLLL")]
+    try:
+        with pm.mit_rueckfall():
+            assert pm.MUSTER[-1] == pm.RUECKFALL[0] and len(pm.MUSTER) == len(vorher) + 1
+        assert pm.MUSTER == vorher
+    finally:
+        pm.RUECKFALL[:] = alt
