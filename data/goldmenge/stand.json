@@ -1,11 +1,11 @@
 {
  "regeln": {
   "version": "2.5.7",
-  "commit": "319b5c4",
+  "commit": "2635d1d",
   "schalter": {},
   "code": {
    "analyzer.py": "b390386d4d48",
-   "persian_meters.py": "87219a950967",
+   "persian_meters.py": "55f86f034e5f",
    "lernabgleich.py": "85fbbbc90c30",
    "typografie.py": "d8a709a01ad7",
    "corpus_core.py": "9d4ae53c6cae",
@@ -17,7 +17,7 @@
    "abgleich_gewichte.json": "f82ca8777ff3",
    "abgleich_prior_vers.json": "bb433679e1b6"
   },
-  "hash": "60e1e1937a72"
+  "hash": "453f5dc74a8e"
  },
  "goldmenge": {
   "gedichte.tsv": "d595605216e7d6268da3e2bf523b6041bb9cd7e7aeef511b0d28250e07589fe0",
@@ -26,7 +26,7 @@
  },
  "halbverse": {
   "n": 1679,
-  "richtig": 0.9434,
+  "richtig": 0.9428,
   "irgendein": 0.9821,
   "skansion_passt": 0.9571,
   "im_verzeichnis": 1.0
@@ -126,7 +126,7 @@
   },
   "فعلاتن مفاعلن فعلن (خفیف مسدس مخبون)": {
    "n": 60,
-   "richtig": 59,
+   "richtig": 58,
    "skansion_passt": 60,
    "im_verzeichnis": true
   },
@@ -342,7 +342,7 @@
   },
   "khojandi": {
    "n": 221,
-   "richtig": 212,
+   "richtig": 211,
    "skansion_passt": 215
   },
   "moulavi": {

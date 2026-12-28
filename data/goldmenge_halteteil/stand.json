@@ -1,23 +1,23 @@
 {
  "regeln": {
-  "version": "2.5.0",
-  "commit": "3d89784",
+  "version": "2.5.7",
+  "commit": "2635d1d",
   "schalter": {},
   "code": {
-   "analyzer.py": "7052fe166328",
-   "persian_meters.py": "6f443eca4ae9",
-   "lernabgleich.py": "33d22c0a0d04",
+   "analyzer.py": "b390386d4d48",
+   "persian_meters.py": "55f86f034e5f",
+   "lernabgleich.py": "85fbbbc90c30",
    "typografie.py": "d8a709a01ad7",
-   "corpus_core.py": "8c92dfbbe11f",
+   "corpus_core.py": "9d4ae53c6cae",
    "endreim.py": "a483875a6c2c"
   },
   "daten": {
    "vokallaengen.json": "3fd25f9be7f3",
    "tajik_lexicon.json": "38ac573e4f5e",
-   "abgleich_gewichte.json": "42afd2e0e884",
+   "abgleich_gewichte.json": "f82ca8777ff3",
    "abgleich_prior_vers.json": "bb433679e1b6"
   },
-  "hash": "310202fe62f8"
+  "hash": "453f5dc74a8e"
  },
  "goldmenge": {
   "gedichte.tsv": "57947768d6aa6b284647de50f1e37240f133afb9f8f7eb24b02e62f009c809a2",
@@ -25,7 +25,7 @@
  },
  "halbverse": {
   "n": 2000,
-  "richtig": 0.9815,
+  "richtig": 0.9795,
   "irgendein": 0.992,
   "skansion_passt": 0.983,
   "im_verzeichnis": 1.0
@@ -54,7 +54,7 @@
  "je_mass": {
   "فعولن فعولن فعولن فعل (متقارب مثمن محذوف یا وزن شاهنامه)": {
    "n": 2000,
-   "richtig": 1963,
+   "richtig": 1959,
    "skansion_passt": 1966,
    "im_verzeichnis": true
   }
@@ -72,7 +72,7 @@
   },
   "asadi": {
    "n": 1937,
-   "richtig": 1902,
+   "richtig": 1898,
    "skansion_passt": 1905
   },
   "ebneyamin": {

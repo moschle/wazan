@@ -121,6 +121,25 @@ if __import__("os").environ.get("TPA_MAJHUF") != "0":
     METREN += [("ramal musamman majḥūf (fāʿilātun ×3 faʿ)", "LSLL LSLL LSLL L")]
 
 
+# Strophenmaße der neueren Dichtung (čahārpāra), die im klassischen Verzeichnis fehlen. Gefunden am 27.12.2026 an
+# Forugh Farrochzāds frühen Bänden in kyrillischem Druck (»Куллиёти ашъор«, Душанбе 2020): 22 von 88 Gedichten aus
+# »Асир«, »Девор« und »Исён« bekamen kein Maß, obwohl sie Zeile für Zeile regelmäßig sind (»Рӯзи аввал пеши худ
+# гуфтам / Дигараш ҳаргиз нахоҳам дид«, »Донам акнун аз он хонаи дур«). Mit den fünf Mustern sind es 15; von den
+# 41 nimāʾīschen und freien Gedichten der späten Bände wird keines gebunden. Preis: Prosastücke mit einem
+# Zufallsmaß 66,8 → 67,7 %, Prosa-Pseudogedichte unverändert, Goldmenge 94,3 → 94,2 %.
+# Am Korpus (28.611 Gedichte, 27.12.2026) trägt Muster a fast allein: 41 nicht erkannte Gedichte bekommen ihr Maß,
+# 40 wechseln von frei zu gebunden; Goldmenge, Halteteil und Prosa bleiben gleich. b und c bringen 4 Gedichte,
+# d 3, e keines. Voreingestellt ist darum nur a. TPA_MASSE_STROPHEN=1 schaltet alle ein, eine Buchstabenfolge
+# (z. B. "ad") einzelne, 0 alle ab.
+_STROPHEN = {"a": ("ramal musaddas majḥūf (fāʿilātun ×2 faʿ)", "LSLL LSLL L"),
+             "b": ("ramal musaddas makhbūn majḥūf (faʿilātun ×2 faʿ)", "SSLL SSLL L"),
+             "c": ("ramal musaddas makhbūn majḥūf (faʿilātun ×2 faʿ)", "LSLL SSLL L"),
+             "d": ("mutadārik musamman aḥadhdh (fāʿilun ×3 faʿ)", "LSL LSL LSL L"),
+             "e": ("ramal musamman makfūf majḥūf (fāʿilātu ×3 faʿ)", "LSLS LSLS LSLS L")}
+_wahl = __import__("os").environ.get("TPA_MASSE_STROPHEN", "a")
+METREN += [v for k, v in _STROPHEN.items() if _wahl == "1" or k in _wahl]
+
+
 # Die häufigsten Maße der offenen Ganjoor-Ausgabe (2,2 Mio. Halbverse), die im Verzeichnis noch fehlten,
 # ausgezählt am 27.12.2026: mafāʿilun faʿ ×4 (586 Halbverse, vor allem Bēdil), dessen Hälfte (208) und
 # mafʿūlu fāʿilun ×2 (240). Bei Farzona sind sie belegt (»Шаб, эй шаб, эй шаб, шаби лаболаб«, »Эй дӯст, аз
