@@ -6,23 +6,23 @@
   "script": "Cyrillic",
   "license_data": "CC-BY-4.0 (derived data only)",
   "description": "Tajik poetry research corpus",
-  "updated": "2026-12-28T07:21:58",
+  "updated": "2026-12-28T08:46:19",
   "export_type": "public_features",
-  "export_date": "2026-12-28T07:22:14",
+  "export_date": "2026-12-28T08:49:28",
   "note": "Derived data only. Poem texts are identified by SHA-256 hash and incipit; full texts are not part of this export.",
   "license": "CC-BY-4.0 (derived data)",
   "software_version": "mixed: see poems[].analysed_with",
-  "exported_with": "2.5.7 (0be84f2)",
+  "exported_with": "2.5.7 (d15685c)",
   "exported_with_rules": {
    "version": "2.5.7",
-   "commit": "0be84f2",
+   "commit": "d15685c",
    "schalter": {},
    "code": {
     "analyzer.py": "b390386d4d48",
     "persian_meters.py": "87219a950967",
     "lernabgleich.py": "85fbbbc90c30",
     "typografie.py": "d8a709a01ad7",
-    "corpus_core.py": "9d4ae53c6cae",
+    "corpus_core.py": "6ca334266f34",
     "endreim.py": "a483875a6c2c"
    },
    "daten": {
@@ -31,7 +31,7 @@
     "abgleich_gewichte.json": "f82ca8777ff3",
     "abgleich_prior_vers.json": "bb433679e1b6"
    },
-   "hash": "60e1e1937a72"
+   "hash": "53d298da4299"
   }
  },
  "statistics": {
@@ -55,9 +55,9 @@
    "qasida": 2
   },
   "by_meter_status": {
-   "identified": 24252,
-   "free_verse": 3698,
-   "detection_failed": 660
+   "identified": 24219,
+   "free_verse": 3730,
+   "detection_failed": 661
   },
   "by_author": {
    "Loiq Sherali": 3535,
@@ -120,18 +120,18 @@
   "free_verse_share": {
    "poems": 28610,
    "lines": 379317,
-   "by_poems": 0.1293,
-   "by_lines": 0.2298,
-   "without_continuous_rhyme_by_poems": 0.114,
-   "without_continuous_rhyme_by_lines": 0.2034
+   "by_poems": 0.1304,
+   "by_lines": 0.2316,
+   "without_continuous_rhyme_by_poems": 0.115,
+   "without_continuous_rhyme_by_lines": 0.205
   },
   "free_verse_share_without_single_verses": {
    "poems": 25463,
    "lines": 373020,
-   "by_poems": 0.1326,
-   "by_lines": 0.232,
-   "without_continuous_rhyme_by_poems": 0.1155,
-   "without_continuous_rhyme_by_lines": 0.2051
+   "by_poems": 0.1339,
+   "by_lines": 0.2338,
+   "without_continuous_rhyme_by_poems": 0.1166,
+   "without_continuous_rhyme_by_lines": 0.2067
   },
   "free_verse_share_by_author": {
    "Abdullohi Rahnamo": {
@@ -177,10 +177,10 @@
    "Alimuhammad Murodi": {
     "poems": 1787,
     "lines": 9966,
-    "by_poems": 0.2983,
-    "by_lines": 0.3453,
-    "without_continuous_rhyme_by_poems": 0.2697,
-    "without_continuous_rhyme_by_lines": 0.301
+    "by_poems": 0.2994,
+    "by_lines": 0.3468,
+    "without_continuous_rhyme_by_poems": 0.2708,
+    "without_continuous_rhyme_by_lines": 0.3025
    },
    "Aminjon Shukuhi": {
     "poems": 530,
@@ -209,10 +209,10 @@
    "Askar Hakim": {
     "poems": 2384,
     "lines": 19928,
-    "by_poems": 0.0709,
-    "by_lines": 0.2412,
-    "without_continuous_rhyme_by_poems": 0.0587,
-    "without_continuous_rhyme_by_lines": 0.2155
+    "by_poems": 0.073,
+    "by_lines": 0.2461,
+    "without_continuous_rhyme_by_poems": 0.0604,
+    "without_continuous_rhyme_by_lines": 0.2198
    },
    "Bahrom Firuz": {
     "poems": 137,
@@ -241,10 +241,10 @@
    "Bozor Sobir": {
     "poems": 429,
     "lines": 7556,
-    "by_poems": 0.2051,
-    "by_lines": 0.3984,
-    "without_continuous_rhyme_by_poems": 0.1795,
-    "without_continuous_rhyme_by_lines": 0.3659
+    "by_poems": 0.2098,
+    "by_lines": 0.4067,
+    "without_continuous_rhyme_by_poems": 0.1841,
+    "without_continuous_rhyme_by_lines": 0.3743
    },
    "Dilorom Soliboeva": {
     "poems": 107,
@@ -257,10 +257,10 @@
    "Farzona": {
     "poems": 2397,
     "lines": 36270,
-    "by_poems": 0.1681,
-    "by_lines": 0.3229,
-    "without_continuous_rhyme_by_poems": 0.1552,
-    "without_continuous_rhyme_by_lines": 0.3091
+    "by_poems": 0.169,
+    "by_lines": 0.3242,
+    "without_continuous_rhyme_by_poems": 0.156,
+    "without_continuous_rhyme_by_lines": 0.3105
    },
    "Firuzai Abduqodir": {
     "poems": 139,
@@ -273,10 +273,10 @@
    "Gulnazar Keldi": {
     "poems": 1680,
     "lines": 20172,
-    "by_poems": 0.3417,
-    "by_lines": 0.4336,
-    "without_continuous_rhyme_by_poems": 0.2994,
-    "without_continuous_rhyme_by_lines": 0.3795
+    "by_poems": 0.3464,
+    "by_lines": 0.4414,
+    "without_continuous_rhyme_by_poems": 0.3042,
+    "without_continuous_rhyme_by_lines": 0.3873
    },
    "Gulnoz": {
     "poems": 255,
@@ -289,10 +289,10 @@
    "Gulruxsor Safieva": {
     "poems": 1814,
     "lines": 31430,
-    "by_poems": 0.2624,
-    "by_lines": 0.3985,
-    "without_continuous_rhyme_by_poems": 0.237,
-    "without_continuous_rhyme_by_lines": 0.3759
+    "by_poems": 0.2646,
+    "by_lines": 0.402,
+    "without_continuous_rhyme_by_poems": 0.2393,
+    "without_continuous_rhyme_by_lines": 0.3793
    },
    "Gurez Safar": {
     "poems": 553,
@@ -313,10 +313,10 @@
    "Ibodullohi Soleh": {
     "poems": 513,
     "lines": 3853,
-    "by_poems": 0.0117,
-    "by_lines": 0.0327,
-    "without_continuous_rhyme_by_poems": 0.0097,
-    "without_continuous_rhyme_by_lines": 0.0275
+    "by_poems": 0.0136,
+    "by_lines": 0.0366,
+    "without_continuous_rhyme_by_poems": 0.0117,
+    "without_continuous_rhyme_by_lines": 0.0314
    },
    "Ismoil Zarifi": {
     "poems": 604,
@@ -362,9 +362,9 @@
     "poems": 3535,
     "lines": 38700,
     "by_poems": 0.0704,
-    "by_lines": 0.2225,
-    "without_continuous_rhyme_by_poems": 0.0586,
-    "without_continuous_rhyme_by_lines": 0.1946
+    "by_lines": 0.2227,
+    "without_continuous_rhyme_by_poems": 0.0588,
+    "without_continuous_rhyme_by_lines": 0.1952
    },
    "Maksud Orif": {
     "poems": 149,
@@ -393,8 +393,8 @@
    "Mu'min Qanoat": {
     "poems": 166,
     "lines": 9086,
-    "by_poems": 0.2229,
-    "by_lines": 0.4009,
+    "by_poems": 0.2289,
+    "by_lines": 0.4046,
     "without_continuous_rhyme_by_poems": 0.0843,
     "without_continuous_rhyme_by_lines": 0.067
    },
@@ -425,8 +425,8 @@
    "Odina Nuriddin": {
     "poems": 60,
     "lines": 792,
-    "by_poems": 0.0167,
-    "by_lines": 0.024,
+    "by_poems": 0.0333,
+    "by_lines": 0.0417,
     "without_continuous_rhyme_by_poems": 0.0167,
     "without_continuous_rhyme_by_lines": 0.024
    },
@@ -441,16 +441,16 @@
    "Qutbi Kirom": {
     "poems": 297,
     "lines": 9741,
-    "by_poems": 0.1448,
-    "by_lines": 0.1478,
-    "without_continuous_rhyme_by_poems": 0.1313,
-    "without_continuous_rhyme_by_lines": 0.1366
+    "by_poems": 0.1481,
+    "by_lines": 0.1499,
+    "without_continuous_rhyme_by_poems": 0.1347,
+    "without_continuous_rhyme_by_lines": 0.1387
    },
    "Rustami Vahhob": {
     "poems": 1483,
     "lines": 7833,
-    "by_poems": 0.0695,
-    "by_lines": 0.1869,
+    "by_poems": 0.0701,
+    "by_lines": 0.19,
     "without_continuous_rhyme_by_poems": 0.0647,
     "without_continuous_rhyme_by_lines": 0.1777
    },
@@ -465,10 +465,10 @@
    "Safar Ayyubzodai Mahzun": {
     "poems": 445,
     "lines": 4536,
-    "by_poems": 0.0247,
-    "by_lines": 0.0657,
-    "without_continuous_rhyme_by_poems": 0.0247,
-    "without_continuous_rhyme_by_lines": 0.0657
+    "by_poems": 0.027,
+    "by_lines": 0.0701,
+    "without_continuous_rhyme_by_poems": 0.027,
+    "without_continuous_rhyme_by_lines": 0.0701
    },
    "Saidali Said": {
     "poems": 394,
@@ -513,10 +513,10 @@
    "Surush": {
     "poems": 1447,
     "lines": 28769,
-    "by_poems": 0.3131,
-    "by_lines": 0.5599,
-    "without_continuous_rhyme_by_poems": 0.2944,
-    "without_continuous_rhyme_by_lines": 0.5361
+    "by_poems": 0.3138,
+    "by_lines": 0.5604,
+    "without_continuous_rhyme_by_poems": 0.2951,
+    "without_continuous_rhyme_by_lines": 0.5366
    },
    "Zikrullohi Fayzulloh": {
     "poems": 273,
@@ -529,10 +529,10 @@
    "Zulfiya Atoi": {
     "poems": 421,
     "lines": 8106,
-    "by_poems": 0.1473,
-    "by_lines": 0.1852,
-    "without_continuous_rhyme_by_poems": 0.1211,
-    "without_continuous_rhyme_by_lines": 0.1553
+    "by_poems": 0.152,
+    "by_lines": 0.1884,
+    "without_continuous_rhyme_by_poems": 0.1259,
+    "without_continuous_rhyme_by_lines": 0.1585
    }
   }
  },
@@ -945174,7 +945174,7 @@
     "mtld": 114.49,
     "stanza_form": "unknown",
     "meter": "ramal musamman majḥūf (fāʿilātun ×3 faʿ)",
-    "meter_status": "free_verse",
+    "meter_status": "identified",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "partial",
@@ -951749,7 +951749,7 @@
     "mtld": 138.618,
     "stanza_form": "no_fixed_form",
     "meter": "ramal musamman makhbūn aṣlam",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -1139865,7 +1139865,7 @@
     "mtld": 146.855,
     "stanza_form": "unknown",
     "meter": "ramal musamman makhbūn aṣlam",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -1145731,7 +1145731,7 @@
     "mtld": 231.868,
     "stanza_form": "unknown",
     "meter": "mujtathth musamman makhbūn aṣlam",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -1145750,7 +1145750,8 @@
     "line_length_max": 15,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1211196,7 +1211197,8 @@
     "line_length_max": 13,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1219315,7 +1219317,7 @@
     "mtld": 206.173,
     "stanza_form": "unknown",
     "meter": "hazaj musaddas sālim",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "continuous",
@@ -1219334,7 +1219336,8 @@
     "line_length_max": 15,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1246996,7 +1246999,8 @@
     "line_length_max": 11,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1499283,7 +1499287,7 @@
     "mtld": 53.818,
     "stanza_form": "unknown",
     "meter": "ramal musamman majḥūf (fāʿilātun ×3 faʿ)",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "partial",
@@ -1499302,7 +1499306,8 @@
     "line_length_max": 17,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1512578,7 +1512583,7 @@
     "mtld": 61.226,
     "stanza_form": "no_fixed_form",
     "meter": "muḍāriʿ musamman akhrab makfūf maḥdhūf",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "partial",
@@ -1512597,7 +1512602,8 @@
     "line_length_max": 14,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1518551,7 +1518557,7 @@
     "mtld": 38.922,
     "stanza_form": "no_fixed_form",
     "meter": "muḍāriʿ musamman akhrab makfūf maḥdhūf",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "partial",
@@ -1518570,7 +1518576,8 @@
     "line_length_max": 14,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1519915,7 +1519922,8 @@
     "line_length_max": 12,
     "enjambment_score": 0.2916666666666667,
     "line_variation_score": 0.3500790412216681,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1541063,7 +1541071,8 @@
     "line_length_max": 16,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1557986,7 +1557995,8 @@
     "line_length_max": 12,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1560766,7 +1560776,8 @@
     "line_length_max": 11,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1565346,7 +1565357,8 @@
     "line_length_max": 12,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1575959,7 +1575971,7 @@
     "mtld": 176.89,
     "stanza_form": "unknown",
     "meter": "ramal murabbaʿ sālim",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -1575978,7 +1575990,8 @@
     "line_length_max": 11,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1621497,7 +1621510,7 @@
     "mtld": 97.521,
     "stanza_form": "no_fixed_form",
     "meter": "ramal musaddas sālim",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -1621516,7 +1621529,8 @@
     "line_length_max": 16,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1625563,7 +1625577,8 @@
     "line_length_max": 14,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1703396,7 +1703411,8 @@
     "line_length_max": 14,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1707365,7 +1707381,8 @@
     "line_length_max": 15,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1756720,7 +1756737,7 @@
     "mtld": 36.677,
     "stanza_form": "unknown",
     "meter": "ramal murabbaʿ maḥdhūf",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -1756739,7 +1756756,8 @@
     "line_length_max": 11,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1764793,7 +1764811,8 @@
     "line_length_max": 12,
     "enjambment_score": 0.0,
     "line_variation_score": 0.5061108061957857,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1774746,7 +1774765,7 @@
     "mtld": 31.271,
     "stanza_form": "unknown",
     "meter": "hazaj murabbaʿ sālim",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "partial",
@@ -1774765,7 +1774784,8 @@
     "line_length_max": 12,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1781941,7 +1781961,7 @@
     "mtld": 64.979,
     "stanza_form": "unknown",
     "meter": "ramal musaddas makhbūn aṣlam",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "partial",
@@ -1781960,7 +1781980,8 @@
     "line_length_max": 14,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1782880,7 +1782901,8 @@
     "line_length_max": 12,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1784322,7 +1784344,7 @@
     "mtld": 134.527,
     "stanza_form": "unknown",
     "meter": "ramal musamman makhbūn aṣlam",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "partial",
@@ -1784341,7 +1784363,8 @@
     "line_length_max": 15,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1805779,7 +1805802,8 @@
     "line_length_max": 11,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1806191,7 +1806215,8 @@
     "line_length_max": 13,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1822812,7 +1822837,7 @@
     "mtld": 40.618,
     "stanza_form": "no_fixed_form",
     "meter": "ramal musamman majḥūf (fāʿilātun ×3 faʿ)",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "partial",
@@ -1822831,7 +1822856,8 @@
     "line_length_max": 17,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1833844,7 +1833870,7 @@
     "mtld": 94.167,
     "stanza_form": "unknown",
     "meter": "ramal musamman majḥūf (fāʿilātun ×3 faʿ)",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "partial",
@@ -1833863,7 +1833889,8 @@
     "line_length_max": 13,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1835130,7 +1835157,7 @@
     "mtld": 97.847,
     "stanza_form": "unknown",
     "meter": "hazaj musaddas sālim",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -1835149,7 +1835176,8 @@
     "line_length_max": 12,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1850371,7 +1850399,7 @@
     "mtld": 33.779,
     "stanza_form": "no_fixed_form",
     "meter": "unknown",
-    "meter_status": "free_verse",
+    "meter_status": "detection_failed",
     "meter_status_auto": "free_verse",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -1850390,7 +1850418,8 @@
     "line_length_max": 12,
     "enjambment_score": 0.0,
     "line_variation_score": 0.4637770619999564,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1858320,7 +1858349,7 @@
     "mtld": 51.84,
     "stanza_form": "no_fixed_form",
     "meter": "ramal musaddas makhbūn maḥdhūf",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -1858339,7 +1858368,8 @@
     "line_length_max": 11,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1858438,7 +1858468,7 @@
     "mtld": 58.835,
     "stanza_form": "no_fixed_form",
     "meter": "ramal musaddas makhbūn maḥdhūf",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -1858457,7 +1858487,8 @@
     "line_length_max": 13,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1866382,7 +1866413,7 @@
     "mtld": 129.75,
     "stanza_form": "no_fixed_form",
     "meter": "ramal musaddas makhbūn aṣlam",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -1866401,7 +1866432,8 @@
     "line_length_max": 15,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1866526,7 +1866558,7 @@
     "mtld": 199.111,
     "stanza_form": "no_fixed_form",
     "meter": "ramal musaddas sālim",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -1866545,7 +1866577,8 @@
     "line_length_max": 12,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1866836,7 +1866869,7 @@
     "mtld": 86.823,
     "stanza_form": "no_fixed_form",
     "meter": "ramal musaddas makhbūn aṣlam",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -1866855,7 +1866888,8 @@
     "line_length_max": 11,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1872314,7 +1872348,8 @@
     "line_length_max": 9,
     "enjambment_score": 0.16666666666666666,
     "line_variation_score": 0.43299512939451956,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1873164,7 +1873199,8 @@
     "line_length_max": 9,
     "enjambment_score": 0.5454545454545454,
     "line_variation_score": 0.5049417697457396,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1873879,7 +1873915,7 @@
     "mtld": 85.75,
     "stanza_form": "no_fixed_form",
     "meter": "ramal musamman majḥūf (fāʿilātun ×3 faʿ)",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "continuous",
@@ -1873898,7 +1873934,8 @@
     "line_length_max": 9,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1959197,7 +1959234,8 @@
     "line_length_max": 5,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1972689,7 +1972727,8 @@
     "line_length_max": 7,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1985135,7 +1985174,8 @@
     "line_length_max": 16,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -1999560,7 +1999600,8 @@
     "line_length_max": 12,
     "enjambment_score": 0.25,
     "line_variation_score": 0.2562041399743042,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2002162,7 +2002203,7 @@
     "mtld": 40.465,
     "stanza_form": "no_fixed_form",
     "meter": "ramal musaddas sālim",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -2002181,7 +2002222,8 @@
     "line_length_max": 19,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2057867,7 +2057909,8 @@
     "line_length_max": 16,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2135496,7 +2135539,7 @@
     "mtld": 68.098,
     "stanza_form": "unknown",
     "meter": "ramal musaddas sālim",
-    "meter_status": "free_verse",
+    "meter_status": "identified",
     "meter_status_auto": "free_verse",
     "meter_errors": 0,
     "end_rhyme": "continuous",
@@ -2135515,7 +2135558,8 @@
     "line_length_max": 12,
     "enjambment_score": 0.0,
     "line_variation_score": 0.1923928640105816,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2255953,7 +2255997,7 @@
     "mtld": 137.449,
     "stanza_form": "no_fixed_form",
     "meter": "ramal murabbaʿ sālim",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "partial",
@@ -2255972,7 +2256016,8 @@
     "line_length_max": 11,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2342659,7 +2342704,7 @@
     "mtld": 116.499,
     "stanza_form": "no_fixed_form",
     "meter": "khafīf musaddas makhbūn aṣlam",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -2342678,7 +2342723,8 @@
     "line_length_max": 12,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2347755,7 +2347801,7 @@
     "mtld": 149.588,
     "stanza_form": "no_fixed_form",
     "meter": "hazaj musamman akhrab makfūf maḥdhūf",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -2347774,7 +2347820,8 @@
     "line_length_max": 18,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2350399,7 +2350446,7 @@
     "mtld": 206.372,
     "stanza_form": "no_fixed_form",
     "meter": "muḍāriʿ musamman akhrab makfūf maḥdhūf",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "partial",
@@ -2350418,7 +2350465,8 @@
     "line_length_max": 18,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2355714,7 +2355762,8 @@
     "line_length_max": 14,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2486107,7 +2486156,8 @@
     "line_length_max": 15,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2492642,7 +2492692,7 @@
     "mtld": 117.059,
     "stanza_form": "unknown",
     "meter": "ramal murabbaʿ sālim",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "partial",
@@ -2492661,7 +2492711,8 @@
     "line_length_max": 12,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2493504,7 +2493555,8 @@
     "line_length_max": 16,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2499734,7 +2499786,8 @@
     "line_length_max": 16,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2530075,7 +2530128,8 @@
     "line_length_max": 10,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2531067,7 +2531121,8 @@
     "line_length_max": 16,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2565630,7 +2565685,8 @@
     "line_length_max": 14,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2629151,7 +2629207,8 @@
     "line_length_max": 15,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2642092,7 +2642149,8 @@
     "line_length_max": 14,
     "enjambment_score": 0.0,
     "line_variation_score": 0.22559860252954061,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2667910,7 +2667968,7 @@
     "mtld": 27.332,
     "stanza_form": "unknown",
     "meter": "ramal musaddas maḥdhūf",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "partial",
@@ -2667929,7 +2667987,8 @@
     "line_length_max": 11,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2773007,7 +2773066,8 @@
     "line_length_max": 15,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2786639,7 +2786699,7 @@
     "mtld": 74.518,
     "stanza_form": "no_fixed_form",
     "meter": "ramal murabbaʿ sālim",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -2786658,7 +2786718,8 @@
     "line_length_max": 13,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2832718,7 +2832779,7 @@
     "mtld": 116.64,
     "stanza_form": "no_fixed_form",
     "meter": "hazaj musamman sālim",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -2832737,7 +2832798,8 @@
     "line_length_max": 16,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2860779,7 +2860841,8 @@
     "line_length_max": 16,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2861275,7 +2861338,8 @@
     "line_length_max": 16,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -2963555,7 +2963619,8 @@
     "line_length_max": 17,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -3004217,7 +3004282,8 @@
     "line_length_max": 12,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -3062598,7 +3062664,7 @@
     "mtld": 149.212,
     "stanza_form": "unknown",
     "meter": "ramal musaddas maḥdhūf",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "continuous",
@@ -3062617,7 +3062683,8 @@
     "line_length_max": 11,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -3070419,7 +3070486,8 @@
     "line_length_max": 6,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -3071664,7 +3071732,7 @@
     "mtld": 47.792,
     "stanza_form": "unknown",
     "meter": "muḍāriʿ musamman akhrab makfūf maḥdhūf",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "continuous",
@@ -3071683,7 +3071751,8 @@
     "line_length_max": 14,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -3141163,7 +3141232,8 @@
     "line_length_max": 16,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -3325835,7 +3325905,8 @@
     "line_length_max": 15,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -3448353,7 +3448424,7 @@
     "mtld": 60.984,
     "stanza_form": "no_fixed_form",
     "meter": "ramal musamman majḥūf (fāʿilātun ×3 faʿ)",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "partial",
@@ -3448372,7 +3448443,8 @@
     "line_length_max": 16,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
@@ -3545507,7 +3545579,7 @@
     "mtld": 195.338,
     "stanza_form": "no_fixed_form",
     "meter": "hazaj musaddas sālim",
-    "meter_status": "identified",
+    "meter_status": "free_verse",
     "meter_status_auto": "identified",
     "meter_errors": 0,
     "end_rhyme": "none",
@@ -3545526,7 +3545598,8 @@
     "line_length_max": 16,
     "enjambment_score": null,
     "line_variation_score": null,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": null
    },
    "analysis": {
     "structural": {
