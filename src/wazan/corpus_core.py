@@ -671,8 +671,11 @@ VALIDIERUNG = WURZEL / "data" / "validierung"
 UNKLAR = {"?", "ocr"}
 
 
-def reading_records(ordner: Path = VALIDIERUNG) -> Dict[str, Tuple[str, str]]:
+def reading_records(ordner: Path = VALIDIERUNG, ohne_runden: Tuple[str, ...] = ()) -> Dict[str, Tuple[str, str]]:
     """Readings keyed by text hash: (label, source).
+
+    ohne_runden leaves out review rows of the named reading rounds (field 'runde'), so that a
+    measurement can be taken without readings that were made after the rule under test.
 
     source 'human': the hand count in
     'Stille Stürme', appendix B (dilorom_handzaehlung.json), and review rows marked
@@ -697,6 +700,8 @@ def reading_records(ordner: Path = VALIDIERUNG) -> Dict[str, Tuple[str, str]]:
         for zeile in r.read_text(encoding="utf-8").splitlines():
             if zeile.strip():
                 d = json.loads(zeile)
+                if d.get("runde") in ohne_runden:
+                    continue
                 setze(d["sha256"], d["label"], "human" if d.get("geprueft_von_mensch") else "llm")
     g = ordner / "farzona_metrum_gold.json"
     if g.exists():
@@ -707,6 +712,21 @@ def reading_records(ordner: Path = VALIDIERUNG) -> Dict[str, Tuple[str, str]]:
     if h.exists():
         for d in json.loads(h.read_text(encoding="utf-8")).get("labels", []):
             setze(d["sha256"], d["label"], "human")
+    return out
+
+
+def reading_rounds(ordner: Path = VALIDIERUNG) -> Dict[str, str]:
+    """Reading round of the latest review row per text hash, where the row names one."""
+    out: Dict[str, str] = {}
+    r = ordner / "review.jsonl"
+    if r.exists():
+        for zeile in r.read_text(encoding="utf-8").splitlines():
+            if zeile.strip():
+                d = json.loads(zeile)
+                if d.get("runde"):
+                    out[d["sha256"]] = d["runde"]
+                else:
+                    out.pop(d["sha256"], None)
     return out
 
 
