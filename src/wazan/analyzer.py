@@ -2602,6 +2602,26 @@ class EnhancedTajikPoemAnalyzer:
         logger.info("EnhancedTajikPoemAnalyzer initialized with free verse detection")
 
     def analyze_poem(self, poem_content: str) -> ComprehensiveAnalysis:
+        """Analysis of a poem. A poem that gets no metre or comes out as free verse is analysed a second
+        time with the fallback rows (persian_meters, »Rückfallreihen«); the second result counts only if
+        the poem is then bound in one of those rows."""
+        from wazan import persian_meters as pm
+        erg = self._analyze_poem_einmal(poem_content)
+        frei = erg.structural.is_free_verse
+        # "without a metre" means not recognised: free-verse poems mostly have no metre either
+        ohne_mass = not frei and erg.structural.aruz_analysis.identified_meter in ("unknown", "", None)
+        if not ohne_mass and not frei:
+            return erg
+        with pm.mit_rueckfall(ohne_mass) as reihen:
+            if not reihen:
+                return erg
+            zweit = self._analyze_poem_einmal(poem_content)
+        if zweit.structural.aruz_analysis.identified_meter in {n for n, _ in reihen} \
+                and not zweit.structural.is_free_verse:
+            return zweit
+        return erg
+
+    def _analyze_poem_einmal(self, poem_content: str) -> ComprehensiveAnalysis:
         """Perform enhanced analysis of a single poem with proper preprocessing"""
         
         # Input validation
