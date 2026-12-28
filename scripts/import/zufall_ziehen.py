@@ -7,6 +7,8 @@ Draws the random comparison group: up to ZIEL (default 5) poetry volumes per dec
 import json, random, re, sys, unicodedata
 import os
 W = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(W, "src"))
+from wazan.sicherung import finden, lesen  # noqa: E402
 GRUPPE = os.path.join(W, "data", "vergleichsgruppe_zufall_2026-12-18")
 KORPUSORDNER = os.path.join(W, "tajik_corpus", "corpus")
 
@@ -20,7 +22,8 @@ def eintrag(ordner, name):
 
 
 KAT = eintrag(GRUPPE, "katalog_teil.jsonl")
-KORPUS = eintrag(KORPUSORDNER, sys.argv[1] if len(sys.argv) > 1 else "corpus.json")
+# a backup named in the notes as .json is found when it has been compressed since (.json.zst)
+KORPUS = finden(sys.argv[1] if len(sys.argv) > 1 else "corpus.json", KORPUSORDNER)
 # volumes per decade (5 on 18 Dec 2026, 10 for the extension decided the same evening); three replacements after them
 ZIEL = int(sys.argv[2]) if len(sys.argv) > 2 else 5
 AUS = os.path.join(GRUPPE, "ziehung_gerechnet.tsv")   # ziehung.tsv trägt zusätzlich die Rollen nach Sichtung (ersetzt, nachgerückt)
@@ -34,7 +37,7 @@ FREMD = {"Шаҳриёр", "Фурӯғи Фаррухзод", "Муҳаммад 
 def norm(s):
     s = unicodedata.normalize("NFC", s.lower()).replace("ӣ", "и").replace("ӯ", "у").replace("ё", "е")
     return re.sub(r"[^а-яҳқғҷa-z ]", "", s)
-k = json.load(open(KORPUS))
+k = lesen(KORPUS)
 namen = set()
 for a in k["authors"].values():
     for n in [a["name"]] + (a.get("name_variants") or []):
