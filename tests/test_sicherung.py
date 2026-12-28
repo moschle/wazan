@@ -14,6 +14,7 @@ def korpus(tmp_path, monkeypatch, request):
     p = tmp_path / "corpus.json"
     p.write_text(json.dumps({"poems": [{"id": f"P{i}", "text": "Эй булбули шӯрида"} for i in range(500)]},
                             ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(S, "KORPUS", p)
     os.utime(p, (1_700_000_000, 1_700_000_000))
     return p
 
@@ -62,7 +63,7 @@ def test_beschaedigte_sicherung_ersetzt_nichts(korpus, capsys):
     alt = korpus.read_bytes()
     s = S.sichern(korpus, "probe")
     s.write_bytes(s.read_bytes()[:-20])
-    assert S.main(["--korpus", str(korpus), "zurueck", s.name, "--ausfuehren"]) == 1
+    assert S.main(["zurueck", s.name, "--ausfuehren"]) == 1
     assert "Fehler" in capsys.readouterr().err
     assert korpus.read_bytes() == alt
     assert sorted(p.name for p in korpus.parent.iterdir()) == sorted(["corpus.json", s.name])
@@ -77,13 +78,12 @@ def test_ungleiche_sicherung_wird_verworfen(korpus, monkeypatch):
 
 
 def test_aufruf(korpus, capsys):
-    k = ["--korpus", str(korpus)]
-    assert S.main([*k, "anlegen", "probe"]) == 0
-    assert S.main([*k, "anlegen", "../weg"]) == 1
+    assert S.main(["anlegen", "probe"]) == 0
+    assert S.main(["anlegen", "../weg"]) == 1
     name = S.liste(korpus.parent)[0].name
-    assert S.main([*k, "zurueck", name]) == 0
+    assert S.main(["zurueck", name]) == 0
     assert "500 Gedichte" in capsys.readouterr().out
-    ziel = korpus.with_name("ausgepackt.json")
-    assert S.main([*k, "entpacken", name, str(ziel)]) == 0
+    ziel = korpus.with_name(name.rsplit(".", 1)[0])
+    assert S.main(["entpacken", name]) == 0
     assert ziel.read_bytes() == korpus.read_bytes()
-    assert S.main([*k, "entpacken", name, str(ziel)]) == 1   # vorhandene Datei bleibt
+    assert S.main(["entpacken", name]) == 1   # vorhandene Datei bleibt

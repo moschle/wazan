@@ -8,11 +8,11 @@ nach dem Schreiben entpackt und mit dem Original verglichen, erst dann bekommt s
 Aufruf, im Projektordner:
   PYTHONPATH=src python -m wazan.sicherung anlegen ANLASS          sichert das Korpus
   PYTHONPATH=src python -m wazan.sicherung liste                   zeigt die Sicherungen
-  PYTHONPATH=src python -m wazan.sicherung entpacken NAME ZIEL     schreibt eine Sicherung als JSON nach ZIEL
+  PYTHONPATH=src python -m wazan.sicherung entpacken NAME          legt sie unkomprimiert daneben (.json)
   PYTHONPATH=src python -m wazan.sicherung zurueck NAME            prüft nur, was zurückgespielt würde
   PYTHONPATH=src python -m wazan.sicherung zurueck NAME --ausfuehren
                                                                    sichert den jetzigen Stand und spielt zurück
-Mit --korpus DATEI für ein anderes Korpus als tajik_corpus/corpus/corpus.json.
+Die Befehle arbeiten nur im Ordner tajik_corpus/corpus/, sie nehmen Namen und keine Pfade an.
 """
 from __future__ import annotations
 
@@ -169,33 +169,31 @@ def zurueckspielen(sicherung: Path, korpus: Path) -> Optional[Path]:
 
 def main(argv: Optional[List[str]] = None) -> int:
     a = argparse.ArgumentParser(prog="python -m wazan.sicherung", description="Sicherungen des Korpus")
-    a.add_argument("--korpus", type=Path, default=KORPUS)
     u = a.add_subparsers(dest="befehl", required=True)
     u.add_parser("anlegen").add_argument("anlass")
     u.add_parser("liste")
-    e = u.add_parser("entpacken")
-    e.add_argument("name")
-    e.add_argument("ziel", type=Path)
+    u.add_parser("entpacken").add_argument("name")
     z = u.add_parser("zurueck")
     z.add_argument("name")
     z.add_argument("--ausfuehren", action="store_true")
     o = a.parse_args(argv)
-    ordner = o.korpus.parent
+    ordner = KORPUS.parent
     try:
         if o.befehl == "anlegen":
-            s = sichern(o.korpus, o.anlass)
-            print(f"gesichert: {s.name} ({s.stat().st_size / 1e6:.0f} statt {o.korpus.stat().st_size / 1e6:.0f} MB)")
+            s = sichern(KORPUS, o.anlass)
+            print(f"gesichert: {s.name} ({s.stat().st_size / 1e6:.0f} statt {KORPUS.stat().st_size / 1e6:.0f} MB)")
         elif o.befehl == "liste":
             for p in liste(ordner):
                 print(f"{date.fromtimestamp(p.stat().st_mtime)}  {p.stat().st_size / 1e6:7.0f} MB  {p.name}")
         elif o.befehl == "entpacken":
-            print("geschrieben:", entpacken(finden(o.name, ordner), o.ziel))
+            s = finden(o.name, ordner)
+            print("geschrieben:", entpacken(s, s.with_name(re.sub(r"\.(zst|gz)$", "", s.name))).name)
         else:
             s = finden(o.name, ordner)
             if not o.ausfuehren:
                 print(f"{s.name}: {len(lesen(s)['poems'])} Gedichte, lesbar. Zurückspielen mit --ausfuehren")
                 return 0
-            jetzt = zurueckspielen(s, o.korpus)
+            jetzt = zurueckspielen(s, KORPUS)
             print(f"zurückgespielt: {s.name}; voriger Stand: {jetzt.name if jetzt else 'keiner'}")
     except (OSError, ValueError, KeyError, RuntimeError, *BESCHAEDIGT) as f:
         print(f"Fehler: {f}", file=sys.stderr)
