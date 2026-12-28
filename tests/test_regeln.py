@@ -218,7 +218,6 @@ def test_fusszahl_nimai():
 
 def test_leserunde_ausnehmen(tmp_path):
     """A reading round can be left out of a measurement; the earlier reading of the poem then counts."""
-    import json
     from wazan.corpus_core import reading_records, reading_rounds
     zeilen = [{"sha256": "a", "label": "geb", "runde": "farzona"},
               {"sha256": "a", "label": "frei", "runde": "strittig"},
