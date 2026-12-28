@@ -2620,6 +2620,13 @@ class EnhancedTajikPoemAnalyzer:
         else:
             is_free_verse = abw >= 0.1
         if not is_free_verse and structural.aruz_analysis.identified_meter not in ("unknown", "", None) \
+                and os.environ.get("TPA_OHNE_LAENGENWECHSEL") != "1" and not self._einreimig(structural.rhyme_pattern) \
+                and self._laengen_unregelmaessig(self._vokalzahlen(clean_content)):
+            # Bound verse keeps one measure: lines of equal length, or lengths that change in a fixed
+            # strophic scheme. Lines whose length changes without a scheme are free verse, even where
+            # a metre or a foot shows through in most of them (decided 2026-12-27).
+            is_free_verse = True
+        if not is_free_verse and structural.aruz_analysis.identified_meter not in ("unknown", "", None) \
                 and os.environ.get("TPA_OHNE_FUSSZAHL") != "1" and not self._einreimig(structural.rhyme_pattern) \
                 and self._fusszahl_wechselt(clean_content):
             # Nimaʾi keeps one foot and frees the number of feet per line: most lines are repetitions
@@ -2692,6 +2699,33 @@ class EnhancedTajikPoemAnalyzer:
                 joined.append(l)
         n = [sum(c in vok for c in l.lower()) for l in joined]
         return [x for x in n if x]
+
+    @staticmethod
+    def _laengen_unregelmaessig(n) -> bool:
+        """Line lengths (vowel counts, continuation lines joined) that change without a scheme.
+
+        Regular, and so False: fewer than 5 lines (left to the rule for short poems); lines of equal
+        length, where a deviation of 3 or more vowels from the median stays an exception (one line, or
+        fewer than 10 % of the lines: a misprint or a damaged line); lengths that recur strophically
+        (a period of 2 up to a third of the poem, at least 90 % of the lines within 2 vowels of the usual
+        length at their place in the strophe; with only two strophes every line within 2 vowels of its
+        counterpart). Everything else is irregular."""
+        n = list(n)
+        if len(n) < 5:
+            return False
+        med = statistics.median(n)
+        ab = sum(abs(x - med) >= 3 for x in n)
+        if ab < 2 or ab < 0.1 * len(n):
+            return False
+        for p in range(2, len(n) // 2 + 1):
+            muster = [statistics.median(n[i::p]) for i in range(p)]
+            if 3 * p <= len(n):
+                passt = sum(abs(x - muster[i % p]) <= 2 for i, x in enumerate(n)) >= 0.9 * len(n)
+            else:  # only two strophes: they must agree line by line
+                passt = all(abs(x - muster[i % p]) <= 1 for i, x in enumerate(n))
+            if passt:
+                return False
+        return True
 
     @staticmethod
     def _kurzzeilen(text: str) -> float:
