@@ -978,7 +978,7 @@
 "алимӣ": "L",
 "алина": "L",
 "алиназар": "L",
-"алиризо": "LL",
+"алиризо": "LS",
 "алиро": "L",
 "алиспоҳич": "LL",
 "алист": "L",
@@ -1004,7 +1004,7 @@
 "аличон": "L",
 "аличур": "LL",
 "алиш": "L",
-"алишер": "LS",
+"алишер": "LL",
 "алишери": "SS?",
 "алиям": "S",
 "алиҷон": "L",
@@ -1037,7 +1037,7 @@
 "алоим": "S",
 "аломатгузории": "SS?",
 "аломатгузорӣ": "S",
-"аломате": "S",
+"аломате": "L",
 "аломатҳое": "L",
 "аломушак": "S",
 "алония": "S",
@@ -1810,7 +1810,7 @@
 "анудона": "L",
 "ануман": "L",
 "анумани": "L?",
-"анушервон": "LS",
+"анушервон": "LL",
 "анушервони": "LS?",
 "анфоси": "S",
 "анфус": "S",
@@ -2330,7 +2330,7 @@
 "аспирин": "LL",
 "аспист": "S",
 "аспрез": "L",
-"аспрес": "S",
+"аспрес": "L",
 "аспромкунӣ": "S",
 "аспу": "S",
 "аспушкин": "SL",
@@ -2554,12 +2554,12 @@
 "африкои": "L?",
 "африқии": "LSL",
 "африқия": "LS",
-"африқо": "S",
+"африқо": "L",
 "африқову": "L?",
 "африқои": "L?",
 "африқоии": "LL?",
 "африқоро": "S",
-"африқоӣ": "S",
+"африқоӣ": "L",
 "африқӣ": "L",
 "афроде": "L",
 "афродеро": "S",
@@ -2978,7 +2978,7 @@
 "аҳолияш": "S",
 "аҳорун": "L",
 "аҳреман": "L",
-"аҳриман": "S",
+"аҳриман": "?",
 "аҳримананд": "S",
 "аҳримане": "SL",
 "аҳримани": "LS",
@@ -3028,7 +3028,7 @@
 "аҷини": "LS",
 "аҷинӣ": "L",
 "аҷир": "L",
-"аҷириқ": "LS",
+"аҷириқ": "SL",
 "аҷириқзор": "LS",
 "аҷнабиён": "S",
 "аҷнабиёни": "S?",
@@ -4701,7 +4701,7 @@
 "баҳодурӣ": "S",
 "баҳое": "L",
 "баҳои": "L",
-"баҳоим": "L",
+"баҳоим": "S",
 "баҳоия": "S",
 "баҳоиҳо": "L",
 "баҳокунанда": "S",
@@ -5807,7 +5807,7 @@
 "бенақша": "L",
 "бенедикт": "SSL",
 "бенедикти": "SSL?",
-"бензин": "LL",
+"бензин": "SL",
 "бензинандозак": "LL",
 "бензиндиҳӣ": "LLS",
 "бензини": "SL?",
@@ -9745,7 +9745,7 @@
 "бозил": "S",
 "бозин": "L",
 "бозинат": "L",
-"бозингар": "S",
+"бозингар": "L",
 "бозингари": "L?",
 "бозингарон": "S",
 "бозингарони": "L?",
@@ -10359,7 +10359,7 @@
 "бошуҷоат": "S",
 "бошқирд": "S",
 "бошқирдистон": "SS",
-"бошқирдӣ": "S",
+"бошқирдӣ": "L",
 "боъис": "S",
 "боъиси": "S?",
 "боэътибор": "SS",
@@ -11330,7 +11330,7 @@
 "бучети": "LS?",
 "бучча": "S",
 "буш": "L",
-"бушаҳр": "S",
+"бушаҳр": "L",
 "бушеҳр": "LS",
 "буши": "L?",
 "бушка": "S",
@@ -12193,7 +12193,7 @@
 "викторина": "LL",
 "викторинаи": "LL?",
 "виктория": "LS",
-"вил": "L",
+"вил": "S",
 "виленин": "LSL",
 "виленинро": "LSL",
 "вилла": "S",
@@ -13964,7 +13964,7 @@
 "гирист": "SL",
 "гириста": "SL",
 "гиристам": "SL",
-"гиристан": "SS",
+"гиристан": "SL",
 "гиристанд": "SS",
 "гиристани": "SLS",
 "гиристем": "SLL",
@@ -14552,7 +14552,7 @@
 "гуйё": "L",
 "гул": "S",
 "гула": "S",
-"гулак": "S",
+"гулак": "L",
 "гулакдӯзӣ": "S",
 "гулам": "S",
 "гулангдон": "S",
@@ -17537,74 +17537,74 @@
 "дивизияи": "LLS?",
 "диг": "L",
 "дига": "L",
-"дигар": "L",
-"дигар-ро": "L",
+"дигар": "?",
+"дигар-ро": "?",
 "дигар-т": "S",
-"дигара": "L",
-"дигарам": "L",
-"дигарамон": "L",
-"дигаранд": "L",
-"дигарандеш": "LL",
-"дигарандеши": "LL?",
-"дигарандешон": "LL",
-"дигарандешони": "LL?",
-"дигарандешӣ": "LL",
-"дигаратон": "L",
-"дигараш": "L",
-"дигарашон": "L",
-"дигарашонро": "L",
-"дигарашро": "L",
-"дигарбор": "L",
+"дигара": "?",
+"дигарам": "?",
+"дигарамон": "?",
+"дигаранд": "?",
+"дигарандеш": "?L",
+"дигарандеши": "?L?",
+"дигарандешон": "?L",
+"дигарандешони": "?L?",
+"дигарандешӣ": "?L",
+"дигаратон": "?",
+"дигараш": "?",
+"дигарашон": "?",
+"дигарашонро": "?",
+"дигарашро": "?",
+"дигарбор": "?",
 "дигарбора": "S",
-"дигарбораи": "L?",
+"дигарбораи": "??",
 "дигаргун": "SL",
 "дигаргуна": "SL",
-"дигаргунатар": "LL",
+"дигаргунатар": "?L",
 "дигаргунем": "SLL",
-"дигаргуни": "LL?",
-"дигаргуние": "LLLS",
-"дигаргунии": "LLS?",
-"дигаргуниро": "LLL",
+"дигаргуни": "?L?",
+"дигаргуние": "?LLS",
+"дигаргунии": "?LS?",
+"дигаргуниро": "?LL",
 "дигаргуниҳо": "SLL",
-"дигаргуниҳое": "LLLL",
-"дигаргуниҳои": "LLL?",
-"дигаргуниҳоро": "LLL",
-"дигаргунсозии": "LLS?",
+"дигаргуниҳое": "?LLL",
+"дигаргуниҳои": "?LL?",
+"дигаргуниҳоро": "?LL",
+"дигаргунсозии": "?LS?",
 "дигаргунсозиҳои": "SLL?",
-"дигаргунсозӣ": "LL",
-"дигаргуншаванда": "LL",
-"дигаргуншавандагӣ": "LL",
-"дигаргуншавии": "LLS?",
-"дигаргунӣ": "LL",
+"дигаргунсозӣ": "?L",
+"дигаргуншаванда": "?L",
+"дигаргуншавандагӣ": "?L",
+"дигаргуншавии": "?LS?",
+"дигаргунӣ": "?L",
 "дигаре": "?L",
-"дигаред": "LS",
-"дигарем": "LL",
-"дигареро": "LS",
+"дигаред": "?S",
+"дигарем": "?L",
+"дигареро": "?S",
 "дигарест": "SL",
 "дигари": "SS",
-"дигариро": "LL",
-"дигаро": "L",
-"дигарон": "L",
-"дигаронам": "L",
-"дигаронанд": "L",
+"дигариро": "?L",
+"дигаро": "?",
+"дигарон": "?",
+"дигаронам": "?",
+"дигаронанд": "?",
 "дигаронат": "S",
-"дигаронаш": "L",
-"дигароне": "LS",
-"дигаронро": "L",
-"дигаросиёи": "LS?",
-"дигарош": "L",
-"дигарсарой": "L",
-"дигару": "LS",
-"дигархел": "LL",
-"дигархела": "LL",
-"дигархелтар": "LL",
-"дигархо": "L",
-"дигархоро": "L",
-"дигаршавии": "LS?",
-"дигаршон": "L",
-"дигарҳо": "L",
-"дигарҳоро": "L",
-"дигарӣ": "L",
+"дигаронаш": "?",
+"дигароне": "?S",
+"дигаронро": "?",
+"дигаросиёи": "?S?",
+"дигарош": "?",
+"дигарсарой": "?",
+"дигару": "?S",
+"дигархел": "?L",
+"дигархела": "?L",
+"дигархелтар": "?L",
+"дигархо": "?",
+"дигархоро": "?",
+"дигаршавии": "?S?",
+"дигаршон": "?",
+"дигарҳо": "?",
+"дигарҳоро": "?",
+"дигарӣ": "?",
 "дид": "L",
 "дида": "L",
 "дидаам": "L",
@@ -18483,7 +18483,7 @@
 "довталабе": "S",
 "довталаби": "S",
 "довталабоне": "S",
-"довуд": "S",
+"довуд": "L",
 "довуди": "LS",
 "довудии": "SSL",
 "довудоғлу": "L?",
@@ -18548,7 +18548,7 @@
 "додхоҳии": "S?",
 "додхоҳиям": "S",
 "додхудо": "S",
-"доим": "L",
+"доим": "S",
 "доимамалкунанда": "SS",
 "доимбаҳор": "S",
 "доими": "L?",
@@ -19025,7 +19025,7 @@
 "дуандешӣ": "LL",
 "дуаррагӣ": "L",
 "дуаспа": "L",
-"дубай": "L",
+"дубай": "S",
 "дубайи": "L?",
 "дубайро": "L",
 "дубайта": "L",
@@ -19802,7 +19802,7 @@
 "дутарафа": "L",
 "дутарафаи": "L?",
 "дутеға": "LL",
-"дуто": "L",
+"дуто": "S",
 "дутоаш": "L",
 "дутое": "LL",
 "дутои": "LL",
@@ -20205,7 +20205,7 @@
 "енисей": "SLS",
 "ентр": "S",
 "ердам": "S",
-"ереван": "SS",
+"ереван": "LS",
 "ери": "S?",
 "ерии": "SS?",
 "ерлан": "S",
@@ -21478,7 +21478,7 @@
 "зину": "L?",
 "зинхона": "L",
 "зинхор": "S",
-"зинҳор": "L",
+"зинҳор": "S",
 "зинҳорам": "L",
 "зинҳоранд": "S",
 "зинҳораш": "S",
@@ -21773,7 +21773,7 @@
 "зоеъаи": "LS",
 "зоид": "S",
 "зоида": "S",
-"зоидан": "S",
+"зоидан": "L",
 "зоил": "L",
 "зоимон": "L",
 "зоир": "S",
@@ -22487,7 +22487,7 @@
 "изистон": "LS",
 "излол": "S",
 "измайлова": "L",
-"измир": "SS",
+"измир": "SL",
 "измиҳлол": "SS",
 "измон": "S",
 "измор": "S",
@@ -22729,7 +22729,7 @@
 "иловаҳои": "L?",
 "иловаҳоро": "S",
 "илоли": "S?",
-"илом": "S",
+"илом": "L",
 "илосия": "SS",
 "илосияи": "LS?",
 "илохи": "L?",
@@ -23111,7 +23111,7 @@
 "инвестмент": "LSS",
 "ингалятсия": "LS",
 "ингалӯс": "S",
-"инглис": "LL",
+"инглис": "SL",
 "инглиси": "LL?",
 "инглисии": "LLS?",
 "инглисиро": "LLL",
@@ -24361,7 +24361,7 @@
 "истиҷло": "SS",
 "истиҷлоб": "SS",
 "истиҷоза": "SS",
-"исто": "S",
+"исто": "L",
 "истод": "L",
 "истода": "L",
 "истодаам": "L",
@@ -25449,7 +25449,7 @@
 "кабелӣ": "S",
 "кабех": "L",
 "кабзафурӯмон": "S",
-"кабид": "L",
+"кабид": "S",
 "кабил": "L",
 "кабила": "L",
 "кабилаи": "L?",
@@ -26405,7 +26405,7 @@
 "кашидӣ": "L",
 "кашин": "L",
 "кашиндандаш": "S",
-"кашиш": "S",
+"кашиш": "?",
 "кашишдор": "S",
 "кашиши": "SS",
 "кашишҳое": "SL",
@@ -28328,7 +28328,7 @@
 "кунҷакӣ": "S",
 "кунҷе": "SL",
 "кунҷи": "SS",
-"кунҷид": "SL",
+"кунҷид": "SS",
 "кунҷидак": "SL",
 "кунҷидро": "SS",
 "кунҷидӣ": "SL",
@@ -28353,7 +28353,7 @@
 "купруки": "LL?",
 "купрукҳо": "LL",
 "кур": "L",
-"кура": "L",
+"кура": "S",
 "куравӣ": "S",
 "кураи": "L?",
 "курамонанд": "L",
@@ -28598,10 +28598,10 @@
 "кушоиш": "SL",
 "кушоиши": "LL?",
 "кушокушӣ": "SS",
-"кушон": "S",
+"кушон": "?",
 "кушондан": "S",
 "кушониён": "SS",
-"кушонӣ": "S",
+"кушонӣ": "?",
 "кушояд": "S",
 "кушоям": "S",
 "кушоянд": "S",
@@ -29230,7 +29230,7 @@
 "лебедевро": "SSS",
 "лев": "L",
 "левада": "S",
-"леваканд": "S",
+"леваканд": "L",
 "левакант": "L",
 "левин": "SL",
 "левинсон": "SL",
@@ -30183,7 +30183,7 @@
 "мадрасае": "S",
 "мадрасаи": "S",
 "мадрасаҳои": "L",
-"мадрид": "S",
+"мадрид": "L",
 "мадуд": "L",
 "мадуди": "L?",
 "мадузд": "S",
@@ -32996,8 +32996,8 @@
 "медораму": "S?",
 "медоранд": "L",
 "медоранду": "S?",
-"медоред": "SS",
-"медорем": "SS",
+"медоред": "LL",
+"медорем": "LL",
 "медори": "S?",
 "медорӣ": "L",
 "медошт": "L",
@@ -34324,8 +34324,8 @@
 "мешинад": "LL",
 "мешинам": "LL",
 "мешинанд": "LL",
-"мешинед": "SLS",
-"мешинем": "LSL",
+"мешинед": "LLL",
+"мешинем": "LLL",
 "мешини": "SL?",
 "мешинонад": "LS",
 "мешинонанд": "LS",
@@ -36776,7 +36776,7 @@
 "мултаҷӣ": "S",
 "мултимедиявӣ": "SSLS",
 "мултипликатсия": "SLLS",
-"мултон": "S",
+"мултон": "L",
 "мулу": "LL",
 "мулук": "SL",
 "мулуквори": "SLS",
@@ -36881,7 +36881,7 @@
 "муниред": "SLL",
 "мунири": "SLS",
 "мунис": "LS",
-"муниса": "LS",
+"муниса": "SS",
 "мунису": "LL?",
 "мунитсипалитет": "SSLLS",
 "мунитсипалӣ": "SSL",
@@ -37543,7 +37543,7 @@
 "мусикиро": "LLL",
 "мусикй": "LL",
 "мусинн": "SS",
-"мусир": "LS",
+"мусир": "SS",
 "мусирр": "SS",
 "мусича": "LL",
 "мусичаи": "LL?",
@@ -41417,7 +41417,7 @@
 "насру": "S",
 "насруллоҳ": "S",
 "настарани": "S",
-"настаълиқ": "S",
+"настаълиқ": "L",
 "настезад": "L",
 "настеҳани": "S?",
 "настонияш": "S",
@@ -43325,7 +43325,7 @@
 "ниқорталаб": "S",
 "ниқорталабӣ": "S",
 "ниқорҷӯ": "S",
-"ниқрис": "SL",
+"ниқрис": "SS",
 "ниққӣ": "S",
 "ниҳ": "S",
 "ниҳад": "S",
@@ -45770,7 +45770,7 @@
 "омилҳоро": "S",
 "омилӣ": "S",
 "омин": "L",
-"омина": "L",
+"омина": "S",
 "омингӯй": "L",
 "омингӯӣ": "L",
 "омине": "LL",
@@ -46726,7 +46726,7 @@
 "оғолиқ": "L",
 "оғолонидан": "L",
 "оғоридан": "L",
-"оғуш": "S",
+"оғуш": "L",
 "оғуши": "L?",
 "оғушт": "S",
 "оғушта": "S",
@@ -46876,7 +46876,7 @@
 "оҷизтар": "S",
 "оҷизу": "S?",
 "оҷизӣ": "S",
-"оҷил": "S",
+"оҷил": "L",
 "оҷили": "S?",
 "оҷилӣ": "S",
 "оҷин": "L",
@@ -48486,7 +48486,7 @@
 "пилк": "S",
 "пилки": "SS",
 "пилксурх": "SS",
-"пилла": "L",
+"пилла": "S",
 "пиллаи": "L?",
 "пиллай": "L",
 "пилмидан": "SL",
@@ -49537,7 +49537,7 @@
 "пуд": "L",
 "пуде": "LL",
 "пуди": "LS",
-"пудина": "SL",
+"пудина": "LS",
 "пудинагӣ": "LL",
 "пудрат": "S",
 "пудрати": "S?",
@@ -49552,7 +49552,7 @@
 "пузиш": "LS",
 "пук": "L",
 "пукка": "L",
-"пул": "S",
+"пул": "?",
 "пула": "L",
 "пулаки": "L?",
 "пулакии": "LS?",
@@ -49654,7 +49654,7 @@
 "пунш": "L",
 "пупулисм": "LLL",
 "пур": "S",
-"пура": "S",
+"пура": "?",
 "пуравҷ": "S",
 "пураги": "S?",
 "пурадо": "S",
@@ -50394,7 +50394,7 @@
 "пуштибонони": "SS?",
 "пуштибону": "SS?",
 "пуштибонҳои": "SS?",
-"пуштибонӣ": "SS",
+"пуштибонӣ": "SL",
 "пуштивони": "SLS",
 "пуштивонӣ": "SL",
 "пуштигир": "SLL",
@@ -53562,7 +53562,7 @@
 "салқинӣ": "L",
 "салқуд": "L",
 "салҷуқиён": "SS",
-"салҷуқӣ": "S",
+"салҷуқӣ": "L",
 "самадият": "S",
 "самангонзамин": "L",
 "саманди": "S",
@@ -54360,7 +54360,7 @@
 "сарҷин": "L",
 "сарҷумла": "S",
 "сарҷунбонӣ": "S",
-"сатил": "L",
+"сатил": "S",
 "сатили": "L?",
 "сатилсоз": "L",
 "сатин": "L",
@@ -54909,7 +54909,7 @@
 "сенаторҳои": "S?",
 "сенафара": "S",
 "сенегал": "SS",
-"сенздаҳ": "S",
+"сенздаҳ": "L",
 "сензура": "SL",
 "сензураи": "SL?",
 "сено": "S",
@@ -55817,7 +55817,7 @@
 "сионизм": "LL",
 "сиоят": "S",
 "сиоятнамо": "S",
-"сип-сиёҳ": "LS",
+"сип-сиёҳ": "SS",
 "сипанд": "S",
 "сипандам": "S",
 "сипандат": "S",
@@ -55968,7 +55968,7 @@
 "сирбол": "S",
 "сиргар": "S",
 "сирдавонӣ": "S",
-"сирдарё": "S",
+"сирдарё": "L",
 "сирдиҳӣ": "SS",
 "сирдон": "S",
 "сирдор": "S",
@@ -57035,7 +57035,7 @@
 "сориф": "S",
 "сориқ": "S",
 "соруна": "L",
-"соруҷ": "S",
+"соруҷ": "L",
 "сосиалистии": "LLS?",
 "сосиалистӣ": "SL",
 "сосониён": "S",
@@ -57510,7 +57510,7 @@
 "су": "L",
 "суадо": "S",
 "суам": "L",
-"суб": "L",
+"суб": "S",
 "субат": "S",
 "суббот": "S",
 "субботу": "S?",
@@ -60485,7 +60485,7 @@
 "тасҳеҳи": "L?",
 "тасҳеҳот": "L",
 "тасҳил": "L",
-"тасҳиф": "S",
+"тасҳиф": "L",
 "татаввур": "S",
 "татбии": "S?",
 "татбик": "L",
@@ -61023,7 +61023,7 @@
 "таъолову": "S",
 "таъризи": "LS",
 "таъриф": "L",
-"таърифа": "L",
+"таърифа": "S",
 "таърифаш": "L",
 "таърифгар": "L",
 "таърифдӯст": "L",
@@ -62090,7 +62090,7 @@
 "тиз": "L",
 "тиза": "L",
 "тик": "S",
-"тика": "L",
+"тика": "S",
 "тикка": "S",
 "тилав": "S",
 "тилим": "SS",
@@ -62303,7 +62303,7 @@
 "тиркишӣ": "LS",
 "тирмех": "LL",
 "тирмид": "LL",
-"тирмиз": "LL",
+"тирмиз": "SS",
 "тирмизак": "LS",
 "тирмизи": "SL?",
 "тирмизӣ": "LS",
@@ -62877,7 +62877,7 @@
 "тоҷикистонахбори": "LS?",
 "тоҷикистонбо": "LS",
 "тоҷикистондар": "LS",
-"тоҷикистоне": "LSS",
+"тоҷикистоне": "LSL",
 "тоҷикистонем": "LSL",
 "тоҷикистони": "LSS",
 "тоҷикистоние": "LSLS",
@@ -63025,7 +63025,7 @@
 "ту": "L",
 "ту-шон": "L",
 "туалет": "LS",
-"туам": "L",
+"туам": "S",
 "туанд": "L",
 "туаш": "L",
 "туб": "L",
@@ -63090,12 +63090,12 @@
 "туман": "L",
 "тумани": "L?",
 "туманолуд": "SL",
-"тумор": "S",
+"тумор": "L",
 "тумори": "LS",
 "тумтароқ": "S",
 "тумшуқ": "SS",
 "тумшуқбанд": "SS",
-"тун": "L",
+"тун": "S",
 "тун-и": "LS",
 "тунбак": "S",
 "тунбал": "S",
@@ -63426,7 +63426,7 @@
 "туфангчаи": "S?",
 "туфдон": "S",
 "туфлии": "SS?",
-"туфон": "S",
+"туфон": "L",
 "туфони": "S?",
 "туфулият": "SLS",
 "тухам": "S",
@@ -63520,7 +63520,7 @@
 "туҳӣ": "S",
 "туҷҷор": "S",
 "туҷҷори": "SS",
-"туӣ": "L",
+"туӣ": "S",
 "тэт": "S",
 "тэтчер": "SS",
 "тюлен": "S",
@@ -63687,9 +63687,9 @@
 "узбакҳои": "S?",
 "узбакҳоро": "S",
 "узбакӣ": "S",
-"узбек": "LS",
+"узбек": "SL",
 "узбеки": "LS?",
-"узбекистон": "SSS",
+"узбекистон": "SLS",
 "узбекистони": "SSS?",
 "узбекистонро": "SSS",
 "узбекистону": "SSS?",
@@ -63772,11 +63772,11 @@
 "уилям": "LL",
 "уинстон": "LL",
 "уитнӣ": "LL",
-"уйғур": "LS",
+"уйғур": "LL",
 "уйғури": "LL?",
 "уйғурҳо": "LL",
 "уйғурҳои": "LL?",
-"уйғурӣ": "LS",
+"уйғурӣ": "LL",
 "ука": "S",
 "укази": "L?",
 "укми": "L?",
@@ -64157,7 +64157,7 @@
 "урдугоҳҳои": "SL?",
 "урдузабон": "SL",
 "урдуи": "LL?",
-"урдун": "LL",
+"урдун": "SS",
 "урдунро": "SL",
 "урдунӣ": "SS",
 "урдуғон": "SL",
@@ -64370,7 +64370,7 @@
 "усур": "SL",
 "усфур": "SL",
 "усфуре": "SLL",
-"усқуф": "SL",
+"усқуф": "SS",
 "усқуфи": "SL?",
 "ут": "L",
 "утбӣ": "S",
@@ -65581,7 +65581,7 @@
 "филиали": "LL?",
 "филиалҳо": "LL",
 "филиалҳои": "LL?",
-"филиз": "LL",
+"филиз": "SS",
 "филизгудоз": "SSS",
 "филизгудозӣ": "SSS",
 "филизз": "SS",
@@ -65660,7 +65660,7 @@
 "финдиқе": "SSL",
 "финдуқ": "SS",
 "финдуқзор": "SS",
-"финиқӣ": "LL",
+"финиқӣ": "SL",
 "финланд": "S",
 "финҳо": "L",
 "финҷон": "S",
@@ -66290,7 +66290,7 @@
 "фузуниш": "SLL",
 "фузунтар": "SL",
 "фузунӣ": "SL",
-"фук": "L",
+"фук": "S",
 "фуку": "LL",
 "фукушима": "LLL",
 "фукушимаро": "LLL",
@@ -70782,7 +70782,7 @@
 "чуброн": "L",
 "чуброни": "L?",
 "чубу": "L?",
-"чубуқ": "SS",
+"чубуқ": "SL",
 "чубуқкаш": "SS",
 "чуваш": "S",
 "чувашӣ": "S",
@@ -70929,7 +70929,7 @@
 "чуғундар": "SS",
 "чуғур-чуғур": "SSSS",
 "чуғурчуқ": "SSS",
-"чуқур": "SL",
+"чуқур": "SS",
 "чуқури": "SL?",
 "чуқуриаш": "SLS",
 "чуқурии": "SLS?",
@@ -72480,7 +72480,7 @@
 "ширбо": "L",
 "ширбоз": "L",
 "ширбӯй": "L",
-"ширвонӣ": "L",
+"ширвонӣ": "S",
 "ширвор": "L",
 "ширг": "S",
 "ширгарм": "L",
@@ -73607,7 +73607,7 @@
 "шусташон": "S",
 "шусташуда": "SS",
 "шустем": "LS",
-"шустушӯ": "SL",
+"шустушӯ": "SS",
 "шустушӯи": "SLL",
 "шустушӯй": "SL",
 "шустӣ": "S",
@@ -73944,7 +73944,7 @@
 "эзоҳи": "L?",
 "эзоҳнома": "L",
 "эзоҳӣ": "L",
-"эй": "S",
+"эй": "L",
 "эйдун": "SL",
 "эйлер": "SS",
 "эйнштейн": "SS",
@@ -74098,7 +74098,7 @@
 "элнавкар": "L",
 "элок": "L",
 "элоки": "S?",
-"элом": "S",
+"элом": "L",
 "элон": "L",
 "элот": "L",
 "элотия": "LS",
@@ -74840,17 +74840,17 @@
 "якдафъагина": "L",
 "якдафъаина": "L",
 "якдақиқагӣ": "L",
-"якдигар": "L",
-"якдигаранд": "L",
-"якдигариро": "LL",
-"якдигаро": "L",
-"якдигарон": "L",
-"якдигарро": "L",
-"якдигаррост": "L",
-"якдигарфахми": "L?",
-"якдигарфаҳмии": "LS?",
-"якдигарфаҳмӣ": "L",
-"якдигарӣ": "L",
+"якдигар": "?",
+"якдигаранд": "?",
+"якдигариро": "?L",
+"якдигаро": "?",
+"якдигарон": "?",
+"якдигарро": "?",
+"якдигаррост": "?",
+"якдигарфахми": "??",
+"якдигарфаҳмии": "?S?",
+"якдигарфаҳмӣ": "?",
+"якдигарӣ": "?",
 "якдил": "S",
 "якдила": "S",
 "якдилагӣ": "S",
@@ -75936,7 +75936,7 @@
 "ғук": "L",
 "ғуки": "LS",
 "ғукчашм": "L",
-"ғул": "S",
+"ғул": "L",
 "ғул-ғули": "SSS",
 "ғулба": "S",
 "ғулбача": "S",
@@ -76721,7 +76721,7 @@
 "қиблаи": "SS",
 "қибланамо": "S",
 "қиболи": "S?",
-"қибрис": "SL",
+"қибрис": "SS",
 "қибрисро": "SL",
 "қибт": "S",
 "қибтие": "SSL",
@@ -76834,7 +76834,7 @@
 "қиртоси": "SS",
 "қиртосӣ": "S",
 "қирфом": "L",
-"қирғиз": "LL",
+"қирғиз": "SL",
 "қирғизаш": "SL",
 "қирғизи": "SL?",
 "қирғизии": "SLS?",
@@ -76850,7 +76850,7 @@
 "қирғизҳову": "SL?",
 "қирғизҳои": "SL?",
 "қирғизҳоро": "SL",
-"қирғизӣ": "LL",
+"қирғизӣ": "SL",
 "қирғистон": "SS",
 "қисас": "S",
 "қисир": "SL",
@@ -77424,7 +77424,7 @@
 "қумҳурӣ": "SL",
 "қундиз": "SS",
 "қундоқ": "S",
-"қундуз": "SS",
+"қундуз": "SL",
 "қундузи": "SS?",
 "қундузро": "SS",
 "қундузӣ": "SS",
@@ -77475,7 +77475,7 @@
 "қурбонқулӣ": "SS",
 "қурбонҳо": "S",
 "қурбонӣ": "S",
-"қурбоққа": "S",
+"қурбоққа": "L",
 "қурбҳои": "S?",
 "қурбӣ": "S",
 "қурманбек": "SL",
@@ -79060,7 +79060,7 @@
 "ҳиндуия": "SLS",
 "ҳиндуй": "SL",
 "ҳиндуйӣ": "SL",
-"ҳиндукуш": "SLL",
+"ҳиндукуш": "SLS",
 "ҳиндустон": "S?",
 "ҳиндустоне": "SLL",
 "ҳиндустони": "SSS",
@@ -79346,7 +79346,7 @@
 "ҳозирҷавобӣ": "S",
 "ҳозирӣ": "S",
 "ҳозиқ": "S",
-"ҳоиз": "L",
+"ҳоиз": "S",
 "ҳоил": "L",
 "ҳоили": "LS",
 "ҳоит": "S",
@@ -79391,7 +79391,7 @@
 "ҳоливуд": "LS",
 "ҳолиш": "L",
 "ҳолиё": "S",
-"ҳолливуд": "LS",
+"ҳолливуд": "LL",
 "ҳолпурсӣ": "S",
 "ҳолу": "S",
 "ҳомер": "S",
@@ -81835,6 +81835,984 @@
 "wort": "пуре",
 "vorher": "LS",
 "nachher": "SS"
+}
+]
+},
+"korrekturen_2026_12_28": {
+"datum": "2026-12-28",
+"grund": "Abgleich mit Wiktionary (jeder Widerspruch einzeln beurteilt) und mit 26.479 Halbversen aus Drucken; mehrdeutige und oft gekürzte Wörter bleiben offen (?).",
+"eintraege": [
+{
+"wort": "алиризо",
+"vorher": "LL",
+"nachher": "LS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "алишер",
+"vorher": "LS",
+"nachher": "LL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "аломате",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "анушервон",
+"vorher": "LS",
+"nachher": "LL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "аспрес",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "африқо",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "африқоӣ",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "аҳриман",
+"vorher": "S",
+"nachher": "?",
+"grund": "mehrdeutig: zwei Formen (ahriman / ahrīman)"
+},
+{
+"wort": "аҷириқ",
+"vorher": "LS",
+"nachher": "SL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "баҳоим",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "бензин",
+"vorher": "LL",
+"nachher": "SL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "бозингар",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "бушаҳр",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "вил",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "гиристан",
+"vorher": "SS",
+"nachher": "SL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "гулак",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "довуд",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "доим",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "дубай",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "ереван",
+"vorher": "SS",
+"nachher": "LS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "зинҳор",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "зоидан",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "измир",
+"vorher": "SS",
+"nachher": "SL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "илом",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "инглис",
+"vorher": "LL",
+"nachher": "SL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "исто",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "кабид",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "кашиш",
+"vorher": "S",
+"nachher": "?",
+"grund": "mehrdeutig: Homograph: kašīš Priester lang, kašiš Ziehen kurz"
+},
+{
+"wort": "кунҷид",
+"vorher": "SL",
+"nachher": "SS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "кура",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "кушон",
+"vorher": "S",
+"nachher": "?",
+"grund": "mehrdeutig: Homograph: Kūšān lang, kušān kurz"
+},
+{
+"wort": "кушонӣ",
+"vorher": "S",
+"nachher": "?",
+"grund": "mehrdeutig: wie кушон"
+},
+{
+"wort": "леваканд",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "медоред",
+"vorher": "SS",
+"nachher": "LL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "медорем",
+"vorher": "SS",
+"nachher": "LL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "мешинед",
+"vorher": "SLS",
+"nachher": "LLL",
+"grund": "mē-nišīnēd"
+},
+{
+"wort": "мешинем",
+"vorher": "LSL",
+"nachher": "LLL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "мултон",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "муниса",
+"vorher": "LS",
+"nachher": "SS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "мусир",
+"vorher": "LS",
+"nachher": "SS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "настаълиқ",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "ниқрис",
+"vorher": "SL",
+"nachher": "SS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "омина",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "оғуш",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "оҷил",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "пилла",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "пудина",
+"vorher": "SL",
+"nachher": "LS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "пура",
+"vorher": "S",
+"nachher": "?",
+"grund": "mehrdeutig: Homograph: pūra lang, pur-a kurz"
+},
+{
+"wort": "пуштибонӣ",
+"vorher": "SS",
+"nachher": "SL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "салҷуқӣ",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "сатил",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "сенздаҳ",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "сип-сиёҳ",
+"vorher": "LS",
+"nachher": "SS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "сирдарё",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "соруҷ",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "суб",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "тасҳиф",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "таърифа",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "тика",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "тирмиз",
+"vorher": "LL",
+"nachher": "SS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "тоҷикистоне",
+"vorher": "LSS",
+"nachher": "LSL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "тумор",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "тун",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "туфон",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "узбек",
+"vorher": "LS",
+"nachher": "SL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "узбекистон",
+"vorher": "SSS",
+"nachher": "SLS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "уйғур",
+"vorher": "LS",
+"nachher": "LL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "уйғурӣ",
+"vorher": "LS",
+"nachher": "LL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "урдун",
+"vorher": "LL",
+"nachher": "SS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "усқуф",
+"vorher": "SL",
+"nachher": "SS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "филиз",
+"vorher": "LL",
+"nachher": "SS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "финиқӣ",
+"vorher": "LL",
+"nachher": "SL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "фук",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "чубуқ",
+"vorher": "SS",
+"nachher": "SL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "чуқур",
+"vorher": "SL",
+"nachher": "SS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "ширвонӣ",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "шустушӯ",
+"vorher": "SL",
+"nachher": "SS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "элом",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "ғул",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "қибрис",
+"vorher": "SL",
+"nachher": "SS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "қирғиз",
+"vorher": "LL",
+"nachher": "SL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "қирғизӣ",
+"vorher": "LL",
+"nachher": "SL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "қундуз",
+"vorher": "SS",
+"nachher": "SL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "қурбоққа",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "ҳиндукуш",
+"vorher": "SLL",
+"nachher": "SLS",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "ҳоиз",
+"vorher": "L",
+"nachher": "S",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "ҳолливуд",
+"vorher": "LS",
+"nachher": "LL",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "пул",
+"vorher": "S",
+"nachher": "?",
+"grund": "mehrdeutig: Homograph: pūl Geld lang, pul Brücke kurz"
+},
+{
+"wort": "бошқирдӣ",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "мадрид",
+"vorher": "S",
+"nachher": "L",
+"grund": "persische Schreibung (Wiktionary)"
+},
+{
+"wort": "туӣ",
+"vorher": "L",
+"nachher": "S",
+"grund": "im Vers: kurzes o (تو), 0 lang zu 16 kurz"
+},
+{
+"wort": "туам",
+"vorher": "L",
+"nachher": "S",
+"grund": "im Vers: kurzes o (تو), 0 zu 12"
+},
+{
+"wort": "дуто",
+"vorher": "L",
+"nachher": "S",
+"grund": "im Vers: kurzes o (دو), 0 zu 6"
+},
+{
+"wort": "эй",
+"vorher": "S",
+"nachher": "L",
+"grund": "im Vers: ay, 21 lang zu 1 kurz"
+},
+{
+"wort": "дигар",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигар-ро",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигара",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарам",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарамон",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаранд",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарандеш",
+"vorher": "LL",
+"nachher": "?L",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарандеши",
+"vorher": "LL?",
+"nachher": "?L?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарандешон",
+"vorher": "LL",
+"nachher": "?L",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарандешони",
+"vorher": "LL?",
+"nachher": "?L?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарандешӣ",
+"vorher": "LL",
+"nachher": "?L",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаратон",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигараш",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарашон",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарашонро",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарашро",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарбор",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарбораи",
+"vorher": "L?",
+"nachher": "??",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаргунатар",
+"vorher": "LL",
+"nachher": "?L",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаргуни",
+"vorher": "LL?",
+"nachher": "?L?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаргуние",
+"vorher": "LLLS",
+"nachher": "?LLS",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаргунии",
+"vorher": "LLS?",
+"nachher": "?LS?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаргуниро",
+"vorher": "LLL",
+"nachher": "?LL",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаргуниҳое",
+"vorher": "LLLL",
+"nachher": "?LLL",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаргуниҳои",
+"vorher": "LLL?",
+"nachher": "?LL?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаргуниҳоро",
+"vorher": "LLL",
+"nachher": "?LL",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаргунсозии",
+"vorher": "LLS?",
+"nachher": "?LS?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаргунсозӣ",
+"vorher": "LL",
+"nachher": "?L",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаргуншаванда",
+"vorher": "LL",
+"nachher": "?L",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаргуншавандагӣ",
+"vorher": "LL",
+"nachher": "?L",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаргуншавии",
+"vorher": "LLS?",
+"nachher": "?LS?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаргунӣ",
+"vorher": "LL",
+"nachher": "?L",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаред",
+"vorher": "LS",
+"nachher": "?S",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарем",
+"vorher": "LL",
+"nachher": "?L",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигареро",
+"vorher": "LS",
+"nachher": "?S",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигариро",
+"vorher": "LL",
+"nachher": "?L",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаро",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарон",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаронам",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаронанд",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаронаш",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигароне",
+"vorher": "LS",
+"nachher": "?S",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаронро",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаросиёи",
+"vorher": "LS?",
+"nachher": "?S?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарош",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарсарой",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигару",
+"vorher": "LS",
+"nachher": "?S",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигархел",
+"vorher": "LL",
+"nachher": "?L",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигархела",
+"vorher": "LL",
+"nachher": "?L",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигархелтар",
+"vorher": "LL",
+"nachher": "?L",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигархо",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигархоро",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаршавии",
+"vorher": "LS?",
+"nachher": "?S?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигаршон",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарҳо",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарҳоро",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "дигарӣ",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "якдигар",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "якдигаранд",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "якдигариро",
+"vorher": "LL",
+"nachher": "?L",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "якдигаро",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "якдигарон",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "якдигарро",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "якдигаррост",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "якдигарфахми",
+"vorher": "L?",
+"nachher": "??",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "якдигарфаҳмии",
+"vorher": "LS?",
+"nachher": "?S?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "якдигарфаҳмӣ",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
+},
+{
+"wort": "якдигарӣ",
+"vorher": "L",
+"nachher": "?",
+"grund": "дигар: im Vers 64 lang zu 79 kurz"
 }
 ]
 }

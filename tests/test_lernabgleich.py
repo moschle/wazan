@@ -26,3 +26,26 @@ def test_ordnen_behaelt_die_kandidaten():
 def test_genaues_muster_wird_angenommen():
     name, m = MUSTER[0]
     assert any(n == name for n, _ in la.bewerten(tuple(m)))
+
+
+def test_raster_mit_lexikonlaengen(monkeypatch):
+    """TPA_LAENGEN=weich: one field per symbol; an open syllable whose length the lexicon names is l or s, the
+    rest stands as weighed without the lexicon. Without the switch there is no grid."""
+    from wazan.analyzer import AruzMeterAnalyzer
+    zeile = "Бишнав аз най чун ҳикоят мекунад"
+    a = AruzMeterAnalyzer()
+    ohne = a.analyze_meter(zeile)
+    assert ohne.raster == ""
+    monkeypatch.setenv("TPA_LAENGEN", "weich")
+    mit = a.analyze_meter(zeile)
+    assert mit.identified_meter == ohne.identified_meter
+    assert len(mit.raster) == len(mit.full_pattern)
+    assert all(r == f or (f == "u" and r in "ls") for r, f in zip(mit.raster, mit.full_pattern))
+    assert set(mit.raster) & set("ls")
+
+
+def test_raster_zaehlt_im_gelernten_abgleich():
+    """A lexicon length on the matching position scores higher than an open syllable, on the other lower."""
+    from wazan.lernabgleich import loglik
+    m = tuple("LSLL")
+    assert loglik(tuple("lSLX"), m) > loglik(tuple("uSLX"), m) > loglik(tuple("sSLX"), m)
