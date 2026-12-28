@@ -252,6 +252,7 @@ T = {
     'art_beitext': {'en': 'frame', 'de': 'Beitext', 'tg': 'иловаи матн'},
     'art_lesung': {'en': 'misread?', 'de': 'Lesefehler?', 'tg': 'хатои хониш?'},
     'text_missing': {'en': 'Printings whose wording is not at hand: {n}.', 'de': 'Drucke, deren Wortlaut nicht vorliegt: {n}.', 'tg': 'Нашрҳое, ки матнашон дастрас нест: {n}.'},
+    'words_with_access': {'en': '{n} words, with research access', 'de': '{n} Wörter, mit Forschungszugang', 'tg': '{n} калима, бо дастрасии илмӣ'},
     'earlier_text': {'en': 'Earlier text', 'de': 'Früherer Text', 'tg': 'Матни пештара'},
     'later_text': {'en': 'Later text', 'de': 'Späterer Text', 'tg': 'Матни баъдӣ'},
     'synopsis_note': {'en': 'Struck through: only earlier; grey: only later; dotted: probably a reading error of the text recognition.', 'de': 'Durchgestrichen: nur früher; grau: nur später; gepunktet: wohl ein Lesefehler der Texterkennung.', 'tg': 'Хатзада: танҳо пештар; хокистарӣ: танҳо баъдтар; нуқтадор: эҳтимол хатои шинохти матн.'},

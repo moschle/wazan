@@ -65,6 +65,7 @@ table.synopse td { border: 0 !important; padding: .15rem .75rem .15rem 0 !import
 table.synopse td.was { width: 14%; font-size: .8125rem; color: #666; padding-top: .3rem !important; }
 table.synopse .nr { display: inline-block; min-width: 1.9rem; color: #666; font-size: .8125rem; font-variant-numeric: tabular-nums; }
 table.synopse .weg { color: #666; text-decoration: line-through; }
+table.synopse .gesperrt { color: #666; font-style: italic; }
 table.synopse .dazu { background: #e4e4e4; }
 table.synopse .lesung { text-decoration: underline dotted #888; text-underline-offset: .2em; }
 .leiste { display: flex; height: 1.1rem; border: 1px solid #000; margin: .5rem 0 .25rem; }

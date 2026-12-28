@@ -155,8 +155,50 @@ def _public_analysis(analysis: dict) -> dict:
     return out
 
 
-# longest differing passage between two printings (attestations[].stellen) that is published, in words
-MAX_VARIANT_WORDS = 5
+# How much of a poem the published deviations between its printings (attestations[].stellen) may quote
+# together, as a share of its words; the wording beyond it needs research access.
+MAX_QUOTED_SHARE = 1 / 3
+
+
+def _wortzahl(text) -> int:
+    return len(_re.findall(r"[^\W\d_]+", str(text or "")))
+
+
+def _zitate_begrenzen(poem: dict) -> None:
+    """Keep the deviations of all printings of a poem as quotations up to MAX_QUOTED_SHARE, short ones first.
+
+    A passage printed alike in several volumes counts once, a pair (earlier, later wording) with its longer
+    side. Of a passage left out the attestation keeps the length only: stellen_gesperrt, pairs of word counts."""
+    belege = [a for a in poem.get("attestations") or [] if a.get("stellen")]
+
+    def laenge(paar):
+        return max(_wortzahl(x) for x in paar)
+    rest = ((poem.get("features") or {}).get("words") or 0) * MAX_QUOTED_SHARE
+    frei = set()
+    for paar in sorted({tuple(s) for a in belege for s in a["stellen"]}, key=lambda s: (laenge(s), s)):
+        if laenge(paar) <= rest:
+            rest -= laenge(paar)
+            frei.add(paar)
+    for a in belege:
+        gesperrt = [[_wortzahl(x) for x in s] for s in a["stellen"] if tuple(s) not in frei]
+        a["stellen"] = [s for s in a["stellen"] if tuple(s) in frei]
+        if gesperrt:
+            a["stellen_gesperrt"] = (a.get("stellen_gesperrt") or []) + gesperrt
+
+
+def _im_wortlaut(stelle: str, text: str) -> str:
+    """A passage kept as levelled words (abgleich.woerter) as the text prints it, ' / ' at a line break;
+    the levelled words where the text does not have them in this order."""
+    from wazan.abgleich import woerter
+    gesucht, orte, da = stelle.split(), [], []
+    for m in _re.finditer(r"[^\W\d_]+", text or ""):
+        da += woerter(m.group())
+        orte += [m.span()] * (len(da) - len(orte))
+    n = len(gesucht)
+    i = next((i for i in range(len(da) - n + 1) if da[i:i + n] == gesucht), None) if n else None
+    if i is None:
+        return stelle
+    return _re.sub(r"\s*\n\s*", " / ", text[orte[i][0]:orte[i + n - 1][1]])
 
 
 def clean_public(public: dict) -> dict:
@@ -175,10 +217,7 @@ def clean_public(public: dict) -> dict:
             f["stanza_form"] = form_label(f["stanza_form"])
         if "analysis" in p:
             p["analysis"] = _public_analysis(p["analysis"])
-        for beleg in p.get("attestations") or []:
-            if beleg.get("stellen"):  # a long differing passage is verse text, a few words are a variant
-                beleg["stellen"] = [s for s in beleg["stellen"]
-                                    if all(len(str(t).split()) <= MAX_VARIANT_WORDS for t in s)]
+        _zitate_begrenzen(p)
     stats = public.get("statistics") or {}
     if isinstance(stats.get("by_form"), dict):
         neu: dict = {}
@@ -251,6 +290,10 @@ def export_public_features(master_path: Path = MASTER,
             continue
         full_text = poem.get("text", "")
         clean = _strip_private(poem)
+        for beleg, privat in zip(clean.get("attestations") or [], poem.get("attestations") or []):
+            if beleg.get("stellen"):  # quoted as printed, not in the levelled spelling of the comparison
+                beleg["stellen"] = [[_im_wortlaut(a, full_text), _im_wortlaut(b, privat.get("text"))]
+                                    for a, b in beleg["stellen"]]
         clean["text_sha256"] = poem.get("text_sha256") or (
             text_hash(full_text) if full_text else None)
         clean["incipit"] = poem.get("incipit") or _incipit(full_text)
