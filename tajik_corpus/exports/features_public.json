@@ -8,7 +8,7 @@
   "description": "Tajik poetry research corpus",
   "updated": "2026-12-28T08:46:19",
   "export_type": "public_features",
-  "export_date": "2026-12-28T10:28:09",
+  "export_date": "2026-12-28T10:31:31",
   "note": "Derived data only. Poem texts are identified by SHA-256 hash and incipit; full texts are not part of this export.",
   "license": "CC-BY-4.0 (derived data)",
   "software_version": "mixed: see poems[].analysed_with",
@@ -55,8 +55,8 @@
    "qasida": 2
   },
   "by_meter_status": {
-   "identified": 24238,
-   "free_verse": 3736,
+   "identified": 24241,
+   "free_verse": 3733,
    "detection_failed": 641
   },
   "by_author": {
@@ -120,9 +120,9 @@
   "free_verse_share": {
    "poems": 28615,
    "lines": 379131,
-   "by_poems": 0.1306,
+   "by_poems": 0.1305,
    "by_lines": 0.2322,
-   "without_continuous_rhyme_by_poems": 0.1151,
+   "without_continuous_rhyme_by_poems": 0.115,
    "without_continuous_rhyme_by_lines": 0.2055
   },
   "free_verse_share_without_single_verses": {
@@ -449,10 +449,10 @@
    "Rustami Vahhob": {
     "poems": 1483,
     "lines": 7828,
-    "by_poems": 0.0722,
-    "by_lines": 0.1909,
-    "without_continuous_rhyme_by_poems": 0.0668,
-    "without_continuous_rhyme_by_lines": 0.1786
+    "by_poems": 0.0701,
+    "by_lines": 0.1901,
+    "without_continuous_rhyme_by_poems": 0.0647,
+    "without_continuous_rhyme_by_lines": 0.1778
    },
    "Safar Abdurahim": {
     "poems": 156,
@@ -3723216,7 +3723216,7 @@
     "mtld": 23.66,
     "stanza_form": "no_fixed_form",
     "meter": "unknown",
-    "meter_status": "free_verse",
+    "meter_status": "identified",
     "meter_status_auto": "free_verse",
     "meter_errors": 0,
     "end_rhyme": null,
@@ -3723235,7 +3723235,8 @@
     "line_length_max": 11,
     "enjambment_score": 0.0,
     "line_variation_score": 0.06734350297014739,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": "khafif"
    },
    "analysis": {
     "structural": {
@@ -3725878,7 +3725879,7 @@
     "mtld": 0.0,
     "stanza_form": "no_fixed_form",
     "meter": "unknown",
-    "meter_status": "free_verse",
+    "meter_status": "identified",
     "meter_status_auto": "free_verse",
     "meter_errors": 0,
     "end_rhyme": null,
@@ -3725897,7 +3725898,8 @@
     "line_length_max": 9,
     "enjambment_score": 0.0,
     "line_variation_score": 0.0831890330807703,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": "khafif"
    },
    "analysis": {
     "structural": {
@@ -3772754,7 +3772756,7 @@
     "mtld": 27.44,
     "stanza_form": "unknown",
     "meter": "unknown",
-    "meter_status": "free_verse",
+    "meter_status": "identified",
     "meter_status_auto": "free_verse",
     "meter_errors": 0,
     "end_rhyme": null,
@@ -3772773,7 +3772775,8 @@
     "line_length_max": 15,
     "enjambment_score": 0.0,
     "line_variation_score": 0.048765984909417075,
-    "meter_status_source": "automatic"
+    "meter_status_source": "llm",
+    "meter_family_read": "ramal"
    },
    "analysis": {
     "structural": {
