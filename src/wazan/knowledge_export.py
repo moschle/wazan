@@ -280,8 +280,8 @@ def export_public_features(master_path: Path = MASTER,
     if not master_path.exists():
         raise FileNotFoundError(f"{master_path} not found")
 
-    master = json.loads(master_path.read_text(encoding="utf-8"))
-    from wazan.corpus_core import NICHT_GEZAEHLT
+    from wazan.corpus_core import NICHT_GEZAEHLT, oeffentlich
+    master = oeffentlich(json.loads(master_path.read_text(encoding="utf-8")))   # volumes marked nur_lokal stay here
     poems_out, nicht_gezaehlt = [], []
     for poem in master.get("poems", []):
         # aphorisms are no poems: a list of their own, so that nobody counts them as poems by mistake
@@ -315,6 +315,7 @@ def export_public_features(master_path: Path = MASTER,
     try:
         from wazan.corpus_core import Corpus
         c = Corpus(ROOT / "tajik_corpus")
+        c.data = oeffentlich(c.data)
         stats, timeline = c.statistics(), c.timeline()
     except Exception:                                        # pragma: no cover
         stats, timeline = master.get("statistics", {}), []

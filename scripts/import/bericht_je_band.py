@@ -4,6 +4,7 @@ Fasst die Listen aus data/import/ und das lokale Korpus zusammen und schreibt da
 Enthält keinen Verstext."""
 import csv
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -20,7 +21,9 @@ def tsv(datei):
 
 
 def zeilen():
-    korpus = json.loads((W / "tajik_corpus/corpus/corpus.json").read_text(encoding="utf-8"))
+    sys.path.insert(0, str(W / "src"))
+    from wazan.corpus_core import oeffentlich
+    korpus = oeffentlich(json.loads((W / "tajik_corpus/corpus/corpus.json").read_text(encoding="utf-8")))
     je = defaultdict(list)
     for p in korpus["poems"]:
         je[p["contributor"].get("source_filename") or "ohne Angabe"].append(p)

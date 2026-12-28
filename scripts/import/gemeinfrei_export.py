@@ -39,8 +39,8 @@ def zeilen(corpus):
 
 
 def main():
-    from wazan.corpus_core import Corpus
-    for ordner, zz in zeilen(Corpus(W / "tajik_corpus").data).items():
+    from wazan.corpus_core import Corpus, oeffentlich
+    for ordner, zz in zeilen(oeffentlich(Corpus(W / "tajik_corpus").data)).items():
         (ZIEL / f"{ordner}.jsonl").write_text("".join(json.dumps(z, ensure_ascii=False) + "\n" for z in zz), encoding="utf-8")
         print(ordner, len(zz))
 

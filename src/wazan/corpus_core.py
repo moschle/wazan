@@ -363,6 +363,54 @@ def counted(poems: List[Dict]) -> List[Dict]:
     return [p for p in poems if p.get("form") not in NICHT_GEZAEHLT]
 
 
+# Mark of volumes that stay on this computer: at the work, at each of its poems and at attestations of other poems.
+NUR_LOKAL = "nur_lokal"
+
+
+def oeffentlich(data: Dict) -> Dict:
+    """The corpus data without everything marked nur_lokal: works, their poems, attestations in them, authors who
+    are left with nothing, and their words in the vocabulary. Everything that writes public files goes through
+    here. data itself is not changed; without any mark it is returned as it is."""
+    lokal = {wid for wid, w in data.get("works", {}).items() if w.get(NUR_LOKAL)}
+
+    def beleg_lokal(a: Dict) -> bool:
+        return bool(a.get(NUR_LOKAL)) or a.get("work_id") in lokal
+
+    def gedicht_lokal(p: Dict) -> bool:
+        return bool(p.get(NUR_LOKAL)) or p.get("work_id") in lokal
+
+    alle = data.get("poems", [])
+    weg = [p for p in alle if gedicht_lokal(p)]
+    if not lokal and not weg and not any(beleg_lokal(a) for p in alle for a in p.get("attestations") or []):
+        return data
+    poems = []
+    for p in alle:
+        if gedicht_lokal(p):
+            continue
+        belege = p.get("attestations") or []
+        if any(beleg_lokal(a) for a in belege):
+            p = {**p, "attestations": [a for a in belege if not beleg_lokal(a)]}
+        poems.append(p)
+    # a work whose mark is missing but whose poems and attestations are all marked is local as well
+    frei = {p.get("work_id") for p in poems} | {a.get("work_id") for p in poems for a in p.get("attestations") or []}
+    lokal |= ({p.get("work_id") for p in weg} | {a.get("work_id") for p in alle for a in p.get("attestations") or []
+                                                 if beleg_lokal(a)}) - frei
+    works = {wid: w for wid, w in data.get("works", {}).items() if wid not in lokal}
+    da = {p.get("author_id") for p in poems} | {w.get("author_id") for w in works.values()}
+    entfallen = ({p.get("author_id") for p in weg} | {data["works"][w].get("author_id") for w in lokal if w in data["works"]}) - da
+    vocab = dict(data.get("vocabulary") or {})
+    for p in weg:
+        for w in _vokabeln(p.get("text", "")):
+            vocab[w] = vocab.get(w, 0) - 1
+    return {**data, "poems": poems, "works": works,
+            "authors": {aid: a for aid, a in data.get("authors", {}).items() if aid not in entfallen},
+            "vocabulary": {w: n for w, n in vocab.items() if n > 0}}
+
+
+def _vokabeln(text: str) -> List[str]:
+    return re.findall(r"[\w\u0400-\u04FF]+", (text or "").lower())
+
+
 def without_single_verses(poems: List[Dict]) -> List[Dict]:
     """The poems without those of exactly two verse lines (form "einzelvers"): a single bayt can be a complete
     poem, but two lines are too few to tell free verse from a metre that was not recognised."""
@@ -527,7 +575,7 @@ class Corpus:
 
     def _update_vocabulary(self, text: str) -> None:
         vocab = self.data.setdefault("vocabulary", {})
-        for w in re.findall(r"[\w\u0400-\u04FF]+", (text or "").lower()):
+        for w in _vokabeln(text):
             vocab[w] = vocab.get(w, 0) + 1
 
     # -------------------------------------------------------- statistics

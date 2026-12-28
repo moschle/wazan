@@ -74,7 +74,7 @@ def als_text(noten, werke, autoren):
 
 
 def main():
-    from wazan.corpus_core import Corpus
+    from wazan.corpus_core import Corpus, oeffentlich
     c = Corpus(W / "tajik_corpus")
     with open(IMPORT / "verzeichnis" / "uebersicht.tsv", encoding="utf-8") as f:
         ueb = {r["ordner"]: r for r in csv.DictReader(f, delimiter="\t")}
@@ -82,7 +82,7 @@ def main():
         art = {r["id"]: r["art"] for r in csv.DictReader(f, delimiter="\t")}
     with open(IMPORT / "abdeckung.tsv", encoding="utf-8") as f:
         abd = {r["band"]: r for r in csv.DictReader(f, delimiter="\t")}
-    noten = vermerke(c.data, json.loads((IMPORT / "gattung.json").read_text(encoding="utf-8")), ueb, art, abd)
+    noten = vermerke(oeffentlich(c.data), json.loads((IMPORT / "gattung.json").read_text(encoding="utf-8")), ueb, art, abd)
     werke, autoren = c.data["works"], c.data["authors"]
     autoren = {k: (a.get("name") if isinstance(a, dict) else a) for k, a in
                (autoren.items() if isinstance(autoren, dict) else ((a["id"], a) for a in autoren))}
