@@ -97,16 +97,6 @@ def test_gelesene_gliederung_geht_vor(an):
     assert True not in aufrufe          # keine errechnete Fügung neben der gelesenen
 
 
-@pytest.mark.parametrize("zahl, erwartet", [(2.5, "Maß unsicher 2.5×mustafʿilun"), (4, "rajaz 4×mustafʿilun")])
-def test_halber_fuss_heisst_maß_unsicher(an, monkeypatch, zahl, erwartet):
-    import wazan.persian_meters as PM
-    monkeypatch.setattr(PM, "fuss_der_zeile", lambda sym: ("mustafʿilun", 1.0, zahl))
-    sa = an.structural_analyzer
-    monkeypatch.setattr(sa.aruz_analyzer, "analyze_meter", lambda l: None)
-    sa.aruz_analyzer._letzte_symbole = list("LLSL")
-    assert sa._fussmass(["x"] * 5).identified_meter == erwartet
-
-
 def test_paarregel_bleibt_im_ersten_versuch(an, monkeypatch):
     # Der Versuch mit den gedruckten Zeilen rechnet wie ohne Schalter: die alte Paarregel (zwei kurze Druckzeilen
     # = ein Halbvers) und das Anfügen klein beginnender Zeilen bleiben dort in Kraft.

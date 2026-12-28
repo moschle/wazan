@@ -2181,13 +2181,6 @@ class StructuralAnalyzer:
             if len(joined) < len(clean_lines):
                 meters = [self.aruz_analyzer.analyze_meter(l) for l in joined]
         overall_aruz = self._determine_overall_meter(meters)
-        if overall_aruz.identified_meter == "unknown" and _versgliederung_aktiv() \
-                and os.environ.get("TPA_OHNE_FUSSMASS") != "1":
-            # Verses that repeat one foot a fixed number of times outside the classical patterns (e.g. hazaj with
-            # five feet) are bound: the measure is the foot and its count (decided 2026-12-28, P20123).
-            fussmass = self._fussmass(clean_lines)
-            if fussmass:
-                overall_aruz = fussmass
         if overall_aruz.identified_meter == "unknown" and os.environ.get("TPA_OHNE_PAARE") != "1" \
                 and not _versgliederung_aktiv() \
                 and len(clean_lines) >= 6 and syllable_counts \
@@ -2277,41 +2270,6 @@ class StructuralAnalyzer:
         radif_bonus = 0.2 if rhyme1.radif == rhyme2.radif and rhyme1.radif else 0.0
         return min(1.0, (matches / max_len) + radif_bonus)
 
-
-    def _fussmass(self, lines: List[str]) -> Optional["AruzAnalysis"]:
-        """A metre of one repeated foot: >= 4 verses, >= 75 % of them repetitions of the same foot, and >= 75 % of
-        those with the same number of feet. Returns the overall analysis or None."""
-        from collections import Counter
-        from wazan.persian_meters import fuss_der_zeile
-        from wazan.versgliederung import FUSS_FAMILIE
-        fuesse = []
-        for l in lines:
-            if not l.strip():
-                continue
-            self.aruz_analyzer.analyze_meter(l)
-            sym = list(getattr(self.aruz_analyzer, "_letzte_symbole", None) or [])
-            fuesse.append(fuss_der_zeile(sym) if sym else None)
-        if len(fuesse) < 4:
-            return None
-        treffer = [f for f in fuesse if f]
-        if not treffer:
-            return None
-        name, n = Counter(f[0] for f in treffer).most_common(1)[0]
-        if n / len(fuesse) < 0.75:
-            return None
-        zahl, m = Counter(f[2] for f in treffer if f[0] == name).most_common(1)[0]
-        if m / n < 0.75 or zahl < 2:
-            return None
-        genau = sum(f[1] for f in treffer if f[0] == name and f[2] == zahl) / m
-        self._meter_anteil = m / len(fuesse)
-        k = int(zahl) if zahl == int(zahl) else zahl
-        # A count with a half foot is a sliding fit of the foot, not a measure: compound metres outside the list
-        # (e.g. mafʿūlu fāʿilātu faʿūlun) fit 2.5×mustafʿilun. The verses are bound, the name is not certain.
-        familie = FUSS_FAMILIE.get(name, name) if k == int(k) else "Maß unsicher"
-        return AruzAnalysis(identified_meter=f"{familie} {k}×{name}", meter_arabic="",
-                            pattern_match=" ".join([name] * int(zahl)), full_pattern="",
-                            confidence=MeterConfidence.HIGH if genau >= 0.9 else MeterConfidence.MEDIUM,
-                            pattern_accuracy=round(genau, 3), variations_detected=[], line_scansion=[])
 
     def _determine_overall_meter(self, meters: List[AruzAnalysis]) -> AruzAnalysis:
         """Determine overall meter"""
