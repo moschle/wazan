@@ -38,6 +38,20 @@ Optional vor Schritt 2 und 3: `ki_vorarbeit.py ORDNER` lässt ein lokales Bildmo
 
 Schritt 3 bis 5 lassen sich beliebig oft wiederholen. Nach jeder Korrektur erneut trennen und prüfen.
 
+## Sicherungen des Korpus
+
+Vor jedem Schritt, der `corpus.json` ändert, das Korpus sichern. Nicht mit `cp`, eine Kopie kostet mehrere hundert MB:
+
+```
+PYTHONPATH=src python -m wazan.sicherung anlegen ANLASS      # corpus_vor_ANLASS_<datum>.json.zst, geprüft
+PYTHONPATH=src python -m wazan.sicherung liste
+PYTHONPATH=src python -m wazan.sicherung zurueck NAME        # nur prüfen; mit --ausfuehren zurückspielen
+```
+
+In Skripten: `from wazan.sicherung import sichern, lesen`, dann `sichern(c.path, "anlass")` und `lesen(pfad)`.
+Beim Zurückspielen wird der jetzige Stand zuerst selbst gesichert. Ein Name mit `.json` findet auch die
+komprimierte Datei. Gepackt wird mit Zstandard (Python ab 3.14), sonst mit gzip.
+
 ## Von Hand erarbeitete Eingaben (`data/import/<basis>/`)
 
 Diese Dateien gehen vor gleichnamigen Dateien in der Basis.

@@ -2608,10 +2608,30 @@ class EnhancedTajikPoemAnalyzer:
 
         logger.info("EnhancedTajikPoemAnalyzer initialized with free verse detection")
 
-    def analyze_poem(self, poem_content: str, verse=None, _gliedern=None) -> ComprehensiveAnalysis:
-        """Perform enhanced analysis of a single poem with proper preprocessing.
+    def analyze_poem(self, poem_content: str, verse=None) -> ComprehensiveAnalysis:
+        """Analysis of a poem. A poem that gets no metre or comes out as free verse is analysed a second
+        time with the fallback rows (persian_meters, »Rückfallreihen«); the second result counts only if
+        the poem is then bound in one of those rows.
 
         verse: the read verse structure of the poem (field ``verse``, see versgliederung.py), or None."""
+        from wazan import persian_meters as pm
+        erg = self._analyze_poem_einmal(poem_content, verse)
+        frei = erg.structural.is_free_verse
+        # "without a metre" means not recognised: free-verse poems mostly have no metre either
+        ohne_mass = not frei and erg.structural.aruz_analysis.identified_meter in ("unknown", "", None)
+        if not ohne_mass and not frei:
+            return erg
+        with pm.mit_rueckfall(ohne_mass) as reihen:
+            if not reihen:
+                return erg
+            zweit = self._analyze_poem_einmal(poem_content, verse)
+        if zweit.structural.aruz_analysis.identified_meter in {n for n, _ in reihen} \
+                and not zweit.structural.is_free_verse:
+            return zweit
+        return erg
+
+    def _analyze_poem_einmal(self, poem_content: str, verse=None, _gliedern=None) -> ComprehensiveAnalysis:
+        """Perform enhanced analysis of a single poem with proper preprocessing (one pass)."""
         
         # Input validation
         if not isinstance(poem_content, str):
@@ -2627,8 +2647,8 @@ class EnhancedTajikPoemAnalyzer:
             # Layer A: the read verses are the units, so the pair rule does not join them again. A reading often
             # names only the few broken verses; where the pair rule on the read verses still finds a metre that
             # the read verses alone lose (or a bound poem would turn free), the reading must not make it worse.
-            ra = self.analyze_poem(poem_content, None, _gliedern="gelesen")
-            rb = self.analyze_poem(poem_content, None, _gliedern=False)
+            ra = self._analyze_poem_einmal(poem_content, None, _gliedern="gelesen")
+            rb = self._analyze_poem_einmal(poem_content, None, _gliedern=False)
             ma = getattr(ra.structural.aruz_analysis, "identified_meter", "unknown")
             mb = getattr(rb.structural.aruz_analysis, "identified_meter", "unknown")
             frei_a = getattr(ra.structural, "is_free_verse", False)
@@ -2641,12 +2661,12 @@ class EnhancedTajikPoemAnalyzer:
             # a found metre carried by >= 90 % of evenly long verses stays as it is. Otherwise the joined verses
             # are taken only if clearly better: metre found instead of none, or the same basic measure with a
             # share at least 15 points higher, and at least half as many verses. A found metre is never given up.
-            r0 = self.analyze_poem(poem_content, None, _gliedern=False)
+            r0 = self._analyze_poem_einmal(poem_content, None, _gliedern=False)
             s0 = r0.structural
             m0 = getattr(s0.aruz_analysis, "identified_meter", "unknown")
             if m0 != "unknown" and s0.meter_share >= 0.9 and s0.line_deviation <= 0.15:
                 return r0
-            r1 = self.analyze_poem(poem_content, None, _gliedern=True)
+            r1 = self._analyze_poem_einmal(poem_content, None, _gliedern=True)
             s1 = r1.structural
             m1 = getattr(s1.aruz_analysis, "identified_meter", "unknown")
             if m1 == "unknown" or s1.lines < s0.lines / 2:

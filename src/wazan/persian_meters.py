@@ -143,6 +143,55 @@ def _rubai():
 METREN = [m for m in METREN if not m[0].startswith("rubāʿī")] + \
     [("rubāʿī", r) for r in _rubai()]
 MUSTER = [(n, m.replace(" ", "")) for n, m in METREN]
+
+
+# Rückfallreihen: regelmäßige Fußreihen der neueren Dichtung, die im klassischen Verzeichnis fehlen. Gefunden am
+# 28.12.2026 an den 669 Korpusgedichten ohne erkanntes Maß: 156 passen zu mindestens 80 % ihrer Verse auf eine
+# solche Reihe, bei freien Gedichten nur 4 von 557; eine blinde Modell-Lesung aller 669 nennt bei 272 ein Maß, das
+# im Verzeichnis fehlt, am häufigsten mustafʿilun ×3 faʿlun (Surush, »Шеъри ман – ширин«) und fāʿilātun ×2 faʿ
+# (Strophenmaß seit den 1990ern, auch in Forughs frühen Bänden).
+# Als gewöhnliche Einträge nahmen diese Reihen am Korpus 20 richtig gebundenen Gedichten ihr Maß (muḍāriʿ und hazaj
+# wurden rajaz) und 6 die Bindung. Sie gelten darum nur als Rückfall: analyze_poem rechnet ein Gedicht, das mit dem
+# Verzeichnis kein Maß bekommt oder frei gerechnet wird, ein zweites Mal mit ihnen.
+# TPA_MASSE_RUECKFALL: Reihen für Gedichte ohne Maß und für frei gerechnete (voreingestellt f, i, j, k, l: am
+# Korpus 103 Wechsel, 91 nach Lesung richtig, 5 falsch, 7 unklar).
+# TPA_MASSE_RUECKFALL_OHNE: Reihen nur für Gedichte ohne Maß (voreingestellt a, g, h: bei frei gerechneten binden
+# sie auch nimāʾīsche Stücke). Je eine Buchstabenfolge, 0 schaltet ab.
+# Die Namen der Schlussfüße folgen dem Muster der übrigen Einträge und sind fachlich nicht geprüft; die Reihe h
+# lässt sich auch als muḍāriʿ (mafʿūlu fāʿilātu mafʿūlun) lesen.
+_REIHEN = {"a": ("ramal musaddas majḥūf (fāʿilātun ×2 faʿ)", "LSLL LSLL L"),
+           "f": ("rajaz musamman aḥadhdh (mustafʿilun ×3 faʿlun)", "LLSL LLSL LLSL LL"),
+           "g": ("rajaz musamman majḥūf (mustafʿilun ×3 faʿ)", "LLSL LLSL LLSL L"),
+           "h": ("rajaz musaddas aḥadhdh (mustafʿilun ×2 faʿlun)", "LLSL LLSL LL"),
+           "i": ("rajaz muʿashshar aḥadhdh (mustafʿilun ×4 faʿlun)", "LLSL LLSL LLSL LLSL LL"),
+           "j": ("rajaz sechsfüßig aḥadhdh (mustafʿilun ×5 faʿlun)", "LLSL LLSL LLSL LLSL LLSL LL"),
+           "k": ("ramal muʿashshar majḥūf (fāʿilātun ×4 faʿ)", "LSLL LSLL LSLL LSLL L"),
+           "l": ("mutadārik musaddas sālim (fāʿilun ×3)", "LSL LSL LSL")}
+
+
+def _reihen(schalter, vorgabe):
+    wahl = __import__("os").environ.get(schalter, vorgabe)
+    return [(n, m.replace(" ", "")) for k, (n, m) in _REIHEN.items() if k in wahl]
+
+
+RUECKFALL = _reihen("TPA_MASSE_RUECKFALL", "fijkl")
+RUECKFALL_OHNE = _reihen("TPA_MASSE_RUECKFALL_OHNE", "agh")
+
+
+class mit_rueckfall:
+    """Für die Dauer des Blocks gehören die Rückfallreihen zum Verzeichnis; ohne_mass=True nimmt auch die
+    Reihen dazu, die nur für Gedichte ohne Maß gelten."""
+
+    def __init__(self, ohne_mass=False):
+        self.reihen = RUECKFALL + [r for r in (RUECKFALL_OHNE if ohne_mass else []) if r not in RUECKFALL]
+
+    def __enter__(self):
+        MUSTER.extend(self.reihen)
+        return self.reihen
+
+    def __exit__(self, *a):
+        if self.reihen:
+            del MUSTER[-len(self.reihen):]
 import os as _os
 BAYT = _os.environ.get("TPA_OHNE_BAYT") != "1"
 
