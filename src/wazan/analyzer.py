@@ -2607,8 +2607,10 @@ class EnhancedTajikPoemAnalyzer:
         the poem is then bound in one of those rows."""
         from wazan import persian_meters as pm
         erg = self._analyze_poem_einmal(poem_content)
-        ohne_mass = erg.structural.aruz_analysis.identified_meter in ("unknown", "", None)
-        if not ohne_mass and not erg.structural.is_free_verse:
+        frei = erg.structural.is_free_verse
+        # "without a metre" means not recognised: free-verse poems mostly have no metre either
+        ohne_mass = not frei and erg.structural.aruz_analysis.identified_meter in ("unknown", "", None)
+        if not ohne_mass and not frei:
             return erg
         with pm.mit_rueckfall(ohne_mass) as reihen:
             if not reihen:
