@@ -6,7 +6,10 @@ derived data of the wazan corpus. one record per poem: SHA-256 of the normalised
 `rhyme_pattern`, `has_radif`, `radif_text`, `lines`, syllable statistics, `mtld`, counts).
 word counts are pooled per work (`vocabulary_by_work`, and `not_in_lexicon_by_work`: words the analyzer did not
 find in its lexicon, at most 10 per poem; misspellings and OCR errors included, so not a list of neologisms).
-the file contains no poem texts.
+the file contains no poem texts. where a poem was printed more than once, `attestations[].stellen` quotes the
+passages that differ, as pairs [text of the poem record, this printing]: together at most a third of the words of
+the poem, short passages first. of longer passages `stellen_gesperrt` gives the number of words only; their
+wording is available with research access. `geaendert` is the share of words changed, over the whole text.
 
 whether a poem is free verse is `meter_status` alone. `stanza_form` names a fixed form (ghazal, rubāʿī,
 masnavī ...) where one was recognised; `no_fixed_form` and `unknown` mean none was. `metadata.software_version`

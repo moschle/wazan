@@ -1,23 +1,23 @@
 {
  "regeln": {
   "version": "2.5.7",
-  "commit": "2635d1d",
+  "commit": "cf23fef",
   "schalter": {},
   "code": {
-   "analyzer.py": "b390386d4d48",
-   "persian_meters.py": "55f86f034e5f",
-   "lernabgleich.py": "85fbbbc90c30",
+   "analyzer.py": "ce9f55b8507f",
+   "persian_meters.py": "87219a950967",
+   "lernabgleich.py": "3137fd1b6e94",
    "typografie.py": "d8a709a01ad7",
    "corpus_core.py": "9d4ae53c6cae",
    "endreim.py": "a483875a6c2c"
   },
   "daten": {
-   "vokallaengen.json": "3fd25f9be7f3",
+   "vokallaengen.json": "037345c8503d",
    "tajik_lexicon.json": "38ac573e4f5e",
-   "abgleich_gewichte.json": "f82ca8777ff3",
+   "abgleich_gewichte.json": "928f866010be",
    "abgleich_prior_vers.json": "bb433679e1b6"
   },
-  "hash": "453f5dc74a8e"
+  "hash": "6c4ff3f02f5e"
  },
  "goldmenge": {
   "gedichte.tsv": "d595605216e7d6268da3e2bf523b6041bb9cd7e7aeef511b0d28250e07589fe0",
@@ -26,7 +26,7 @@
  },
  "halbverse": {
   "n": 1679,
-  "richtig": 0.9428,
+  "richtig": 0.944,
   "irgendein": 0.9821,
   "skansion_passt": 0.9571,
   "im_verzeichnis": 1.0
@@ -72,7 +72,7 @@
   },
   "فاعلاتن فاعلاتن فاعلن (رمل مسدس محذوف یا وزن مثنوی)": {
    "n": 60,
-   "richtig": 56,
+   "richtig": 55,
    "skansion_passt": 59,
    "im_verzeichnis": true
   },
@@ -126,7 +126,7 @@
   },
   "فعلاتن مفاعلن فعلن (خفیف مسدس مخبون)": {
    "n": 60,
-   "richtig": 58,
+   "richtig": 59,
    "skansion_passt": 60,
    "im_verzeichnis": true
   },
@@ -162,7 +162,7 @@
   },
   "مستفعلن فعلن مستفعلن فعلن (بسیط مخبون)": {
    "n": 3,
-   "richtig": 1,
+   "richtig": 2,
    "skansion_passt": 3,
    "im_verzeichnis": true
   },
@@ -216,7 +216,7 @@
   },
   "مفتعلن فاعلن مفتعلن فاعلن (منسرح مطوی مکشوف)": {
    "n": 60,
-   "richtig": 58,
+   "richtig": 59,
    "skansion_passt": 59,
    "im_verzeichnis": true
   },
@@ -240,7 +240,7 @@
   },
   "مفتعلن مفتعلن مفتعلن مفتعلن (رجز مثمن مطوی)": {
    "n": 31,
-   "richtig": 26,
+   "richtig": 27,
    "skansion_passt": 27,
    "im_verzeichnis": true
   },
@@ -258,7 +258,7 @@
   },
   "مفعول فاعلات مفاعیلن (مضارع مسدس اخرب مکفوف)": {
    "n": 22,
-   "richtig": 16,
+   "richtig": 15,
    "skansion_passt": 17,
    "im_verzeichnis": true
   },
@@ -282,13 +282,13 @@
   },
   "مفعول مفاعیل مفاعیل فعل (وزن رباعی)": {
    "n": 60,
-   "richtig": 54,
+   "richtig": 53,
    "skansion_passt": 55,
    "im_verzeichnis": true
   },
   "مفعول مفاعیل مفاعیل فعولن (هزج مثمن اخرب مکفوف محذوف)": {
    "n": 60,
-   "richtig": 55,
+   "richtig": 56,
    "skansion_passt": 57,
    "im_verzeichnis": true
   },
@@ -347,12 +347,12 @@
   },
   "moulavi": {
    "n": 291,
-   "richtig": 271,
+   "richtig": 272,
    "skansion_passt": 275
   },
   "naserkhosro": {
    "n": 164,
-   "richtig": 146,
+   "richtig": 145,
    "skansion_passt": 149
   },
   "nezami": {
@@ -362,12 +362,12 @@
   },
   "roodaki": {
    "n": 164,
-   "richtig": 145,
+   "richtig": 146,
    "skansion_passt": 150
   },
   "saadi": {
    "n": 219,
-   "richtig": 216,
+   "richtig": 217,
    "skansion_passt": 218
   },
   "saeb": {

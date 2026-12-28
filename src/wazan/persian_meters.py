@@ -140,6 +140,23 @@ _wahl = __import__("os").environ.get("TPA_MASSE_STROPHEN", "a")
 METREN += [v for k, v in _STROPHEN.items() if _wahl == "1" or k in _wahl]
 
 
+# Rajaz-Reihen mit verkürztem Schlussfuß und zwei weitere Reihen, die im klassischen Verzeichnis fehlen. Gefunden am
+# 28.12.2026 an den 669 Korpusgedichten ohne erkanntes Maß: 156 davon passen zu mindestens 80 % ihrer Verse auf
+# eine regelmäßige Fußreihe außerhalb des Verzeichnisses, bei freien Gedichten nur 4 von 557. Am häufigsten
+# mustafʿilun ×3 faʿlun (49 Gedichte, vor allem Surush, »Шеъри ман – ширин«). Die Benennung der Schlussfüße folgt
+# dem Muster der übrigen Einträge und ist von niemandem mit Fachkenntnis geprüft. TPA_MASSE_RAJAZ nimmt eine
+# Buchstabenfolge, 1 schaltet alle ein, 0 alle ab.
+_RAJAZ = {"f": ("rajaz musamman aḥadhdh (mustafʿilun ×3 faʿlun)", "LLSL LLSL LLSL LL"),
+          "g": ("rajaz musamman majḥūf (mustafʿilun ×3 faʿ)", "LLSL LLSL LLSL L"),
+          "h": ("rajaz musaddas aḥadhdh (mustafʿilun ×2 faʿlun)", "LLSL LLSL LL"),
+          "i": ("rajaz muʿashshar aḥadhdh (mustafʿilun ×4 faʿlun)", "LLSL LLSL LLSL LLSL LL"),
+          "j": ("rajaz sechsfüßig aḥadhdh (mustafʿilun ×5 faʿlun)", "LLSL LLSL LLSL LLSL LLSL LL"),
+          "k": ("ramal muʿashshar majḥūf (fāʿilātun ×4 faʿ)", "LSLL LSLL LSLL LSLL L"),
+          "l": ("mutadārik musaddas sālim (fāʿilun ×3)", "LSL LSL LSL")}
+_wahl = __import__("os").environ.get("TPA_MASSE_RAJAZ", "0")
+METREN += [v for k, v in _RAJAZ.items() if _wahl == "1" or k in _wahl]
+
+
 # Die häufigsten Maße der offenen Ganjoor-Ausgabe (2,2 Mio. Halbverse), die im Verzeichnis noch fehlten,
 # ausgezählt am 27.12.2026: mafāʿilun faʿ ×4 (586 Halbverse, vor allem Bēdil), dessen Hälfte (208) und
 # mafʿūlu fāʿilun ×2 (240). Bei Farzona sind sie belegt (»Шаб, эй шаб, эй шаб, шаби лаболаб«, »Эй дӯст, аз

@@ -800,6 +800,46 @@ Geschrieben von `scripts/import/band_vermerke.py`. Als Gedichtband gilt, was lau
 - Stücke im Korpus: 367
 - Prüfung: 293 durch Skript (Verzeichniseintrag, Ghasel oder Vierzeiler mit sauberen Grenzen), 72 von Sonnet gelesen, 2 Grenzen vom stärkeren Modell neu gesetzt
 
+## Loiq Sherali: Аввалу охири ишқ (1994)
+
+- Quelle: `loiq-sherali__avv_ox_ishq`
+- Als Gedichtband erschienen laut Band: „шеърҳо“, S. 6
+- Inhaltsverzeichnis: 166 Einträge; bei 154 beginnt ein Stück, 1 stehen in einem Stück, 11 sind Abteilungen, 0 ohne Stück im Korpus. Stücke ohne Eintrag: 2 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Zeilenabgleich: nicht möglich, keine Seitentexte zu dieser Quelle.
+- Stücke im Korpus: 2
+- Hinweis: Auswahl
+- Prüfung: 2 vom stärkeren Modell gelesen
+
+## Loiq Sherali: Девони дил (2006)
+
+- Quelle: `loiq-sherali__devoni_dil`
+- Als Gedichtband erschienen laut Band: „Маҷмӯаи ашъор“, S. 3
+- Inhaltsverzeichnis: 316 Einträge; bei 312 beginnt ein Stück, 1 stehen in einem Stück, 0 sind Abteilungen, 3 ohne Stück im Korpus. Stücke ohne Eintrag: 0 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Zeilenabgleich: nicht möglich, keine Seitentexte zu dieser Quelle.
+- Stücke im Korpus: 3
+- Hinweis: Postum; Entstehungsdatum unter fast jedem Gedicht; im Scan fehlen die Druckseiten 216–217 und 264–265
+- Prüfung: 3 vom stärkeren Modell gelesen
+
+## Loiq Sherali: Хоки Ватан (1975)
+
+- Quelle: `loiq-sherali__khoki_vatan`
+- Als Gedichtband erschienen laut Band: „[Шеърҳо]“, S. 3
+- Inhaltsverzeichnis: 73 Einträge; bei 71 beginnt ein Stück, 0 stehen in einem Stück, 2 sind Abteilungen, 0 ohne Stück im Korpus. Stücke ohne Eintrag: 3 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Zeilenabgleich: nicht möglich, keine Seitentexte zu dieser Quelle.
+- Stücke im Korpus: 3
+- Prüfung: 3 vom stärkeren Modell gelesen
+
+## Loiq Sherali: Мунтахаби ашъор (2013)
+
+- Quelle: `loiq-sherali__munt_ash-or`
+- Als Gedichtband erschienen laut Band: „Мунтахаби ашъор“, S. 2
+- Inhaltsverzeichnis: 11 Einträge; bei 1 beginnt ein Stück, 0 stehen in einem Stück, 10 sind Abteilungen, 0 ohne Stück im Korpus. Stücke ohne Eintrag: 1 (titellose Gedichte, Ghaselen, Vierzeiler).
+- Zeilenabgleich: nicht möglich, keine Seitentexte zu dieser Quelle.
+- Stücke im Korpus: 1
+- Nicht im Korpus: Vorwort, S. 4–14
+- Hinweis: Postume Auswahl; im Scan fehlen Druckseiten 212, 214, 215, 218, 219, 250, 251, sieben Bruchstücke sind nicht aufgenommen
+- Prüfung: 1 vom stärkeren Modell gelesen
+
 ## Maksud Orif: Суҳбатнома (ғазалгунаҳои ирфонӣ). Қисми 1 (2020)
 
 - Quelle: `maksud-orif__suhbatnoma-1`

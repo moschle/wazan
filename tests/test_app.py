@@ -37,6 +37,33 @@ def test_fassungen_beide_ansichten():
         assert not at.exception
 
 
+def test_fassungen_ohne_texte(monkeypatch, tmp_path):
+    """Without the texts a poem still shows its tree and the deviations; of a long one only the length."""
+    import json
+    from wazan.ansichten import daten
+    from wazan.ansichten import fassungsbaum as fb
+    from wazan.ansichten import synopse_html
+    datei = tmp_path / "features_public.json"
+    datei.write_text(json.dumps({
+        "authors": {"A": {"name": "Loiq"}},
+        "works": {"W1": {"title": "Eins", "publication_year": 1980}, "W2": {"title": "Zwei", "publication_year": 1975}},
+        "poems": [{"id": "P1", "title": "Дил", "author_id": "A", "work_id": "W1", "attestations": [
+            {"work_id": "W1"}, {"work_id": "W2", "beziehung": "ueberarbeitung", "geaendert": 0.2,
+                                "stellen": [["нав", "куҳна"]], "stellen_gesperrt": [[0, 40]]}]}]}), encoding="utf-8")
+    monkeypatch.setattr(daten, "KORPUS", tmp_path / "corpus.json")
+    monkeypatch.setattr(daten, "OEFFENTLICH", datei)
+    daten.neu_lesen()
+    try:
+        kurz, lang = fb.abweichungen("P1")
+        assert (kurz["von"], kurz["frueher"], kurz["spaeter"]) == ("W2", "куҳна", "нав")  # the earlier volume first
+        assert lang["gesperrt"] and lang["frueher"].startswith("40 ") and lang["art"] == "entfallen"
+        assert "gesperrt" in synopse_html.stellen([kurz, lang])
+        baum = fb.svg(("P1",))
+        assert "Eins" in baum and "Zwei" in baum and "20" in baum
+    finally:
+        daten.neu_lesen()
+
+
 def test_wort_aus_der_adresse():
     """A word named in the address is searched at once."""
     at = AppTest.from_file(str(W / "src" / "wazan" / "ansichten" / "woerter.py"), default_timeout=120)

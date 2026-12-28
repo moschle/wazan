@@ -15,21 +15,16 @@ from wazan import WURZEL, synopse
 from wazan import unsicherheiten as us
 from wazan.abgleich import dichternamen
 from wazan.ansichten import fassungsbaum as fb
+from wazan.ansichten import synopse_html as sh
 from wazan.ansichten import verweise as v
 from wazan.ansichten.analyse import zeige
-from wazan.ansichten.daten import baende, diagramm, frei_ohne_einzelverse, korpus, tabelle
+from wazan.ansichten.daten import KORPUS, baende, diagramm, fassungskorpus, frei_ohne_einzelverse, korpus, tabelle
 from wazan.i18n import fehlt, prozent, sprache, t, zahl
 from wazan.kindergedichte import im_werk, teil_von
 
 df = tabelle()
-if df.empty:
+if df.empty and not st.query_params.get("gedicht"):   # a poem can be named by the word index or the versions
     from wazan.ansichten.daten import keine_texte
-    if st.query_params.get("gedicht"):   # a hit from the word index, whose poem is not on this computer
-        st.title(t("nav_library"))
-        st.write(t("poem_not_here").format(pid=st.query_params["gedicht"]))
-        if st.button(t("to_access")):
-            st.switch_page("src/wazan/ansichten/forschungszugang.py", query_params={"gedicht": st.query_params["gedicht"]})
-        st.stop()
     keine_texte(t("nav_library"))
 d = korpus()
 WK, AU = d.get("works", {}), d.get("authors", {})
@@ -234,10 +229,10 @@ def baum(pid):
         zwei = tuple(n if n in texte else folge[0] for n in zwei)
     st.markdown(f"### {t('versions_tab')}")
     aktuell = zwei or [n for n in knoten if n[0] == pid]
-    st.markdown("<div class='baum-rahmen'>" + fb.svg(familie, aktuell=aktuell, adresse=v.adresse) + "</div>" + fb.legende(),
+    st.markdown("<div class='baum-rahmen'>" + fb.svg(familie, aktuell=aktuell, adresse=v.adresse) + "</div>" + fb.legende(bool(texte)),
                 unsafe_allow_html=True)
     ohne = len(knoten) - len(texte)
-    if ohne:
+    if ohne and KORPUS.exists():
         st.caption(t("text_missing").format(n=ohne))
     if not zwei:
         return
@@ -254,36 +249,8 @@ def baum(pid):
     reihen = synopse.gegenueberstellen(texte[a], texte[b], namen=dichternamen(d, fb.gedicht(pid)))
     st.caption((fb.verse_text(synopse.zaehlen(reihen)) or t("rel_wiederabdruck"))
                + f" \\ SHA-256 {knoten[a]['hash'][:12]} → {knoten[b]['hash'][:12]}")
-    st.markdown(leiste_html(reihen) + synopse_html(reihen), unsafe_allow_html=True)
+    st.markdown(sh.leiste_html(reihen) + sh.tafel(reihen), unsafe_allow_html=True)
     st.caption(t("synopsis_note"))
-
-
-def leiste_html(reihen) -> str:
-    """The whole comparison at a glance: one field per row, in reading order, dark where the wording
-    differs. A field leads to its row."""
-    if len(reihen) < 12 or not any(r["art"] != "gleich" for r in reihen):
-        return ""
-    felder = "".join(f"<a href='#vers-{i}' class='{r['art']}' title='{html.escape(t('art_' + r['art']))}'></a>"
-                     if r["art"] != "gleich" else "<span></span>" for i, r in enumerate(reihen))
-    arten = [k for k in ("geaendert", "umgestellt", "entfallen", "neu") if any(r["art"] == k for r in reihen)]
-    legende = "".join(f"<span class='eintrag'><span class='feld {k}'></span>{html.escape(t('art_' + k))}</span>" for k in arten)
-    return f"<div class='leiste'>{felder}</div><div class='leiste-legende'>{legende}</div>"
-
-
-def synopse_html(reihen) -> str:
-    """The rows of wazan.synopse as a table: earlier verse, what happened, later verse."""
-    def seite(verse, klasse):
-        return "<br>".join(f"<span class='nr'>{nr}</span>" + "".join(
-            html.escape(x) if art == "gleich" else f"<span class='{'lesung' if art == 'lesung' else klasse}'>{html.escape(x)}</span>"
-            for x, art in teile) for nr, teile in verse)
-    zeilen = []
-    for i, r in enumerate(reihen):
-        was = "" if r["art"] == "gleich" else t("art_" + r["art"])
-        if r["ziel"]:
-            was = f"{was} ({'→' if r['a'] else '←'} {r['ziel']})"
-        zeilen.append(f"<tr class='{r['art']}' id='vers-{i}'><td>{seite(r['a'], 'weg')}</td><td class='was'>{html.escape(was)}</td>"
-                      f"<td>{seite(r['b'], 'dazu')}</td></tr>")
-    return "<table class='synopse'>" + "".join(zeilen) + "</table>"
 
 
 def band_vermerk(band):
@@ -419,10 +386,28 @@ def unsichere_stellen(p):
                                for e in o))
 
 
+def nur_drucke(p):
+    """A poem on a computer without the texts: its printings as a tree and the deviations as far as published."""
+    f = fassungskorpus()
+    w = f["works"].get(p["work_id"], {})
+    kopf = [f["authors"].get(p["author_id"], {}).get("name"), w.get("title"), w.get("publication_year") or w.get("composition_year")]
+    st.title(p.get("title") or p["id"])
+    st.markdown("<p class='pfad'>" + " \\ ".join(html.escape(str(x)) for x in kopf if x) + "</p>", unsafe_allow_html=True)
+    baum(p["id"])
+    zeilen = fb.abweichungen(p["id"])
+    if zeilen:
+        st.markdown(f"### {t('view_changes')}")
+        st.markdown(sh.stellen(zeilen), unsafe_allow_html=True)
+
+
 def gedicht_seite(pid):
     p = next((x for x in d.get("poems", []) if x["id"] == pid), None)
     if not p or not (df["id"] == pid).any():
-        st.title(t("nav_library"))
+        oeffentlich = {} if KORPUS.exists() else fb.gedicht(pid)
+        if oeffentlich:
+            nur_drucke(oeffentlich)
+        else:
+            st.title(t("nav_library"))
         st.write(t("poem_not_here").format(pid=pid))
         if st.button(t("to_access")):
             st.switch_page("src/wazan/ansichten/forschungszugang.py", query_params={"gedicht": pid})

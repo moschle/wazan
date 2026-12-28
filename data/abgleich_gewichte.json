@@ -63,5 +63,12 @@
    "vers_richtig": 0.9388,
    "prosa_mit_mass": 0.2362
   }
- }
+ },
+ "emission_lexikon": {
+  "l>L": -0.129678,
+  "l>S": -2.106841,
+  "s>L": -2.950789,
+  "s>S": -0.053716
+ },
+ "emission_lexikon_quelle": "26.479 Halbverse aus kyrillischen Drucken außerhalb von Lernstoff und Prüfmengen, Maß aus Ganjoor; offene Silbe mit Lexikonlänge auf langer bzw. kurzer Stelle, Add-one"
 }
