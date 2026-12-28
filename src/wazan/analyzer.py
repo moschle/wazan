@@ -2166,7 +2166,8 @@ class StructuralAnalyzer:
         syllable_std_dev = statistics.stdev(syllable_counts) if len(syllable_counts) > 1 else 0
 
         meters = [la['aruz'] for la in line_analyses]
-        if os.environ.get("TPA_OHNE_ZEILENVERBUND") != "1":
+        from wazan.versgliederung import aktiv as _versgliederung_aktiv
+        if os.environ.get("TPA_OHNE_ZEILENVERBUND") != "1" and not _versgliederung_aktiv():
             # Printed verse is often broken typographically ("staircase"): a line that starts
             # with a lowercase letter continues the previous one. Scan the joined hemistichs
             # for the poem's metre.
@@ -2180,7 +2181,15 @@ class StructuralAnalyzer:
             if len(joined) < len(clean_lines):
                 meters = [self.aruz_analyzer.analyze_meter(l) for l in joined]
         overall_aruz = self._determine_overall_meter(meters)
+        if overall_aruz.identified_meter == "unknown" and _versgliederung_aktiv() \
+                and os.environ.get("TPA_OHNE_FUSSMASS") != "1":
+            # Verses that repeat one foot a fixed number of times outside the classical patterns (e.g. hazaj with
+            # five feet) are bound: the measure is the foot and its count (decided 2026-12-28, P20123).
+            fussmass = self._fussmass(clean_lines)
+            if fussmass:
+                overall_aruz = fussmass
         if overall_aruz.identified_meter == "unknown" and os.environ.get("TPA_OHNE_PAARE") != "1" \
+                and not _versgliederung_aktiv() \
                 and len(clean_lines) >= 6 and syllable_counts \
                 and statistics.median(syllable_counts) <= 8:
             # Short-line strophes: two printed lines often form one hemistich. Scan pairs.
@@ -2268,6 +2277,41 @@ class StructuralAnalyzer:
         radif_bonus = 0.2 if rhyme1.radif == rhyme2.radif and rhyme1.radif else 0.0
         return min(1.0, (matches / max_len) + radif_bonus)
 
+
+    def _fussmass(self, lines: List[str]) -> Optional["AruzAnalysis"]:
+        """A metre of one repeated foot: >= 4 verses, >= 75 % of them repetitions of the same foot, and >= 75 % of
+        those with the same number of feet. Returns the overall analysis or None."""
+        from collections import Counter
+        from wazan.persian_meters import fuss_der_zeile
+        from wazan.versgliederung import FUSS_FAMILIE
+        fuesse = []
+        for l in lines:
+            if not l.strip():
+                continue
+            self.aruz_analyzer.analyze_meter(l)
+            sym = list(getattr(self.aruz_analyzer, "_letzte_symbole", None) or [])
+            fuesse.append(fuss_der_zeile(sym) if sym else None)
+        if len(fuesse) < 4:
+            return None
+        treffer = [f for f in fuesse if f]
+        if not treffer:
+            return None
+        name, n = Counter(f[0] for f in treffer).most_common(1)[0]
+        if n / len(fuesse) < 0.75:
+            return None
+        zahl, m = Counter(f[2] for f in treffer if f[0] == name).most_common(1)[0]
+        if m / n < 0.75 or zahl < 2:
+            return None
+        genau = sum(f[1] for f in treffer if f[0] == name and f[2] == zahl) / m
+        self._meter_anteil = m / len(fuesse)
+        k = int(zahl) if zahl == int(zahl) else zahl
+        # A count with a half foot is a sliding fit of the foot, not a measure: compound metres outside the list
+        # (e.g. mafʿūlu fāʿilātu faʿūlun) fit 2.5×mustafʿilun. The verses are bound, the name is not certain.
+        familie = FUSS_FAMILIE.get(name, name) if k == int(k) else "Maß unsicher"
+        return AruzAnalysis(identified_meter=f"{familie} {k}×{name}", meter_arabic="",
+                            pattern_match=" ".join([name] * int(zahl)), full_pattern="",
+                            confidence=MeterConfidence.HIGH if genau >= 0.9 else MeterConfidence.MEDIUM,
+                            pattern_accuracy=round(genau, 3), variations_detected=[], line_scansion=[])
 
     def _determine_overall_meter(self, meters: List[AruzAnalysis]) -> AruzAnalysis:
         """Determine overall meter"""
@@ -2586,6 +2630,11 @@ class ContentAnalyzer:
 # ENHANCED TAJIK POEM ANALYZER
 # =============================================================================
 
+def _vg_aktiv() -> bool:
+    from wazan.versgliederung import aktiv
+    return aktiv()
+
+
 class EnhancedTajikPoemAnalyzer:
     """
     Enhanced analyzer with free verse detection and modern metrics
@@ -2601,8 +2650,10 @@ class EnhancedTajikPoemAnalyzer:
 
         logger.info("EnhancedTajikPoemAnalyzer initialized with free verse detection")
 
-    def analyze_poem(self, poem_content: str) -> ComprehensiveAnalysis:
-        """Perform enhanced analysis of a single poem with proper preprocessing"""
+    def analyze_poem(self, poem_content: str, verse=None, _gliedern=None) -> ComprehensiveAnalysis:
+        """Perform enhanced analysis of a single poem with proper preprocessing.
+
+        verse: the read verse structure of the poem (field ``verse``, see versgliederung.py), or None."""
         
         # Input validation
         if not isinstance(poem_content, str):
@@ -2612,11 +2663,39 @@ class EnhancedTajikPoemAnalyzer:
             raise ValueError(f"Poem content is too short. Minimum length is {self.config.min_poem_length} characters.")
 
         poem_content = angleichen(poem_content)  # ў for ӯ etc.; the stored text is not changed
+        from wazan import versgliederung as VG
+        if verse:
+            poem_content = VG.nach_gruppen(poem_content, verse)
+        if not verse and _gliedern is None and VG.schalter():
+            # Computed verse structure only as a second attempt (decided 2026-12-28): the printed lines first;
+            # a found metre carried by >= 90 % of evenly long verses stays as it is. Otherwise the joined verses
+            # are taken only if clearly better: metre found instead of none, or the same basic measure with a
+            # share at least 15 points higher, and at least half as many verses. A found metre is never given up.
+            r0 = self.analyze_poem(poem_content, None, _gliedern=False)
+            s0 = r0.structural
+            m0 = getattr(s0.aruz_analysis, "identified_meter", "unknown")
+            if m0 != "unknown" and s0.meter_share >= 0.9 and s0.line_deviation <= 0.15:
+                return r0
+            r1 = self.analyze_poem(poem_content, None, _gliedern=True)
+            s1 = r1.structural
+            m1 = getattr(s1.aruz_analysis, "identified_meter", "unknown")
+            if m1 == "unknown" or s1.lines < s0.lines / 2:
+                return r0
+            if getattr(s0, "is_free_verse", False) and s1.meter_share < 0.85:
+                # A free-verse finding on the printed lines (often Nimāʾī: one foot, changing counts) outranks a
+                # joining that only partly fits a measure: joined lines can even out changing foot counts.
+                return r0
+            if m0 == "unknown" or (m0.split()[0] == m1.split()[0] and s1.meter_share >= s0.meter_share + 0.15):
+                return r1
+            return r0
+        VG._AKTIV = bool(verse) or bool(_gliedern)
 
         # PREPROCESSING STEP - Remove titles/dedications BEFORE analysis
         preprocessor = PoemPreprocessor()
         processed_data = preprocessor.extract_poem_body(poem_content)
         clean_content = processed_data['body']  # This excludes titles/dedications
+        if not verse and _gliedern:
+            clean_content = VG.errechnen(clean_content, self.structural_analyzer.aruz_analyzer)
         
         # Perform basic analysis on cleaned content
         fehler_vorher = self.structural_analyzer.aruz_analyzer.fehler
@@ -2715,7 +2794,7 @@ class EnhancedTajikPoemAnalyzer:
             if not l:
                 continue
             f = next((c for c in l if c.isalpha()), "")
-            if joined and f and f.islower():
+            if joined and f and f.islower() and not _vg_aktiv():
                 joined[-1] += " " + l
             else:
                 joined.append(l)
@@ -2770,7 +2849,7 @@ class EnhancedTajikPoemAnalyzer:
         for z in (z.strip() for z in text.split("\n")):
             if not z:
                 continue
-            if verse and z[:1].islower():
+            if verse and z[:1].islower() and not _vg_aktiv():
                 verse[-1] += " " + z
             else:
                 verse.append(z)
@@ -2853,7 +2932,7 @@ class EnhancedTajikPoemAnalyzer:
             if not l:
                 continue
             f = next((c for c in l if c.isalpha()), "")
-            if joined and f and f.islower():
+            if joined and f and f.islower() and not _vg_aktiv():
                 joined[-1] += " " + l
             else:
                 joined.append(l)

@@ -32,7 +32,8 @@ def zeilen(text: str) -> List[str]:
         z = re.sub(r"[^\w\s-]", " ", z).strip()
         if not z:
             continue
-        if out and z[0].isalpha() and z[0].islower():
+        from wazan.versgliederung import aktiv
+        if out and z[0].isalpha() and z[0].islower() and not aktiv():
             out[-1] += " " + z
         else:
             out.append(z)
