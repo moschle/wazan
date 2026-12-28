@@ -166,7 +166,8 @@ _REIHEN = {"a": ("ramal musaddas majḥūf (fāʿilātun ×2 faʿ)", "LSLL LSLL 
            "i": ("rajaz muʿashshar aḥadhdh (mustafʿilun ×4 faʿlun)", "LLSL LLSL LLSL LLSL LL"),
            "j": ("rajaz sechsfüßig aḥadhdh (mustafʿilun ×5 faʿlun)", "LLSL LLSL LLSL LLSL LLSL LL"),
            "k": ("ramal muʿashshar majḥūf (fāʿilātun ×4 faʿ)", "LSLL LSLL LSLL LSLL L"),
-           "l": ("mutadārik musaddas sālim (fāʿilun ×3)", "LSL LSL LSL")}
+           "l": ("mutadārik musaddas sālim (fāʿilun ×3)", "LSL LSL LSL"),
+           "m": ("hazaj muʿashshar sālim (mafāʿīlun ×5)", "SLLL SLLL SLLL SLLL SLLL")}
 
 
 def _reihen(schalter, vorgabe):
@@ -175,7 +176,7 @@ def _reihen(schalter, vorgabe):
 
 
 RUECKFALL = _reihen("TPA_MASSE_RUECKFALL", "fijkl")
-RUECKFALL_OHNE = _reihen("TPA_MASSE_RUECKFALL_OHNE", "agh")
+RUECKFALL_OHNE = _reihen("TPA_MASSE_RUECKFALL_OHNE", "aghm")
 
 
 class mit_rueckfall:
