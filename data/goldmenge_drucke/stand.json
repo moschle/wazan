@@ -1,14 +1,14 @@
 {
  "regeln": {
   "version": "2.5.7",
-  "commit": "cf23fef",
+  "commit": "0d5ad90",
   "schalter": {},
   "code": {
-   "analyzer.py": "ce9f55b8507f",
-   "persian_meters.py": "87219a950967",
+   "analyzer.py": "62d0dc8f8521",
+   "persian_meters.py": "6693b1deec9e",
    "lernabgleich.py": "3137fd1b6e94",
    "typografie.py": "d8a709a01ad7",
-   "corpus_core.py": "9d4ae53c6cae",
+   "corpus_core.py": "6ca334266f34",
    "endreim.py": "a483875a6c2c"
   },
   "daten": {
@@ -17,7 +17,7 @@
    "abgleich_gewichte.json": "928f866010be",
    "abgleich_prior_vers.json": "bb433679e1b6"
   },
-  "hash": "6c4ff3f02f5e"
+  "hash": "3ad224eee296"
  },
  "goldmenge": {
   "etikett_zweifel.tsv": "e768ae841459cbf05300fae2badbc5e2532805297f40ecec225b84d32881be87",
