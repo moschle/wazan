@@ -1,23 +1,23 @@
 {
  "regeln": {
   "version": "2.5.7",
-  "commit": "857a4bf",
+  "commit": "cf23fef",
   "schalter": {},
   "code": {
-   "analyzer.py": "b390386d4d48",
+   "analyzer.py": "ce9f55b8507f",
    "persian_meters.py": "87219a950967",
-   "lernabgleich.py": "b34dbeecfc90",
+   "lernabgleich.py": "3137fd1b6e94",
    "typografie.py": "d8a709a01ad7",
    "corpus_core.py": "9d4ae53c6cae",
    "endreim.py": "a483875a6c2c"
   },
   "daten": {
-   "vokallaengen.json": "3fd25f9be7f3",
+   "vokallaengen.json": "037345c8503d",
    "tajik_lexicon.json": "38ac573e4f5e",
-   "abgleich_gewichte.json": "f82ca8777ff3",
+   "abgleich_gewichte.json": "928f866010be",
    "abgleich_prior_vers.json": "bb433679e1b6"
   },
-  "hash": "7a5a8cb45b2d"
+  "hash": "6c4ff3f02f5e"
  },
  "goldmenge": {
   "etikett_zweifel.tsv": "e768ae841459cbf05300fae2badbc5e2532805297f40ecec225b84d32881be87",
@@ -26,7 +26,7 @@
  },
  "halbverse": {
   "n": 2915,
-  "richtig": 0.9451,
+  "richtig": 0.9458,
   "irgendein": 0.9791,
   "skansion_passt": 0.966,
   "im_verzeichnis": 0.9949
@@ -152,7 +152,7 @@
   },
   "مفتعلن فاعلات مفتعلن فع (منسرح مثمن مطوی منحور)": {
    "n": 68,
-   "richtig": 54,
+   "richtig": 55,
    "skansion_passt": 59,
    "im_verzeichnis": true
   },
@@ -206,7 +206,7 @@
   },
   "مفعول مفاعیل مفاعیل فعل (وزن رباعی)": {
    "n": 150,
-   "richtig": 148,
+   "richtig": 149,
    "skansion_passt": 150,
    "im_verzeichnis": true
   },
@@ -226,7 +226,7 @@
  "je_dichter": {
   "anvari": {
    "n": 335,
-   "richtig": 304,
+   "richtig": 305,
    "skansion_passt": 321
   },
   "asjadi": {
@@ -276,7 +276,7 @@
   },
   "manoochehri": {
    "n": 137,
-   "richtig": 117,
+   "richtig": 118,
    "skansion_passt": 123
   },
   "obeyd": {
