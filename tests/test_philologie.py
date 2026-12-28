@@ -356,3 +356,16 @@ def test_kurzgedicht_ungleich(monkeypatch):
     assert status("\n".join([RUDAKI[0], RUDAKI[3]]))["meter_status"] == "identified"
     monkeypatch.setenv("TPA_OHNE_KURZGEDICHT", "1")
     assert status(text)["meter_status"] == "identified"
+
+
+def test_rueckfallreihen_nur_im_block():
+    """Die Rückfallreihen gehören nur innerhalb von mit_rueckfall() zum Verzeichnis."""
+    from wazan import persian_meters as pm
+    vorher = list(pm.MUSTER)
+    namen = {n for n, _ in vorher}
+    assert not namen & {n for n, _ in pm.RUECKFALL + pm.RUECKFALL_OHNE}
+    with pm.mit_rueckfall() as reihen:
+        assert reihen == pm.RUECKFALL and pm.MUSTER == vorher + reihen
+    with pm.mit_rueckfall(ohne_mass=True) as reihen:
+        assert len(reihen) == len(pm.RUECKFALL) + len(pm.RUECKFALL_OHNE)
+    assert pm.MUSTER == vorher
