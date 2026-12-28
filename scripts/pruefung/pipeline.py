@@ -238,6 +238,11 @@ def st_nullmodell(e, korpus):
                                       for k, v in sorted(je.items())}}
 
 
+# Reading rounds that were read to decide a rule: their poems were chosen by that rule, so they
+# are reported on their own and stay out of the figures that rule changes are compared on.
+RUNDEN_GETRENNT = ("strittig_2026-12-28",)
+
+
 def st_methode(e, korpus):
     """Computation without readings against the readings: by hand, and by a language model, each split into
     development and test share (hash e/f); free against bound, with Wilson intervals."""
@@ -254,9 +259,14 @@ def st_methode(e, korpus):
             if name == "mit_maschine" and quelle == "human":
                 continue
             for teil, test in (("entwicklung", False), ("test", True)):
-                zs = [z for z in zeilen if z["quelle"] == quelle and bool(z["test"]) == test]
-                k = sum(z["frei"] == (z["auto"] == "free_verse") for z in zs)
-                aus2[f"{quelle}_{teil}"] = {"n": len(zs), "richtig": k, "wilson_95": wilson(k, len(zs))}
+                alle = [z for z in zeilen if z["quelle"] == quelle and bool(z["test"]) == test]
+                for runde in (None, *RUNDEN_GETRENNT):
+                    zs = [z for z in alle if (z.get("runde") if z.get("runde") in RUNDEN_GETRENNT else None) == runde]
+                    if runde and not zs:
+                        continue
+                    k = sum(z["frei"] == (z["auto"] == "free_verse") for z in zs)
+                    aus2[f"{quelle}_{teil}" + (f"_{runde}" if runde else "")] = {
+                        "n": len(zs), "richtig": k, "wilson_95": wilson(k, len(zs))}
     return ok_alle, aus2
 
 

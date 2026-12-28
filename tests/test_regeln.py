@@ -214,3 +214,17 @@ def test_fusszahl_nimai():
     an = E(enable_corpus=False)
     assert not an._fusszahl_wechselt(RUDAKI)               # classical hemistichs keep one count
     assert not an._fusszahl_wechselt("\n".join(RUDAKI.split("\n")[:4]))   # fewer than 8 verses
+
+
+def test_leserunde_ausnehmen(tmp_path):
+    """A reading round can be left out of a measurement; the earlier reading of the poem then counts."""
+    import json
+    from wazan.corpus_core import reading_records, reading_rounds
+    zeilen = [{"sha256": "a", "label": "geb", "runde": "farzona"},
+              {"sha256": "a", "label": "frei", "runde": "strittig"},
+              {"sha256": "b", "label": "frei", "runde": "strittig"},
+              {"sha256": "c", "label": "geb"}]
+    (tmp_path / "review.jsonl").write_text("\n".join(json.dumps(z) for z in zeilen), encoding="utf-8")
+    assert reading_records(tmp_path) == {"a": ("frei", "llm"), "b": ("frei", "llm"), "c": ("geb", "llm")}
+    assert reading_records(tmp_path, ohne_runden=("strittig",)) == {"a": ("geb", "llm"), "c": ("geb", "llm")}
+    assert reading_rounds(tmp_path) == {"a": "strittig", "b": "strittig"}
