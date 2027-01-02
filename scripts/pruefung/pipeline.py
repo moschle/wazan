@@ -238,8 +238,9 @@ def st_nullmodell(e, korpus):
 
 
 # Reading rounds that were read to decide a rule: their poems were chosen by that rule, so they
-# are reported on their own and stay out of the figures that rule changes are compared on.
-RUNDEN_GETRENNT = ("strittig_2026-12-28",)
+# are reported on their own and stay out of the figures that rule changes are compared on. The round
+# opus_2026-12-28 was chosen by script from uncertain statuses and damage suspects, not at random.
+RUNDEN_GETRENNT = ("strittig_2026-12-28", "opus_2026-12-28")
 
 
 def st_methode(e, korpus):
